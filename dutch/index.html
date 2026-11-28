@@ -363,9 +363,9 @@ const getItem=id=>ITEM[id]||VOC[id];
 const SRSK=new Set(["mc","gender","build","listen","dict","type","match","read","vocab"]);
 
 /* ---------- state ---------- */
-const fresh=()=>({gifts:[],puz:{cur:0,have:{},done:[]},giftInit:true,coach:true,sfx:true,v:2,cv:4,extra:[],doneOpen:[],voice:"auto",progress:0,xp:0,coins:100,hearts:5,streak:0,last:"",day:{d:"",xp:0},view:"learn",srs:{},rules:{},cert:{},placed:false,region:"NL",updated:0});
+const fresh=()=>({gifts:[],puz:{cur:0,have:{},done:[]},giftInit:true,coach:true,sfx:true,v:2,cv:5,extra:[],doneOpen:[],voice:"auto",progress:0,xp:0,coins:100,hearts:5,streak:0,last:"",day:{d:"",xp:0},view:"learn",srs:{},rules:{},cert:{},placed:false,region:"NL",updated:0});
 function example(){
-  const s=fresh();s.progress=LVSTART[1]+2;s.xp=260;s.coins=300;s.hearts=4;s.streak=6;s.last=yday();s.cert={A1:true};s.placed=true;s.sample=true;s.cv=4;s.gifts=[{big:false,why:"Welcome gift · Welkomstcadeau"}];s.puz={cur:0,have:{amsterdam:[0,4,8]},done:[]};
+  const s=fresh();s.progress=LVSTART[1]+2;s.xp=260;s.coins=300;s.hearts=4;s.streak=6;s.last=yday();s.cert={A1:true};s.placed=true;s.sample=true;s.cv=5;s.gifts=[{big:false,why:"Welcome gift · Welkomstcadeau"}];s.puz={cur:0,have:{amsterdam:[0,4,8]},done:[]};
   let n=0;LES.slice(0,s.progress).forEach(l=>{l.ex.forEach(e=>{if(!SRSK.has(e.k))return;n++;s.srs[e.id]={b:2+n%4,due:n%3===0?yday():addDays(1+n%5)}});l.vocab.forEach((v,i)=>{n++;s.srs["v:"+l.id+":"+i]={b:1+n%5,due:n%4===0?today():addDays(n%6)}})});
   s.rules={jijinv:{n:5,w:3},dehet:{n:14,w:5},time:{n:4,w:2},conj:{n:9,w:1},v2:{n:6,w:1}};
   return s;
@@ -551,6 +551,7 @@ function profileView(){
   <li><b>Android:</b> Settings › Text-to-speech output › Google › Install voice data › Nederlands.</li></ul><p class="note" style="margin:6px 0 0">Then reload this page and tap “Test the voice”.</p></details></div>
   <div class="card"><h3>Account</h3><p style="margin:0">AI feedback: ${SM?"available":"not available in this view"}. ${esc(sync)}</p></div>
   <div class="card"><h3>Real Dutch</h3><p>Use these alongside the app for authentic listening and reference.</p>${C.resources.map(r=>`<div class="weak"><div><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.t)}</a><span class="note" style="display:block">${esc(r.d)}</span></div></div>`).join("")}</div>
+  <div class="card"><h3>Back up your progress<span class="bi" lang="nl">Reservekopie</span></h3><p>Move your progress between this app, your phone, your PC and the Claude version. Copy the code here, send it to yourself, and paste it under Restore on the other device.</p><div class="fbtns"><button class="btn blue sm" data-act="backup">Copy backup code · Kopieer code</button><button class="btn ghost sm" data-act="restore">Restore · Herstellen</button></div><textarea id="bkout" readonly hidden style="margin-top:10px;min-height:90px;font-size:13px" aria-label="Backup code"></textarea></div>
   <div class="fbtns"><button class="btn ghost sm" data-act="placement">Retake placement test</button><button class="btn ghost sm" data-act="reset">Reset progress</button></div>`;
 }
 function renderRail(){
@@ -864,6 +865,9 @@ document.addEventListener("click",e=>{
   else if(a==="giftshow"){closeModal();showGift()}
   else if(a==="giftopen"){if(!b.classList.contains("open"))openGift()}
   else if(a==="pzopen"){const pz=PUZZLES[+b.dataset.i],P=pzState();if(P.done.includes(pz.id)){modal(`<h3>${esc(pz.en)}<span class="bi" lang="nl">${esc(pz.nl)}</span></h3><div class="pz full" style="margin:10px 0">${[0,1,2,3,4,5,6,7,8].map(i=>`<div>${pzSvg(pz,i)}</div>`).join("")}</div><p>${esc(pz.fen)}</p><p lang="nl" style="font-weight:700">${esc(pz.fnl)}</p><div class="acts"><button class="btn blue" data-act="say" data-t="${esc(pz.fnl)}">${I.spk} Listen · Luister</button><button class="btn ghost" data-act="mclose">Close · Sluiten</button></div>`)}else toast(+b.dataset.i===P.cur?"Collect all 9 pieces to complete it":"Finish the current puzzle first")}
+  else if(a==="backup"){const code="VDM1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));const t=$("bkout");if(t){t.value=code;t.hidden=false;t.select()}try{navigator.clipboard.writeText(code).then(()=>toast("Backup code copied · Code gekopieerd")).catch(()=>toast("Select the code below and copy it"))}catch(e){toast("Select the code below and copy it")}}
+  else if(a==="restore")modal(`<h3>Restore progress<span class="bi" lang="nl">Voortgang herstellen</span></h3><p>Paste a backup code. It replaces the progress on this device.</p><textarea id="bkin" style="min-height:120px;font-size:13px" aria-label="Paste backup code"></textarea><div class="acts"><button class="btn ghost" data-act="mclose">Cancel · Annuleren</button><button class="btn" data-act="dorestore">Restore · Herstellen</button></div>`);
+  else if(a==="dorestore"){try{const raw=$("bkin").value.trim().replace(/^VDM1:/,"");const d=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!d||d.v!==2||typeof d.progress!=="number")throw 0;S=Object.assign(fresh(),{cv:1,extra:[]},d);S.sample=false;migrate();save();closeModal();render();toast("Progress restored · Voortgang hersteld")}catch(e){toast("That code doesn't look right. Copy the whole code and try again.")}}
   else if(a==="welcome"){closeModal();coach(welcomeLine(),{ms:6500})}
   else if(a==="mute"){const on=S.coach===false;S.coach=on;S.sfx=on;save();renderStats();if(!on){try{speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}}else coach(["Hallo! Ik praat weer.","Hello! I'm talking again."],{ms:2500})}
   else if(a==="coachset"){S[b.dataset.k]=b.dataset.v==="on";save();render()}
