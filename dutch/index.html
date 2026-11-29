@@ -274,6 +274,9 @@ table.gt{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
 .mute svg{width:24px;height:24px}
 @media(min-width:900px){.ava{bottom:24px;right:340px}.ava.inl{bottom:130px;right:24px}}
 @media(prefers-reduced-motion:reduce){.ava.talk .ava-face{animation:none}.start,.mic.live{animation:none}.bar i{transition:none}.mt.bad{animation:none}}
+.ava-bub [lang="nl"].speaking{background:#fff1e0;border-radius:6px;box-shadow:0 0 0 3px #ff9a2e55;padding:0 4px}
+.tren{font-size:14px;color:var(--mut,#667);font-style:italic;margin:6px 0 0}
+details.trd{margin-top:8px;font-size:14px}details.trd summary{cursor:pointer;color:#e86a00;font-weight:700}details.trd p{font-style:italic;margin:6px 0 0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -390,6 +393,17 @@ const hasSS="speechSynthesis" in window;
 const canSpeak=()=>!!TT||!!pickVoice();
 function ssSay(t,slow,quiet){const v=pickVoice();if(!v){if(!quiet)toast("No Dutch voice on this device. See Profile › Voice and speaking.");return false}try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.65:.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}return true}
 function say(t,slow,quiet){if(!t)return;const dev=pickVoice();if(TT&&!(S.voice==="device"&&dev)){TT.speak(String(t),{language:S.region==="BE"?"nl-BE":"nl-NL",rate:slow?.7:1}).catch(e=>{if(e&&e.code==="not_granted"){TT=null}if(!(e&&e.code==="viewer_stopped"))ssSay(t,slow,quiet)})}else ssSay(t,slow,quiet)}
+function pickEn(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const male=/daniel|george|arthur|david|male|man\b/i;return vs.find(v=>/en.GB/i.test(v.lang)&&male.test(v.name))||vs.find(v=>/en.GB/i.test(v.lang))||vs.find(v=>male.test(v.name))||vs[0]||null}catch(e){return null}}
+let pairId=0;
+function sayPair(en,nl,onNl,onEnd){const id=++pairId;const nlLang=S.region==="BE"?"nl-BE":"nl-NL";const dev=pickVoice();
+  const fin=()=>{if(id===pairId&&onEnd)onEnd()};
+  if(TT&&!(S.voice==="device"&&dev)){const p=en?TT.speak(String(en),{language:"en-GB"}):Promise.resolve();
+    p.catch(()=>{}).then(()=>{if(id!==pairId)return;onNl&&onNl();return TT.speak(String(nl),{language:nlLang})}).then(fin).catch(e=>{if(e&&e.code==="not_granted")TT=null;fin()});return}
+  if(!hasSS){onNl&&onNl();fin();return}
+  try{speechSynthesis.cancel();const ev=pickEn();
+    if(en&&ev){const u=new SpeechSynthesisUtterance(en);u.voice=ev;u.lang=ev.lang;u.rate=1;speechSynthesis.speak(u)}
+    if(dev){const u=new SpeechSynthesisUtterance(nl);u.voice=dev;u.lang=dev.lang;u.rate=.92;u.onstart=()=>{if(id===pairId&&onNl)onNl()};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}
+    else{onNl&&onNl();fin()}}catch(e){fin()}}
 function parseJSON(t){const m=String(t||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("no json");return JSON.parse(m[0])}
 async function askJSON(prompt,tier){
   if(!SM)throw {code:"unavailable"};
@@ -453,8 +467,12 @@ function beep(ok){if(S.sfx===false)return;try{AC=AC||new (window.AudioContext||w
 function coach(line,o){o=o||{};const el=$("ava");if(!el||!line)return;
   el.innerHTML=`<div class="ava-bub">${line[1]?`<b>${esc(line[1])}</b>`:""}<span lang="nl" style="font-size:15px;color:var(--ink);font-weight:700">${esc(line[0])}</span></div><div class="ava-face">${ME}</div>`;
   el.classList.toggle("inl",!$("lesson").hidden);el.hidden=false;el.classList.remove("talk");void el.offsetWidth;el.classList.add("talk");
-  clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},o.ms||3800);
-  if(S.coach!==false&&!o.silent)say(line[0],false,true);}
+  const len=(line[0]+(line[1]||"")).length;const ms=Math.max(o.ms||0,3000+len*75);
+  clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},ms);
+  if(S.coach!==false&&!o.silent){const nlEl=el.querySelector('[lang="nl"]');
+    sayPair(line[1],line[0],()=>{nlEl&&nlEl.classList.add("speaking")},()=>{nlEl&&nlEl.classList.remove("speaking");clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},2500)});
+    clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},ms+6000);}}
+const TABEN={learn:"Learn",review:"Review",talk:"Talk",puzzles:"Puzzles",profile:"Profile"};
 function welcomeLine(){const st=streakNow();if(!S.xp)return ["Hallo en welkom! Ik ben Van der Matoussi, je leraar Nederlands. Zullen we beginnen?","Hello and welcome! I'm Van der Matoussi, your Dutch teacher. Shall we begin?"];
   return st?[`Welkom terug! Je reeks staat op ${st} ${st===1?"dag":"dagen"}. Laten we verder leren!`,`Welcome back! Your streak is ${st} ${st===1?"day":"days"}. Let's keep learning!`]:["Welkom terug! Fijn dat je er weer bent. Zullen we verder gaan?","Welcome back! Good to see you again. Shall we continue?"]}
 function showWelcome(){const w=welcomeLine();modal(`<div class="welcome"><div class="big">${ME}</div><h3>Dutch with Van der Matoussi</h3><p class="wl">${esc(w[1])}</p><p class="note" lang="nl" style="font-size:16px;font-weight:700">${esc(w[0])}</p><div class="acts"><button class="btn" data-act="welcome">${S.xp?"Continue":"Start"} · ${S.xp?"Verder":"Beginnen"}</button></div><p class="note" style="margin-top:10px">Tap to hear your coach. You can switch the voice off under Profiel.</p></div>`)}
@@ -601,7 +619,7 @@ const usesHearts=()=>R&&R.mode==="lesson";
 const requeue=()=>R&&(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill");
 function setBar(){$("pbar").style.width=(R?Math.min(100,(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill"?R.solved:R.pos)/R.total*100):0)+"%";$("lhp").innerHTML=usesHearts()?I.heart+S.hearts:R&&R.title?`<span class="chipb">${esc(R.title)}</span>`:I.heart+S.hearts}
 function footCheck(label){$("foot").className="foot";$("foot").innerHTML=`<div class="fin"><button class="btn ghost sm" data-act="skip">${R.cur.k==="speak"&&!DI?"Can't speak now · Nu niet":"Skip · Overslaan"}</button><button class="btn" id="chk" data-act="check" disabled>${esc(label||"Check · Controleer")}</button></div>`}
-function passageHTML(p){const P=C.passages[p];return `<div class="passage"><div class="ph"><b lang="nl">${esc(P.t)}</b>${canSpeak()?`<button class="mini" data-act="say" data-t="${esc(P.text)}" aria-label="Listen to the text">${I.spk}</button>`:""}</div><div lang="nl">${esc(P.text)}</div></div>`}
+function passageHTML(p){const P=C.passages[p];return `<div class="passage"><div class="ph"><b lang="nl">${esc(P.t)}</b>${canSpeak()?`<button class="mini" data-act="say" data-t="${esc(P.text)}" aria-label="Listen to the text">${I.spk}</button>`:""}</div><div lang="nl">${esc(P.text)}</div>${P.en?`<details class="trd"><summary>Show English translation · Toon vertaling</summary><p>${esc(P.en)}</p></details>`:""}</div>`}
 function renderEx(){
   const raw=R.q[R.pos];const ex=materialize(raw);R.raw=raw;R.cur=ex;R.ans=null;R.checked=false;R.sp="";R.res=null;setBar();
   let h=`<div class="kind">${esc(raw.gen?"Drill · Oefening":KIND[raw.k]||"")}</div>`;
@@ -625,7 +643,7 @@ function renderEx(){
   }else if(ex.k==="speak"){
     h+=`<h3>Say this out loud</h3><p class="target" lang="nl">${esc(ex.a)}</p><p class="note" style="margin:0 0 6px">${esc(ex.en)}</p>${listenBtns(ex.a,true)}`+(DI?`<div class="micz"><button class="mic" id="micb" data-act="mic" aria-label="Start speaking">${I.mic}</button><span class="note" id="micst">Tap and speak</span><div class="heard" id="heard" lang="nl" aria-live="polite"></div></div>`:`<p class="note">Listen, then say it aloud two or three times, copying the rhythm. Tap “I said it” when you're happy with it.</p>`);
   }else if(ex.k==="write"){
-    h+=`<h3>Write in Dutch</h3><p style="font-weight:700;font-size:17px">${esc(ex.prompt)}</p><textarea class="ans" id="ty" lang="nl" style="min-height:200px" spellcheck="false" placeholder="Schrijf hier…"></textarea><div class="wc"><span id="wcount">0 words</span><span>Aim for ${ex.words[0]}–${ex.words[1]}</span></div><div id="wfb"></div>`;
+    h+=`<h3>Write in Dutch</h3><p style="font-weight:700;font-size:17px" lang="nl">${esc(ex.prompt)}</p>${ex.pen?`<p class="tren">In English: ${esc(ex.pen)}</p>`:""}<textarea class="ans" id="ty" lang="nl" style="min-height:200px" spellcheck="false" placeholder="Schrijf hier…"></textarea><div class="wc"><span id="wcount">0 words</span><span>Aim for ${ex.words[0]}–${ex.words[1]}</span></div><div id="wfb"></div>`;
   }
   $("exw").innerHTML=`<div class="ex" id="ex">${h}</div>`;$("exw").scrollTop=0;
   footCheck(ex.k==="real"?"Done":ex.k==="match"?"Match all pairs":ex.k==="write"?(SM?"Get feedback":"Compare with model"):ex.k==="speak"&&!DI?"I said it":"Check");
@@ -697,6 +715,8 @@ function applyResult(res){
   save();setBar();showFeedback(res);
 }
 function answerText(ex){return ex.k==="mc"||ex.k==="read"?ex.o[ex.a]:ex.k==="gender"?ex.a+" "+ex.w:ex.k==="type"?ex.a[0]:ex.k==="match"?"":ex.a}
+function trHTML(ex){let h="";if(ex.tr)h+=`<p class="tren">In English: ${esc(ex.tr)}</p>`;
+  if(ex.tro&&ex.tro.length){if(ex.tro.length===1)h+=`<p class="tren">${esc(ex.tro[0])}</p>`;else h+=`<p class="tren">In English: ${ex.tro.map((t,i)=>`<span lang="nl">${esc(ex.o[i])}</span> = ${esc(t)}`).join(" · ")}</p>`}return h}
 function showFeedback(res){
   const ex=R.cur,raw=R.raw,ok=res.ok;
   const dutch=ex.k==="mc"?(ex.say||null):(ex.k==="type"||ex.k==="build"||ex.k==="listen"||ex.k==="dict"||ex.k==="speak")?answerText(ex):ex.k==="gender"?answerText(ex):null;
@@ -704,7 +724,7 @@ function showFeedback(res){
   const appeal=!ok&&SM&&(ex.k==="type"||ex.k==="build")&&!ex.vocab?`<button class="lk" data-act="appeal">My answer is also correct</button>`:!ok&&ex.k==="speak"?`<button class="lk" data-act="override">It misheard me: count it</button>`:"";
   const titles=["Goed zo!","Prima!","Lekker bezig!","Perfect!","Uitstekend!"];
   $("foot").className="foot "+(ok?"ok":"bad");
-  $("foot").innerHTML=`<div class="fin"><div class="fmsg"><span class="ic">${ok?I.check:I.xmark}</span><div><h3>${ok?(res.self?"Nice work":"Correct!"):ex.k==="speak"?"Almost there":"Not quite"} <span style="font-size:.7em" lang="nl">· ${ok?(res.self?"Mooi zo":titles[R.solved%5]):ex.k==="speak"?"Bijna":"Niet helemaal"}</span></h3>${!ok&&ex.k!=="speak"&&ex.k!=="match"?`<p>Correct answer · Juiste antwoord: <span lang="nl">${esc(answerText(ex))}</span></p>`:""}${res.note?`<p class="tip">${esc(res.note)}</p>`:""}${ex.tip||raw.tip?`<p class="tip">${esc(ex.tip||raw.tip)}</p>`:""}<div id="appealr"></div>${rule}${appeal}</div>${dutch&&canSpeak()?`<button class="spk" style="width:44px;height:44px" data-act="say" data-t="${esc(dutch)}" aria-label="Hear it">${I.spk}</button>`:""}</div><button class="btn ${ok?"blue":"red"}" id="nxt" data-act="next">Continue · Doorgaan</button></div>`;
+  $("foot").innerHTML=`<div class="fin"><div class="fmsg"><span class="ic">${ok?I.check:I.xmark}</span><div><h3>${ok?(res.self?"Nice work":"Correct!"):ex.k==="speak"?"Almost there":"Not quite"} <span style="font-size:.7em" lang="nl">· ${ok?(res.self?"Mooi zo":titles[R.solved%5]):ex.k==="speak"?"Bijna":"Niet helemaal"}</span></h3>${!ok&&ex.k!=="speak"&&ex.k!=="match"?`<p>Correct answer · Juiste antwoord: <span lang="nl">${esc(answerText(ex))}</span></p>`:""}${res.note?`<p class="tip">${esc(res.note)}</p>`:""}${ex.tip||raw.tip?`<p class="tip">${esc(ex.tip||raw.tip)}</p>`:""}${trHTML(ex)}<div id="appealr"></div>${rule}${appeal}</div>${dutch&&canSpeak()?`<button class="spk" style="width:44px;height:44px" data-act="say" data-t="${esc(dutch)}" aria-label="Hear it">${I.spk}</button>`:""}</div><button class="btn ${ok?"blue":"red"}" id="nxt" data-act="next">Continue · Doorgaan</button></div>`;
   setTimeout(()=>$("nxt")&&$("nxt").focus(),30);
   beep(ok);coach(pick1(ok?(res.note&&/typo|spelling/i.test(res.note)?COACH.typo:COACH.ok):COACH.bad));
 }
@@ -726,7 +746,7 @@ async function appeal(){
 async function checkWrite(){
   const ex=R.cur;const t=$("ty").value.trim();if(!t)return;
   const fb=$("wfb");const n=words(t).length;
-  if(!SM){R.checked=true;$("ex").classList.add("locked");fb.innerHTML=`<div class="fbk">${ex.model?`<h4>Model answer</h4><div class="cor" lang="nl">${esc(ex.model)}</div>`:"<h4>Check your own text</h4>"}<b>Check your text for:</b><ul>${ex.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;applyResult({ok:true,self:true,note:ex.model?"Compare your text with the model and the checklist.":"Check your text against the list."});return}
+  if(!SM){R.checked=true;$("ex").classList.add("locked");fb.innerHTML=`<div class="fbk">${ex.model?`<h4>Model answer</h4><div class="cor" lang="nl">${esc(ex.model)}</div>${ex.men?`<details class="trd"><summary>English translation · Vertaling</summary><p>${esc(ex.men)}</p></details>`:""}`:"<h4>Check your own text</h4>"}<b>Check your text for:</b><ul>${ex.criteria.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></div>`;applyResult({ok:true,self:true,note:ex.model?"Compare your text with the model and the checklist.":"Check your text against the list."});return}
   $("chk").disabled=true;$("chk").textContent="Reading your text…";
   try{
     const v=await askJSON(`You are an experienced teacher of Dutch as a second language (NT2). Assess the learner's text for this task at target level ${ex.lv}.\nTask: ${ex.prompt}\nTarget length: ${ex.words[0]}-${ex.words[1]} words (learner wrote ${n}).\nCriteria: ${ex.criteria.join("; ")}.\nLearner text:\n<<<${t}>>>\nReply ONLY with JSON: {"score": integer 0-100 for task fulfilment and accuracy at the target level, "cefr": "estimated CEFR level of the text", "summary": "two sentences in English", "corrected": "the learner's full text with minimal corrections", "errors": [{"wrong": "...", "right": "...", "why": "short English explanation"}] (at most 8), "tip": "one concrete tip in English"}`,"default");
@@ -920,7 +940,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");
   if(!b){if(e.target===$("modal"))closeModal();return}
   const a=b.dataset.act;
-  if(a==="view"){S.view=b.dataset.v;saveLocal();render();scrollTo(0,0);if(S.coach!==false)say(COACH.tabs[S.view],false,true)}
+  if(a==="view"){S.view=b.dataset.v;saveLocal();render();scrollTo(0,0);if(S.coach!==false)coach([COACH.tabs[S.view],TABEN[S.view]],{ms:2600})}
   else if(a==="giftshow"){closeModal();showGift()}
   else if(a==="giftopen"){if(!b.classList.contains("open"))openGift()}
   else if(a==="pzopen"){const pz=PUZZLES[+b.dataset.i],P=pzState();if(P.done.includes(pz.id)){modal(`<h3>${esc(pz.en)}<span class="bi" lang="nl">${esc(pz.nl)}</span></h3><div class="pz full" style="margin:10px 0">${[0,1,2,3,4,5,6,7,8].map(i=>`<div>${pzSvg(pz,i)}</div>`).join("")}</div><p>${esc(pz.fen)}</p><p lang="nl" style="font-weight:700">${esc(pz.fnl)}</p><div class="acts"><button class="btn blue" data-act="say" data-t="${esc(pz.fnl)}">${I.spk} Listen · Luister</button><button class="btn ghost" data-act="mclose">Close · Sluiten</button></div>`)}else toast(+b.dataset.i===P.cur?"Collect all 9 pieces to complete it":"Finish the current puzzle first")}
