@@ -297,6 +297,11 @@ details.trd{margin-top:8px;font-size:14px}details.trd summary{cursor:pointer;col
 @keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.5)}100%{opacity:0;transform:rotate(var(--a)) translateY(-100px) scale(1.3)}}
 .gnl{font-weight:800;font-size:17px;border-radius:8px}.gnl.speaking{background:#fff1e0;box-shadow:0 0 0 3px #ff9a2e55}
 @media (prefers-reduced-motion:reduce){.gold,.gnew,.gstage .sp,.jkid,.node.scn{animation:none!important;opacity:1;transform:none}.gold{display:none}}
+.litgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.litc{position:relative;text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:12px;display:flex;flex-direction:column;gap:3px;box-shadow:0 4px 0 var(--line);color:var(--ink);font:inherit}
+.litc b{font-size:15px;line-height:1.25;padding-right:26px}.litc [lang="nl"]{font-weight:700;color:var(--violet,#6b4bd8);font-size:14px}.litc.done{border-color:var(--violet,#6b4bd8)}
+.lvb{align-self:flex-start;font-size:11px;font-weight:900;background:var(--violet,#6b4bd8);color:#fff;border-radius:999px;padding:1px 8px}.ldone{position:absolute;top:8px;right:8px;width:22px;height:22px;color:var(--violet,#6b4bd8)}
+.litabout{font-size:15px;line-height:1.5;margin:4px 0 8px}.littask{border:2px dashed #ff9a2e;border-radius:14px;padding:10px 12px;margin:10px 0}.littask p{margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -547,7 +552,7 @@ const STAGEBG=[
 function stageBg(k){return STAGEBG[k]||pzSvg(PUZZLES[0])}
 function stageOf(i){const st=C.journey.stages;for(let k=0;k<st.length;k++)if(i>=st[k].from&&i<=st[k].to)return k;return st.length-1}
 const curStage=()=>stageOf(Math.min(S.progress,LES.length-1));
-function scById(id){for(const st of C.journey.stages)for(const sc of st.scenes)if(sc.id===id)return sc;return null}
+function scById(id){for(const st of C.journey.stages)for(const sc of st.scenes)if(sc.id===id)return sc;for(const sc of (C.journey.lit.items||[]))if(sc.id===id)return sc;return null}
 function lessonNode(l,k,li,fo){const lv=C.levels[li],i=l.gi,isNew=(S.extra||[]).includes(l.id);let st=isDone(l)?"done":isNew||i===S.progress?"cur":"lock";if(lv.open&&st!=="done"){st=fo.v?"cur":"open";fo.v=false}
   return `<div class="nwrap" style="--x:${OFF[(k+li*3)%8]};--c:var(--${lv.c});--cd:var(--${lv.c}-d)">${st==="cur"?`<span class="start">${isNew?"New":"Start"}</span>`:""}<button class="node ${st}" data-act="node" data-i="${i}" aria-label="${esc(l.t)}: ${st==="done"?"completed":st==="cur"?"start":"locked"}">${st==="done"?I.check:st==="lock"?I.lock:I.star}</button><span class="nl">${esc(l.t)}</span><span class="note">${esc(SKILL[l.skill]||"")} · ${esc(lv.id)}</span></div>`}
 function learnView(){
@@ -567,7 +572,7 @@ function learnView(){
         ls+=`<div class="lvgate" style="--c:var(--${lv.c});--cd:var(--${lv.c}-d)"><b>${esc(lv.id)}</b><button class="ubtn" data-act="guide" data-l="${li}">${I.book}Guide</button>${tb}</div>`}}
     h+=`<section class="unit stage ${open?"":"future"}" style="--c:var(--${st.c});--cd:var(--${st.c}-d)"><div class="ubanner"><div class="ubg">${stageBg(k)}</div><div class="skid">${kidSvg(st.kid)}</div><div class="stxt"><span class="sno">Stage ${k+1} · Fase ${k+1} · ${esc(st.age)}</span><h2>${esc(st.en)}</h2><p lang="nl">${esc(st.nl)}</p></div></div><div class="path">${sc}${!st.scenes.length&&open?`<p class="note soon">Spoken scenes for this stage are coming soon · Gesproken scènes komen binnenkort</p>`:""}${ls}</div></section>`;
   });
-  h+=`<section class="unit stage" style="--c:var(--violet);--cd:var(--violet-d)"><div class="ubanner"><div class="stxt"><span class="sno">★ Open at any time · Altijd open</span><h2>${esc(J.lit.en)}</h2><p lang="nl">${esc(J.lit.nl)}</p></div></div><p class="note soon">Coming in the next update · In de volgende update</p></section>`;
+  h+=`<section class="unit stage" style="--c:var(--violet);--cd:var(--violet-d)"><div class="ubanner"><div class="stxt"><span class="sno">★ Open at any time · Altijd open</span><h2>${esc(J.lit.en)}</h2><p lang="nl">${esc(J.lit.nl)}</p></div></div>${(J.lit.items||[]).length?`<p class="note soon">Famous lines, poets, authors and books, with spoken text, translations, tasks and practice. · Beroemde regels, dichters, schrijvers en boeken.</p><div class="litgrid">${J.lit.items.map(x=>{const d=(S.scenes||[]).includes(x.id);return `<button class="litc ${d?"done":""}" data-act="scene" data-id="${x.id}"><span class="lvb">${esc(x.lv)}</span>${d?`<span class="ldone">${I.check}</span>`:""}<b>${esc(x.ten)}</b><span lang="nl">${esc(x.t)}</span><span class="note">${esc(x.who)} · ${esc(x.years)}</span></button>`}).join("")}</div>`:`<p class="note soon">Coming in the next update · In de volgende update</p>`}</section>`;
   if(S.sample)h+=`<p class="note">This copy opens with example progress so you can see it working. Reset it under Profile.</p>`;
   return h;
 }
@@ -583,11 +588,11 @@ function speakHL(text,spans,slow){return new Promise(res=>{const tok=scTok;let d
     u.onboundary=e=>{if(e.name&&e.name!=="word")return;boundary=true;let i=0;while(i+1<starts.length&&starts[i+1]<=e.charIndex)i++;hl(i)};
     u.onstart=startTimer;u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(startTimer,700);setTimeout(end,spans.length*per*2+6000)}catch(e){end()}}
   else{startTimer();setTimeout(end,spans.length*per+400)}})}
-function sceneHTML(sc){return `<div class="scene"><span class="note">Spoken scene · Gesproken scène</span><h3>${esc(sc.ten)}<span class="bi" lang="nl">${esc(sc.t)}</span></h3>
-  <p class="note">Listen and read along: each Dutch word lights up as it is spoken. The English is under every line. · Luister en lees mee.</p>
+function sceneHTML(sc){return `<div class="scene"><span class="note">${sc.who?"Literature corner · Literatuurhoek":"Spoken scene · Gesproken scène"}</span><h3>${esc(sc.ten)}<span class="bi" lang="nl">${esc(sc.t)}</span></h3>
+  ${sc.who?`<p class="note"><b>${esc(sc.who)}</b> · ${esc(sc.years)} · ${esc(sc.lv)}</p><p class="litabout">${esc(sc.about)}</p>`:""}<p class="note">Listen and read along: each Dutch word lights up as it is spoken. The English is under every line. · Luister en lees mee.</p>
   <div class="sclines">${sc.lines.map((l,i)=>`<div class="scl" data-i="${i}"><div class="sch"><span class="spkr">${esc(l[0])}</span><button class="mini" data-act="scline" data-i="${i}" aria-label="Hear this line">${I.spk}</button></div><p class="scnl" lang="nl">${l[1].split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ")}</p><p class="scen">${esc(l[2])}</p></div>`).join("")}</div>
   <div class="acts scacts"><button class="btn blue" data-act="scplay">Play all · Speel alles</button><button class="btn ghost" data-act="scslow">Slowly · Langzaam</button><button class="btn ghost" data-act="sctr">Hide English · Verberg Engels</button></div>
-  <div class="acts"><button class="btn" data-act="scpractise" data-id="${sc.id}">Practise this scene · Oefen deze scène</button><button class="btn ghost" data-act="scclose">Close · Sluiten</button></div></div>`}
+  ${sc.task?`<div class="littask"><b>Task · Opdracht</b><p>${esc(sc.task)}</p></div>`:""}<div class="acts"><button class="btn" data-act="scpractise" data-id="${sc.id}">${sc.who?"Practise · Oefenen":"Practise this scene · Oefen deze scène"}</button><button class="btn ghost" data-act="scclose">Close · Sluiten</button></div></div>`}
 let SCUR=null;
 function openScene(id){const sc=scById(id);if(!sc)return;SCUR=sc;scTok++;modal(sceneHTML(sc));setTimeout(()=>scPlay(false),400)}
 async function scLine(i,slow){const row=document.querySelector(`.scl[data-i="${i}"]`);if(!row||!SCUR)return;document.querySelectorAll(".scl").forEach(r=>r.classList.toggle("act",r===row));row.scrollIntoView({block:"nearest",behavior:"smooth"});await speakHL(SCUR.lines[i][1],[...row.querySelectorAll(".w")],slow)}
@@ -714,7 +719,7 @@ function footCheck(label){$("foot").className="foot";$("foot").innerHTML=`<div c
 function passageHTML(p){const P=C.passages[p];return `<div class="passage"><div class="ph"><b lang="nl">${esc(P.t)}</b>${canSpeak()?`<button class="mini" data-act="say" data-t="${esc(P.text)}" aria-label="Listen to the text">${I.spk}</button>`:""}</div><div lang="nl">${esc(P.text)}</div>${P.en?`<details class="trd"><summary>Show English translation · Toon vertaling</summary><p>${esc(P.en)}</p></details>`:""}</div>`}
 function renderEx(){
   const raw=R.q[R.pos];const ex=materialize(raw);R.raw=raw;R.cur=ex;R.ans=null;R.checked=false;R.sp="";R.res=null;setBar();
-  let h=`<div class="kind">${esc(raw.gen?(R.scene?"Scene · Scène":"Drill · Oefening"):KIND[raw.k]||"")}</div>`;
+  let h=`<div class="kind">${esc(raw.gen&&!R.scene?"Drill · Oefening":KIND[raw.k]||"")}</div>`;
   if(ex.k==="real"){
     h+=`<h3>${esc(ex.t)}</h3><div class="passage" style="border-left-color:var(--sea)"><div class="ph"><b>${esc(ex.src)}</b><span class="chipb">${ex.mode==="read"?"Read":"Listen or watch"}</span></div><p style="margin:0 0 12px">${esc(ex.task)}</p><a class="btn blue sm" href="${esc(ex.url)}" target="_blank" rel="noopener">Open in a new tab</a></div><label class="note" for="ty">Your notes (optional, in Dutch)</label><textarea class="ans" id="ty" lang="nl" spellcheck="false" placeholder="Schrijf hier wat je hoorde of las…"></textarea><p class="note">Come back here when you're done. Native material is hard: understanding half of it is a good result.</p>`;
   }else if(ex.k==="mc"||ex.k==="read"){
@@ -869,7 +874,7 @@ function finish(){
     l.vocab.forEach((v,i)=>{const id="v:"+l.id+":"+i;if(!S.srs[id])S.srs[id]={b:1,due:addDays(1)}});
     head=perfect?"Flawless lesson!":"Lesson complete!";sub=`${l.vocab.length} words added to your reviews.`;
   addGift(false,"Lesson complete · Les voltooid");
-  }else if(mode==="drill"){if(R.scene){const first=!(S.scenes||[]).includes(R.scene);if(first){S.scenes=(S.scenes||[]).concat(R.scene);addGift(false,"Scene complete · Scène voltooid")}}xp=8;coins=5;head=perfect?"Flawless lesson!":"Lesson complete!";sub=perfect?"A perfect drill! · Een foutloze drill!":"Drill done · Drill klaar";if(R.scene)sub="Scene complete · Scène voltooid";if(perfect){S.perfectDrill=true;addGift(false,"Perfect drill · Foutloze drill")}
+  }else if(mode==="drill"){if(R.scene){const first=!(S.scenes||[]).includes(R.scene);if(first){S.scenes=(S.scenes||[]).concat(R.scene);addGift(false,"Scene complete · Scène voltooid")}}xp=8;coins=5;head=perfect?"Flawless lesson!":"Lesson complete!";sub=perfect?"A perfect drill! · Een foutloze drill!":"Drill done · Drill klaar";if(R.scene)sub=R.scene.startsWith("lit-")?"Literature task done · Literatuuropdracht klaar":"Scene complete · Scène voltooid";if(perfect){S.perfectDrill=true;addGift(false,"Perfect drill · Foutloze drill")}
   }else if(mode==="practice"){xp=5+R.total;coins=5;S.hearts=Math.min(5,S.hearts+1);head="Review done!";sub="You earned back a heart.";addGift(false,"Review done · Herhaling klaar")}
   else if(mode==="test"){
     const t=R.tally[R.lv]||{n:R.total,ok:R.solved};const pct=Math.round(R.solved/R.total*100);const lv=C.levels[R.lv];
