@@ -377,7 +377,7 @@ function save(){S.updated=Date.now();saveLocal();if(REF){syncDirty=true;clearTim
 async function pushSync(){if(!REF||syncBusy||!syncDirty)return;syncBusy=true;syncDirty=false;try{await REF.set(JSON.parse(JSON.stringify(S)));syncState="synced"}catch(e){syncState=e&&e.code==="quota_exceeded"?"full":"error";if(e&&(e.code==="invalid_argument"||e.code==="revoked"))REF=null}syncBusy=false;if(syncDirty)pushSync()}
 const streakNow=()=>(S.last===today()||S.last===yday())?S.streak:0;
 const dayXP=()=>S.day.d===today()?S.day.xp:0;
-function bumpDay(x){const t=today();if(S.day.d!==t)S.day={d:t,xp:0};const before=S.day.xp;S.day.xp+=x;if(before<GOAL&&S.day.xp>=GOAL)addGift(false,"Daily goal reached · Dagdoel gehaald");if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t;if([3,7,14,30,60,100,365].includes(S.streak))addGift(true,`${S.streak}-day streak · ${S.streak} dagen op rij`)}}
+function bumpDay(x){const t=today();if(S.day.d!==t)S.day={d:t,xp:0};S.hist=S.hist||{};S.hist[t]=(S.hist[t]||0)+x;{const ks=Object.keys(S.hist).sort();while(ks.length>21)delete S.hist[ks.shift()]}const before=S.day.xp;S.day.xp+=x;if(before<GOAL&&S.day.xp>=GOAL)addGift(false,"Daily goal reached · Dagdoel gehaald");if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t;if([3,7,14,30,60,100,365].includes(S.streak))addGift(true,`${S.streak}-day streak · ${S.streak} dagen op rij`)}}
 function srsMark(id,ok){const r=S.srs[id]||{b:1,due:today()};if(ok){r.b=Math.min(8,r.b+1);r.due=addDays(INT[r.b])}else{r.b=1;r.due=today()}S.srs[id]=r}
 function ruleMark(r,ok){if(!r)return;const x=S.rules[r]||{n:0,w:0};x.n++;if(!ok)x.w++;S.rules[r]=x}
 const dueIds=()=>{const t=today();return Object.keys(S.srs).filter(id=>S.srs[id].due<=t&&getItem(id)).sort((a,b)=>S.srs[a].due<S.srs[b].due?-1:S.srs[a].due>S.srs[b].due?1:S.srs[a].b-S.srs[b].b)};
@@ -503,6 +503,7 @@ function reviewView(){
   const next=Object.values(S.srs).map(r=>r.due).filter(d=>d>today()).sort()[0];
   return `<h1 style="font-size:40px;margin-bottom:12px">Review<span class="bi" lang="nl">Herhalen</span></h1>
   <div class="card hero"><div class="mw">${tulip()}</div><div><h3>${due.length?due.length+" due today":"All caught up"}</h3><p>${due.length?"Spaced repetition brings back each item just before you'd forget it. A session earns back a heart.":next?"Next items come due on "+esc(next)+".":"Finish a lesson to start your review queue."}</p>${due.length?`<button class="btn blue" data-act="review">Review ${Math.min(12,due.length)} items</button>`:`<button class="btn ghost" data-act="weakest" ${Object.keys(S.srs).length?"":"disabled"}>Practise weakest items</button>`}</div></div>
+  <div class="card"><h3>Practice drills<span class="bi" lang="nl">Oefeningen</span></h3><p>Endless practice: new questions every time, 10 per round.</p><div class="scen">${Object.entries(DRILLS).map(([k,d])=>`<button data-act="drill2" data-k="${k}"><b>${esc(d.t)}</b><span lang="nl" style="color:var(--ink);font-weight:700">${esc(d.nl)}</span><span>${esc(d.d)}</span></button>`).join("")}</div></div>
   <div class="card"><h3>Refill hearts</h3><p>You have ${S.hearts} of 5 hearts and ${S.coins} dubbeltjes.</p><button class="btn sm" data-act="refill" ${S.hearts>=5||S.coins<100?"disabled":""}>${I.coin} Refill for 100</button></div>
   <div class="card"><h3>Your words <span class="chipb">${nWords}</span></h3><label class="note" for="wq">Search Dutch or English</label><input class="wsearch" id="wq" type="search" autocomplete="off"><div id="wlist">${wordRows("")}</div></div>`;
 }
@@ -537,6 +538,8 @@ function profileView(){
   return `<h1 style="font-size:40px;margin-bottom:4px">Your Dutch<span class="bi" lang="nl">Jouw Nederlands</span></h1><p class="note" style="margin:0">From first words to an academic defence</p>
   <div class="grid2"><div class="tile">${I.flame}<div><b>${streakNow()}</b><span>day streak</span></div></div><div class="tile">${I.bolt}<div><b>${S.xp}</b><span>total XP</span></div></div><div class="tile">${I.check.replace('stroke="currentColor"','stroke="#0f7c7a"')}<div><b>${done}/${LES.length}</b><span>lessons</span></div></div><div class="tile">${I.rev}<div><b>${nWords}</b><span>words learned</span></div></div></div>
   <div class="card"><div class="goal">${ring(dayXP(),GOAL)}<div><h3>Daily goal</h3><p style="margin:0">${dayXP()} of ${GOAL} XP today</p></div></div></div>
+  <div class="card"><h3>This week<span class="bi" lang="nl">Deze week</span></h3>${weekChart()}<p class="note" style="margin:0">XP per day. Orange bars reached the daily goal of ${GOAL} XP.</p></div>
+  <div class="card"><h3>Badges<span class="bi" lang="nl">Badges</span></h3><div class="pzgrid">${BADGES.map(b=>{const got=(S.badges||[]).includes(b[0]);return `<div style="border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;opacity:${got?1:.45}"><div style="width:40px;height:40px;margin:0 auto 4px;color:${got?"var(--or)":"var(--mute)"}">${I.medal}</div><b style="font-size:14px;display:block">${esc(b[1])}</b><span class="note" lang="nl" style="font-size:12px">${esc(b[2])}</span></div>`}).join("")}</div></div>
   <div class="card"><h3>Levels</h3>${lv}</div>
   <div class="card"><h3>Weak points</h3>${weak}</div>
   <div class="card"><h3>Voice and speaking</h3><p style="margin-bottom:6px">Coach voice (cheers and teases in Dutch)</p><div class="seg" style="margin-bottom:12px"><button class="${S.coach!==false?"on":""}" data-act="coachset" data-k="coach" data-v="on">On</button><button class="${S.coach===false?"on":""}" data-act="coachset" data-k="coach" data-v="off">Off</button></div><p style="margin-bottom:6px">Sound effects</p><div class="seg" style="margin-bottom:12px"><button class="${S.sfx!==false?"on":""}" data-act="coachset" data-k="sfx" data-v="on">On</button><button class="${S.sfx===false?"on":""}" data-act="coachset" data-k="sfx" data-v="off">Off</button></div><p style="margin-bottom:6px">Dutch variety</p><div class="seg"><button class="${S.region==="NL"?"on":""}" data-act="region" data-v="NL">Netherlands</button><button class="${S.region==="BE"?"on":""}" data-act="region" data-v="BE">Flanders</button></div>
@@ -590,18 +593,18 @@ function startRun(mode,items,o){
   o=o||{};
   if(mode==="lesson"&&S.hearts<=0){openLesson();outOfHearts();return}
   if(!items.length){toast("Nothing to practise yet");return}
-  R={mode,q:items.slice(),pos:0,total:items.length,solved:0,mist:0,li:o.li,lv:o.lv,title:o.title||"",tally:{},results:[]};
+  R={mode,q:items.slice(),pos:0,total:items.length,solved:0,mist:0,li:o.li,lv:o.lv,drill:o.drill,title:o.title||"",tally:{},results:[]};
   openLesson();renderEx();
 }
 function openLesson(){$("lesson").hidden=false;document.body.style.overflow="hidden"}
 const usesHearts=()=>R&&R.mode==="lesson";
-const requeue=()=>R&&(R.mode==="lesson"||R.mode==="practice");
-function setBar(){$("pbar").style.width=(R?Math.min(100,(R.mode==="lesson"||R.mode==="practice"?R.solved:R.pos)/R.total*100):0)+"%";$("lhp").innerHTML=usesHearts()?I.heart+S.hearts:R&&R.title?`<span class="chipb">${esc(R.title)}</span>`:I.heart+S.hearts}
+const requeue=()=>R&&(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill");
+function setBar(){$("pbar").style.width=(R?Math.min(100,(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill"?R.solved:R.pos)/R.total*100):0)+"%";$("lhp").innerHTML=usesHearts()?I.heart+S.hearts:R&&R.title?`<span class="chipb">${esc(R.title)}</span>`:I.heart+S.hearts}
 function footCheck(label){$("foot").className="foot";$("foot").innerHTML=`<div class="fin"><button class="btn ghost sm" data-act="skip">${R.cur.k==="speak"&&!DI?"Can't speak now · Nu niet":"Skip · Overslaan"}</button><button class="btn" id="chk" data-act="check" disabled>${esc(label||"Check · Controleer")}</button></div>`}
 function passageHTML(p){const P=C.passages[p];return `<div class="passage"><div class="ph"><b lang="nl">${esc(P.t)}</b>${canSpeak()?`<button class="mini" data-act="say" data-t="${esc(P.text)}" aria-label="Listen to the text">${I.spk}</button>`:""}</div><div lang="nl">${esc(P.text)}</div></div>`}
 function renderEx(){
   const raw=R.q[R.pos];const ex=materialize(raw);R.raw=raw;R.cur=ex;R.ans=null;R.checked=false;R.sp="";R.res=null;setBar();
-  let h=`<div class="kind">${esc(KIND[raw.k]||"")}</div>`;
+  let h=`<div class="kind">${esc(raw.gen?"Drill · Oefening":KIND[raw.k]||"")}</div>`;
   if(ex.k==="real"){
     h+=`<h3>${esc(ex.t)}</h3><div class="passage" style="border-left-color:var(--sea)"><div class="ph"><b>${esc(ex.src)}</b><span class="chipb">${ex.mode==="read"?"Read":"Listen or watch"}</span></div><p style="margin:0 0 12px">${esc(ex.task)}</p><a class="btn blue sm" href="${esc(ex.url)}" target="_blank" rel="noopener">Open in a new tab</a></div><label class="note" for="ty">Your notes (optional, in Dutch)</label><textarea class="ans" id="ty" lang="nl" spellcheck="false" placeholder="Schrijf hier wat je hoorde of las…"></textarea><p class="note">Come back here when you're done. Native material is hard: understanding half of it is a good result.</p>`;
   }else if(ex.k==="mc"||ex.k==="read"){
@@ -613,9 +616,9 @@ function renderEx(){
     h+=ex.k==="listen"?`<h3>Tap what you hear</h3>${listenBtns(ex.a)}${canSpeak()?`<button class="reveal" data-act="reveal">Can't listen now? Show the words</button><p id="rv" class="en" lang="nl" hidden>${esc(ex.a)}</p>`:`<p class="en">Audio isn't available here, so read it: <b lang="nl">${esc(ex.a)}</b></p>`}`:`<h3>Write this in Dutch</h3><div class="src">${esc(ex.src)}</div>`;
     h+=`<div class="line" id="line"></div><div class="bank" id="bank"></div>`;
   }else if(ex.k==="dict"){
-    h+=`<h3>Type what you hear</h3>${listenBtns(ex.a)}${canSpeak()?"":`<p class="en">Audio isn't available here: <b lang="nl">${esc(ex.a)}</b></p>`}<textarea class="ans" id="ty" lang="nl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Dutch"></textarea>`;
+    h+=`<h3>${esc(ex.h||"Type what you hear")}</h3>${listenBtns(ex.a)}${canSpeak()?"":`<p class="en">Audio isn't available here: <b lang="nl">${esc(ex.a)}</b></p>`}<textarea class="ans" id="ty" lang="nl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Dutch"></textarea>`;
   }else if(ex.k==="type"){
-    h+=`<h3>Translate into Dutch</h3><div class="src">${esc(ex.src)}</div><textarea class="ans" id="ty" lang="nl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Dutch"></textarea>`;
+    h+=`<h3>${esc(ex.h||"Translate into Dutch")}</h3><div class="src">${esc(ex.src)}</div><textarea class="ans" id="ty" lang="nl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type in Dutch"></textarea>`;
   }else if(ex.k==="match"){
     R.m={L:shuffle(ex.pairs.map((_,i)=>i)),R:shuffle(ex.pairs.map((_,i)=>i)),l:null,r:null,done:0,miss:0};
     h+=`<h3>${esc(ex.q||"Tap the matching pairs")}</h3><div class="mgrid"><div class="mcol">${R.m.L.map(i=>`<button class="mt" data-act="ml" data-v="${i}" lang="nl">${esc(ex.pairs[i][0])}</button>`).join("")}</div><div class="mcol">${R.m.R.map(i=>`<button class="mt" data-act="mr" data-v="${i}">${esc(ex.pairs[i][1])}</button>`).join("")}</div></div>`;
@@ -688,7 +691,7 @@ function applyResult(res){
   const ex=R.cur,raw=R.raw;R.res=res;
   const lessonish=R.mode==="lesson"||R.mode==="practice";
   if(res.ok)R.solved++;else{R.mist++;if(usesHearts()&&!res.self){S.hearts=Math.max(0,S.hearts-1)}if(requeue())R.q.push(raw);}
-  if(SRSK.has(raw.k)&&R.mode!=="placement")srsMark(raw.id,res.ok);
+  if(SRSK.has(raw.k)&&R.mode!=="placement"&&!raw.gen)srsMark(raw.id,res.ok);
   if(raw.r||ex.r)ruleMark(raw.r||ex.r,res.ok);
   if(R.mode==="placement"||R.mode==="test"){const lv=raw.lesson?raw.lesson.lv:0;const t=R.tally[lv]||(R.tally[lv]={n:0,ok:0});t.n++;if(res.ok)t.ok++}
   save();setBar();showFeedback(res);
@@ -754,6 +757,7 @@ function finish(){
     l.vocab.forEach((v,i)=>{const id="v:"+l.id+":"+i;if(!S.srs[id])S.srs[id]={b:1,due:addDays(1)}});
     head=perfect?"Flawless lesson!":"Lesson complete!";sub=`${l.vocab.length} words added to your reviews.`;
   addGift(false,"Lesson complete · Les voltooid");
+  }else if(mode==="drill"){xp=8;coins=5;head=perfect?"Flawless lesson!":"Lesson complete!";sub=perfect?"A perfect drill! · Een foutloze drill!":"Drill done · Drill klaar";if(perfect){S.perfectDrill=true;addGift(false,"Perfect drill · Foutloze drill")}
   }else if(mode==="practice"){xp=5+R.total;coins=5;S.hearts=Math.min(5,S.hearts+1);head="Review done!";sub="You earned back a heart.";addGift(false,"Review done · Herhaling klaar")}
   else if(mode==="test"){
     const t=R.tally[R.lv]||{n:R.total,ok:R.solved};const pct=Math.round(R.solved/R.total*100);const lv=C.levels[R.lv];
@@ -768,6 +772,7 @@ function finish(){
     extra=C.levels.map((l,i)=>{const t=R.tally[i];return t?`<div class="row" style="--c:var(--${l.c})"><b>${esc(l.id)}</b><span class="note">${t.ok} of ${t.n}</span><div class="meter"><i style="width:${t.ok/t.n*100}%"></i></div></div>`:""}).join("");
   }
   if(xp){S.xp+=xp;S.coins+=coins;bumpDay(xp)}
+  checkBadges();
   save();
   const acc=Math.round(R.total/(R.total+R.mist)*100);
   $("pbar").style.width="100%";
@@ -819,6 +824,60 @@ function startDrill(r){const items=LES.slice(0,Math.max(1,S.progress+1)).flatMap
 function startTest(li){const items=C.levels[li].lessons.flatMap(l=>l.ex).filter(e=>TESTK.has(e.k));startRun("test",shuffle(items).slice(0,12),{lv:li,title:C.levels[li].id+" test"})}
 function startPlacement(){startRun("placement",C.placement.map(getItem).filter(Boolean).sort((a,b)=>a.lesson.lv-b.lesson.lv),{title:"Placement"})}
 
+
+/* ---------- generated drills ---------- */
+const NUM0=["nul","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
+const TENS=["","","twintig","dertig","veertig","vijftig","zestig","zeventig","tachtig","negentig"];
+function nlNum(n){if(n<20)return NUM0[n];if(n<100){const t=Math.floor(n/10),u=n%10;if(!u)return TENS[t];const uw=NUM0[u];return uw+(/e$/.test(uw)?"ën":"en")+TENS[t]}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;return (h===1?"":NUM0[h])+"honderd"+(r?nlNum(r):"")}
+  const th=Math.floor(n/1000),r=n%1000;return (th===1?"":nlNum(th))+"duizend"+(r?" "+nlNum(r):"")}
+const HR=["twaalf","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf"];
+function nlTime(h,m){const H=HR[h%12||12],N=HR[(h%12)+1];
+  const t={0:[H+" uur"],5:["vijf over "+H],10:["tien over "+H],15:["kwart over "+H],20:["tien voor half "+N,"twintig over "+H],25:["vijf voor half "+N],30:["half "+N],35:["vijf over half "+N],40:["tien over half "+N,"twintig voor "+N],45:["kwart voor "+N],50:["tien voor "+N],55:["vijf voor "+N]}[m];
+  return t.concat(t.map(x=>"het is "+x))}
+const VERBS=[
+["werken","werk","werkt","werkt","werken","gewerkt","heb"],["wonen","woon","woont","woont","wonen","gewoond","heb"],["spreken","spreek","spreekt","spreekt","spreken","gesproken","heb"],
+["lezen","lees","leest","leest","lezen","gelezen","heb"],["schrijven","schrijf","schrijft","schrijft","schrijven","geschreven","heb"],["gaan","ga","gaat","gaat","gaan","gegaan","ben"],
+["komen","kom","komt","komt","komen","gekomen","ben"],["zijn","ben","bent","is","zijn","geweest","ben"],["hebben","heb","hebt","heeft","hebben","gehad","heb"],
+["kunnen","kan","kunt","kan","kunnen","gekund","heb"],["willen","wil","wilt","wil","willen","gewild","heb"],["doen","doe","doet","doet","doen","gedaan","heb"],
+["maken","maak","maakt","maakt","maken","gemaakt","heb"],["eten","eet","eet","eet","eten","gegeten","heb"],["drinken","drink","drinkt","drinkt","drinken","gedronken","heb"],
+["zien","zie","ziet","ziet","zien","gezien","heb"],["denken","denk","denkt","denkt","denken","gedacht","heb"],["vinden","vind","vindt","vindt","vinden","gevonden","heb"],
+["worden","word","wordt","wordt","worden","geworden","ben"],["blijven","blijf","blijft","blijft","blijven","gebleven","ben"],["leven","leef","leeft","leeft","leven","geleefd","heb"],
+["studeren","studeer","studeert","studeert","studeren","gestudeerd","heb"],["antwoorden","antwoord","antwoordt","antwoordt","antwoorden","geantwoord","heb"],["betalen","betaal","betaalt","betaalt","betalen","betaald","heb"],
+["vragen","vraag","vraagt","vraagt","vragen","gevraagd","heb"],["zeggen","zeg","zegt","zegt","zeggen","gezegd","heb"],["nemen","neem","neemt","neemt","nemen","genomen","heb"],
+["geven","geef","geeft","geeft","geven","gegeven","heb"],["begrijpen","begrijp","begrijpt","begrijpt","begrijpen","begrepen","heb"],["beginnen","begin","begint","begint","beginnen","begonnen","ben"]];
+const rnd=n=>Math.floor(Math.random()*n);
+const DRILLS={
+ num:{t:"Numbers",nl:"Getallen",d:"Write numbers in Dutch, or hear them and type the digits.",gen(){const n=Math.random()<.5?rnd(100):Math.random()<.7?100+rnd(900):1000+rnd(9000);
+   if(canSpeak()&&Math.random()<.4)return {k:"dict",a:String(n),gen:1,h:"Type the number you hear · Typ het getal",tip:nlNum(n),r:"time"};
+   return {k:"type",h:"Write in Dutch · Schrijf in het Nederlands",src:String(n),a:[nlNum(n)].concat(n>=1100&&n<2000&&n%100?[nlNum(Math.floor(n/100))+"honderd"+nlNum(n%100)]:[]),gen:1,strict:false,tip:n>20&&n<100&&n%10?"Units come first: "+nlNum(n)+".":null,r:"time"}}},
+ clock:{t:"The clock",nl:"Klokkijken",d:"Tell the time the Dutch way, including half and tien voor half.",gen(){const h=1+rnd(12),m=5*rnd(12);const hh=h+":"+String(m).padStart(2,"0");const a=nlTime(h,m);
+   if(Math.random()<.5)return {k:"type",h:"How do you say this time? · Hoe laat is het?",src:hh,a,gen:1,r:"time",tip:m>=20&&m<=40?"Around the half hour, Dutch counts from half the next hour.":null};
+   const others=new Set([hh]);while(others.size<3){const m2=5*rnd(12),h2=1+rnd(12);others.add(h2+":"+String(m2).padStart(2,"0"))}const o=shuffle([...others]);
+   return {k:"mc",q:"Which time is this? · Welke tijd is dit?",say:a[0],o,a:o.indexOf(hh),gen:1,r:"time"}}},
+ dehet:{t:"de or het",nl:"de of het",d:"Every noun in the course, in random order.",gen(){const pool=Object.values(VOC).filter(v=>/^(de|het) [a-zà-ÿ]+$/i.test(v.nl));const v=pool[rnd(pool.length)];const [art,w]=v.nl.split(" ");return {k:"gender",w,en:v.en,a:art.toLowerCase(),gen:1}}},
+ verbs:{t:"Verbs",nl:"Werkwoorden",d:"Present tense, jij-inversion and the perfect tense, with strict d/t checking.",gen(){const v=VERBS[rnd(VERBS.length)];const r=rnd(5);
+   if(r===0)return {k:"type",h:"Fill in the verb · Vul het werkwoord in",src:`ik ___ (${v[0]})`,a:[v[1]],strict:true,gen:1,r:"conj"};
+   if(r===1)return {k:"type",h:"Fill in the verb · Vul het werkwoord in",src:`jij ___ (${v[0]})`,a:v[0]==="kunnen"?["kunt","kan"]:v[0]==="willen"?["wilt","wil"]:[v[2]],strict:true,gen:1,r:"dt"};
+   if(r===2)return {k:"type",h:"Fill in the verb · Vul het werkwoord in",src:`hij ___ (${v[0]})`,a:[v[3]],strict:true,gen:1,r:"dt"};
+   if(r===3)return {k:"type",h:"Fill in the verb · Vul het werkwoord in",src:`___ jij morgen? (${v[0]})`,a:v[0]==="kunnen"?["kun","kan"]:[v[1]],strict:true,gen:1,r:"jijinv",tip:"After inversion, jij loses the -t."};
+   return {k:"type",h:"Perfect tense · Voltooide tijd",src:`ik ___ ___ (${v[0]})`,a:[v[6]+" "+v[5]],strict:true,gen:1,r:"perf",tip:v[6]==="ben"?"This verb takes zijn in the perfect.":null}}},
+ words:{t:"Words",nl:"Woorden",d:"Quick-fire practice with the words you have learned.",gen(){const ids=Object.keys(S.srs).filter(k=>k.startsWith("v:")&&VOC[k]);const pool=ids.length>=8?ids.map(k=>VOC[k]):Object.values(VOC).filter(v=>v.lesson.lv===0);const v=pool[rnd(pool.length)];return Object.assign({},v,{gen:1})}}
+};
+function startDrill2(key){const d=DRILLS[key];const items=[];for(let i=0;i<10;i++){const it=d.gen();it.id="g:"+key+":"+i;items.push(it)}startRun("drill",items,{title:d.nl,drill:key})}
+
+/* ---------- badges ---------- */
+const BADGES=[
+ ["first","First lesson","Eerste les",s=>s.progress>=1],["ten","10 lessons","Tien lessen",s=>s.progress>=10],["thirty","30 lessons","Dertig lessen",s=>s.progress>=30],
+ ["w100","100 words","Honderd woorden",s=>Object.keys(s.srs).filter(k=>k.startsWith("v:")).length>=100],["w300","300 words","Driehonderd woorden",s=>Object.keys(s.srs).filter(k=>k.startsWith("v:")).length>=300],
+ ["s7","7-day streak","Week op rij",s=>s.streak>=7],["s30","30-day streak","Maand op rij",s=>s.streak>=30],
+ ["b1","B1 passed","B1 gehaald",s=>!!s.cert.B1],["b2","B2 passed","B2 gehaald",s=>!!s.cert.B2],["c1","C1 passed","C1 gehaald",s=>!!s.cert.C1],
+ ["puz1","First puzzle","Eerste puzzel",s=>(s.puz&&s.puz.done||[]).length>=1],["puz6","All puzzles","Alle puzzels",s=>(s.puz&&s.puz.done||[]).length>=6],
+ ["drill","Perfect drill","Foutloze drill",s=>!!s.perfectDrill],["field","Field explorer","Vakgebied verkend",s=>(s.doneOpen||[]).length>=3]];
+function checkBadges(){S.badges=S.badges||[];const fresh_=BADGES.filter(b=>!S.badges.includes(b[0])&&b[3](S));fresh_.forEach(b=>{S.badges.push(b[0]);addGift(false,"Badge: "+b[1]+" · "+b[2])});if(fresh_.length)setTimeout(()=>{toast("New badge · Nieuwe badge: "+fresh_[0][1]);coach(["Een nieuwe badge! Goed gedaan.","A new badge! Well done."],{ms:3000})},1200);return fresh_}
+function weekChart(){const days=[];for(let i=6;i>=0;i--){const d=addDays(-i);days.push([d,(S.hist||{})[d]||0])}const mx=Math.max(GOAL,...days.map(x=>x[1]));const wd=["zo","ma","di","wo","do","vr","za"];
+  return `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;margin:8px 0 4px">${days.map(([d,x])=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><span class="note" style="font-size:12px">${x||""}</span><div style="width:100%;max-width:34px;height:${Math.max(4,x/mx*100)}px;border-radius:8px 8px 3px 3px;background:${x>=GOAL?"var(--or)":"color-mix(in srgb,var(--or) 45%,var(--lock))"}"></div><span class="note" style="font-size:12px;margin-top:4px">${wd[new Date(d+"T12:00").getDay()]}</span></div>`).join("")}</div>`}
+
 /* ---------- conversation ---------- */
 function lvDesc(lv){return {A1:"very short, simple sentences and common words",A2:"short everyday sentences",B1:"clear everyday Dutch",B2:"natural fluent Dutch with some idioms",C1:"sophisticated, formal academic Dutch",any:"natural Dutch, adapting to the learner's level"}[lv]||"clear Dutch"}
 function chatPrompt(){
@@ -868,6 +927,7 @@ document.addEventListener("click",e=>{
   else if(a==="backup"){const code="VDM1:"+btoa(unescape(encodeURIComponent(JSON.stringify(S))));const t=$("bkout");if(t){t.value=code;t.hidden=false;t.select()}try{navigator.clipboard.writeText(code).then(()=>toast("Backup code copied · Code gekopieerd")).catch(()=>toast("Select the code below and copy it"))}catch(e){toast("Select the code below and copy it")}}
   else if(a==="restore")modal(`<h3>Restore progress<span class="bi" lang="nl">Voortgang herstellen</span></h3><p>Paste a backup code. It replaces the progress on this device.</p><textarea id="bkin" style="min-height:120px;font-size:13px" aria-label="Paste backup code"></textarea><div class="acts"><button class="btn ghost" data-act="mclose">Cancel · Annuleren</button><button class="btn" data-act="dorestore">Restore · Herstellen</button></div>`);
   else if(a==="dorestore"){try{const raw=$("bkin").value.trim().replace(/^VDM1:/,"");const d=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!d||d.v!==2||typeof d.progress!=="number")throw 0;S=Object.assign(fresh(),{cv:1,extra:[]},d);S.sample=false;migrate();save();closeModal();render();toast("Progress restored · Voortgang hersteld")}catch(e){toast("That code doesn't look right. Copy the whole code and try again.")}}
+  else if(a==="drill2")startDrill2(b.dataset.k);
   else if(a==="welcome"){closeModal();coach(welcomeLine(),{ms:6500})}
   else if(a==="mute"){const on=S.coach===false;S.coach=on;S.sfx=on;save();renderStats();if(!on){try{speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}}else coach(["Hallo! Ik praat weer.","Hello! I'm talking again."],{ms:2500})}
   else if(a==="coachset"){S[b.dataset.k]=b.dataset.v==="on";save();render()}
@@ -928,6 +988,7 @@ async function boot(hot){
   S=hot&&hot.v===2?hot:loc&&loc.v===2?loc:example();
   S=Object.assign(fresh(),{cv:1,extra:[]},S);
   migrate();
+  if(!S.badges){S.badges=BADGES.filter(b=>b[3](S)).map(b=>b[0])}
   if(!S.giftInit){S.giftInit=true;S.gifts=(S.gifts||[]).concat({big:false,why:"Welcome gift · Welkomstcadeau"});S.puz=S.puz||{cur:0,have:{},done:[]}}
   if(S.progress>LES.length)S.progress=LES.length;
   render();
