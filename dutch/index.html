@@ -401,6 +401,25 @@ h1,h2,h3{letter-spacing:-.01em}
 .hc,.litc,.quest{border-radius:18px}
 .hc:not(.lock):hover,.litc:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line),0 14px 24px -18px rgba(0,0,0,.4)}
 .mute{color:var(--ink)}.mute.mon{color:var(--violet)}
+/* ===== scene builder ===== */
+.desccard{border-color:color-mix(in srgb,var(--violet,#7048e8) 40%,var(--line))}
+.desc .dstage{max-width:330px}
+.desc .ditem.active{animation:dpulse 1s ease-in-out infinite}
+.desc .dlbl{font-size:11px}
+.dsen{font-size:18px}
+.dsline{min-height:54px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 4px;margin:6px auto;max-width:520px;border-bottom:2px dashed var(--line)}
+.dsbank{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px auto;max-width:520px}
+.dstile{font:800 17px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:7px 12px;box-shadow:0 3px 0 var(--line);cursor:pointer;transition:transform .12s}
+.dstile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.dsline .dstile{border-color:color-mix(in srgb,var(--violet,#7048e8) 55%,var(--line))}
+.dstile.used{visibility:hidden}
+.dsfb{border-radius:16px;padding:8px 12px;margin:8px auto;max-width:520px;text-align:left}
+.dsfb.ok{background:#e6f6ea;color:#1d6b33}.dsfb.bad{background:#fdecea;color:#9b2226}
+.dsfb .scnl{font-size:18px;font-weight:800;margin:4px 0;color:#17203a}
+.dsfb .scnl .w{cursor:pointer;border-bottom:1px dotted currentColor}
+.doptw{display:inline-flex;align-items:center;gap:4px}
+.dinfo{min-height:26px;font-size:18px;margin:2px 0}
+
 /* ===== discovery game ===== */
 .discard{position:relative;display:flex;align-items:center;gap:14px;width:min(100%,520px);margin:4px auto 10px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:24px;padding:12px 16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
  background:radial-gradient(300px 140px at 0 50%,color-mix(in srgb,var(--c) 18%,transparent),transparent),linear-gradient(135deg,var(--card),color-mix(in srgb,var(--gold2) 14%,var(--card)));box-shadow:0 14px 30px -20px var(--cd)}
@@ -723,7 +742,7 @@ function learnView(){
       if(i===LVSTART[li]+C.levels[li].lessons.length-1){const lv=C.levels[li],pass=S.cert[lv.id],lopen=LVSTART[li]<=S.progress;
         const tb=lv.open?"":pass?`<span class="ubtn" aria-label="Level passed">${I.check}Passed</span>`:lopen?`<button class="ubtn" data-act="test" data-l="${li}">${I.medal}Level test</button>`:li===curLv()+1?`<button class="ubtn" data-act="test" data-l="${li}">${I.medal}Test out</button>`:"";
         ls+=`<div class="lvgate" style="--c:var(--${lv.c});--cd:var(--${lv.c}-d)"><b>${esc(lv.id)}</b><button class="ubtn" data-act="guide" data-l="${li}">${I.book}Guide</button>${tb}</div>`}}
-    h+=`<section class="unit stage ${open?"":"future"}" style="--c:var(--${st.c});--cd:var(--${st.c}-d)"><div class="ubanner"><div class="ubg">${stageBg(k)}</div><div class="skid">${kidSvg(st.kid)}</div><div class="stxt"><span class="sno">Stage ${k+1} · Fase ${k+1} · ${esc(st.age)}</span><h2>${esc(st.en)}</h2><p lang="nl">${esc(st.nl)}</p></div></div><div class="path">${discCard(k,open)}${sc}${!st.scenes.length&&open?`<p class="note soon">Spoken scenes for this stage are coming soon · Gesproken scènes komen binnenkort</p>`:""}${ls}</div>${hallHTML(st,k,open)}</section>`;
+    h+=`<section class="unit stage ${open?"":"future"}" style="--c:var(--${st.c});--cd:var(--${st.c}-d)"><div class="ubanner"><div class="ubg">${stageBg(k)}</div><div class="skid">${kidSvg(st.kid)}</div><div class="stxt"><span class="sno">Stage ${k+1} · Fase ${k+1} · ${esc(st.age)}</span><h2>${esc(st.en)}</h2><p lang="nl">${esc(st.nl)}</p></div></div><div class="path">${discCard(k,open)}${descCard(k,open)}${sc}${!st.scenes.length&&open?`<p class="note soon">Spoken scenes for this stage are coming soon · Gesproken scènes komen binnenkort</p>`:""}${ls}</div>${hallHTML(st,k,open)}</section>`;
   });
   h+=`<section class="unit stage" style="--c:var(--violet);--cd:var(--violet-d)"><div class="ubanner"><div class="stxt"><span class="sno">★ Open at any time · Altijd open</span><h2>${esc(J.lit.en)}</h2><p lang="nl">${esc(J.lit.nl)}</p></div></div>${(J.lit.items||[]).length?`<p class="note soon">Famous lines, poets, authors and books, with spoken text, translations, tasks and practice. · Beroemde regels, dichters, schrijvers en boeken.</p>${[["A1","A2"],["B1"],["B2"],["C1"]].map((lvs,gi)=>{const xs=J.lit.items.filter(x=>lvs.includes(x.lv));if(!xs.length)return "";const dn=xs.filter(x=>(S.scenes||[]).includes(x.id)).length;return `<details class="hgrp" style="--c:var(--violet)" ${gi===0?"open":""}><summary><b>Level ${lvs.join("–")}</b><span class="hcount">${dn}/${xs.length}</span></summary><div class="litgrid">${xs.map(x=>{const d=(S.scenes||[]).includes(x.id);return `<button class="litc ${d?"done":""}" data-act="scene" data-id="${x.id}"><span class="lvb">${esc(x.lv)}</span>${d?`<span class="ldone">${I.check}</span>`:""}<b>${esc(x.ten)}</b><span lang="nl">${esc(x.t)}</span><span class="note">${esc(x.who)} · ${esc(x.years)}</span></button>`}).join("")}</div></details>`}).join("")}`:`<p class="note soon">Coming in the next update · In de volgende update</p>`}</section>`;
   if(S.sample)h+=`<p class="note">This copy opens with example progress so you can see it working. Reset it under Profile.</p>`;
@@ -967,22 +986,66 @@ function discOpen(k){k=+k;const st=C.journey.stages[k];DG={k,items:DISC[k].map((
   const ring=DG.items.map((it,i)=>{const a=i*45-90;return `<button class="ditem" data-act="ditem" data-i="${i}" style="left:${50+37*Math.cos(a*Math.PI/180)}%;top:${47+35*Math.sin(a*Math.PI/180)}%"><svg viewBox="0 0 64 64">${it.svg}</svg><span class="dlbl" id="dl${i}">?</span></button>`}).join("");
   modal(`<div class="disc"><div class="dhead"><div><span class="note">Stage ${k+1} · ${esc(st.ageNl)}</span><h3>Wat is dit?<span class="bi">What is it?</span></h3></div><span class="dpts" id="dpts">0</span></div>
    <div class="dstage"><div class="dbg">${stageBg(k)}</div><div class="dring" id="dring"><div class="dcenter">${kidSvg(st.kid)}</div>${ring}<div class="dptr" id="dptr">${HAND}</div></div></div>
-   <div class="dq" id="dq"><p class="dtitle">Explore first · Eerst ontdekken</p><p class="note">Tap any item to hear its Dutch name. Then start the game: the pointer picks an item and you choose its name.</p><div class="acts"><button class="btn" data-act="dstart">Start the game · Begin het spel</button><button class="btn ghost" data-act="dclose">Close · Sluiten</button></div></div></div>`);
+   <div class="dq" id="dq"><p class="dtitle">Explore first · Eerst ontdekken</p><p class="dinfo" id="dinfo"></p><p class="note">Tap any item to hear its name in Dutch. Then start the game: the pointer picks an item and you choose its name.</p><div class="acts"><button class="btn" data-act="dstart">Start the game · Begin het spel</button><button class="btn ghost" data-act="dclose">Close · Sluiten</button></div></div></div>`);
   setTimeout(()=>sayPair("Look at all these things! Tap one to hear its name.","Kijk eens naar al deze dingen! Tik erop om de naam te horen."),300)}
-function dTap(i){if(!DG)return;const it=DG.items[+i];const el=document.querySelector(`.ditem[data-i="${i}"]`);if(DG.phase==="explore"){el.classList.add("glow");setTimeout(()=>el.classList.remove("glow"),900);$("dl"+i).textContent=it.nl;pingSound();sayPair(it.en,it.nl);musDuck(2500)}}
+function dTap(i){if(!DG)return;const it=DG.items[+i];const el=document.querySelector(`.ditem[data-i="${i}"]`);if(DG.phase==="explore"){el.classList.add("glow");setTimeout(()=>el.classList.remove("glow"),900);$("dl"+i).textContent=it.nl;pingSound();const di=$("dinfo");if(di)di.innerHTML=`<b lang="nl">${esc(it.nl)}</b> · ${esc(it.en)}`;scStop();say(it.nl,true,false);musDuck(2500)}else{scStop();say(it.nl,true,false)}}
 function dPoint(i){const el=document.querySelector(`.ditem[data-i="${i}"]`),p=$("dptr");if(!el||!p)return;document.querySelectorAll(".ditem").forEach(x=>x.classList.remove("glow","active"));
   const x=parseFloat(el.style.left),y=parseFloat(el.style.top);p.style.left=(50+(x-50)*.62)+"%";p.style.top=(47+(y-47)*.62)+"%";p.style.transform=`translate(-50%,-50%) rotate(${Math.atan2(y-47,x-50)*180/Math.PI+90}deg)`;p.classList.add("on");
   setTimeout(()=>{el.classList.add("glow","active");pingSound()},550)}
 function dNext(){if(!DG)return;DG.q++;DG.lock=false;if(DG.q>=8){dEnd();return}const i=DG.order[DG.q],it=DG.items[i];dPoint(i);
   const others=shuffle(DG.items.filter(x=>x.i!==i)).slice(0,2);const opts=shuffle([it].concat(others));
-  $("dq").innerHTML=`<p class="dtitle">What is it? · Wat is dit? <span class="note">${DG.q+1}/8</span></p><div class="dopts">${opts.map(o=>`<button class="dopt" data-act="dans" data-i="${o.i}">${esc(o.nl)}</button>`).join("")}</div><button class="mini dspk" data-act="dhear" aria-label="Hear the question">${I.spk}</button>`;
-  setTimeout(()=>sayPair("What is it?","Wat is dit?"),600)}
+  $("dq").innerHTML=`<p class="dtitle">What is it? · Wat is dit? <span class="note">${DG.q+1}/8</span></p><div class="dopts">${opts.map(o=>`<span class="doptw"><button class="dopt" data-act="dans" data-i="${o.i}">${esc(o.nl)}</button><button class="mini" data-act="dsay" data-w="${esc(o.nl)}" aria-label="Hear ${esc(o.nl)}">${I.spk}</button></span>`).join("")}</div><button class="mini dspk" data-act="dhear" aria-label="Hear the question">${I.spk}</button>`;
+  setTimeout(()=>say("Wat is dit?",false,false),600)}
 function dAnswer(btn){if(!DG||DG.lock)return;DG.lock=true;const i=DG.order[DG.q],it=DG.items[i],ok=+btn.dataset.i===i;const el=document.querySelector(`.ditem[data-i="${i}"]`);
   document.querySelectorAll(".dopt").forEach(b=>{b.disabled=true;if(+b.dataset.i===i)b.classList.add("ok");else if(b===btn)b.classList.add("bad")});
   $("dl"+i).textContent=it.nl;it.found=ok;
-  if(ok){DG.right++;const g=10*(1+Math.floor(DG.right/3));DG.pts+=g;S.score=(S.score||0)+g;dayAdd(g);questBump("pts",g);beep(true);el.classList.add("got");floatD("+"+g,"up");sayPair("Yes! That is "+it.en+".","Ja! Dat is "+it.nl+".")}
-  else{DG.pts-=5;S.score=Math.max(0,(S.score||0)-5);beep(false);el.classList.add("miss");floatD("−5","down");sayPair("No, that is "+it.en+".","Nee, dat is "+it.nl+".")}
+  if(ok){DG.right++;const g=10*(1+Math.floor(DG.right/3));DG.pts+=g;S.score=(S.score||0)+g;dayAdd(g);questBump("pts",g);beep(true);el.classList.add("got");floatD("+"+g,"up");say("Ja! Dat is "+it.nl+".",false,false)}
+  else{DG.pts-=5;S.score=Math.max(0,(S.score||0)-5);beep(false);el.classList.add("miss");floatD("−5","down");say("Nee, dat is "+it.nl+".",false,false)}
   $("dpts").textContent=DG.pts;save();setTimeout(dNext,ok?2300:2900)}
+/* ---------- scene builder: Beschrijf de scène ---------- */
+const DESC=[
+[["Ik speel met de bal.","I play with the ball.",[0]],["De beer slaapt in het bed.","The teddy bear sleeps in the bed.",[1,3]],["De baby drinkt uit de fles.","The baby drinks from the bottle.",[2]],["Mama geeft mij een appel.","Mum gives me an apple.",[4]],["De eend zwemt in het bad.","The duck swims in the bath.",[5]],["Papa leest een boek voor.","Dad reads a book aloud.",[6]],["Waar is mijn andere schoen?","Where is my other shoe?",[7]],["Het boek ligt naast de bal.","The book is lying next to the ball.",[6,0]]],
+[["Ik schrijf met een potlood.","I write with a pencil.",[0]],["Ik knip het papier met de schaar.","I cut the paper with the scissors.",[1]],["Mijn boeken zitten in de rugzak.","My books are in the backpack.",[2]],["De klok hangt boven het bord.","The clock hangs above the blackboard.",[3,7]],["Ik ga met de fiets naar school.","I go to school by bike.",[4]],["Ik meet de lijn met de liniaal.","I measure the line with the ruler.",[5]],["Op de wereldbol zoek ik Nederland.","On the globe I look for the Netherlands.",[6]],["De juf schrijft op het bord.","The teacher writes on the blackboard.",[7]]],
+[["De giraf heeft een lange nek.","The giraffe has a long neck.",[0]],["De olifant drinkt veel water.","The elephant drinks a lot of water.",[1]],["In het museum hangt een schilderij.","A painting hangs in the museum.",[2]],["De pinguïn eet een vis.","The penguin eats a fish.",[3,6]],["Ik koop een ijsje in het park.","I buy an ice cream in the park.",[4]],["We nemen de tram naar de dierentuin.","We take the tram to the zoo.",[5]],["De vis zwemt in het water.","The fish swims in the water.",[6]],["Mijn pet is te groot.","My cap is too big.",[7]]],
+[["De boot vaart onder de brug.","The boat sails under the bridge.",[2,1]],["De molen staat naast de brug.","The windmill stands next to the bridge.",[0,1]],["Ik koop tulpen op de markt.","I buy tulips at the market.",[3]],["Waar is de sleutel van het huis?","Where is the key of the house?",[4]],["Ik bel oma met mijn telefoon.","I call grandma with my phone.",[5]],["De kaas komt uit Gouda.","The cheese comes from Gouda.",[6]],["Een klomp is van hout.","A clog is made of wood.",[7]],["In de klomp staat een tulp.","There is a tulip in the clog.",[7,3]]],
+[["Ik schrijf mijn essay op de laptop.","I write my essay on the laptop.",[0]],["In het café drink ik koffie.","In the café I drink coffee.",[1]],["Zonder bril kan ik niet lezen.","Without glasses I cannot read.",[2]],["Na vier jaar krijg ik mijn diploma.","After four years I get my diploma.",[3]],["Mijn vriend speelt gitaar in het café.","My friend plays guitar in the café.",[4]],["In het theater draagt de acteur een masker.","In the theatre the actor wears a mask.",[5]],["Ik lees de krant bij mijn koffie.","I read the newspaper with my coffee.",[6,1]],["Ons team wint de beker.","Our team wins the trophy.",[7]]],
+[["Hij geeft haar een gouden ring.","He gives her a gold ring.",[0]],["De baby ligt in de kinderwagen.","The baby lies in the pram.",[1]],["Ons nieuwe huis heeft een tuin.","Our new house has a garden.",[2]],["Op het feest eten we taart.","At the party we eat cake.",[3]],["De bruid houdt de bloemen vast.","The bride holds the flowers.",[4]],["We rijden met de auto naar oma.","We drive to grandma by car.",[5]],["Opa maakt een foto met de camera.","Grandpa takes a photo with the camera.",[6]],["Ik kook soep in de pan.","I cook soup in the pan.",[7]]],
+[["De windmolen maakt groene stroom.","The wind turbine makes green electricity.",[0]],["Op het dak ligt een zonnepaneel.","There is a solar panel on the roof.",[1]],["We planten een boom in het park.","We plant a tree in the park.",[2]],["De bij vliegt naar de bloem.","The bee flies to the flower.",[3]],["Een vlinder zit op het blad.","A butterfly sits on the leaf.",[4]],["De vos woont in het bos.","The fox lives in the forest.",[5]],["Ik doe mijn stembiljet in de stembus.","I put my ballot paper in the ballot box.",[6]],["De vogel zingt in de boom.","The bird sings in the tree.",[7,2]]]];
+let DS=null;
+const dsWords=s=>s.replace(/[.!?]+$/,"").split(" ");
+const dsNorm=s=>s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();
+function descCard(k,open){const st=C.journey.stages[k];const best=(S.desc||{})[k];const its=DISC[k];
+  return `<button class="discard desccard ${open?"":"lock"}" data-act="desc" data-k="${k}"><div class="dmini">${its.slice(2,8).map((it,i)=>{const a=i*60-90;return `<span style="left:${50+40*Math.cos(a*Math.PI/180)}%;top:${50+40*Math.sin(a*Math.PI/180)}%"><svg viewBox="0 0 64 64">${it[2]}</svg></span>`}).join("")}<div class="dmk">${kidSvg(st.kid)}</div></div><div class="dtx"><span class="note">Scene builder · Scènebouwer</span><b>Beschrijf de scène</b><span>Describe the picture: put the Dutch words in order. Every word speaks.</span><span class="dbest">${best!=null?`Best: ${best}/8`:open?"New!":"Locked"}</span></div></button>`}
+function descOpen(k){k=+k;const st=C.journey.stages[k];DS={k,queue:shuffle([0,1,2,3,4,5,6,7]),retried:{},done:0,pts:0,right:0,combo:0,lock:false};
+  const ring=DISC[k].map((it,i)=>{const a=i*45-90;return `<button class="ditem" data-act="dsitem" data-i="${i}" style="left:${50+39*Math.cos(a*Math.PI/180)}%;top:${50+39*Math.sin(a*Math.PI/180)}%"><svg viewBox="0 0 64 64">${it[2]}</svg><span class="dlbl">${esc(it[0])}</span></button>`}).join("");
+  modal(`<div class="disc desc"><div class="dhead"><div><span class="note">Stage ${k+1} · ${esc(st.ageNl)}</span><h3>Beschrijf de scène<span class="bi">Describe the scene</span></h3></div><span class="dpts" id="dpts">0</span></div>
+   <div class="dstage"><div class="dbg">${stageBg(k)}</div><div class="dring" id="dring"><div class="dcenter">${kidSvg(st.kid)}</div>${ring}</div></div><div class="dq" id="dq"></div></div>`);
+  setTimeout(()=>sayPair("Look at the picture. Build the Dutch sentence.","Kijk naar de plaat. Bouw de Nederlandse zin."),300);dsNext()}
+function dsNext(){if(!DS)return;const i=DS.queue.shift();if(i==null){dsEnd();return}const [nl,en,hi]=DESC[DS.k][i];DS.i=i;DS.lock=false;DS.ans=[];
+  const words=dsWords(nl),low=new Set(words.map(w=>w.toLowerCase()));
+  const pool=[...new Set(DESC[DS.k].filter((x,j)=>j!==i).flatMap(x=>dsWords(x[0])).map(w=>w.replace(/[,]/g,"")).filter(w=>!low.has(w.toLowerCase())&&w===w.toLowerCase()))];
+  DS.tiles=shuffle(words.concat(shuffle(pool).slice(0,2))).map((w,j)=>({w,j,used:false}));
+  document.querySelectorAll("#dring .ditem").forEach(x=>{x.classList.remove("active","glow","got","miss");if(hi.includes(+x.dataset.i))x.classList.add("active")});
+  $("dq").innerHTML=`<p class="dtitle dsen">“${esc(en)}” <span class="note">${DS.done+1}/8</span></p><p class="note">Tap the words in the right order · Tik de woorden in de goede volgorde</p><div class="dsline" id="dsline"></div><div class="dsbank" id="dsbank"></div><div class="acts" id="dsacts"><button class="btn" data-act="dscheck" id="dscheck" disabled>Check · Controleer</button></div>`;dsDraw()}
+function dsDraw(){const L=$("dsline"),B=$("dsbank");if(!L||!B)return;
+  L.innerHTML=DS.ans.map(j=>`<button class="dstile" data-act="dsout" data-j="${j}">${esc(DS.tiles[j].w)}</button>`).join("")||`<span class="note dsph">…</span>`;
+  B.innerHTML=DS.tiles.map(t=>`<button class="dstile ${t.used?"used":""}" data-act="dsin" data-j="${t.j}" ${t.used?"tabindex=-1":""}>${esc(t.w)}</button>`).join("");
+  const c=$("dscheck");if(c)c.disabled=!DS.ans.length}
+function dsIn(j){if(!DS||DS.lock)return;const t=DS.tiles[+j];if(!t||t.used)return;t.used=true;DS.ans.push(t.j);dsDraw();scStop();say(t.w,true,false);musDuck(1400)}
+function dsOut(j){if(!DS||DS.lock)return;j=+j;DS.ans=DS.ans.filter(x=>x!==j);DS.tiles[j].used=false;dsDraw();say(DS.tiles[j].w,true,false)}
+function dsCheck(){if(!DS||DS.lock||!DS.ans.length)return;DS.lock=true;const [nl,en,hi]=DESC[DS.k][DS.i];const built=DS.ans.map(j=>DS.tiles[j].w).join(" ");const ok=dsNorm(built)===dsNorm(nl);const first=!DS.retried[DS.i];
+  const els=hi.map(x=>document.querySelector(`#dring .ditem[data-i="${x}"]`)).filter(Boolean);
+  if(ok){DS.combo++;if(first)DS.right++;const g=first?10*(1+Math.floor(DS.combo/3)):5;DS.pts+=g;S.score=(S.score||0)+g;dayAdd(g);questBump("pts",g);beep(true);els.forEach(e=>{e.classList.remove("active");e.classList.add("got")});floatD("+"+g,"up");if(DS.combo>=3&&DS.combo%3===0)confetti(24);DS.done++}
+  else{DS.combo=0;DS.pts-=5;S.score=Math.max(0,(S.score||0)-5);beep(false);els.forEach(e=>e.classList.add("miss"));floatD("−5","down");if(first){DS.retried[DS.i]=1;DS.queue.push(DS.i)}else DS.done++}
+  $("dpts").textContent=DS.pts;save();
+  const spoken=nl.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ");
+  $("dsacts").innerHTML=`<div class="dsfb ${ok?"ok":"bad"}"><b>${ok?(DS.combo>=3?`Combo ×${DS.combo}! · Super!`:"Goed zo! · Well done!"):first?"Bijna! · Not quite. It comes back later.":"Bijna! · Not quite."}</b><p class="scnl" lang="nl">${spoken} <button class="mini" data-act="dshear" aria-label="Hear the sentence">${I.spk}</button></p><p class="note">${esc(en)}</p></div><button class="btn" data-act="dsnext">Next · Volgende</button>`;
+  setTimeout(()=>say(nl,false,false),450)}
+function dsEnd(){const k=DS.k,first=(S.desc||{})[k]==null;S.desc=S.desc||{};S.desc[k]=Math.max(S.desc[k]||0,DS.right);const perfect=DS.right===8;if(first||perfect)addGift(perfect,`Beschrijf de scène · stage ${k+1}`);questBump("items",1);save();
+  document.querySelectorAll("#dring .ditem").forEach(x=>{x.classList.remove("active","miss");x.classList.add("got")});if(perfect)confetti(60);growSound();
+  $("dq").innerHTML=`<p class="dtitle">${DS.right}/8 · ${perfect?"Perfect! · Perfect!":DS.right>=5?"Well done! · Goed gedaan!":"Keep practising! · Blijf oefenen!"}</p><p class="note">${DS.pts} points${first||perfect?" · a gift is waiting for you":""}</p><div class="acts"><button class="btn" data-act="desc" data-k="${k}">Play again · Opnieuw</button><button class="btn ghost" data-act="dsclose">${(S.gifts||[]).length?"Open my gift · Open mijn cadeau":"Close · Sluiten"}</button></div>`;
+  sayPair(perfect?"Perfect! You described the whole scene.":"Well done!",perfect?"Perfect! Je hebt de hele scène beschreven.":"Goed gedaan!")}
+
 function floatD(t,c){const r=$("dring");if(!r)return;const d=document.createElement("div");d.className="fpts "+c;d.textContent=t;d.style.left="50%";r.appendChild(d);setTimeout(()=>d.remove(),1400)}
 function dEnd(){const k=DG.k,first=(S.disc||{})[k]==null;S.disc=S.disc||{};S.disc[k]=Math.max(S.disc[k]||0,DG.right);const perfect=DG.right===8;if(first||perfect){addGift(perfect,`Wat is dit? · stage ${k+1}`)}questBump("items",1);save();
   $("dptr").classList.remove("on");document.querySelectorAll(".ditem").forEach(x=>x.classList.remove("active","glow"));if(perfect)confetti(60);growSound();
@@ -1483,9 +1546,18 @@ document.addEventListener("click",e=>{
   else if(a==="music"){S.music=S.music===false;save();if(S.music!==false){musInit();musAuto()}else MUS.want=null;renderStats()}
   else if(a==="disc"){if(b.classList.contains("lock")){toast("Reach this stage first · Bereik eerst deze fase");return}discOpen(b.dataset.k)}
   else if(a==="ditem"){dTap(b.dataset.i)}
+  else if(a==="dsay"){scStop();say(b.dataset.w,true,false)}
+  else if(a==="desc"){if(b.classList.contains("lock")){toast("Reach this stage first · Bereik eerst deze fase");return}descOpen(b.dataset.k)}
+  else if(a==="dsin"){dsIn(b.dataset.j)}
+  else if(a==="dsout"){dsOut(b.dataset.j)}
+  else if(a==="dscheck"){dsCheck()}
+  else if(a==="dsnext"){dsNext()}
+  else if(a==="dshear"){scStop();say(DESC[DS.k][DS.i][0],true,false)}
+  else if(a==="dsitem"){if(DS){const it=DISC[DS.k][+b.dataset.i];b.classList.add("glow");setTimeout(()=>b.classList.remove("glow"),800);scStop();say(it[0],true,false)}}
+  else if(a==="dsclose"){scStop();DS=null;closeModal();if((S.gifts||[]).length&&$("lesson").hidden)showGift();else render()}
   else if(a==="dstart"){if(DG){DG.phase="quiz";document.querySelectorAll(".ditem .dlbl").forEach(x=>x.textContent="?");DG.items.forEach(x=>x.found=false);dNext()}}
   else if(a==="dans"){dAnswer(b)}
-  else if(a==="dhear"){sayPair("What is it?","Wat is dit?")}
+  else if(a==="dhear"){say("Wat is dit?",false,false)}
   else if(a==="dclose"){scStop();DG=null;closeModal();if((S.gifts||[]).length&&$("lesson").hidden)showGift();else render()}
   else if(a==="vtest"){say("Goedemorgen, hoe gaat het?")}
   else if(a==="install"){doInstall()}
