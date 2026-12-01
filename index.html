@@ -15,7 +15,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Amiri&family=Aref+Ruqaa:wght@400;700&display=swap">
-<style>:root{color-scheme:dark;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:dark;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}.dutch-app{background:linear-gradient(135deg,#ff7a1a,#e8590c)!important;border-color:transparent!important;color:#fff!important;text-decoration:none;font-weight:700;box-shadow:0 6px 16px -8px rgba(232,89,12,.8)}.dutch-app:hover{filter:brightness(1.08)}
+</style>
 <style id="site-style">
 /* Layout: Mediterranean heritage. Campus panorama dissolving into a Sidi-Bou-Said indigo hero, zellige star frieze, horseshoe-arch year card, terracotta and sand accents, Ruqaa calligraphy beside English titles, lime-washed paper ground. */
 :root{
@@ -834,7 +835,7 @@ function hero(){
    + '<p class="role">Course materials, lecture notes, booklets and books for my students, free to read online and download.</p>'
    + '<p class="latin"><span lang="la">“Musa, mihi causas memora…”</span> <small>Virgil, Aeneid I.8, the line on the scroll he holds</small></p>'
    + '<div class="hero-meta"><span class="chip gold">Academic year 2026–2027</span><span class="chip">'+esc(state.settings.semester||"Autumn semester")+'</span>'
-   + '<button class="chip install-btn" data-act="install-app" type="button">⤓ Install the app</button><span class="stat"><b>'+nC+'</b> courses</span><span class="stat"><b>'+nM+'</b> materials</span><span class="stat"><b>'+nP+'</b> PDFs</span></div></div>'
+   + '<button class="chip install-btn" data-act="install-app" type="button">⤓ Install the app</button><a class="chip dutch-app" href="dutch/" target="_blank" rel="noopener" title="Dutch with Van der Matoussi: learn Dutch">🇳🇱 Learn Dutch · Leer Nederlands</a><span class="stat"><b>'+nC+'</b> courses</span><span class="stat"><b>'+nM+'</b> materials</span><span class="stat"><b>'+nP+'</b> PDFs</span></div></div>'
    + '<figure class="mosaic'+(TILES_DONE?' played':'')+'"><div class="year-card mosaic-arch"><span class="m-title">VERGILIVS</span><div class="m-frame"><img src="'+VIRGIL+'" alt="Roman mosaic of the poet Virgil, seated with a scroll of the Aeneid, between the Muses Clio and Melpomene" width="330" height="335">'+TESS+'</div></div>'
    + '<figcaption>Virgil between the Muses Clio and Melpomene<span>Roman mosaic, 3rd century AD</span></figcaption></figure>'
    + '</div></div><div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 38 C 180 8 360 8 540 34 S 900 64 1080 38 S 1350 8 1440 26 V90 H0z"/><path class="w2" d="M0 56 C 200 30 380 34 560 54 S 920 82 1120 56 S 1360 34 1440 46 V90 H0z"/><path class="w3" d="M0 72 C 220 54 420 58 620 72 S 980 92 1180 74 S 1380 60 1440 66 V90 H0z"/></svg></div></header>';
