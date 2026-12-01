@@ -401,6 +401,15 @@ h1,h2,h3{letter-spacing:-.01em}
 .hc,.litc,.quest{border-radius:18px}
 .hc:not(.lock):hover,.litc:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--line),0 14px 24px -18px rgba(0,0,0,.4)}
 .mute{color:var(--ink)}.mute.mon{color:var(--violet)}
+/* ===== say it differently ===== */
+.rw5{margin:8px 0 2px;padding:8px 10px;border-radius:14px;background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);max-height:34vh;overflow:auto;text-align:left}
+.rw5h{font-weight:800;margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between}
+.rwl{margin:5px 0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.5}
+.rwl b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--violet,#7048e8);color:#fff;font-size:11px;margin-right:4px}
+.rwl .w{cursor:pointer;border-bottom:1px dotted currentColor}
+.rwl .w.on{background:#ffe9a8;border-radius:4px}
+.rwl.act{background:color-mix(in srgb,#ffc93c 22%,transparent);border-radius:8px}
+.rwl .mini{width:28px;height:28px;vertical-align:middle}
 /* ===== scene builder ===== */
 .desccard{border-color:color-mix(in srgb,var(--violet,#7048e8) 40%,var(--line))}
 .desc .dstage{max-width:330px}
@@ -1083,7 +1092,7 @@ function sceneHTML(sc){return `<div class="scene">${sc.kind==="story"?`<div clas
   ${sc.who?`<p class="note"><b>${esc(sc.who)}</b> · ${esc(sc.years)} · ${esc(sc.lv)}</p><p class="litabout">${esc(sc.about)}</p>`:""}<p class="note">Listen and read along: each Dutch word lights up as it is spoken. The English is under every line. · Luister en lees mee.</p>
   <div class="sclines">${sc.lines.map((l,i)=>`<div class="scl" data-i="${i}"><div class="sch"><span class="spkr">${esc(l[0])}</span><button class="mini" data-act="scline" data-i="${i}" aria-label="Hear this line">${I.spk}</button></div><p class="scnl" lang="nl">${l[1].split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ")}</p><p class="scen">${esc(l[2])}</p></div>`).join("")}</div>
   <div class="acts scacts"><button class="btn blue" data-act="scplay">Play all · Speel alles</button><button class="btn ghost" data-act="scslow">Slowly · Langzaam</button><button class="btn ghost" data-act="sctr">Hide English · Verberg Engels</button></div>
-  ${sc.task?`<div class="littask"><b>Task · Opdracht</b><p>${esc(sc.task)}</p></div>`:""}<div class="acts"><button class="btn" data-act="scpractise" data-id="${sc.id}">${sc.who?"Practise · Oefenen":sc.kind==="les"?"Start the lesson · Begin de les":sc.kind==="story"?"Answer the questions · Beantwoord de vragen":"Practise this scene · Oefen deze scène"}</button><button class="btn ghost" data-act="scclose">Close · Sluiten</button></div></div>`}
+  ${sc.task?`<div class="littask"><b>Task · Opdracht</b><p>${esc(sc.task)}</p></div>`:""}<div class="acts"><button class="btn" data-act="scpractise" data-id="${sc.id}">${sc.who?"Practise · Oefenen":sc.kind==="les"?"Start the lesson · Begin de les":sc.kind==="story"?"Answer the questions · Beantwoord de vragen":"Practise, rewrite &amp; pronounce · Oefen deze scène"}</button><button class="btn ghost" data-act="scclose">Close · Sluiten</button></div></div>`}
 let SCUR=null;
 function openScene(id){const sc=scById(id);if(!sc)return;SCUR=sc;scTok++;modal(sceneHTML(sc));setTimeout(()=>scPlay(false),400)}
 async function scLine(i,slow){const row=document.querySelector(`.scl[data-i="${i}"]`);if(!row||!SCUR)return;document.querySelectorAll(".scl").forEach(r=>r.classList.toggle("act",r===row));row.scrollIntoView({block:"nearest",behavior:"smooth"});await speakHL(SCUR.lines[i][1],[...row.querySelectorAll(".w")],slow)}
@@ -1188,6 +1197,7 @@ function ruleGuide(r){const x=C.rules[r];if(!x)return;const li=C.levels.findInde
 let R=null;
 const TESTK=new Set(["mc","gender","build","listen","dict","type","read"]);
 function materialize(it){
+  if(it.k==="mc"&&Array.isArray(it.o)&&typeof it.a==="number"&&!it.fixed){const ix=shuffle(it.o.map((_,i)=>i));return Object.assign({},it,{o:ix.map(i=>it.o[i]),a:ix.indexOf(it.a),tro:Array.isArray(it.tro)&&it.tro.length===it.o.length?ix.map(i=>it.tro[i]):it.tro})}
   if(it.k!=="vocab")return it;
   const prod=!/[\/…(]/.test(it.nl)&&it.nl.split(" ").length<=3;const b=(S.srs[it.id]||{b:1}).b;
   if(prod&&b>=3&&Math.random()<.7)return {k:"type",src:it.en,a:[it.nl],vocab:true,id:it.id,tip:/^(de|het) /.test(it.nl)?"Learn every noun with its article.":null};
@@ -1313,10 +1323,13 @@ function showFeedback(res){
   const appeal=!ok&&SM&&(ex.k==="type"||ex.k==="build")&&!ex.vocab?`<button class="lk" data-act="appeal">My answer is also correct</button>`:!ok&&ex.k==="speak"?`<button class="lk" data-act="override">It misheard me: count it</button>`:"";
   const titles=["Goed zo!","Prima!","Lekker bezig!","Perfect!","Uitstekend!"];
   $("foot").className="foot "+(ok?"ok":"bad");
-  $("foot").innerHTML=`<div class="fin"><div class="fmsg"><span class="ic">${ok?I.check:I.xmark}</span><div><h3>${ok?(res.self?"Nice work":"Correct!"):ex.k==="speak"?"Almost there":"Not quite"} <span style="font-size:.7em" lang="nl">· ${ok?(res.self?"Mooi zo":titles[R.solved%5]):ex.k==="speak"?"Bijna":"Niet helemaal"}</span></h3>${!ok&&ex.k!=="speak"&&ex.k!=="match"?`<p>Correct answer · Juiste antwoord: <span lang="nl">${esc(answerText(ex))}</span></p>`:""}${res.note?`<p class="tip">${esc(res.note)}</p>`:""}${ex.tip||raw.tip?`<p class="tip">${esc(ex.tip||raw.tip)}</p>`:""}${trHTML(ex)}<div id="appealr"></div>${rule}${appeal}</div>${dutch&&canSpeak()?`<button class="spk" style="width:44px;height:44px" data-act="say" data-t="${esc(dutch)}" aria-label="Hear it">${I.spk}</button>`:""}</div><button class="btn ${ok?"blue":"red"}" id="nxt" data-act="next">Continue · Doorgaan</button></div>`;
+  $("foot").innerHTML=`<div class="fin"><div class="fmsg"><span class="ic">${ok?I.check:I.xmark}</span><div><h3>${ok?(res.self?"Nice work":"Correct!"):ex.k==="speak"?"Almost there":"Not quite"} <span style="font-size:.7em" lang="nl">· ${ok?(res.self?"Mooi zo":titles[R.solved%5]):ex.k==="speak"?"Bijna":"Niet helemaal"}</span></h3>${!ok&&ex.k!=="speak"&&ex.k!=="match"?`<p>Correct answer · Juiste antwoord: <span lang="nl">${esc(answerText(ex))}</span></p>`:""}${res.note?`<p class="tip">${esc(res.note)}</p>`:""}${ex.tip||raw.tip?`<p class="tip">${esc(ex.tip||raw.tip)}</p>`:""}${trHTML(ex)}${ex.alts5?rw5HTML(ex):""}<div id="appealr"></div>${rule}${appeal}</div>${dutch&&canSpeak()?`<button class="spk" style="width:44px;height:44px" data-act="say" data-t="${esc(dutch)}" aria-label="Hear it">${I.spk}</button>`:""}</div><button class="btn ${ok?"blue":"red"}" id="nxt" data-act="next">Continue · Doorgaan</button></div>`;
   setTimeout(()=>$("nxt")&&$("nxt").focus(),30);
   beep(ok);coach(pick1(ok?(res.note&&/typo|spelling/i.test(res.note)?COACH.typo:COACH.ok):COACH.bad));
 }
+function rw5HTML(ex){const all=[ex.say].concat(ex.alts5);
+  return `<div class="rw5"><p class="rw5h">5 other ways to say it · 5 andere manieren <button class="lk" data-act="rw5all">Hear all · Alles horen</button></p><p class="note">${esc(ex.alten||"")}</p>${ex.alts5.map((t,i)=>`<p class="scnl rwl" lang="nl"><b>${i+1}</b> ${t.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ")} <button class="mini" data-act="say" data-t="${esc(t)}" aria-label="Hear sentence ${i+1}">${I.spk}</button></p>`).join("")}<p class="note">Tap a word to hear it · Tik op een woord om het te horen</p></div>`}
+async function rw5All(){const ex=R&&R.cur;if(!ex||!ex.alts5)return;const tok=++scTok;const rows=[...document.querySelectorAll(".rwl")];for(let i=0;i<ex.alts5.length;i++){if(tok!==scTok||!R)return;rows.forEach((r,j)=>r.classList.toggle("act",j===i));await speakHL(ex.alts5[i],[...rows[i].querySelectorAll(".w")],false);await new Promise(r=>setTimeout(r,350))}rows.forEach(r=>r.classList.remove("act"))}
 async function appeal(){
   const ex=R.cur;const box=$("appealr");if(!box)return;
   document.querySelectorAll('[data-act="appeal"]').forEach(b=>b.remove());
@@ -1546,6 +1559,7 @@ document.addEventListener("click",e=>{
   else if(a==="music"){S.music=S.music===false;save();if(S.music!==false){musInit();musAuto()}else MUS.want=null;renderStats()}
   else if(a==="disc"){if(b.classList.contains("lock")){toast("Reach this stage first · Bereik eerst deze fase");return}discOpen(b.dataset.k)}
   else if(a==="ditem"){dTap(b.dataset.i)}
+  else if(a==="rw5all"){scStop();rw5All()}
   else if(a==="dsay"){scStop();say(b.dataset.w,true,false)}
   else if(a==="desc"){if(b.classList.contains("lock")){toast("Reach this stage first · Bereik eerst deze fase");return}descOpen(b.dataset.k)}
   else if(a==="dsin"){dsIn(b.dataset.j)}
