@@ -467,6 +467,13 @@ h1,h2,h3{letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){.me *,.phimg{animation:none!important}}
 
 .ospk.after{display:none}.locked .ospk.after{display:grid}
+.psg .note svg,.psg h3 svg{width:15px;height:15px;vertical-align:-2px;display:inline-block}
+.psimg{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#1c6ea4,#0b3a5c);max-width:560px;margin:6px auto 0;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.psimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pscap{text-align:center;font-size:14px;margin:6px 0 0}
+.phbar .lks{display:flex;gap:10px;flex-wrap:wrap}
+.galc .psbtn{margin-top:6px;align-self:flex-start;border:0;background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font:800 12px Nunito,sans-serif}
+
 /* ===== language functions ===== */
 .fnsec .ubanner{display:flex;align-items:center;gap:12px}
 .fnbface{width:64px;height:64px;flex:0 0 64px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 4px 12px -6px rgba(0,0,0,.4)}
@@ -1143,6 +1150,31 @@ function dsEnd(){const k=DS.k,first=(S.desc||{})[k]==null;S.desc=S.desc||{};S.de
   $("dq").innerHTML=`<p class="dtitle">${DS.right}/8 · ${perfect?"Perfect! · Perfect!":DS.right>=5?"Well done! · Goed gedaan!":"Keep practising! · Blijf oefenen!"}</p><p class="note">${DS.pts} points${first||perfect?" · a gift is waiting for you":""}</p><div class="acts"><button class="btn" data-act="desc" data-k="${k}">Play again · Opnieuw</button><button class="btn ghost" data-act="dsclose">${(S.gifts||[]).length?"Open my gift · Open mijn cadeau":"Close · Sluiten"}</button></div>`;
   sayPair(perfect?"Perfect! You described the whole scene.":"Well done!",perfect?"Perfect! Je hebt de hele scène beschreven.":"Goed gedaan!")}
 
+/* ---------- Beschrijf de foto: real photos, scrambled Dutch sentences ---------- */
+let PSG=null;
+function psOpen(start){const PSS=(C.journey.photoSents||[]);if(!PSS.length)return;const all=[];PSS.forEach((ss,pi)=>ss.forEach((x,si)=>all.push([pi,si])));
+  let pick;if(start!=null&&start!==""){start=+start;const own=all.filter(x=>x[0]===start);pick=own.concat(shuffle(all.filter(x=>x[0]!==start)).slice(0,5))}else pick=shuffle(all).slice(0,8);
+  PSG={q:pick,retried:{},done:0,total:pick.length,pts:0,right:0,combo:0,tiles:[],ans:[],lock:false};DS=PSG;
+  modal(`<div class="disc desc psg"><div class="dhead"><div><span class="note">${PHI.cam} Real photos · Echte foto's</span><h3>Beschrijf de foto<span class="bi">Describe the photo</span></h3></div><span class="dpts" id="dpts">0</span></div><div class="psph" id="psph"></div><div class="dq" id="dq"></div></div>`);
+  setTimeout(()=>sayPair("Look at the photo. Build the Dutch sentence.","Kijk naar de foto. Bouw de Nederlandse zin."),300);psNext()}
+function psNext(){if(!PSG)return;const it=PSG.q.shift();if(!it){psEnd();return}PSG.cur=it;PSG.lock=false;PSG.ans=[];DS=PSG;
+  const PSS=C.journey.photoSents,[pi,si]=it,[nl,en]=PSS[pi][si],p=PH[pi];
+  const words=dsWords(nl),low=new Set(words.map(w=>w.toLowerCase()));
+  const pool=[...new Set(PSS.flat().filter(x=>x[0]!==nl).flatMap(x=>dsWords(x[0])).map(w=>w.replace(/,/g,"")).filter(w=>!low.has(w.toLowerCase())&&w===w.toLowerCase()))];
+  PSG.tiles=shuffle(words.concat(shuffle(pool).slice(0,2))).map((w,j)=>({w,j,used:false}));
+  $("psph").innerHTML=`<div class="psimg">${phImg(p,"",960)}<button class="phspk" data-act="phsay" data-i="${pi}" aria-label="Hear the caption in Dutch">${I.spk}</button></div><p class="pscap"><b lang="nl">${esc(p.nl)}</b> · ${esc(p.en)}</p>`;
+  $("dq").innerHTML=`<p class="dtitle dsen">“${esc(en)}” <span class="note">${PSG.done+1}/${PSG.total}</span></p><p class="note">Tap the Dutch words in the right order. Every word speaks. · Elk woord spreekt.</p><div class="dsline" id="dsline"></div><div class="dsbank" id="dsbank"></div><div class="acts" id="dsacts"><button class="btn" data-act="pscheck" id="dscheck" disabled>Check · Controleer</button><button class="lk" data-act="pshint">Hear the sentence · Hoor de zin</button></div>`;dsDraw()}
+function psCheck(){if(!PSG||PSG.lock||!PSG.ans.length)return;PSG.lock=true;const [pi,si]=PSG.cur,key=pi+"-"+si,[nl,en]=C.journey.photoSents[pi][si];
+  const built=PSG.ans.map(j=>PSG.tiles[j].w).join(" "),ok=dsNorm(built)===dsNorm(nl),first=!PSG.retried[key];
+  if(ok){PSG.combo++;if(first)PSG.right++;const g=first?10*(1+Math.floor(PSG.combo/3)):5;PSG.pts+=g;S.score=(S.score||0)+g;dayAdd(g);questBump("pts",g);beep(true);floatD("+"+g,"up");if(PSG.combo>=3&&PSG.combo%3===0)confetti(24);PSG.done++}
+  else{PSG.combo=0;PSG.pts-=5;S.score=Math.max(0,(S.score||0)-5);beep(false);floatD("−5","down");if(first){PSG.retried[key]=1;PSG.q.push(PSG.cur)}else PSG.done++}
+  $("dpts").textContent=PSG.pts;save();
+  $("dsacts").innerHTML=`<div class="dsfb ${ok?"ok":"bad"}"><b>${ok?(PSG.combo>=3?`Combo ×${PSG.combo}! · Super!`:"Goed zo! · Well done!"):first?"Bijna! · Not quite. It comes back later.":"Bijna! · Not quite."}</b><p class="scnl" lang="nl">${nl.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ")} <button class="mini" data-act="pshint" aria-label="Hear the sentence">${I.spk}</button></p><p class="note">EN: ${esc(en)}</p></div><button class="btn" data-act="psnext">Next · Volgende</button>`;
+  setTimeout(()=>say(nl,false,false),450)}
+function psEnd(){const n=PSG.total,perfect=PSG.right===n;S.psg=Math.max(S.psg||0,PSG.right);if(perfect)addGift(true,"Beschrijf de foto");questBump("items",1);save();if(perfect)confetti(60);growSound();
+  $("psph").innerHTML="";$("dq").innerHTML=`<p class="dtitle">${PSG.right}/${n} · ${perfect?"Perfect!":PSG.right>=n*.6?"Well done! · Goed gedaan!":"Keep practising! · Blijf oefenen!"}</p><p class="note">${PSG.pts} points</p><div class="acts"><button class="btn" data-act="psopen">New photos · Nieuwe foto's</button><button class="btn ghost" data-act="psclose">${(S.gifts||[]).length?"Open my gift · Open mijn cadeau":"Close · Sluiten"}</button></div>`;
+  sayPair(perfect?"Perfect! You described every photo.":"Well done!",perfect?"Perfect! Je hebt elke foto beschreven.":"Goed gedaan!")}
+
 function floatD(t,c){const r=$("dring");if(!r)return;const d=document.createElement("div");d.className="fpts "+c;d.textContent=t;d.style.left="50%";r.appendChild(d);setTimeout(()=>d.remove(),1400)}
 function dEnd(){const k=DG.k,first=(S.disc||{})[k]==null;S.disc=S.disc||{};S.disc[k]=Math.max(S.disc[k]||0,DG.right);const perfect=DG.right===8;if(first||perfect){addGift(perfect,`Wat is dit? · stage ${k+1}`)}questBump("items",1);save();
   $("dptr").classList.remove("on");document.querySelectorAll(".ditem").forEach(x=>x.classList.remove("active","glow"));if(perfect)confetti(60);growSound();
@@ -1195,12 +1227,12 @@ cam:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H
 let PHT=null,PHK=Math.floor(Math.random()*17);
 function phImg(p,cls,w){return `<img class="${cls||""}" src="${phUrl(p,w)}" alt="${esc(p.en)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('phfail')">`}
 function phHero(){const p=PH[PHK%PH.length];const ct=PHCAT[p.c];
-  return `<div class="card phhero" id="phhero"><div class="phframe">${phImg(p,"phimg",1200)}<div class="phshade"></div><div class="phcap"><span class="phchip">${PHI[ct[2]]}${ct[0]} · ${ct[1]}</span><b lang="nl">${esc(p.nl)}</b><span>${esc(p.en)}</span></div><button class="phspk" data-act="phsay" data-i="${PHK%PH.length}" aria-label="Hear in Dutch">${I.spk}</button><button class="phnav prev" data-act="phstep" data-d="-1" aria-label="Previous photo">‹</button><button class="phnav next" data-act="phstep" data-d="1" aria-label="Next photo">›</button></div><div class="phbar"><span class="note">${PHI.cam} Ontdek Nederland · Discover the Netherlands</span><button class="lk" data-act="gallery">All photos · Alle foto's (${PH.length})</button></div></div>`}
+  return `<div class="card phhero" id="phhero"><div class="phframe">${phImg(p,"phimg",1200)}<div class="phshade"></div><div class="phcap"><span class="phchip">${PHI[ct[2]]}${ct[0]} · ${ct[1]}</span><b lang="nl">${esc(p.nl)}</b><span>${esc(p.en)}</span></div><button class="phspk" data-act="phsay" data-i="${PHK%PH.length}" aria-label="Hear in Dutch">${I.spk}</button><button class="phnav prev" data-act="phstep" data-d="-1" aria-label="Previous photo">‹</button><button class="phnav next" data-act="phstep" data-d="1" aria-label="Next photo">›</button></div><div class="phbar"><span class="note">${PHI.cam} Ontdek Nederland · Discover the Netherlands</span><span class="lks"><button class="lk" data-act="psopen" data-i="${PHK%PH.length}">Describe it · Beschrijf de foto</button><button class="lk" data-act="gallery">All photos · Alle foto's (${PH.length})</button></span></div></div>`}
 function phStep(d){PHK=(PHK+d+PH.length)%PH.length;const el=$("phhero");if(el)el.outerHTML=phHero()}
 function phAuto(){clearInterval(PHT);PHT=setInterval(()=>{if(document.hidden||!$("phhero")||document.querySelector(".modal:not([hidden]) .scene, #lesson:not([hidden])"))return;phStep(1)},9000)}
 function galleryOpen(f){const cats=Object.keys(PHCAT);f=f||"all";
   modal(`<div class="gal"><h3>${PHI.cam} Ontdek Nederland<span class="bi">Discover the Netherlands: tap a photo to hear it in Dutch</span></h3><div class="galf">${["all"].concat(cats).map(c=>`<button class="galchip ${c===f?"on":""}" data-act="galf" data-c="${c}">${c==="all"?"All · Alles":`${PHI[PHCAT[c][2]]}${PHCAT[c][0]} · ${PHCAT[c][1]}`}</button>`).join("")}</div>
-  <div class="galgrid">${PH.map((p,i)=>f!=="all"&&p.c!==f?"":`<figure class="galc"><button class="galimg" data-act="phsay" data-i="${i}" aria-label="Hear: ${esc(p.nl)}">${phImg(p,"",640)}<span class="galspk">${I.spk}</span></button><figcaption><b lang="nl">${esc(p.nl)}</b><span>${esc(p.en)}</span><a class="credit" href="${phSrc(p)}" target="_blank" rel="noopener">Photo: ${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a></figcaption></figure>`).join("")}</div>
+  <div class="galgrid">${PH.map((p,i)=>f!=="all"&&p.c!==f?"":`<figure class="galc"><button class="galimg" data-act="phsay" data-i="${i}" aria-label="Hear: ${esc(p.nl)}">${phImg(p,"",640)}<span class="galspk">${I.spk}</span></button><figcaption><b lang="nl">${esc(p.nl)}</b><span>${esc(p.en)}</span><button class="psbtn" data-act="psopen" data-i="${i}">Describe it · Beschrijf</button><a class="credit" href="${phSrc(p)}" target="_blank" rel="noopener">Photo: ${esc(p.by)} · ${esc(p.lic)} · Wikimedia Commons</a></figcaption></figure>`).join("")}</div>
   <p class="note">Photos from Wikimedia Commons under free licences; tap a credit for the author and licence. They need an internet connection the first time; after that they work offline.</p></div>`)}
 
 setTimeout(phAuto,1500);
@@ -1442,7 +1474,7 @@ function applyResult(res){
   save();setBar();showFeedback(res);
 }
 function answerText(ex){return ex.k==="mc"||ex.k==="read"?ex.o[ex.a]:ex.k==="gender"?ex.a+" "+ex.w:ex.k==="type"?ex.a[0]:ex.k==="match"?"":ex.a}
-function trHTML(ex){let h="";if(ex.tr)h+=`<p class="tren">In English: ${esc(ex.tr)}</p>`;
+function trHTML(ex){let h="";if(ex.tr)h+=`<p class="tren">In English: ${esc(ex.tr)}</p>`;else if((ex.k==="listen"||ex.k==="dict")&&ex.en)h+=`<p class="tren">In English: ${esc(ex.en)}</p>`;else if((ex.k==="build"||ex.k==="type")&&ex.src)h+=`<p class="tren">In English: ${esc(ex.src)}</p>`;
   if(ex.tro&&ex.tro.length&&ex.k!=="mc"){if(ex.tro.length===1)h+=`<p class="tren">${esc(ex.tro[0])}</p>`;else h+=`<p class="tren">In English: ${ex.tro.map((t,i)=>`<span lang="nl">${esc(ex.o[i])}</span> = ${esc(t)}`).join(" · ")}</p>`}return h}
 function showFeedback(res){
   const ex=R.cur,raw=R.raw,ok=res.ok;
@@ -1687,6 +1719,11 @@ document.addEventListener("click",e=>{
   else if(a==="music"){S.music=S.music===false;save();if(S.music!==false){musInit();musAuto()}else MUS.want=null;renderStats()}
   else if(a==="disc"){if(b.classList.contains("lock")){toast("Reach this stage first · Bereik eerst deze fase");return}discOpen(b.dataset.k)}
   else if(a==="ditem"){dTap(b.dataset.i)}
+  else if(a==="psopen"){scStop();psOpen(b.dataset.i)}
+  else if(a==="pscheck"){psCheck()}
+  else if(a==="psnext"){psNext()}
+  else if(a==="pshint"){if(PSG&&PSG.cur){scStop();say(C.journey.photoSents[PSG.cur[0]][PSG.cur[1]][0],true,false)}}
+  else if(a==="psclose"){scStop();PSG=null;DS=null;closeModal();if((S.gifts||[]).length&&$("lesson").hidden)showGift();else render()}
   else if(a==="showtr"){const e=$("ex");if(e)e.classList.add("showtr");b.remove()}
   else if(a==="phsay"){const p=PH[+b.dataset.i];if(p){scStop();say(p.nl,true)}}
   else if(a==="phstep"){phStep(+b.dataset.d);phAuto()}
@@ -1750,7 +1787,7 @@ document.addEventListener("click",e=>{
   else if(a==="pick"&&R&&!R.checked){R.ans=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;document.querySelectorAll(".opt").forEach(o=>o.classList.toggle("sel",o===b));$("chk").disabled=false}
   else if(a==="tok"&&R&&!R.checked){const i=+b.dataset.i;if(!R.sel.includes(i)){R.sel.push(i);drawBuild()}}
   else if(a==="unpick"&&R&&!R.checked){R.sel.splice(+b.dataset.p,1);drawBuild()}
-  else if((a==="ml"||a==="mr")&&R&&R.m&&!R.checked)matchTap(b,a);
+  else if((a==="ml"||a==="mr")&&R&&R.m&&!R.checked){if(a==="ml"&&canSpeak()){scStop();say(b.textContent,true)}matchTap(b,a);}
   else if(a==="mic"&&DI&&R&&!R.checked){if(dictLive){DI.stop().catch(()=>{})}else{R.sp="";const h=$("heard");if(h)h.textContent="";DI.start().catch(err=>{if(err&&err.code==="not_granted"){DI=null;toast("Microphone declined; use self-check instead");renderEx()}})}}
   else if(a==="check")check();
   else if(a==="skip")skip();
