@@ -1974,24 +1974,74 @@ Ik voel me rustig.|I feel calm.|ik vool muh RUS-tukh`]
 const VXALL=VX.flatMap(t=>t.l);
 let VP=null;
 const vxSpk=(nl,label,slow)=>`<button class="btn sm ${slow?"ghost":"blue"}" data-vx="say" data-t="${esc(nl)}" data-s="${slow?1:""}">${label}</button>`;
-function vxCards(){return `<section class="card"><h3>Ask me about…<span class="bi" lang="nl">Vraag maar</span></h3><p>Questions and answers in full sentences, with pronunciation.</p><div class="acts" style="flex-wrap:wrap">${VX.map((t,i)=>`<button class="btn sm ghost" data-vx="topic" data-i="${i}">${esc(t.en)}</button>`).join("")}</div></section>
-<section class="card"><h3>Dutch Sentences in Puzzles<span class="bi" lang="nl">Zinnenpuzzels</span></h3><p>Read the English sentence, put the Dutch words in order, then hear it.</p><div class="acts"><button class="btn" data-vx="start">Play · Spelen</button></div></section>`}
+
+/* ---------- pictures, picture game, party effects ---------- */
+const VPIC=[
+ ["📅❓","1️⃣ 🌅","➡️ 2️⃣","🏠💻","📚👨‍🏫","🛒🥕","📖☕","😴🛋️"],
+ ["🎂❓","3️⃣0️⃣ 🎂","👦👦","💶5️⃣","7️⃣ 📅","🕘📚","🏠1️⃣2️⃣","🍎🍎🍎"],
+ ["🎨❓","💙🖌️","🌷🔴","🌱🟩","☀️🟨","👕🟧","👞⬛","🧱⬜"],
+ ["💼❓","👨‍🏫","👩‍⚕️","👨‍🍳","👩‍⚕️🩺","👨‍🌾","👨‍🔬🎓","👮‍♀️"],
+ ["💭❓","😄","🥱","😢","😠","😨🐕","🥹🏆","😌"]];
+VX.forEach((t,i)=>{t.ic=["📅","🔢","🎨","👩‍⚕️","😊"][i];t.l.forEach((r,k)=>r[3]=VPIC[i][k])});
+const VXTINT=["#2d4fb3","#e8590c","#c2255c","#0f7c7a","#5f3dc4"];
+const css=document.createElement("style");css.textContent=`
+.vxg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vxt{border:0;border-radius:20px;padding:14px 8px;color:#fff;font-weight:800;background:var(--t);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.vxt i{display:block;font-size:40px;font-style:normal;animation:vxbob 2s ease-in-out infinite}
+.vxpic{font-size:42px;text-align:center;border-radius:18px;padding:8px;background:color-mix(in srgb,var(--t) 18%,transparent)}
+.vxrow{border:2px solid var(--line);border-radius:20px;padding:12px;margin:10px 0;display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center}
+.vxava{display:flex;align-items:center;gap:10px}.vxava .me{width:76px;height:84px;flex:none;animation:vxbob 2s ease-in-out infinite}
+.vxbub{background:var(--okbg);border-radius:16px;padding:10px 12px;font-weight:800}
+.vxopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.vxopt{font-size:44px;min-height:96px;border:3px solid var(--line);border-radius:20px;background:var(--bg)}
+.vxopt.ok{border-color:#2f9e44;background:#d3f9d8;animation:vxpop .5s}.vxopt.no{border-color:var(--red);animation:vxshake .4s}
+.vxparty{border-radius:18px;padding:10px;background:linear-gradient(120deg,#ff7a1a,#c2255c,#5f3dc4,#1c6ea4);background-size:300% 300%;animation:vxflow 6s ease infinite;color:#fff;text-align:center;font-weight:800;margin:8px 0}
+#vxfx{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+#vxfx span{position:absolute;bottom:-60px;font-size:36px;animation:vxup 2.2s ease-in forwards}
+#vxfx b{position:absolute;top:18%;left:0;right:0;text-align:center;font:800 44px "Baloo 2",sans-serif;color:#ffc93c;text-shadow:0 3px 0 #1b2333;animation:vxpop .6s}
+@keyframes vxbob{50%{transform:translateY(-6px) rotate(4deg)}}@keyframes vxpop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
+@keyframes vxshake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes vxflow{50%{background-position:100% 50%}}
+@keyframes vxup{to{transform:translateY(-115vh) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.vxt i,.vxava .me,.vxparty,#vxfx span{animation:none}}`;
+document.head.appendChild(css);
+/* music and cheering, made with WebAudio so it works offline */
+let VM={on:true,t:0,n:0};
+const vxAC=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
+function vxNote(f,at,d,v,type){const c=AC,o=c.createOscillator(),g=c.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d+.05)}
+function vxMusic(){if(!VM.on||VM.t||!vxAC())return;VM.t=setInterval(()=>{if($("modal").hidden||!$("mbox").querySelector(".vxplay")){vxStop();return}musDuck(600);if(window.speechSynthesis&&speechSynthesis.speaking)return;const m=[523,659,784,659,587,698,880,698,494,587,784,587,523,659,784,1047],i=VM.n++%16,t=AC.currentTime;vxNote(m[i],t,.22,.035);if(i%4===0)vxNote([131,147,98,131][i/4],t,.5,.06,"sine")},260)}
+function vxStop(){clearInterval(VM.t);VM.t=0}
+function vxCheer(big){if(S.sfx===false||!vxAC())return;const c=AC,t=c.currentTime,n=Math.floor(c.sampleRate*(big?2.6:1.5)),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let e=0;for(let i=0;i<n;i++){if(Math.random()<(big?.004:.0025))e=1;e*=.995;d[i]=(Math.random()*2-1)*(e*.8+.12)*Math.min(1,i/3000)*(1-i/n)}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1500;f.Q.value=.6;g.gain.value=.35;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);[523,659,784,1047].forEach((q,i)=>vxNote(q,t+i*.1,.35,.12));[0,.25].forEach(w=>{const o=c.createOscillator(),h=c.createGain();o.type="sine";o.frequency.setValueAtTime(700,t+w);o.frequency.exponentialRampToValueAtTime(1500,t+w+.3);h.gain.setValueAtTime(.05,t+w);h.gain.exponentialRampToValueAtTime(.0001,t+w+.35);o.connect(h);h.connect(c.destination);o.start(t+w);o.stop(t+w+.4)})}
+function vxParty(word,big){let l=$("vxfx");if(l)l.remove();l=document.createElement("div");l.id="vxfx";const ic=["🎈","🌷","⭐","🎉","🧀","🚲","🎊"];let h=`<b>${word}</b>`;for(let i=0;i<(big?34:16);i++)h+=`<span style="left:${Math.random()*92}%;animation-delay:${Math.random()*.6}s">${ic[i%ic.length]}</span>`;l.innerHTML=h;document.body.appendChild(l);setTimeout(()=>l.remove(),2900);confetti(big?70:36);vxCheer(big)}
+const vxBest=()=>S.vx||(S.vx={best:0,stars:{}});
+/* picture game: hear the sentence, tap the picture */
+let VG=null;
+function vxGame(i){VG={i,q:shuffle([1,2,3,4,5,6,7]),n:0,right:0,combo:0};vxAC();vxQ()}
+function vxQ(){const t=VX[VG.i],k=VG.q[VG.n];VG.lock=false;VG.k=k;VG.o=shuffle([k].concat(shuffle(VG.q.filter(x=>x!==k)).slice(0,3)));modal(`<div class="vxplay" style="--t:${VXTINT[VG.i]}"><div class="vxparty">${t.ic} ${esc(t.en)} · ${VG.n+1}/7 · ⭐ ${VG.right} · 🔥 ${VG.combo}</div><div class="vxava">${ME}<div class="vxbub" lang="nl">${esc(t.l[k][0])}<div class="note">Which picture is it?</div></div></div><div class="vxopts">${VG.o.map(x=>`<button class="vxopt" data-vx="pick" data-j="${x}" aria-label="${esc(t.l[x][1])}">${t.l[x][3]}</button>`).join("")}</div><div id="vxres" aria-live="polite"></div><div class="acts">${vxSpk(t.l[k][0],"▶ Hear again")}<button class="btn sm ghost" data-vx="music">${VM.on?"🎵 Music on":"🔇 Music off"}</button><button class="btn sm ghost" data-act="mclose">Close</button></div></div>`);vxMusic();say(t.l[k][0])}
+function vxPick(b){if(VG.lock)return;VG.lock=true;const t=VX[VG.i],r=t.l[VG.k],ok=+b.dataset.j===VG.k;b.classList.add(ok?"ok":"no");if(ok){VG.right++;VG.combo++;vxParty(VG.combo>2?"Fantastisch! 🔥":"Goed zo!")}else{VG.combo=0;beep(false);$("mbox").querySelector(`.vxopt[data-j="${VG.k}"]`).classList.add("ok")}$("vxres").innerHTML=`<p><b>${esc(r[1])}</b><br><span class="note">Say: ${esc(r[2])}</span></p><button class="btn wide" data-vx="gnext">Next ➜</button>`}
+function vxGNext(){if(++VG.n<VG.q.length)return vxQ();const st=VG.right===7?3:VG.right>=5?2:VG.right>=3?1:0,v=vxBest();v.stars[VG.i]=Math.max(v.stars[VG.i]||0,st);save();modal(`<div class="vxplay"><div class="vxava">${ME}<div class="vxbub">${st>1?"Geweldig! Great work!":"Good try! Nog een keer?"}</div></div><p style="font-size:44px;text-align:center">${"⭐".repeat(st)||"🌱"}</p><p>${VG.right} of 7 correct.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="game" data-i="${VG.i}">Play again</button></div></div>`);if(st>1){vxParty("Hoera!",true)}render()}
+
+function vxCards(){const v=vxBest();return `<section class="card"><h3>Ask me about…<span class="bi" lang="nl">Vraag maar</span></h3><div class="vxava">${ME}<div class="vxbub">Hoi! Pick a picture and let's talk.</div></div><div class="vxg" style="margin-top:12px">${VX.map((t,i)=>`<button class="vxt" style="--t:${VXTINT[i]}" data-vx="topic" data-i="${i}"><i>${t.ic}</i>${esc(t.en)}<br><small>${"⭐".repeat(v.stars[i]||0)||"☆☆☆"}</small></button>`).join("")}</div></section>
+<section class="card"><div class="vxparty" style="font-size:22px">🎉 Dutch Sentences in Puzzles 🧩<br><small>Zinnenpuzzels · Best: ${v.best}/10</small></div><p>Build the sentence, with music and cheering.</p><button class="btn wide" data-vx="start">Play · Spelen</button></section>`}
 const _learnView=learnView;learnView=function(){return vxCards()+_learnView()};
-function vxTopic(i){const t=VX[i];modal(`<h3>${esc(t.en)}<span class="bi" lang="nl">${esc(t.nl)}</span></h3>${t.l.map(([nl,en,pr])=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><b lang="nl" style="font-size:18px">${esc(nl)}</b><div>${esc(en)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:6px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`).join("")}<p class="note">Capitals show the stressed part. “kh” is the throaty g/ch; “œy” is the Dutch ui. The spellings are approximate, so trust the audio.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button></div>`)}
-function vxStart(){VP={q:shuffle(VXALL.filter(x=>x[0].split(" ").length>2)).slice(0,10),n:0,right:0};vxLoad()}
+function vxTopic(i){const t=VX[i];modal(`<div style="--t:${VXTINT[i]}"><h3>${t.ic} ${esc(t.en)}<span class="bi" lang="nl">${esc(t.nl)}</span></h3><div class="vxava">${ME}<div class="vxbub">Tap a picture to hear me. Then play the game!</div></div><button class="btn wide" data-vx="game" data-i="${i}" style="margin-top:12px">🎮 Play the picture game</button>${t.l.map(([nl,en,pr,pic])=>`<div class="vxrow"><button class="vxpic" data-vx="say" data-t="${esc(nl)}" aria-label="Listen: ${esc(en)}">${pic}</button><div><b lang="nl">${esc(nl)}</b><div>${esc(en)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:6px">${vxSpk(nl,"▶")}${vxSpk(nl,"Slow",true)}</div></div></div>`).join("")}<p class="note">Capitals show the stressed part. Spellings are approximate, so trust the audio.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button></div></div>`)}
+function vxStart(){vxAC();VP={combo:0,q:shuffle(VXALL.filter(x=>x[0].split(" ").length>2)).slice(0,10),n:0,right:0};vxLoad()}
 function vxLoad(){const s=VP.q[VP.n];const w=s[0].replace(/[.?!]$/,"").split(" ");w[0]=w[0].toLowerCase();let t=shuffle(w.map((_,i)=>i));if(t.every((v,i)=>v===i))t.reverse();VP.w=w;VP.bank=t;VP.ans=[];VP.done=null;vxDraw()}
 function vxDraw(){const [nl,en,pr]=VP.q[VP.n],d=VP.done;const chip=(j,a,used)=>`<button class="chip ${used?"used":""}" lang="nl" data-vx="${a}" data-j="${j}" ${used||d!==null?"disabled":""}>${esc(VP.w[j])}</button>`;
-modal(`<h3>Dutch Sentences in Puzzles</h3><p class="note">Puzzle ${VP.n+1} of ${VP.q.length} · Score ${VP.right}</p><p style="font-size:20px;font-weight:800">${esc(en)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;min-height:60px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px">${VP.ans.map(j=>chip(j,"out")).join("")}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${VP.bank.map(j=>chip(j,"in",VP.ans.includes(j))).join("")}</div>
+modal(`<div class="vxplay"><div class="vxparty">🧩 Puzzle ${VP.n+1}/${VP.q.length} · ⭐ ${VP.right} · 🔥 ${VP.combo}<br>🌷🎈🚲🧀🎈🌷</div><div class="vxava">${ME}<div class="vxbub">${d===null?"Build my sentence!":d?"Geweldig! 🎉":"Bijna! Almost!"}</div></div><p style="font-size:20px;font-weight:800">${esc(en)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;min-height:60px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px">${VP.ans.map(j=>chip(j,"out")).join("")}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${VP.bank.map(j=>chip(j,"in",VP.ans.includes(j))).join("")}</div>
 ${d===null?"":`<div style="margin-top:14px;padding:12px;border-radius:14px;background:var(${d?"--okbg":"--badbg"})"><b>${d?"Correct! · Goed zo!":"Not quite. The sentence is:"}</b><div lang="nl" style="font-size:19px;font-weight:800">${esc(nl)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:8px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`}
-<div class="acts" style="margin-top:14px"><button class="btn ghost" data-act="mclose">Close</button>${d===null?`<button class="btn" data-vx="check" ${VP.ans.length<VP.w.length?"disabled":""}>Check</button>`:`<button class="btn" data-vx="next">Next</button>`}</div>`)}
+<div class="acts" style="margin-top:14px"><button class="btn ghost" data-act="mclose">Close</button>${d===null?`<button class="btn" data-vx="check" ${VP.ans.length<VP.w.length?"disabled":""}>Check</button>`:`<button class="btn" data-vx="next">Next</button>`}<button class="btn ghost" data-vx="music">${VM.on?"🎵":"🔇"}</button></div></div>`);vxMusic()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vx]");if(!b||b.disabled)return;const a=b.dataset.vx,j=+b.dataset.j;
 if(a==="say")say(b.dataset.t,!!b.dataset.s);
 else if(a==="topic")vxTopic(+b.dataset.i);
 else if(a==="start")vxStart();
 else if(a==="in"){VP.ans.push(j);vxDraw()}
 else if(a==="out"){VP.ans=VP.ans.filter(x=>x!==j);vxDraw()}
-else if(a==="check"){const nl=VP.q[VP.n][0];VP.done=dsNorm(VP.ans.map(k=>VP.w[k]).join(" "))===dsNorm(nl);if(VP.done)VP.right++;beep(VP.done);vxDraw();setTimeout(()=>say(nl),450)}
-else if(a==="next"){if(++VP.n<VP.q.length)vxLoad();else modal(`<h3>Finished · Klaar!</h3><p style="font-size:20px">You solved ${VP.right} of ${VP.q.length} puzzles.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="start">Play again</button></div>`)}
+else if(a==="check"){const nl=VP.q[VP.n][0];VP.done=dsNorm(VP.ans.map(k=>VP.w[k]).join(" "))===dsNorm(nl);if(VP.done){VP.right++;VP.combo++}else VP.combo=0;vxDraw();if(VP.done)vxParty(VP.combo>2?"Fantastisch! 🔥":"Goed zo!");else beep(false);setTimeout(()=>say(nl),VP.done?1500:450)}
+else if(a==="next"){if(++VP.n<VP.q.length)vxLoad();else{const v=vxBest(),rec=VP.right>v.best;if(rec)v.best=VP.right;save();modal(`<div class="vxplay"><div class="vxparty" style="font-size:24px">🏆 Finished · Klaar! 🏆</div><p style="font-size:20px">You solved ${VP.right} of ${VP.q.length} puzzles.${rec?" New best!":""}</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="start">Play again</button></div></div>`);if(VP.right>=7)vxParty("Hoera!",true);render()}}
+else if(a==="game")vxGame(+b.dataset.i);
+else if(a==="pick")vxPick(b);
+else if(a==="gnext")vxGNext();
+else if(a==="music"){VM.on=!VM.on;if(VM.on)vxMusic();else vxStop();b.textContent=VM.on?"🎵":"🔇"}
 });
 
 if(H&&H.ready)H.ready(d=>boot(d));else boot(H&&H.data);
