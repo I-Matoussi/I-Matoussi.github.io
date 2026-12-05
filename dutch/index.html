@@ -1927,6 +1927,73 @@ async function boot(hot){
   if(hasSS)try{speechSynthesis.onvoiceschanged=()=>{if(S.view==="profile"&&!R)render()}}catch(e){}
   initCaps();
 }
+
+/* ---------- Ask me + Dutch Sentences in Puzzles ---------- */
+const VX=[
+["Days of the week","Dagen van de week",`Welke dag is het vandaag?|Which day is it today?|VEL-kuh dakh is ut vahn-DAHKH
+Vandaag is het maandag.|Today is Monday.|vahn-DAHKH is ut MAAN-dakh
+Morgen is het dinsdag.|Tomorrow is Tuesday.|MOR-khun is ut DINS-dakh
+Op woensdag werk ik thuis.|On Wednesday I work at home.|op WOONS-dakh verk ik tœys
+Donderdag heb ik les.|On Thursday I have class.|DON-der-dakh hep ik les
+Vrijdag ga ik naar de markt.|On Friday I go to the market.|VRAY-dakh khaa ik naar duh markt
+Zaterdag lees ik een boek.|On Saturday I read a book.|ZAA-ter-dakh lays ik un book
+Op zondag rust ik.|On Sunday I rest.|op ZON-dakh rust ik`],
+["Numbers","Getallen",`Hoe oud ben je?|How old are you?|hoo owt ben yuh
+Ik ben dertig jaar oud.|I am thirty years old.|ik ben DER-tukh yaar owt
+Ik heb twee broers.|I have two brothers.|ik hep tway broors
+Dat kost vijf euro.|That costs five euros.|dat kost vayf UH-roh
+Er zijn zeven dagen in een week.|There are seven days in a week.|er zayn ZAY-vun DAA-khun in un vayk
+De les begint om negen uur.|The lesson starts at nine o'clock.|duh les buh-KHINT om NAY-khun uur
+Mijn huisnummer is twaalf.|My house number is twelve.|mayn HŒYS-num-er is tvaalf
+Ik wil drie appels.|I want three apples.|ik vil dree AP-uls`],
+["Colours","Kleuren",`Wat is je lievelingskleur?|What is your favourite colour?|vat is yuh LEE-vuh-lings-klur
+Mijn lievelingskleur is blauw.|My favourite colour is blue.|mayn LEE-vuh-lings-klur is blow
+De tulp is rood.|The tulip is red.|duh tulp is roht
+Het gras is groen.|The grass is green.|ut khras is khroon
+De zon is geel.|The sun is yellow.|duh zon is khayl
+Ik draag een oranje shirt.|I am wearing an orange shirt.|ik draakh un oh-RAN-yuh shurt
+Mijn schoenen zijn zwart.|My shoes are black.|mayn SKHOO-nun zayn zvart
+De muur is wit.|The wall is white.|duh muur is vit`],
+["Jobs and professions","Beroepen",`Wat is je beroep?|What is your job?|vat is yuh buh-ROOP
+Ik ben leraar.|I am a teacher.|ik ben LAY-raar
+Zij is dokter.|She is a doctor.|zay is DOK-ter
+Hij werkt als kok.|He works as a cook.|hay verkt als kok
+Mijn moeder is verpleegkundige.|My mother is a nurse.|mayn MOO-der is ver-PLAYKH-kun-duh-khuh
+Mijn vader is boer.|My father is a farmer.|mayn VAA-der is boor
+Ik ben onderzoeker aan de universiteit.|I am a researcher at the university.|ik ben ON-der-zoo-ker aan duh uu-nee-ver-see-TAYT
+Zij werkt bij de politie.|She works for the police.|zay verkt bay duh poh-LEE-tsee`],
+["Feelings and emotions","Gevoelens en emoties",`Hoe voel je je?|How do you feel?|hoo vool yuh yuh
+Ik ben blij.|I am happy.|ik ben blay
+Ik ben een beetje moe.|I am a little tired.|ik ben un BAY-tyuh moo
+Zij is verdrietig.|She is sad.|zay is ver-DREE-tukh
+Hij is boos.|He is angry.|hay is bohs
+Ik ben bang voor de hond.|I am afraid of the dog.|ik ben bang vohr duh hont
+Wij zijn heel trots.|We are very proud.|vay zayn hayl trots
+Ik voel me rustig.|I feel calm.|ik vool muh RUS-tukh`]
+].map(t=>({en:t[0],nl:t[1],l:t[2].split("\n").map(r=>r.split("|"))}));
+const VXALL=VX.flatMap(t=>t.l);
+let VP=null;
+const vxSpk=(nl,label,slow)=>`<button class="btn sm ${slow?"ghost":"blue"}" data-vx="say" data-t="${esc(nl)}" data-s="${slow?1:""}">${label}</button>`;
+function vxCards(){return `<section class="card"><h3>Ask me about…<span class="bi" lang="nl">Vraag maar</span></h3><p>Questions and answers in full sentences, with pronunciation.</p><div class="acts" style="flex-wrap:wrap">${VX.map((t,i)=>`<button class="btn sm ghost" data-vx="topic" data-i="${i}">${esc(t.en)}</button>`).join("")}</div></section>
+<section class="card"><h3>Dutch Sentences in Puzzles<span class="bi" lang="nl">Zinnenpuzzels</span></h3><p>Read the English sentence, put the Dutch words in order, then hear it.</p><div class="acts"><button class="btn" data-vx="start">Play · Spelen</button></div></section>`}
+const _learnView=learnView;learnView=function(){return vxCards()+_learnView()};
+function vxTopic(i){const t=VX[i];modal(`<h3>${esc(t.en)}<span class="bi" lang="nl">${esc(t.nl)}</span></h3>${t.l.map(([nl,en,pr])=>`<div style="border-bottom:1px solid var(--line);padding:10px 0"><b lang="nl" style="font-size:18px">${esc(nl)}</b><div>${esc(en)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:6px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`).join("")}<p class="note">Capitals show the stressed part. “kh” is the throaty g/ch; “œy” is the Dutch ui. The spellings are approximate, so trust the audio.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button></div>`)}
+function vxStart(){VP={q:shuffle(VXALL.filter(x=>x[0].split(" ").length>2)).slice(0,10),n:0,right:0};vxLoad()}
+function vxLoad(){const s=VP.q[VP.n];const w=s[0].replace(/[.?!]$/,"").split(" ");w[0]=w[0].toLowerCase();let t=shuffle(w.map((_,i)=>i));if(t.every((v,i)=>v===i))t.reverse();VP.w=w;VP.bank=t;VP.ans=[];VP.done=null;vxDraw()}
+function vxDraw(){const [nl,en,pr]=VP.q[VP.n],d=VP.done;const chip=(j,a,used)=>`<button class="chip ${used?"used":""}" lang="nl" data-vx="${a}" data-j="${j}" ${used||d!==null?"disabled":""}>${esc(VP.w[j])}</button>`;
+modal(`<h3>Dutch Sentences in Puzzles</h3><p class="note">Puzzle ${VP.n+1} of ${VP.q.length} · Score ${VP.right}</p><p style="font-size:20px;font-weight:800">${esc(en)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;min-height:60px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px">${VP.ans.map(j=>chip(j,"out")).join("")}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${VP.bank.map(j=>chip(j,"in",VP.ans.includes(j))).join("")}</div>
+${d===null?"":`<div style="margin-top:14px;padding:12px;border-radius:14px;background:var(${d?"--okbg":"--badbg"})"><b>${d?"Correct! · Goed zo!":"Not quite. The sentence is:"}</b><div lang="nl" style="font-size:19px;font-weight:800">${esc(nl)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:8px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`}
+<div class="acts" style="margin-top:14px"><button class="btn ghost" data-act="mclose">Close</button>${d===null?`<button class="btn" data-vx="check" ${VP.ans.length<VP.w.length?"disabled":""}>Check</button>`:`<button class="btn" data-vx="next">Next</button>`}</div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vx]");if(!b||b.disabled)return;const a=b.dataset.vx,j=+b.dataset.j;
+if(a==="say")say(b.dataset.t,!!b.dataset.s);
+else if(a==="topic")vxTopic(+b.dataset.i);
+else if(a==="start")vxStart();
+else if(a==="in"){VP.ans.push(j);vxDraw()}
+else if(a==="out"){VP.ans=VP.ans.filter(x=>x!==j);vxDraw()}
+else if(a==="check"){const nl=VP.q[VP.n][0];VP.done=dsNorm(VP.ans.map(k=>VP.w[k]).join(" "))===dsNorm(nl);if(VP.done)VP.right++;beep(VP.done);vxDraw();setTimeout(()=>say(nl),450)}
+else if(a==="next"){if(++VP.n<VP.q.length)vxLoad();else modal(`<h3>Finished · Klaar!</h3><p style="font-size:20px">You solved ${VP.right} of ${VP.q.length} puzzles.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="start">Play again</button></div>`)}
+});
+
 if(H&&H.ready)H.ready(d=>boot(d));else boot(H&&H.data);
 if(!window.claude&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
