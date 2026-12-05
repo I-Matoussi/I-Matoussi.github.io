@@ -2008,7 +2008,7 @@ document.head.appendChild(css);
 let VM={on:true,t:0,n:0};
 const vxAC=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
 function vxNote(f,at,d,v,type){const c=AC,o=c.createOscillator(),g=c.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d+.05)}
-function vxMusic(){if(!VM.on||VM.t||!vxAC())return;VM.t=setInterval(()=>{if($("modal").hidden||!$("mbox").querySelector(".vxplay")){vxStop();return}musDuck(600);if(window.speechSynthesis&&speechSynthesis.speaking)return;const m=[523,659,784,659,587,698,880,698,494,587,784,587,523,659,784,1047],i=VM.n++%16,t=AC.currentTime;vxNote(m[i],t,.22,.035);if(i%4===0)vxNote([131,147,98,131][i/4],t,.5,.06,"sine")},260)}
+function vxMusic(){if(!VM.on||VM.t||!vxAC())return;VM.t=setInterval(()=>{if($("modal").hidden||!$("mbox").querySelector(".vxplay")){vxStop();return}musDuck(600);if(window.speechSynthesis&&speechSynthesis.speaking)return;if(Date.now()<(VM.hold||0))return;const m=[440,0,523,440,659,0,587,523,392,0,466,392,587,523,466,415],i=VM.n++%16,t=AC.currentTime,tv=!!$("mbox").querySelector(".tv");if(m[i])vxNote(m[i],t,.18,.03,tv?"square":"triangle");if(i%2===0)vxNote([110,110,131,98,98,98,117,104][i/2],t,.22,.07,"sawtooth");if(tv)vxNote(i%4===2?1800:6000,t,.03,.012,"square")},260)}
 function vxStop(){clearInterval(VM.t);VM.t=0}
 function vxCheer(big){if(S.sfx===false||!vxAC())return;const c=AC,t=c.currentTime,n=Math.floor(c.sampleRate*(big?2.6:1.5)),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let e=0;for(let i=0;i<n;i++){if(Math.random()<(big?.004:.0025))e=1;e*=.995;d[i]=(Math.random()*2-1)*(e*.8+.12)*Math.min(1,i/3000)*(1-i/n)}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1500;f.Q.value=.6;g.gain.value=.35;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);[523,659,784,1047].forEach((q,i)=>vxNote(q,t+i*.1,.35,.12));[0,.25].forEach(w=>{const o=c.createOscillator(),h=c.createGain();o.type="sine";o.frequency.setValueAtTime(700,t+w);o.frequency.exponentialRampToValueAtTime(1500,t+w+.3);h.gain.setValueAtTime(.05,t+w);h.gain.exponentialRampToValueAtTime(.0001,t+w+.35);o.connect(h);h.connect(c.destination);o.start(t+w);o.stop(t+w+.4)})}
 function vxParty(word,big){let l=$("vxfx");if(l)l.remove();l=document.createElement("div");l.id="vxfx";const ic=["🎈","🌷","⭐","🎉","🧀","🚲","🎊"];let h=`<b>${word}</b>`;for(let i=0;i<(big?34:16);i++)h+=`<span style="left:${Math.random()*92}%;animation-delay:${Math.random()*.6}s">${ic[i%ic.length]}</span>`;l.innerHTML=h;document.body.appendChild(l);setTimeout(()=>l.remove(),2900);confetti(big?70:36);vxCheer(big)}
@@ -2021,23 +2021,108 @@ function vxPick(b){if(VG.lock)return;VG.lock=true;const t=VX[VG.i],r=t.l[VG.k],o
 function vxGNext(){if(++VG.n<VG.q.length)return vxQ();const st=VG.right===7?3:VG.right>=5?2:VG.right>=3?1:0,v=vxBest();v.stars[VG.i]=Math.max(v.stars[VG.i]||0,st);save();modal(`<div class="vxplay"><div class="vxava">${ME}<div class="vxbub">${st>1?"Geweldig! Great work!":"Good try! Nog een keer?"}</div></div><p style="font-size:44px;text-align:center">${"⭐".repeat(st)||"🌱"}</p><p>${VG.right} of 7 correct.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="game" data-i="${VG.i}">Play again</button></div></div>`);if(st>1){vxParty("Hoera!",true)}render()}
 
 function vxCards(){const v=vxBest();return `<section class="card"><h3>Ask me about…<span class="bi" lang="nl">Vraag maar</span></h3><div class="vxava">${ME}<div class="vxbub">Hoi! Pick a picture and let's talk.</div></div><div class="vxg" style="margin-top:12px">${VX.map((t,i)=>`<button class="vxt" style="--t:${VXTINT[i]}" data-vx="topic" data-i="${i}"><i>${t.ic}</i>${esc(t.en)}<br><small>${"⭐".repeat(v.stars[i]||0)||"☆☆☆"}</small></button>`).join("")}</div></section>
-<section class="card"><div class="vxparty" style="font-size:22px">🎉 Dutch Sentences in Puzzles 🧩<br><small>Zinnenpuzzels · Best: ${v.best}/10</small></div><p>Build the sentence, with music and cheering.</p><button class="btn wide" data-vx="start">Play · Spelen</button></section>`}
+<section class="card"><div class="vxparty" style="font-size:22px">🎉 Dutch Sentences in Puzzles 🧩<br><small>Zinnenpuzzels · Best: ${v.best}/10</small></div><p>The TV quiz show: live audience, game board and music.</p><button class="btn wide" data-vx="start">Play · Spelen</button></section>`}
 const _learnView=learnView;learnView=function(){return vxCards()+_learnView()};
 function vxTopic(i){const t=VX[i];modal(`<div style="--t:${VXTINT[i]}"><h3>${t.ic} ${esc(t.en)}<span class="bi" lang="nl">${esc(t.nl)}</span></h3><div class="vxava">${ME}<div class="vxbub">Tap a picture to hear me. Then play the game!</div></div><button class="btn wide" data-vx="game" data-i="${i}" style="margin-top:12px">🎮 Play the picture game</button>${t.l.map(([nl,en,pr,pic])=>`<div class="vxrow"><button class="vxpic" data-vx="say" data-t="${esc(nl)}" aria-label="Listen: ${esc(en)}">${pic}</button><div><b lang="nl">${esc(nl)}</b><div>${esc(en)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:6px">${vxSpk(nl,"▶")}${vxSpk(nl,"Slow",true)}</div></div></div>`).join("")}<p class="note">Capitals show the stressed part. Spellings are approximate, so trust the audio.</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button></div></div>`)}
-function vxStart(){vxAC();VP={combo:0,q:shuffle(VXALL.filter(x=>x[0].split(" ").length>2)).slice(0,10),n:0,right:0};vxLoad()}
+
+/* ---------- TV show stage ---------- */
+const VXMORE=`Ik drink elke ochtend koffie.|I drink coffee every morning.|ik drink EL-kuh OKH-tunt KOF-fee
+Wij wonen in een klein huis.|We live in a small house.|vay VOH-nun in un klayn hœys
+Mijn zus leest een boek.|My sister is reading a book.|mayn zus layst un book
+De kinderen spelen in het park.|The children play in the park.|duh KIN-duh-run SPAY-lun in ut park
+Ik ga met de fiets naar school.|I go to school by bike.|ik khaa met duh feets naar skhohl
+Het weer is vandaag mooi.|The weather is nice today.|ut vayr is vahn-DAAKH mohy
+Morgen regent het in Amsterdam.|Tomorrow it will rain in Amsterdam.|MOR-khun RAY-khunt ut in am-ster-DAM
+Mag ik een kopje thee?|May I have a cup of tea?|makh ik un KOP-yuh tay
+Waar is het station?|Where is the station?|vaar is ut staa-SHON
+De trein komt om acht uur.|The train comes at eight o'clock.|duh trayn komt om akht uur
+Ik spreek een beetje Nederlands.|I speak a little Dutch.|ik sprayk un BAY-tyuh NAY-der-lants
+Kunt u dat herhalen?|Can you repeat that?|kunt uu dat her-HAA-lun
+Hoeveel kost dit brood?|How much does this bread cost?|HOO-vayl kost dit broht
+Ik wil graag met de kaart betalen.|I would like to pay by card.|ik vil khraakh met duh kaart buh-TAA-lun
+Mijn broer woont in Utrecht.|My brother lives in Utrecht.|mayn broor vohnt in UU-trekht
+Zij kookt vanavond vis.|She is cooking fish tonight.|zay kohkt van-AA-vunt vis
+Wij eten om zeven uur.|We eat at seven o'clock.|vay AY-tun om ZAY-vun uur
+De kat slaapt op de stoel.|The cat sleeps on the chair.|duh kat slaapt op duh stool
+De hond loopt in de tuin.|The dog walks in the garden.|duh hont lohpt in duh tœyn
+Ik heb vandaag geen tijd.|I have no time today.|ik hep vahn-DAAKH khayn tayt
+Hij speelt elke zaterdag voetbal.|He plays football every Saturday.|hay spaylt EL-kuh ZAA-ter-dakh VOOT-bal
+Ik studeer Engelse literatuur.|I study English literature.|ik stuu-DAYR ENG-ul-suh lee-tuh-raa-TUUR
+De student schrijft een brief.|The student writes a letter.|duh stuu-DENT skhrayft un breef
+De les is heel interessant.|The lesson is very interesting.|duh les is hayl in-tuh-res-SANT
+Ik moet morgen vroeg opstaan.|I must get up early tomorrow.|ik moot MOR-khun vrookh OP-staan
+Wil je met mij wandelen?|Do you want to walk with me?|vil yuh met may VAN-duh-lun
+Wij gaan in juli op vakantie.|We go on holiday in July.|vay khaan in YUU-lee op vaa-KAN-see
+De winkel is op zondag dicht.|The shop is closed on Sunday.|duh VING-kul is op ZON-dakh dikht
+Het museum opent om tien uur.|The museum opens at ten o'clock.|ut muu-SAY-um OH-punt om teen uur
+Ik zoek een goede dokter.|I am looking for a good doctor.|ik zook un KHOO-duh DOK-ter
+Mijn hoofd doet pijn.|My head hurts.|mayn hohft doot payn
+Ik ben blij je te zien.|I am happy to see you.|ik ben blay yuh tuh zeen
+Dank je wel voor je hulp.|Thank you for your help.|dank yuh vel vohr yuh hulp
+Tot ziens en een fijne dag.|Goodbye and have a nice day.|tot zeens en un FAY-nuh dakh
+De bloemen zijn heel mooi.|The flowers are very beautiful.|duh BLOO-mun zayn hayl mohy
+Ik koop kaas op de markt.|I buy cheese at the market.|ik kohp kaas op duh markt
+De fiets van Anna is rood.|Anna's bike is red.|duh feets van AN-naa is roht
+Er staat een boom voor het huis.|There is a tree in front of the house.|er staat un bohm vohr ut hœys
+Ik luister graag naar muziek.|I like listening to music.|ik LŒYS-ter khraakh naar muu-ZEEK
+Mijn ouders wonen in Tunesië.|My parents live in Tunisia.|mayn OW-ders VOH-nun in tuu-NAY-see-uh
+De zee is vandaag rustig.|The sea is calm today.|duh zay is vahn-DAAKH RUS-tukh
+Ik schrijf elke dag in mijn dagboek.|I write in my diary every day.|ik skhrayf EL-kuh dakh in mayn DAKH-book
+Heb je honger of dorst?|Are you hungry or thirsty?|hep yuh HONG-er of dorst
+Wij drinken water bij het eten.|We drink water with the meal.|vay DRING-kun VAA-ter bay ut AY-tun
+De leraar legt de vraag uit.|The teacher explains the question.|duh LAY-raar lekht duh vraakh œyt
+Ik begrijp het niet goed.|I do not understand it well.|ik buh-KHRAYP ut neet khoot
+Kun je mij even helpen?|Can you help me for a moment?|kun yuh may AY-vun HEL-pun
+De vogels zingen in de ochtend.|The birds sing in the morning.|duh VOH-khuls ZING-un in duh OKH-tunt
+In de winter is het koud.|In winter it is cold.|in duh VIN-ter is ut kowt
+Ik wil volgend jaar naar Leiden.|I want to go to Leiden next year.|ik vil VOL-khunt yaar naar LAY-dun`.split("\n").map(r=>r.split("|"));
+const tvCss=document.createElement("style");tvCss.textContent=`
+.mbox:has(.tv){background:radial-gradient(circle at 50% 0,#4b2aa8,#160b3d 55%,#07041a);color:#fff;border:3px solid #ffc93c;box-shadow:0 0 40px #8d5cff}
+.tv .note{color:#d6ccff}.tv .btn.ghost{background:#2a1d66;color:#fff;border-color:#7a62d9;box-shadow:0 4px 0 #120a33}
+.tvlights{height:14px;background:radial-gradient(circle,#fff6c2 0 4px,#ffb300 5px,transparent 7px) 0 0/22px 14px repeat-x;animation:tvblink .6s steps(2) infinite}
+.tvtitle{text-align:center;font:800 27px/1.1 "Baloo 2",sans-serif;color:#ffd75e;text-shadow:0 0 14px #ff7a1a,0 3px 0 #7a2a00;margin:8px 0}
+.tvscore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tvscore div{background:#000a;border:2px solid #38d5ff;border-radius:12px;text-align:center;font:800 24px "Baloo 2",sans-serif;color:#7ff0ff}.tvscore small{display:block;font-size:11px;color:#fff}
+.tvladder{display:flex;gap:4px;margin:8px 0}.tvladder i{flex:1;height:9px;border-radius:5px;background:#3b2d7d}.tvladder i.w{background:#37e07a}.tvladder i.l{background:#ff4d6d}.tvladder i.c{background:#ffd75e;animation:tvblink .5s steps(2) infinite}
+.tvq{background:linear-gradient(#1d4ed8,#102a7a);border:3px solid #ffd75e;border-radius:40px;padding:12px 18px;text-align:center;font-weight:800;font-size:19px;margin:8px 0}
+.tvboard{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:74px;padding:12px;border-radius:16px;background:repeating-linear-gradient(90deg,#063c3a 0 38px,#074845 38px 40px);border:5px solid #c9962b;box-shadow:inset 0 0 22px #000a}
+.tvbank{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:12px}
+.tv .chip{color:#3b2400;background:linear-gradient(#fff3c4,#ffc93c);border-color:#fff;box-shadow:0 5px 0 #9a6500;font-weight:800}
+.tv .acts{display:flex;flex-wrap:wrap;gap:8px}.tv .acts .btn{flex:1}.tv .acts .btn.wide{flex:1 0 100%}
+.tv .chip.used{color:transparent;background:#ffffff14;border-color:#ffffff22;box-shadow:none}
+.tvcrowd{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;margin:10px -6px 0;padding-top:12px;border-top:4px solid #ff3d81}
+.tvcrowd svg{width:11%;animation:tvidle 2.4s ease-in-out infinite}.tv.win .tvcrowd svg{animation:tvjump .45s ease-in-out infinite}.tv.lose .tvcrowd svg{animation:vxshake .5s 2}
+.tvsay{text-align:center;font-weight:800;color:#ffd75e;min-height:24px}
+@keyframes tvblink{50%{filter:brightness(.45)}}@keyframes tvidle{50%{transform:translateY(-3px)}}@keyframes tvjump{50%{transform:translateY(-13px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.tv *{animation:none!important}}`;
+document.head.appendChild(tvCss);
+function tvFan(i,mood){const sk=["#f2c7a5","#c98e65","#8d5a3b","#ffd9bd","#b5764f"][i%5],sh=["#ff3d81","#38d5ff","#37e07a","#ffb300","#a879ff","#ff7a1a"][i%6],hr=["#2b1b12","#5a3418","#d9a441","#111","#8a3b1f","#bbb","#3a2a55"][i%7];
+const mouth=mood==="win"?`<path d="M15 22q5 8 10 0z" fill="#7a1230"/>`:mood==="lose"?`<ellipse cx="20" cy="24" rx="3" ry="4" fill="#7a1230"/>`:`<path d="M16 23q4 3 8 0" stroke="#7a1230" stroke-width="1.6" fill="none"/>`;
+const arms=mood==="win"?`<path d="M8 40L2 16M32 40L38 16" stroke="${sh}" stroke-width="5" stroke-linecap="round"/>`:"";
+return `<svg viewBox="0 0 40 52" style="animation-delay:${(i%5)*.11}s" aria-hidden="true">${arms}<path d="M5 52q1-22 15-22t15 22z" fill="${sh}"/>${i%3===1?`<path d="M7 32Q5 3 20 4T33 32z" fill="${hr}"/>`:""}<circle cx="20" cy="18" r="11" fill="${sk}"/><path d="M9 16Q10 4 20 6t11 11Q22 ${i%2?9:14} 9 16" fill="${hr}"/><circle cx="16" cy="18" r="1.5"/><circle cx="24" cy="18" r="1.5"/>${i%4===2?`<path d="M12 18h6m4 0h6M18 18h4" stroke="#222" fill="none"/><circle cx="16" cy="18" r="3.6" fill="none" stroke="#222"/><circle cx="24" cy="18" r="3.6" fill="none" stroke="#222"/>`:""}${mouth}</svg>`}
+const tvCrowd=m=>`<div class="tvcrowd">${Array.from({length:16},(_,i)=>tvFan(i,m)).join("")}</div>`;
+function tvRoll(){if(S.sfx===false||!vxAC())return;const t=AC.currentTime;for(let i=0;i<14;i++)vxNote(90+Math.random()*30,t+i*.045,.05,.05+i*.006,"square")}
+function tvIntro(){if(S.sfx===false||!vxAC())return;const t=AC.currentTime;[[392,0],[523,.14],[659,.28],[784,.42],[659,.62],[784,.76],[1047,.9]].forEach(([f,w],i)=>{vxNote(f,t+w,i===6?.8:.16,.07,"sawtooth");vxNote(f/2,t+w,.2,.06,"square")})}
+function tvBuzz(){if(S.sfx===false||!vxAC())return;const t=AC.currentTime;vxNote(120,t,.45,.1,"sawtooth");vxNote(113,t,.45,.1,"sawtooth");vxNote(330,t+.5,.3,.05,"sine");vxNote(262,t+.75,.5,.05,"sine")}
+function tvMenu(){modal(`<div class="tv"><div class="tvlights"></div><div class="tvtitle">★ DUTCH SENTENCES<br>IN PUZZLES ★</div><div class="vxava">${ME}<div class="vxbub" style="color:#1b2333">Welkom bij de show! Ten puzzles, one champion: you!</div></div>${tvCrowd("win")}<p class="note" style="text-align:center">${VXBANK().length} puzzles · Best: ${vxBest().best}/10</p><button class="btn wide" data-vx="go">▶ Start the show</button><div class="acts"><button class="btn ghost" data-act="mclose">Leave the studio</button></div><div class="tvlights"></div></div>`)}
+const VXBANK=()=>VXMORE.concat(VXALL.filter(x=>x[0].split(" ").length>2));
+function vxPickRound(){const v=vxBest(),all=VXBANK();let seen=v.seen||[];let pool=all.filter(x=>!seen.includes(x[0]));if(pool.length<10){seen=[];pool=all}const q=shuffle(pool).slice(0,10);v.seen=seen.concat(q.map(x=>x[0]));save();return q}
+
+function vxStart(){vxAC();VP={combo:0,pts:0,log:[],q:vxPickRound(),n:0,right:0};tvIntro();vxLoad();VM.hold=Date.now()+1700}
 function vxLoad(){const s=VP.q[VP.n];const w=s[0].replace(/[.?!]$/,"").split(" ");w[0]=w[0].toLowerCase();let t=shuffle(w.map((_,i)=>i));if(t.every((v,i)=>v===i))t.reverse();VP.w=w;VP.bank=t;VP.ans=[];VP.done=null;vxDraw()}
-function vxDraw(){const [nl,en,pr]=VP.q[VP.n],d=VP.done;const chip=(j,a,used)=>`<button class="chip ${used?"used":""}" lang="nl" data-vx="${a}" data-j="${j}" ${used||d!==null?"disabled":""}>${esc(VP.w[j])}</button>`;
-modal(`<div class="vxplay"><div class="vxparty">🧩 Puzzle ${VP.n+1}/${VP.q.length} · ⭐ ${VP.right} · 🔥 ${VP.combo}<br>🌷🎈🚲🧀🎈🌷</div><div class="vxava">${ME}<div class="vxbub">${d===null?"Build my sentence!":d?"Geweldig! 🎉":"Bijna! Almost!"}</div></div><p style="font-size:20px;font-weight:800">${esc(en)}</p><div style="display:flex;flex-wrap:wrap;gap:8px;min-height:60px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px">${VP.ans.map(j=>chip(j,"out")).join("")}</div><div style="display:flex;flex-wrap:wrap;gap:8px">${VP.bank.map(j=>chip(j,"in",VP.ans.includes(j))).join("")}</div>
-${d===null?"":`<div style="margin-top:14px;padding:12px;border-radius:14px;background:var(${d?"--okbg":"--badbg"})"><b>${d?"Correct! · Goed zo!":"Not quite. The sentence is:"}</b><div lang="nl" style="font-size:19px;font-weight:800">${esc(nl)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:8px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`}
-<div class="acts" style="margin-top:14px"><button class="btn ghost" data-act="mclose">Close</button>${d===null?`<button class="btn" data-vx="check" ${VP.ans.length<VP.w.length?"disabled":""}>Check</button>`:`<button class="btn" data-vx="next">Next</button>`}<button class="btn ghost" data-vx="music">${VM.on?"🎵":"🔇"}</button></div></div>`);vxMusic()}
+function vxDraw(){const [nl,en,pr]=VP.q[VP.n],d=VP.done,mood=d===null?"":d?"win":"lose";const chip=(j,a,used)=>`<button class="chip ${used?"used":""}" lang="nl" data-vx="${a}" data-j="${j}" ${used||d!==null?"disabled":""}>${esc(VP.w[j])}</button>`;
+const top=$("mbox").scrollTop,same=!!$("mbox").querySelector(".tv .tvboard");
+modal(`<div class="vxplay tv ${mood}"><div class="tvlights"></div><div class="tvtitle">★ ZINNENPUZZELS ★</div><div class="tvscore"><div><small>PUZZLE</small>${VP.n+1}/${VP.q.length}</div><div><small>POINTS</small>${VP.pts}</div><div><small>STREAK</small>🔥${VP.combo}</div></div><div class="tvladder">${VP.q.map((_,i)=>`<i class="${VP.log[i]===true?"w":VP.log[i]===false?"l":i===VP.n?"c":""}"></i>`).join("")}</div><div class="tvq">${esc(en)}</div><div class="tvboard">${VP.ans.map(j=>chip(j,"out")).join("")}</div><div class="tvbank">${VP.bank.map(j=>chip(j,"in",VP.ans.includes(j))).join("")}</div>
+${d===null?"":`<div style="margin-top:12px;padding:12px;border-radius:14px;background:${d?"#0f6b3c":"#7a1737"}"><b>${d?"Correct! · Goed zo!":"Not quite. The sentence is:"}</b><div lang="nl" style="font-size:19px;font-weight:800">${esc(nl)}</div><div class="note">Say: ${esc(pr)}</div><div class="acts" style="margin-top:8px">${vxSpk(nl,"▶ Listen")}${vxSpk(nl,"Slow",true)}</div></div>`}
+<div class="acts" style="margin-top:12px">${d===null?`<button class="btn wide" data-vx="check" ${VP.ans.length<VP.w.length?"disabled":""}>🔔 Final answer</button>`:`<button class="btn wide" data-vx="next">Next puzzle ➜</button>`}<button class="btn ghost sm" data-vx="music">${VM.on?"🎵":"🔇"}</button><button class="btn ghost sm" data-act="mclose">Leave</button></div>${tvCrowd(mood)}<div class="tvsay">${d===null?"🤫 The audience is waiting…":d?"👏 The audience goes wild!":"😮 Ooooh! Next one is yours!"}</div></div>`);if(same&&d===null)$("mbox").scrollTop=top;vxMusic()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vx]");if(!b||b.disabled)return;const a=b.dataset.vx,j=+b.dataset.j;
 if(a==="say")say(b.dataset.t,!!b.dataset.s);
 else if(a==="topic")vxTopic(+b.dataset.i);
-else if(a==="start")vxStart();
+else if(a==="start")tvMenu();
+else if(a==="go")vxStart();
 else if(a==="in"){VP.ans.push(j);vxDraw()}
 else if(a==="out"){VP.ans=VP.ans.filter(x=>x!==j);vxDraw()}
-else if(a==="check"){const nl=VP.q[VP.n][0];VP.done=dsNorm(VP.ans.map(k=>VP.w[k]).join(" "))===dsNorm(nl);if(VP.done){VP.right++;VP.combo++}else VP.combo=0;vxDraw();if(VP.done)vxParty(VP.combo>2?"Fantastisch! 🔥":"Goed zo!");else beep(false);setTimeout(()=>say(nl),VP.done?1500:450)}
-else if(a==="next"){if(++VP.n<VP.q.length)vxLoad();else{const v=vxBest(),rec=VP.right>v.best;if(rec)v.best=VP.right;save();modal(`<div class="vxplay"><div class="vxparty" style="font-size:24px">🏆 Finished · Klaar! 🏆</div><p style="font-size:20px">You solved ${VP.right} of ${VP.q.length} puzzles.${rec?" New best!":""}</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="start">Play again</button></div></div>`);if(VP.right>=7)vxParty("Hoera!",true);render()}}
+else if(a==="check"){if(VP.done!==null||VP.busy)return;VP.busy=true;b.disabled=true;tvRoll();const G=VP;setTimeout(()=>{G.busy=false;if(G!==VP||$("modal").hidden)return;const nl=VP.q[VP.n][0];VP.done=dsNorm(VP.ans.map(k=>VP.w[k]).join(" "))===dsNorm(nl);VP.log[VP.n]=VP.done;if(VP.done){VP.right++;VP.combo++;VP.pts+=100*Math.min(VP.combo,5)}else VP.combo=0;vxDraw();if(VP.done)vxParty(VP.combo>2?"Fantastisch! 🔥":"Goed zo!");else tvBuzz();setTimeout(()=>say(nl),VP.done?1700:1300)},700)}
+else if(a==="next"){if(++VP.n<VP.q.length)vxLoad();else{const v=vxBest(),rec=VP.right>v.best;if(rec)v.best=VP.right;save();modal(`<div class="vxplay"><div class="vxparty" style="font-size:24px">🏆 Finished · Klaar! 🏆</div><p style="font-size:20px">You solved ${VP.right} of ${VP.q.length} puzzles and won ${VP.pts} points.${rec?" New best!":""}</p><div class="acts"><button class="btn ghost" data-act="mclose">Close</button><button class="btn" data-vx="start">Play again</button></div></div>`);if(VP.right>=7)vxParty("Hoera!",true);render()}}
 else if(a==="game")vxGame(+b.dataset.i);
 else if(a==="pick")vxPick(b);
 else if(a==="gnext")vxGNext();
