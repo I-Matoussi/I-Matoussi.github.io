@@ -32,7 +32,7 @@ a{color:var(--link);font-weight:700}
 .app{display:grid;grid-template-columns:minmax(0,1fr);min-height:100%}
 .nav{position:fixed;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-around;background:var(--bg);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
 .nav .brand{display:none}
-.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;min-width:60px;border:2px solid transparent;border-radius:14px;background:none;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mute)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;min-width:52px;border:2px solid transparent;border-radius:14px;background:none;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mute)}
 .tab svg{width:26px;height:26px}
 .ubanner{position:relative;overflow:hidden}
 .ubanner>div:not(.ubg){position:relative;z-index:1}
@@ -628,6 +628,7 @@ mic:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8.5" y="2.5" width="7
 home:'<svg viewBox="0 0 24 24"><path fill="#e8590c" d="M3 11l9-7.5 9 7.5v9.5a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>',
 rev:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="12" rx="2.5" fill="#7c93d8"/><rect x="6" y="8" width="15" height="12" rx="2.5" fill="#2d4fb3"/><path d="M10 14.5l2 2 4-4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 talk:'<svg viewBox="0 0 24 24"><path fill="#0f7c7a" d="M3 5.5A2.5 2.5 0 015.5 3h9A2.5 2.5 0 0117 5.5v5a2.5 2.5 0 01-2.5 2.5H9l-4 3.5V13h.5"/><path fill="#2bb3ad" d="M10 15h5l3.5 3v-3h.5a2 2 0 002-2V9a2 2 0 00-2-2h-1v4.5A3.5 3.5 0 0114.5 15z"/></svg>',
+pen:'<svg viewBox="0 0 24 24"><path fill="#7048e8" d="M15.2 3.8l5 5L9 20H4v-5z"/><path fill="#f59f00" d="M14 5l5 5 1.6-1.6a1.4 1.4 0 000-2L18.6 4.4a1.4 1.4 0 00-2 0z"/><path fill="#fff" opacity=".55" d="M5.5 15.5l3 3H5.5z"/></svg>',
 user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4.5" fill="#c2255c"/><path d="M3.5 21a8.5 8.5 0 0117 0z" fill="#e64980"/></svg>',
 book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5c3-1 5.5-.5 8 1.5 2.5-2 5-2.5 8-1.5v14c-3-1-5.5-.5-8 1.5-2.5-2-5-2.5-8-1.5z"/><path d="M12 6.5v14"/></svg>',
 medal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l1.5 5H8.5zM13 2h4l-1.5 5h-4z" opacity=".75"/><circle cx="12" cy="14.5" r="6.5"/><path d="M12 11l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="#fff"/></svg>',
@@ -766,7 +767,7 @@ const COACH={
  pass:[["Gefeliciteerd! Je bent geslaagd voor dit niveau.","Congratulations! You passed this level."]],
  fail:[["Helaas, nog niet gehaald. Lees de gids en probeer het opnieuw.","Not passed yet. Read the guide and try again."]],
  hearts:[["Oei, je hartjes zijn op. Tijd om even te herhalen!","Oh dear, you're out of hearts. Time to review!"]],
- tabs:{learn:"Leren",review:"Herhalen",talk:"Praten",puzzles:"Spelen",profile:"Profiel"}
+ tabs:{learn:"Leren",review:"Herhalen",talk:"Praten",write:"Schrijven",puzzles:"Spelen",profile:"Profiel"}
 };
 const pick1=a=>a[Math.floor(Math.random()*a.length)];
 let AC=null,avaT=null;
@@ -779,7 +780,7 @@ function coach(line,o){o=o||{};const el=$("ava");if(!el||!line)return;
   if(S.coach!==false&&!o.silent){const nlEl=el.querySelector('[lang="nl"]');
     clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},ms+6000);
     sayPair(line[1],line[0],()=>{nlEl&&nlEl.classList.add("speaking")},()=>{nlEl&&nlEl.classList.remove("speaking");clearTimeout(avaT);avaT=setTimeout(()=>{el.hidden=true},Math.max(2500,ms-4000))});}}
-const TABEN={learn:"Learn",review:"Review",talk:"Talk",puzzles:"Play",profile:"Profile"};
+const TABEN={learn:"Learn",review:"Review",talk:"Talk",write:"Write",puzzles:"Play",profile:"Profile"};
 function welcomeLine(){const st=streakNow();if(!S.xp)return ["Hallo en welkom! Ik ben Van der Matoussi, je leraar Nederlands. Zullen we beginnen?","Hello and welcome! I'm Van der Matoussi, your Dutch teacher. Shall we begin?"];
   return st?[`Welkom terug! Je reeks staat op ${st} ${st===1?"dag":"dagen"}. Laten we verder leren!`,`Welcome back! Your streak is ${st} ${st===1?"day":"days"}. Let's keep learning!`]:["Welkom terug! Fijn dat je er weer bent. Zullen we verder gaan?","Welcome back! Good to see you again. Shall we continue?"]}
 function showWelcome(){const w=welcomeLine();modal(`<div class="welcome"><div class="big">${ME}</div><h3>Dutch with Van der Matoussi</h3><p class="wl">${esc(w[1])}</p><p class="note" lang="nl" style="font-size:16px;font-weight:700">${esc(w[0])}</p><div class="acts"><button class="btn" data-act="welcome">${S.xp?"Continue":"Start"} · ${S.xp?"Verder":"Beginnen"}</button></div><p class="note" style="margin-top:10px">Tap to hear your coach. You can switch the voice off under Profiel.</p></div>`)}
@@ -794,7 +795,7 @@ function migrate(){
 /* ---------- views ---------- */
 function renderNav(){
   const due=dueIds().length;
-  const tabs=[["learn","Learn","Leren",I.home,0],["review","Review","Herhalen",I.rev,due],["talk","Talk","Praten",I.talk,0],["puzzles","Play","Spelen",I.puz,(S.gifts||[]).length+quests().l.filter(x=>x.done&&!x.c).length+(S.wheel!==today()?1:0)],["profile","Profile","Profiel",I.user,0]];
+  const tabs=[["learn","Learn","Leren",I.home,0],["review","Review","Herhalen",I.rev,due],["talk","Talk","Praten",I.talk,0],["write","Write","Schrijven",I.pen,0],["puzzles","Play","Spelen",I.puz,(S.gifts||[]).length+quests().l.filter(x=>x.done&&!x.c).length+(S.wheel!==today()?1:0)],["profile","Profile","Profiel",I.user,0]];
   $("nav").innerHTML=`<div class="brand">${ME}<span>Van der Matoussi<small>Dutch with</small></span></div>`+tabs.map(([v,l,nl,ic,n])=>`<button class="tab ${S.view===v?"on":""}" data-act="view" data-v="${v}">${ic}<span class="tl">${l}<small lang="nl">${nl}</small></span>${n?`<span class="dot">${n>99?"99+":n}</span>`:""}</button>`).join("");
 }
 function renderStats(){
@@ -1437,7 +1438,7 @@ function render(){
   if(!C)return;
   renderNav();renderStats();renderRail();
   {const sc=VIEWSCENE[S.view]??0;if(bgShown!==sc){bgShown=sc;$("bgscene").innerHTML=pzSvg(PUZZLES[sc]).repeat(5)}}
-  $("view").innerHTML=S.view==="puzzles"?playView()+puzzlesView():S.view==="review"?reviewView():S.view==="talk"?talkView():S.view==="profile"?profileView():learnView();
+  $("view").innerHTML=S.view==="puzzles"?playView()+puzzlesView():S.view==="review"?reviewView():S.view==="talk"?talkView():S.view==="profile"?profileView():S.view==="write"?(typeof writeView==="function"?writeView():"<p class=\"note\">Loading…</p>"):learnView();
   if(S.view==="learn"){setTimeout(checkGrow,350);if(!window.__jscrolled&&S.progress>0){window.__jscrolled=1;setTimeout(()=>{const e=document.querySelectorAll(".stage")[curStage()];e&&e.scrollIntoView({block:"start"})},120)}}
   if(S.view==="review"){const q=$("wq");if(q)q.addEventListener("input",()=>{$("wlist").innerHTML=wordRows(q.value)})}
   if(S.view==="talk"&&CH){const l=$("chatlog");if(l)l.lastElementChild&&l.lastElementChild.scrollIntoView({block:"nearest"});const c=$("cin");if(c)c.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();chatSend()}})}
@@ -2151,6 +2152,835 @@ else if(a==="music"){VM.on=!VM.on;if(VM.on)vxMusic();else vxStop();b.textContent
 
 if(H&&H.ready)H.ready(d=>boot(d));else boot(H&&H.data);
 if(!window.claude&&"serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Write & Build · Schrijven en bouwen — content
+   key: [Dutch, English, [10 drills as [Dutch, English]]]
+   sim: [[correct, wrong, wrong, wrong], English, tip]
+   gaps: [sentence with ___, [correct, wrong, wrong, wrong], English, tip]
+   sort: [verb, 0 = action / 1 = state, English]                        */
+const WB_MODS=[
+ {id:"scene",em:"🧩",t:"Scrambled scenes",nl:"Scènes in stukjes",d:"Rebuild a scene from scrambled words, then form similar sentences with its words."},
+ {id:"verbs",em:"⚙️",t:"To be & to have · Action & state",nl:"Zijn en hebben · Handeling en toestand",d:"The two key verbs, action versus state verbs, and when the perfect tense takes zijn or hebben."},
+ {id:"diary",em:"📔",t:"My diary",nl:"Mijn dagboek",d:"Tell about your life and your day, and learn to put feelings into words."},
+ {id:"cv",em:"📄",t:"Writing a CV",nl:"Een cv schrijven",d:"Profile, work experience, education, languages and skills in Dutch CV style."},
+ {id:"eliot",em:"📜",t:"Eliot & Modernism",nl:"Eliot en het modernisme",d:"Write about poetry: The Waste Land, Tiresias, fragment and myth."}
+];
+const WB_UNITS=[
+/* ================= SCENES ================= */
+{id:"s-markt",m:"scene",lv:"A2",em:"🧺",t:"Op de markt",en:"At the market",
+text:[["Het is zaterdagochtend en de markt is druk.","It is Saturday morning and the market is busy."],
+["Een oude man verkoopt verse bloemen naast de kerk.","An old man is selling fresh flowers next to the church."],
+["Twee kinderen eten een warme stroopwafel.","Two children are eating a warm stroopwafel."],
+["Bij de kaaskraam staat een vrouw met een rode fiets.","At the cheese stall there is a woman with a red bike."],
+["Overal ruik je vis, brood en koffie.","Everywhere you smell fish, bread and coffee."]],
+gram:[["Verb in second place (V2)","In a main clause the conjugated verb is always the second element. If the sentence starts with a place or a time (Overal, Bij de kaaskraam), the subject moves behind the verb: Overal ruik je vis."],
+["jij/je after the verb","When je or jij comes after the verb, the -t drops: je ruikt → ruik je."],
+["Adjective + -e","Before a de-word or a plural, the adjective gets -e: de rode fiets, verse bloemen, een warme stroopwafel (de stroopwafel)."]],
+vocab:[["de markt","the market","MARKT"],["druk","busy","DRUK (short u, like 'uh')"],["verkopen","to sell","fer-KOH-puh"],["de bloem","the flower","BLOOM"],["de kraam","the stall","KRAHM"],["ruiken","to smell","ROW-kuh"],["overal","everywhere","oh-ver-AL"],["vers","fresh","VERS"]],
+syn:[["Place before subject","Bij de kaaskraam staat een vrouw: place first, then the verb, then the subject. Very common in descriptions."],["Lists","Commas between items and en before the last one, without a comma: vis, brood en koffie."]],
+key:[["Het is zaterdagochtend en de markt is druk.","It is Saturday morning and the market is busy.",[
+["Op zaterdagochtend is de markt druk.","On Saturday morning the market is busy."],
+["De markt is druk op zaterdagochtend.","The market is busy on Saturday morning."],
+["Het is zaterdagochtend, dus de markt is vol.","It is Saturday morning, so the market is full."],
+["Op zaterdagochtend is het druk op de markt.","On Saturday morning it is busy at the market."],
+["Zaterdagochtend is de markt altijd druk.","On Saturday morning the market is always busy."],
+["Er zijn veel mensen op de markt, want het is zaterdag.","There are a lot of people at the market, because it is Saturday."],
+["Omdat het zaterdagochtend is, is de markt druk.","Because it is Saturday morning, the market is busy."],
+["De markt staat vol mensen op zaterdagochtend.","The market is full of people on Saturday morning."],
+["Het is zaterdagochtend: tijd voor de drukke markt.","It is Saturday morning: time for the busy market."],
+["Wat is de markt druk op zaterdagochtend!","How busy the market is on Saturday morning!"]]],
+["Een oude man verkoopt verse bloemen naast de kerk.","An old man is selling fresh flowers next to the church.",[
+["Naast de kerk verkoopt een oude man verse bloemen.","Next to the church an old man is selling fresh flowers."],
+["Een oude man staat naast de kerk met verse bloemen.","An old man is standing next to the church with fresh flowers."],
+["Verse bloemen worden naast de kerk verkocht door een oude man.","Fresh flowers are sold next to the church by an old man."],
+["Er is een oude man die naast de kerk bloemen verkoopt.","There is an old man who sells flowers next to the church."],
+["Naast de kerk heeft een oude man een bloemenkraam.","Next to the church an old man has a flower stall."],
+["Een oude bloemenverkoper staat bij de kerk.","An old flower seller is standing by the church."],
+["Bij de kerk kun je verse bloemen kopen van een oude man.","By the church you can buy fresh flowers from an old man."],
+["De oude man naast de kerk verkoopt verse bloemen.","The old man next to the church sells fresh flowers."],
+["Een oude man biedt naast de kerk verse bloemen aan.","An old man offers fresh flowers next to the church."],
+["Wie verkoopt er bloemen? Een oude man, naast de kerk.","Who is selling flowers? An old man, next to the church."]]],
+["Overal ruik je vis, brood en koffie.","Everywhere you smell fish, bread and coffee.",[
+["Je ruikt overal vis, brood en koffie.","You smell fish, bread and coffee everywhere."],
+["Het ruikt overal naar vis, brood en koffie.","It smells of fish, bread and coffee everywhere."],
+["Overal hangt de geur van vis, brood en koffie.","The smell of fish, bread and coffee hangs everywhere."],
+["De markt ruikt naar vis, brood en koffie.","The market smells of fish, bread and coffee."],
+["Waar je ook loopt, je ruikt vis, brood en koffie.","Wherever you walk, you smell fish, bread and coffee."],
+["Overal ruik ik vis, brood en koffie.","Everywhere I smell fish, bread and coffee."],
+["Vis, brood en koffie: je ruikt het overal.","Fish, bread and coffee: you smell it everywhere."],
+["Je neus vindt overal vis, brood en koffie.","Your nose finds fish, bread and coffee everywhere."],
+["Er is overal een geur van vis, brood en koffie.","There is a smell of fish, bread and coffee everywhere."],
+["Overal op de markt ruikt het naar vis, brood en koffie.","Everywhere at the market it smells of fish, bread and coffee."]]]],
+sim:[[["Bij de kerk staat een oude man.","Bij de kerk een oude man staat.","Een oude man staan bij de kerk.","Bij de kerk staat oude een man."],"An old man is standing by the church.","After a place phrase at the start, the verb comes next, then the subject."],
+[["De kinderen eten een warme stroopwafel.","De kinderen eet een warme stroopwafel.","De kinderen eten een warm stroopwafel.","De kinderen een warme stroopwafel eten."],"The children are eating a warm stroopwafel.","Plural subject → plural verb (eten). Stroopwafel is a de-word: een warme stroopwafel."],
+[["Overal ruik je koffie.","Overal je ruikt koffie.","Overal ruikt je koffie.","Je overal ruikt koffie."],"Everywhere you smell coffee.","Verb second, then je. With je after the verb the -t drops: ruik je."],
+[["De vrouw heeft een rode fiets.","De vrouw heeft een rood fiets.","De vrouw hebben een rode fiets.","De vrouw is een rode fiets."],"The woman has a red bike.","Fiets is a de-word, so rode. Possession: hebben, zij heeft."]],
+form:[["Op zaterdag verkoopt de man bloemen.","On Saturday the man sells flowers."],["Naast de kerk is een kaaskraam.","Next to the church there is a cheese stall."],["De vrouw koopt vis en brood.","The woman buys fish and bread."],["Overal staan mensen met fietsen.","Everywhere people are standing with bikes."]],
+gaps:[["Het is zaterdag en de markt ___ druk.",["is","heeft","zijn","ben"],"It is Saturday and the market is busy.","de markt = it → is."],
+["Een oude man ___ verse bloemen.",["verkoopt","verkopen","verkoop","verkopent"],"An old man sells fresh flowers.","hij/zij → stem + t: verkoopt."],
+["Twee kinderen eten een ___ stroopwafel.",["warme","warm","warmen","warms"],"Two children are eating a warm stroopwafel.","de stroopwafel → een warme stroopwafel."],
+["Overal ___ je vis en koffie.",["ruik","ruikt","ruiken","geruikt"],"Everywhere you smell fish and coffee.","je after the verb: no -t."]],
+write:{lv:"A2",prompt:"Beschrijf een markt of een plein in jouw stad. Wat zie je, wat hoor je en wat ruik je?",pen:"Describe a market or a square in your town. What do you see, hear and smell?",words:[50,90],
+model:"Het is vrijdagochtend in Sousse. De medina is al druk. Een jonge man verkoopt sinaasappels naast de poort en een vrouw koopt verse munt. Overal hoor je stemmen en muziek. Bij een klein café drinken twee oude mannen thee. Het ruikt naar brood, kruiden en de zee.",
+men:"It is Friday morning in Sousse. The medina is already busy. A young man is selling oranges next to the gate and a woman is buying fresh mint. Everywhere you hear voices and music. At a small café two old men are drinking tea. It smells of bread, herbs and the sea.",
+criteria:["The verb in second place in every main clause","At least two sentences that start with a place or a time","Adjective endings: -e before de-words and plurals","Three senses: what you see, hear and smell"]}},
+
+{id:"s-station",m:"scene",lv:"A2",em:"🚆",t:"Op het station",en:"At the station",
+text:[["Het station is groot en licht.","The station is big and bright."],
+["Op perron vijf wacht een trein naar Amsterdam.","At platform five a train to Amsterdam is waiting."],
+["Een student zit op een bank en leest een boek.","A student is sitting on a bench reading a book."],
+["Een man rent met een koffer naar de trein.","A man runs with a suitcase to the train."],
+["De trein vertrekt over twee minuten.","The train leaves in two minutes."]],
+gram:[["Present tense for 'is …-ing'","Dutch uses the simple present where English uses -ing: een student leest = a student is reading. It also covers the near future: de trein vertrekt over twee minuten."],
+["One subject, two verbs","Een student zit op een bank en leest een boek: both verbs are conjugated for the same subject."],
+["over + time","over twee minuten = in two minutes from now."]],
+vocab:[["het station","the station","stah-SHON"],["het perron","the platform","peh-RON"],["wachten","to wait","VAKH-tuh"],["de bank","the bench; the bank","BANK"],["rennen","to run","REN-nuh"],["de koffer","the suitcase","KOF-fer"],["vertrekken","to leave, depart","fer-TREK-kuh"]],
+syn:[["Time – manner – place","Extra information usually comes in this order: Hij gaat morgen (time) met de trein (manner) naar Utrecht (place)."],["Direction with naar","rennen naar de trein, een trein naar Amsterdam: naar shows the direction."]],
+key:[["Op perron vijf wacht een trein naar Amsterdam.","At platform five a train to Amsterdam is waiting.",[
+["Een trein naar Amsterdam wacht op perron vijf.","A train to Amsterdam is waiting at platform five."],
+["Op perron vijf staat een trein naar Amsterdam.","At platform five there is a train to Amsterdam."],
+["De trein naar Amsterdam staat klaar op perron vijf.","The train to Amsterdam is ready at platform five."],
+["Er staat een trein naar Amsterdam op perron vijf.","There is a train to Amsterdam at platform five."],
+["Perron vijf: daar wacht de trein naar Amsterdam.","Platform five: that is where the train to Amsterdam is waiting."],
+["Voor Amsterdam moet je naar perron vijf.","For Amsterdam you have to go to platform five."],
+["De trein die naar Amsterdam gaat, staat op perron vijf.","The train that goes to Amsterdam is at platform five."],
+["Wil je naar Amsterdam? Ga naar perron vijf.","Do you want to go to Amsterdam? Go to platform five."],
+["Van perron vijf vertrekt straks een trein naar Amsterdam.","Soon a train to Amsterdam leaves from platform five."],
+["Naar Amsterdam? Die trein wacht op perron vijf.","To Amsterdam? That train is waiting at platform five."]]],
+["Een student zit op een bank en leest een boek.","A student is sitting on a bench reading a book.",[
+["Op een bank zit een student met een boek.","On a bench sits a student with a book."],
+["Een student leest een boek op een bank.","A student is reading a book on a bench."],
+["Een student zit te lezen op een bank.","A student is sitting reading on a bench."],
+["Er zit een student op een bank; hij leest een boek.","There is a student on a bench; he is reading a book."],
+["Op de bank leest een student een boek.","On the bench a student is reading a book."],
+["Een student is op een bank een boek aan het lezen.","A student is reading a book on a bench."],
+["Terwijl een student op een bank zit, leest hij een boek.","While a student sits on a bench, he reads a book."],
+["Een lezende student zit op een bank.","A reading student is sitting on a bench."],
+["Een student heeft een boek en zit op een bank.","A student has a book and is sitting on a bench."],
+["Wie zit daar op de bank? Een student met een boek.","Who is sitting there on the bench? A student with a book."]]],
+["De trein vertrekt over twee minuten.","The train leaves in two minutes.",[
+["Over twee minuten vertrekt de trein.","In two minutes the train leaves."],
+["De trein gaat over twee minuten weg.","The train goes in two minutes."],
+["Nog twee minuten, dan vertrekt de trein.","Two more minutes, then the train leaves."],
+["Over twee minuten rijdt de trein weg.","In two minutes the train pulls away."],
+["De trein vertrekt bijna: nog twee minuten.","The train is about to leave: two more minutes."],
+["Je hebt nog twee minuten voordat de trein vertrekt.","You have two more minutes before the train leaves."],
+["Over twee minuten is de trein weg.","In two minutes the train is gone."],
+["De trein vertrekt om 9.12 uur, dus over twee minuten.","The train leaves at 9:12, so in two minutes."],
+["Snel! De trein vertrekt over twee minuten.","Quick! The train leaves in two minutes."],
+["Het vertrek van de trein is over twee minuten.","The departure of the train is in two minutes."]]]],
+sim:[[["Op perron vijf wacht een trein.","Op perron vijf een trein wacht.","Een trein op perron vijf wachten.","Op perron vijf wacht trein een."],"At platform five a train is waiting.","Place first, then the verb, then the subject."],
+[["De man rent naar de trein.","De man rennen naar de trein.","De man rent de trein naar.","De man rent aan de trein."],"The man runs to the train.","Movement towards a place: naar."],
+[["De trein vertrekt over vijf minuten.","De trein vertrekt over vijf minuten geleden.","De trein vertrekken over vijf minuten.","Over vijf minuten de trein vertrekt."],"The train leaves in five minutes.","over + time = from now. Verb second."],
+[["Het station is groot en licht.","Het station is grote en lichte.","Het station zijn groot en licht.","Het station heeft groot en licht."],"The station is big and bright.","After is, the adjective has no -e."]],
+form:[["De student wacht op de trein.","The student is waiting for the train."],["Op perron twee staat een man met een koffer.","At platform two a man is standing with a suitcase."],["De trein naar Utrecht vertrekt over tien minuten.","The train to Utrecht leaves in ten minutes."],["Een vrouw zit op een bank en drinkt koffie.","A woman is sitting on a bench drinking coffee."]],
+gaps:[["Het station ___ groot en licht.",["is","heeft","zijn","ben"],"The station is big and bright.","het station = it → is."],
+["Een student ___ op een bank.",["zit","zitten","zitt","gezeten"],"A student is sitting on a bench.","zitten → hij/zij zit (stem ends in t: no extra t)."],
+["Een man rent met een koffer ___ de trein.",["naar","op","aan","om"],"A man runs with a suitcase to the train.","Direction: naar."],
+["De trein vertrekt ___ twee minuten.",["over","op","om","sinds"],"The train leaves in two minutes.","over + time = from now."]],
+write:{lv:"A2",prompt:"Je staat op een station of een busstation. Beschrijf wat je ziet.",pen:"You are at a train or bus station. Describe what you see.",words:[50,90],
+model:"Ik sta op het station van Sousse. Het is vroeg en nog rustig. Op spoor twee wacht een trein naar Tunis. Een moeder zit op een bank met haar dochter. Een man koopt een kaartje en kijkt op zijn horloge. De trein vertrekt over vijf minuten, dus ik loop snel naar het perron.",
+men:"I am at the station in Sousse. It is early and still quiet. On track two a train to Tunis is waiting. A mother is sitting on a bench with her daughter. A man buys a ticket and looks at his watch. The train leaves in five minutes, so I walk quickly to the platform.",
+criteria:["Present tense for what is happening now","Time – manner – place order","naar for direction","over + time for the near future"]}},
+
+{id:"s-bieb",m:"scene",lv:"B1",em:"📚",t:"In de universiteitsbibliotheek",en:"In the university library",
+text:[["In de leeszaal van de universiteitsbibliotheek is het bijna stil.","In the reading room of the university library it is almost silent."],
+["Aan lange houten tafels werken studenten aan hun scriptie.","At long wooden tables students are working on their theses."],
+["Een promovendus zoekt in de catalogus naar een oud tijdschrift.","A PhD candidate is searching the catalogue for an old journal."],
+["Door de hoge ramen valt het licht op stapels boeken.","Through the tall windows the light falls on piles of books."],
+["Af en toe hoor je alleen het geluid van een toetsenbord.","Now and then you only hear the sound of a keyboard."]],
+gram:[["Adjectives with het-words","het oude tijdschrift, but een oud tijdschrift: after een with a het-word, no -e. Houten (wooden) never changes."],
+["Verbs with fixed prepositions","werken aan (work on), zoeken naar (search for). Learn each verb with its preposition."],
+["Long first elements","Door de hoge ramen is one element. The verb (valt) still comes right after it."]],
+vocab:[["de leeszaal","the reading room","LAYS-zahl"],["de scriptie","the (student) thesis","SKRIP-see"],["de promovendus","the PhD candidate","proh-moh-VEN-dus"],["het tijdschrift","the journal, magazine","TAIT-skhrift"],["stil","quiet, silent","STIL"],["af en toe","now and then","af en TOO"],["het toetsenbord","the keyboard","TOOT-suh-bort"]],
+syn:[["A calm, descriptive style","Putting a place phrase first (Door de hoge ramen…) slows the sentence down. It is typical of literary descriptions."],["het or er?","Het is stil = it is quiet (atmosphere). Er zijn veel boeken = there are many books (existence)."]],
+key:[["In de leeszaal is het bijna stil.","In the reading room it is almost silent.",[
+["Het is bijna stil in de leeszaal.","It is almost silent in the reading room."],
+["In de leeszaal hoor je bijna niets.","In the reading room you hear almost nothing."],
+["De leeszaal is bijna helemaal stil.","The reading room is almost completely silent."],
+["Er is bijna geen geluid in de leeszaal.","There is almost no sound in the reading room."],
+["In de leeszaal heerst een bijna volledige stilte.","An almost complete silence reigns in the reading room."],
+["Het is zo stil in de leeszaal dat je je eigen adem hoort.","It is so quiet in the reading room that you hear your own breath."],
+["In de leeszaal praat bijna niemand.","In the reading room almost nobody talks."],
+["De leeszaal is een plek van stilte.","The reading room is a place of silence."],
+["Wat is het stil in de leeszaal!","How quiet it is in the reading room!"],
+["Bijna niemand maakt geluid in de leeszaal.","Almost nobody makes a sound in the reading room."]]],
+["Een promovendus zoekt in de catalogus naar een oud tijdschrift.","A PhD candidate is searching the catalogue for an old journal.",[
+["In de catalogus zoekt een promovendus naar een oud tijdschrift.","In the catalogue a PhD candidate is searching for an old journal."],
+["Een promovendus probeert een oud tijdschrift in de catalogus te vinden.","A PhD candidate is trying to find an old journal in the catalogue."],
+["Een oud tijdschrift: daar zoekt een promovendus naar.","An old journal: that is what a PhD candidate is looking for."],
+["Een promovendus is in de catalogus op zoek naar een oud tijdschrift.","A PhD candidate is looking in the catalogue for an old journal."],
+["Een promovendus raadpleegt de catalogus voor een oud tijdschrift.","A PhD candidate consults the catalogue for an old journal."],
+["Een promovendus wil een oud tijdschrift vinden en zoekt in de catalogus.","A PhD candidate wants to find an old journal and searches the catalogue."],
+["Via de catalogus zoekt een promovendus een oud tijdschrift.","Through the catalogue a PhD candidate looks for an old journal."],
+["Een oud tijdschrift wordt door een promovendus in de catalogus gezocht.","An old journal is being looked for in the catalogue by a PhD candidate."],
+["Een promovendus zoekt een oud nummer van een tijdschrift op in de catalogus.","A PhD candidate looks up an old issue of a journal in the catalogue."],
+["Wat zoekt de promovendus? Een oud tijdschrift, in de catalogus.","What is the PhD candidate looking for? An old journal, in the catalogue."]]],
+["Af en toe hoor je alleen het geluid van een toetsenbord.","Now and then you only hear the sound of a keyboard.",[
+["Je hoort af en toe alleen een toetsenbord.","Now and then you only hear a keyboard."],
+["Het enige geluid is af en toe een toetsenbord.","The only sound is a keyboard now and then."],
+["Soms klinkt alleen het tikken van een toetsenbord.","Sometimes only the tapping of a keyboard can be heard."],
+["Af en toe tikt er iemand op een toetsenbord; verder is het stil.","Now and then someone types on a keyboard; otherwise it is quiet."],
+["Alleen een toetsenbord breekt af en toe de stilte.","Only a keyboard breaks the silence now and then."],
+["Nu en dan hoor je het geluid van een toetsenbord.","Every so often you hear the sound of a keyboard."],
+["Het enige wat je soms hoort, is een toetsenbord.","The only thing you sometimes hear is a keyboard."],
+["Af en toe is er alleen het geluid van een toetsenbord.","Now and then there is only the sound of a keyboard."],
+["Je hoort niets, behalve af en toe een toetsenbord.","You hear nothing, except a keyboard now and then."],
+["Tik, tik, tik: af en toe hoor je een toetsenbord.","Tap, tap, tap: now and then you hear a keyboard."]]]],
+sim:[[["Studenten werken aan hun scriptie.","Studenten werken op hun scriptie.","Studenten werkt aan hun scriptie.","Studenten werken hun scriptie aan."],"Students are working on their thesis.","werken aan = to work on."],
+[["Hij zoekt naar een oud tijdschrift.","Hij zoekt naar een oude tijdschrift.","Hij zoekt voor een oud tijdschrift.","Hij zoeken naar een oud tijdschrift."],"He is looking for an old journal.","een + het-word: no -e. zoeken naar = to look for."],
+[["Door de ramen valt het licht op de boeken.","Door de ramen het licht valt op de boeken.","Het licht door de ramen vallen op de boeken.","Door de ramen valt op het licht de boeken."],"Through the windows the light falls on the books.","First element, then the verb, then the subject."],
+[["Er zijn lange tafels in de leeszaal.","Er is lange tafels in de leeszaal.","Er hebben lange tafels in de leeszaal.","Er zijn lang tafels in de leeszaal."],"There are long tables in the reading room.","er zijn + plural; plural nouns take adjective -e."]],
+form:[["In de bibliotheek werkt een student aan zijn scriptie.","In the library a student is working on his thesis."],["Het licht valt op de lange tafels.","The light falls on the long tables."],["Een promovendus leest een oud tijdschrift.","A PhD candidate is reading an old journal."],["Af en toe hoor je een student hoesten.","Now and then you hear a student cough."]],
+gaps:[["In de leeszaal is het bijna ___.",["stil","stille","stilte","stilt"],"In the reading room it is almost silent.","After is: no -e."],
+["Studenten werken ___ hun scriptie.",["aan","op","naar","over"],"Students are working on their thesis.","werken aan."],
+["Een promovendus zoekt naar een ___ tijdschrift.",["oud","oude","ouds","oudes"],"A PhD candidate is looking for an old journal.","een + het-word: no -e."],
+["Af en toe ___ je een toetsenbord.",["hoor","hoort","horen","gehoord"],"Now and then you hear a keyboard.","je after the verb: no -t."]],
+write:{lv:"B1",prompt:"Beschrijf een plek waar je studeert of werkt: een bibliotheek, een kantoor of een klaslokaal.",pen:"Describe a place where you study or work: a library, an office or a classroom.",words:[60,100],
+model:"Mijn werkplek is een kleine kamer op de faculteit. Aan de muur hangt een kaart van de Middellandse Zee. Op mijn bureau liggen stapels essays en een paar boeken over poëzie. 's Ochtends valt het zonlicht door het raam op mijn laptop. Af en toe hoor ik studenten in de gang lachen. Verder is het rustig, en dat vind ik fijn.",
+men:"My workplace is a small room at the faculty. A map of the Mediterranean hangs on the wall. On my desk there are piles of essays and a few books about poetry. In the morning the sunlight falls through the window onto my laptop. Now and then I hear students laughing in the corridor. Otherwise it is quiet, and I like that.",
+criteria:["Sentences that begin with a place phrase (Aan de muur…, Op mijn bureau…)","liggen / staan / hangen for where things are","Adjective endings checked (een oud…, de oude…)","Sound and light: what you hear and see"]}},
+
+/* ================= VERBS ================= */
+{id:"v-zijnhebben",m:"verbs",lv:"A1–A2",em:"🟠",t:"Zijn en hebben",en:"To be and to have",
+text:[["Sanne is dertig jaar en ze is verpleegkundige.","Sanne is thirty and she is a nurse."],
+["Ze heeft een broer en een kat.","She has a brother and a cat."],
+["Vandaag is ze moe, want ze heeft een lange dienst gehad.","Today she is tired, because she has had a long shift."],
+["Haar broer heeft honger en is een beetje boos.","Her brother is hungry and a bit angry."],
+["Samen zijn ze blij als ze tijd hebben.","Together they are happy when they have time."]],
+gram:[["zijn – to be","ik ben · jij bent (ben jij?) · u bent · hij/zij/het is · wij/jullie/zij zijn. Past: ik was, wij waren. Participle: geweest."],
+["hebben – to have","ik heb · jij hebt (heb jij?) · u hebt/heeft · hij/zij/het heeft · wij/jullie/zij hebben. Past: ik had, wij hadden. Participle: gehad."],
+["Where Dutch uses hebben","honger hebben (be hungry), dorst hebben (be thirsty), gelijk hebben (be right), het koud hebben (feel cold). But: ik ben moe, ik ben ziek."],
+["Age","Ik ben dertig (jaar). Never ‘ik heb dertig jaar’: that is French or Arabic logic."]],
+vocab:[["moe","tired","MOO"],["de honger","hunger","HONG-er"],["de dorst","thirst","DORST"],["boos","angry","BOHS"],["blij","happy, glad","BLAY"],["de dienst","the shift; the service","DEENST"],["gelijk hebben","to be right","khuh-LAIK HEB-buh"]],
+syn:[["Two verbs in the perfect","hebben/zijn takes second place, the participle goes to the end: Ze heeft een lange dienst gehad."],["Verb at the end after als","als, omdat, dat… send the verb to the end: als ze tijd hebben."]],
+key:[["Sanne is moe, want ze heeft een lange dienst gehad.","Sanne is tired, because she has had a long shift.",[
+["Sanne is moe omdat ze een lange dienst heeft gehad.","Sanne is tired because she has had a long shift."],
+["Na een lange dienst is Sanne moe.","After a long shift Sanne is tired."],
+["Sanne heeft een lange dienst gehad, dus ze is moe.","Sanne has had a long shift, so she is tired."],
+["Sanne voelt zich moe na haar lange dienst.","Sanne feels tired after her long shift."],
+["Door de lange dienst is Sanne moe.","Because of the long shift Sanne is tired."],
+["Sanne is uitgeput, want haar dienst was lang.","Sanne is exhausted, because her shift was long."],
+["Haar dienst was lang; daarom is Sanne moe.","Her shift was long; that is why Sanne is tired."],
+["Sanne is moe. Ze heeft lang gewerkt.","Sanne is tired. She has worked for a long time."],
+["Omdat haar dienst lang was, is Sanne moe.","Because her shift was long, Sanne is tired."],
+["Wat is Sanne moe na die lange dienst!","How tired Sanne is after that long shift!"]]],
+["Haar broer heeft honger en is een beetje boos.","Her brother is hungry and a bit angry.",[
+["Haar broer is een beetje boos, want hij heeft honger.","Her brother is a bit angry, because he is hungry."],
+["Omdat hij honger heeft, is haar broer een beetje boos.","Because he is hungry, her brother is a bit angry."],
+["Haar broer heeft honger, dus hij is wat chagrijnig.","Her brother is hungry, so he is a bit grumpy."],
+["Haar broer wil eten en is een beetje boos.","Her brother wants to eat and is a bit angry."],
+["Haar broer is hongerig en een beetje geïrriteerd.","Her brother is hungry and a bit irritated."],
+["Met een lege maag is haar broer snel boos.","With an empty stomach her brother gets angry quickly."],
+["Haar broer heeft trek en is niet zo vrolijk.","Her brother feels peckish and isn't very cheerful."],
+["Haar broer moet eten, anders wordt hij boos.","Her brother has to eat, otherwise he gets angry."],
+["Haar broer heeft honger; daarom is hij een beetje boos.","Her brother is hungry; that is why he is a bit angry."],
+["Is haar broer boos? Ja, een beetje: hij heeft honger.","Is her brother angry? Yes, a bit: he is hungry."]]],
+["Samen zijn ze blij als ze tijd hebben.","Together they are happy when they have time.",[
+["Als ze tijd hebben, zijn ze samen blij.","When they have time, they are happy together."],
+["Ze zijn blij als ze samen tijd hebben.","They are happy when they have time together."],
+["Samen tijd hebben maakt hen blij.","Having time together makes them happy."],
+["Met tijd voor elkaar zijn ze gelukkig.","With time for each other they are happy."],
+["Ze zijn het blijst als ze samen vrij zijn.","They are happiest when they are off together."],
+["Wanneer ze tijd hebben, zijn ze samen vrolijk.","When they have time, they are cheerful together."],
+["Tijd samen: dan zijn ze blij.","Time together: that is when they are happy."],
+["Ze genieten als ze samen tijd hebben.","They enjoy themselves when they have time together."],
+["Hebben ze tijd, dan zijn ze samen blij.","If they have time, they are happy together."],
+["Ze zijn samen blij zodra ze tijd hebben.","They are happy together as soon as they have time."]]]],
+sim:[[["Ik ben dertig jaar.","Ik heb dertig jaar.","Ik zijn dertig jaar.","Ik ben dertig jaren."],"I am thirty years old.","Age takes zijn. After a number: jaar."],
+[["Hij heeft honger.","Hij is honger.","Hij heeft hongerig.","Hij hebt honger."],"He is hungry.","honger hebben; hij heeft (never hij hebt)."],
+[["Heb jij een kat?","Hebt jij een kat?","Heeft jij een kat?","Heb je jij een kat?"],"Do you have a cat?","jij after the verb: the -t drops."],
+[["Ze zijn blij als ze tijd hebben.","Ze zijn blij als ze hebben tijd.","Ze is blij als ze tijd hebben.","Ze hebben blij als ze tijd hebben."],"They are happy when they have time.","After als, the verb goes to the end."]],
+form:[["Sanne heeft een broer.","Sanne has a brother."],["Haar broer is dertig jaar.","Her brother is thirty years old."],["Wij hebben dorst en zijn moe.","We are thirsty and tired."],["Ben jij blij met je werk?","Are you happy with your work?"]],
+gaps:[["Jullie ___ altijd gelijk.",["hebben","zijn","heeft","is"],"You are always right.","gelijk hebben = to be right."],
+["___ u moe, mevrouw?",["Bent","Heeft","Is","Ben"],"Are you tired, madam?","u bent (polite you)."],
+["Mijn ouders ___ in Gent geweest.",["zijn","hebben","is","heeft"],"My parents have been to Ghent.","zijn takes zijn in the perfect: ze zijn geweest."],
+["Ik ___ het koud.",["heb","ben","is","heeft"],"I am cold.","A person feeling cold: het koud hebben. ‘Ik ben koud’ means ‘I am a cold person’."]],
+write:{lv:"A2",prompt:"Stel jezelf voor: wie ben je, wat heb je, hoe ben je vandaag? Gebruik zijn en hebben minstens vijf keer.",pen:"Introduce yourself: who are you, what do you have, how are you today? Use zijn and hebben at least five times.",words:[40,70],
+model:"Ik ben Karim en ik ben achtentwintig jaar. Ik ben ingenieur in Rotterdam. Ik heb een kleine flat en een oude fiets. Vandaag ben ik blij, want ik heb vrij. Maar ik heb ook honger, dus ik ga nu koken. Mijn vrienden zijn er om zeven uur.",
+men:"I am Karim and I am twenty-eight. I am an engineer in Rotterdam. I have a small flat and an old bike. Today I am happy, because I have the day off. But I am also hungry, so I am going to cook now. My friends will be here at seven.",
+criteria:["Correct forms: ik ben / ik heb, hij is / hij heeft","Age with zijn","At least one hebben-expression (honger, dorst, vrij, gelijk)","One sentence with want or omdat"]}},
+
+{id:"v-handeling",m:"verbs",lv:"A2–B1",em:"🔁",t:"Handeling of toestand?",en:"Action or state?",
+text:[["Ahmed loopt elke ochtend naar zijn werk.","Ahmed walks to work every morning."],
+["Hij woont al tien jaar in Utrecht.","He has lived in Utrecht for ten years."],
+["Gisteren is hij naar Leiden gefietst.","Yesterday he cycled to Leiden."],
+["Hij heeft daar twee uur door het museum gelopen.","He walked around the museum there for two hours."],
+["Nu ligt hij op de bank en weet hij niet meer hoe laat het is.","Now he is lying on the sofa and no longer knows what time it is."]],
+gram:[["Action verbs · handelingswerkwoorden","Something you do: lopen, schrijven, koken, fietsen, kopen, geven. They work with aan het + infinitive: ik ben aan het koken (I am cooking)."],
+["State verbs · toestandswerkwoorden","A situation, feeling or position: zijn, hebben, weten, kennen, wonen, liggen, staan, zitten, houden van. They don't take aan het: never ‘ik ben het aan het weten’."],
+["Perfect tense: hebben or zijn?","Most verbs take hebben: ik heb gewerkt. A change of place with a destination, or a change of state, takes zijn: ik ben naar Leiden gefietst, hij is gegroeid. Without a destination: ik heb gefietst."],
+["liggen · staan · zitten","Dutch describes position: het boek ligt op tafel (flat), de fles staat op tafel (upright), de sleutel zit in mijn tas (inside)."]],
+vocab:[["lopen","to walk","LOH-puh"],["wonen","to live (reside)","WOH-nuh"],["weten","to know (a fact)","WAY-tuh"],["kennen","to know (a person, a place)","KEN-nuh"],["liggen","to lie (be lying)","LIKH-khuh"],["fietsen","to cycle","FEET-suh"],["groeien","to grow","KHROO-yuh"]],
+syn:[["al + present tense","Hij woont al tien jaar in Utrecht = He has lived in Utrecht for ten years. A state that still continues takes the present tense."],["Inversion in both halves","Nu ligt hij op de bank en weet hij niet…: after a fronted element, both main clauses joined by en can invert."]],
+sort:[["schrijven",0,"to write"],["weten",1,"to know"],["koken",0,"to cook"],["wonen",1,"to live (reside)"],["kopen",0,"to buy"],["kennen",1,"to know (someone)"],["houden van",1,"to love"],["fietsen",0,"to cycle"]],
+key:[["Hij woont al tien jaar in Utrecht.","He has lived in Utrecht for ten years.",[
+["Al tien jaar woont hij in Utrecht.","For ten years he has lived in Utrecht."],
+["Hij woont sinds tien jaar in Utrecht.","He has lived in Utrecht for ten years."],
+["Tien jaar geleden is hij in Utrecht komen wonen.","Ten years ago he came to live in Utrecht."],
+["Utrecht is al tien jaar zijn woonplaats.","Utrecht has been his home town for ten years."],
+["Hij is tien jaar geleden naar Utrecht verhuisd.","He moved to Utrecht ten years ago."],
+["Hij heeft al tien jaar een huis in Utrecht.","He has had a house in Utrecht for ten years."],
+["In Utrecht woont hij nu al tien jaar.","He has been living in Utrecht for ten years now."],
+["Sinds tien jaar is Utrecht zijn thuis.","For ten years Utrecht has been his home."],
+["Hij is al tien jaar inwoner van Utrecht.","He has been a resident of Utrecht for ten years."],
+["Hoe lang woont hij in Utrecht? Al tien jaar.","How long has he lived in Utrecht? Ten years now."]]],
+["Gisteren is hij naar Leiden gefietst.","Yesterday he cycled to Leiden.",[
+["Hij is gisteren naar Leiden gefietst.","He cycled to Leiden yesterday."],
+["Gisteren fietste hij naar Leiden.","Yesterday he cycled to Leiden."],
+["Gisteren ging hij op de fiets naar Leiden.","Yesterday he went to Leiden by bike."],
+["Gisteren is hij met de fiets naar Leiden gegaan.","Yesterday he went to Leiden by bike."],
+["Naar Leiden is hij gisteren gefietst.","It was to Leiden that he cycled yesterday."],
+["Gisteren heeft hij de fiets naar Leiden genomen.","Yesterday he took the bike to Leiden."],
+["Gisteren maakte hij een fietstocht naar Leiden.","Yesterday he made a bike trip to Leiden."],
+["Gisteren reed hij op zijn fiets naar Leiden.","Yesterday he rode his bike to Leiden."],
+["Gisteren heeft hij veel gefietst, helemaal tot in Leiden.","Yesterday he cycled a lot, all the way to Leiden."],
+["Waar is hij gisteren naartoe gefietst? Naar Leiden.","Where did he cycle to yesterday? To Leiden."]]],
+["Nu ligt hij op de bank en weet hij niet meer hoe laat het is.","Now he is lying on the sofa and no longer knows what time it is.",[
+["Hij ligt nu op de bank en weet niet meer hoe laat het is.","He is now lying on the sofa and no longer knows what time it is."],
+["Op de bank weet hij niet meer hoe laat het is.","On the sofa he no longer knows what time it is."],
+["Nu ligt hij op de bank; hij is de tijd vergeten.","Now he is lying on the sofa; he has forgotten the time."],
+["Hij ligt op de bank en heeft geen idee hoe laat het is.","He is lying on the sofa and has no idea what time it is."],
+["Liggend op de bank weet hij de tijd niet meer.","Lying on the sofa, he no longer knows the time."],
+["Hij rust op de bank en is de tijd kwijt.","He is resting on the sofa and has lost track of time."],
+["Nu ligt hij op de bank, zonder te weten hoe laat het is.","Now he is lying on the sofa, without knowing what time it is."],
+["Hoe laat is het? Hij weet het niet: hij ligt op de bank.","What time is it? He doesn't know: he is lying on the sofa."],
+["Op de bank is hij elk besef van tijd kwijt.","On the sofa he has lost all sense of time."],
+["Hij ligt nu lekker op de bank en vergeet de tijd.","He is lying comfortably on the sofa and forgets the time."]]]],
+sim:[[["Ik ben aan het koken.","Ik ben aan het weten.","Ik heb aan het koken.","Ik ben het koken aan."],"I am cooking.","aan het + infinitive works with action verbs, not state verbs like weten."],
+[["Ze is naar Gent gefietst.","Ze is naar Gent gefietsd.","Ze is naar Gent fietsen.","Ze fietst naar Gent geweest."],"She cycled to Ghent.","A destination → zijn. Spelling: fiets ends in s (’t kofschip) → gefietst."],
+[["Het boek ligt op tafel.","Het boek liggen op tafel.","Het boek is liggen op tafel.","Het boek legt op tafel."],"The book is lying on the table.","liggen = to be lying (state). leggen = to put down (action)."],
+[["Ik ken haar al lang.","Ik weet haar al lang.","Ik ken al lang haar.","Ik kent haar al lang."],"I have known her for a long time.","kennen for people and places, weten for facts."]],
+form:[["Hij is naar Leiden gefietst.","He cycled to Leiden."],["Zij weet niet hoe laat het is.","She doesn't know what time it is."],["Wij wonen al vijf jaar in Gent.","We have lived in Ghent for five years."],["De fles staat op de tafel.","The bottle is standing on the table."]],
+gaps:[["Wij ___ gisteren naar Amsterdam gereden.",["zijn","hebben","is","heeft"],"Yesterday we drove to Amsterdam.","Destination (naar Amsterdam) → zijn."],
+["Ik ___ de hele dag gewerkt.",["heb","ben","is","hebt"],"I worked all day.","werken → hebben."],
+["Het boek ___ op de tafel. (flat)",["ligt","staat","zit","legt"],"The book is lying on the table.","liggen = lying flat; leggen = to put (an action)."],
+["Ik ___ niet waar hij woont.",["weet","ken","weten","kent"],"I don't know where he lives.","weten + a clause (waar, wat, dat…)."]],
+write:{lv:"B1",prompt:"Vertel over gisteren: wat heb je gedaan, en hoe voelde je je? Gebruik minstens drie keer hebben en twee keer zijn in de voltooide tijd.",pen:"Tell about yesterday: what did you do, and how did you feel? Use hebben at least three times and zijn twice in the perfect tense.",words:[60,100],
+model:"Gisteren ben ik vroeg opgestaan. Ik heb ontbeten en daarna ben ik naar de faculteit gefietst. Ik heb drie uur lesgegeven en ik heb veel essays gelezen. 's Middags ben ik naar de markt gegaan en heb ik vis en groenten gekocht. 's Avonds was ik moe, maar ook tevreden, want ik had veel gedaan.",
+men:"Yesterday I got up early. I had breakfast and then I cycled to the faculty. I taught for three hours and read a lot of essays. In the afternoon I went to the market and bought fish and vegetables. In the evening I was tired, but also satisfied, because I had done a lot.",
+criteria:["zijn with movement to a destination (naar … gefietst/gegaan) and with opstaan","hebben with other actions","Participles at the end of the clause","State words for how you felt (moe, tevreden, blij)"]}},
+
+/* ================= DIARY ================= */
+{id:"d-dag",m:"diary",lv:"A2–B1",em:"☀️",t:"Een gewone dag",en:"An ordinary day",
+text:[["Lief dagboek, vandaag was een gewone dag, maar toch een goede.","Dear diary, today was an ordinary day, but still a good one."],
+["Ik ben om zes uur opgestaan en heb een kop koffie gedronken.","I got up at six and had a cup of coffee."],
+["Daarna heb ik twee uur gelezen voor mijn onderzoek.","After that I read for two hours for my research."],
+["'s Middags heb ik met een collega langs de zee gewandeld.","In the afternoon I walked along the sea with a colleague."],
+["Morgen wil ik eerder beginnen, want ik heb veel te doen.","Tomorrow I want to start earlier, because I have a lot to do."]],
+gram:[["Perfect tense for your day","In a diary you tell what happened today with the perfect tense (heb gelezen, ben opgestaan). The simple past (was, had) is used for states and background."],
+["Separable verbs","opstaan → ik sta op → ik ben opgestaan. The prefix goes to the end in the present and joins the participle in the perfect."],
+["Plans with willen or gaan","Morgen wil ik… (want to), Morgen ga ik… (going to). The infinitive goes to the end."]],
+vocab:[["het dagboek","the diary","DAKH-book"],["gewoon","ordinary, normal","khuh-WOHN"],["opstaan","to get up","OP-stahn"],["het onderzoek","the research","ON-der-zook"],["de collega","the colleague","koh-LAY-khah"],["wandelen","to walk (for pleasure)","WAN-duh-luh"],["toch","still, anyway","TOKH"]],
+syn:[["Time words give structure","Eerst…, Daarna…, 's Middags…, 's Avonds…, Morgen…. The verb comes right after the time word."],["want and maar","want (because) and maar (but) do not change the word order: …, want ik heb veel te doen."]],
+key:[["Vandaag was een gewone dag, maar toch een goede.","Today was an ordinary day, but still a good one.",[
+["Het was vandaag een gewone, maar goede dag.","Today was an ordinary but good day."],
+["Vandaag gebeurde er niets bijzonders, maar het was fijn.","Nothing special happened today, but it was nice."],
+["Een gewone dag vandaag, en toch een goede.","An ordinary day today, and yet a good one."],
+["Vandaag was niet bijzonder, maar wel goed.","Today was not special, but it was good."],
+["Ook al was het een gewone dag, ik ben tevreden.","Even though it was an ordinary day, I am content."],
+["Vandaag was gewoon, maar ik heb ervan genoten.","Today was ordinary, but I enjoyed it."],
+["Het was een normale dag, maar toch een mooie.","It was a normal day, but still a nice one."],
+["Niets bijzonders vandaag, maar wel een goede dag.","Nothing special today, but a good day."],
+["Vandaag was een dag zoals altijd, en dat was prima.","Today was a day like any other, and that was fine."],
+["Wat een gewone dag, en wat een goede!","What an ordinary day, and what a good one!"]]],
+["Daarna heb ik twee uur gelezen voor mijn onderzoek.","After that I read for two hours for my research.",[
+["Ik heb daarna twee uur gelezen voor mijn onderzoek.","Then I read for two hours for my research."],
+["Vervolgens heb ik twee uur aan mijn onderzoek gewerkt.","Next I worked on my research for two hours."],
+["Daarna las ik twee uur voor mijn onderzoek.","After that I read for two hours for my research."],
+["Toen heb ik twee uur artikelen gelezen voor mijn onderzoek.","Then I read articles for two hours for my research."],
+["Daarna was ik twee uur aan het lezen voor mijn onderzoek.","After that I was reading for two hours for my research."],
+["Twee uur lang heb ik daarna gelezen voor mijn onderzoek.","For two whole hours after that I read for my research."],
+["Na het ontbijt heb ik twee uur gelezen voor mijn onderzoek.","After breakfast I read for two hours for my research."],
+["Daarna heb ik me twee uur in mijn onderzoek verdiept.","After that I immersed myself in my research for two hours."],
+["Daarna kwam een leessessie van twee uur voor mijn onderzoek.","Then came a two-hour reading session for my research."],
+["En daarna? Twee uur lezen voor mijn onderzoek.","And then? Two hours of reading for my research."]]],
+["Morgen wil ik eerder beginnen, want ik heb veel te doen.","Tomorrow I want to start earlier, because I have a lot to do.",[
+["Ik wil morgen eerder beginnen, want er is veel werk.","I want to start earlier tomorrow, because there is a lot of work."],
+["Omdat ik veel te doen heb, wil ik morgen eerder beginnen.","Because I have a lot to do, I want to start earlier tomorrow."],
+["Morgen begin ik vroeger, want ik heb het druk.","Tomorrow I'll start earlier, because I am busy."],
+["Ik heb veel te doen, dus morgen begin ik eerder.","I have a lot to do, so tomorrow I'll start earlier."],
+["Morgen ga ik eerder aan de slag, want mijn lijst is lang.","Tomorrow I'll get to work earlier, because my list is long."],
+["Morgen sta ik eerder op, want er wacht veel werk.","Tomorrow I'll get up earlier, because a lot of work is waiting."],
+["Er is veel te doen, daarom begin ik morgen eerder.","There is a lot to do, so I'll start earlier tomorrow."],
+["Mijn plan voor morgen: eerder beginnen, want ik heb veel te doen.","My plan for tomorrow: start earlier, because I have a lot to do."],
+["Morgen moet ik eerder beginnen, anders krijg ik niet alles af.","Tomorrow I must start earlier, otherwise I won't get everything done."],
+["Morgen wil ik vroeg starten; ik heb namelijk veel te doen.","Tomorrow I want to start early; you see, I have a lot to do."]]]],
+sim:[[["Ik ben om zeven uur opgestaan.","Ik heb om zeven uur opgestaan.","Ik ben om zeven uur opstaan.","Ik ben om zeven uur geopstaan."],"I got up at seven.","opstaan is a change of state → zijn. The ge- goes after the prefix: opgestaan."],
+[["Daarna heb ik koffie gedronken.","Daarna ik heb koffie gedronken.","Daarna heb ik koffie gedrinkt.","Daarna heb ik gedronken koffie."],"Then I drank coffee.","Verb second after daarna; drinken → gedronken; participle at the end."],
+[["Morgen wil ik eerder beginnen.","Morgen wil ik beginnen eerder.","Morgen ik wil eerder beginnen.","Morgen wil ik eerder begin."],"Tomorrow I want to start earlier.","Modal verb second, infinitive at the end."],
+[["Ik ben moe, want ik heb veel gewerkt.","Ik ben moe, want ik veel heb gewerkt.","Ik ben moe, omdat ik heb veel gewerkt.","Ik heb moe, want ik ben veel gewerkt."],"I am tired, because I have worked a lot.","want keeps normal word order; omdat sends the verb to the end."]],
+form:[["Vandaag heb ik veel gelezen.","Today I read a lot."],["'s Avonds heb ik met mijn familie gegeten.","In the evening I ate with my family."],["Morgen wil ik langs de zee wandelen.","Tomorrow I want to walk along the sea."],["Het was een goede dag, maar ik ben moe.","It was a good day, but I am tired."]],
+gaps:[["Lief dagboek, vandaag ___ een rustige dag.",["was","waren","heb","had"],"Dear diary, today was a quiet day.","Background and states: simple past was."],
+["Ik ben om zes uur ___.",["opgestaan","opgestaat","opstaan","geopstaan"],"I got up at six.","op + ge + staan."],
+["'s Middags ___ ik met een collega gewandeld.",["heb","ben","is","hebt"],"In the afternoon I went for a walk with a colleague.","wandelen without a destination: hebben."],
+["Morgen wil ik eerder ___.",["beginnen","begin","begint","begonnen"],"Tomorrow I want to start earlier.","After willen: infinitive at the end."]],
+write:{lv:"B1",prompt:"Schrijf een dagboekfragment over vandaag: wat heb je gedaan, wat was goed, wat wil je morgen doen?",pen:"Write a diary entry about today: what did you do, what was good, what do you want to do tomorrow?",words:[60,120],
+model:"Lief dagboek, vandaag ben ik vroeg wakker geworden. Ik heb thee gedronken en een uur geschreven. Daarna heb ik les gegeven aan mijn derdejaars. De discussie in de klas was levendig. 's Middags heb ik boodschappen gedaan en 's avonds heb ik met mijn familie gegeten. Ik ben moe, maar tevreden. Morgen wil ik meer tijd nemen voor Nederlands.",
+men:"Dear diary, today I woke up early. I drank tea and wrote for an hour. After that I taught my third-year students. The class discussion was lively. In the afternoon I did the shopping and in the evening I ate with my family. I am tired, but content. Tomorrow I want to take more time for Dutch.",
+criteria:["Perfect tense for actions: heb/ben + participle at the end","Time words to order the day (eerst, daarna, 's middags, 's avonds)","One sentence about a feeling","One plan for tomorrow with willen or gaan"]}},
+
+{id:"d-voelen",m:"diary",lv:"B1",em:"💭",t:"Wat ik voel",en:"What I feel",
+text:[["Soms weet ik niet goed wat ik voel.","Sometimes I don't really know what I feel."],
+["Vandaag voelde ik me onrustig, zonder duidelijke reden.","Today I felt restless, without a clear reason."],
+["Toen ik een uur had geschreven, werd ik rustiger.","When I had written for an hour, I became calmer."],
+["Schrijven helpt me om mijn gedachten te ordenen.","Writing helps me to put my thoughts in order."],
+["Ik ben dankbaar voor kleine dingen: een goed gesprek, de zon, een stil uur.","I am grateful for small things: a good conversation, the sun, a quiet hour."]],
+gram:[["Reflexive verbs","zich voelen: ik voel me · jij voelt je · hij/zij voelt zich · wij voelen ons · jullie voelen je · zij voelen zich."],
+["worden = to become","Ik werd rustiger (I became calmer). Comparatives: rustig → rustiger, blij → blijer, goed → beter."],
+["om … te + infinitive","Schrijven helpt me om mijn gedachten te ordenen: om at the start, te + infinitive at the end."],
+["Past perfect","Toen ik een uur had geschreven: had/was + participle, for something that happened before another past moment."]],
+vocab:[["zich voelen","to feel","zikh VOO-luh"],["onrustig","restless","on-RUS-tukh"],["de reden","the reason","RAY-duh"],["de gedachte","the thought","khuh-DAKH-tuh"],["ordenen","to put in order","OR-duh-nuh"],["dankbaar","grateful","DANK-bahr"],["het gesprek","the conversation","khuh-SPREK"]],
+syn:[["A clause as first element","Toen ik een uur had geschreven, werd ik rustiger: the toen-clause is the first element, so the main verb (werd) follows the comma."],["Colon before examples","kleine dingen: een goed gesprek, de zon, een stil uur."]],
+key:[["Vandaag voelde ik me onrustig, zonder duidelijke reden.","Today I felt restless, without a clear reason.",[
+["Ik voelde me vandaag onrustig, maar ik weet niet waarom.","I felt restless today, but I don't know why."],
+["Zonder duidelijke reden was ik vandaag onrustig.","Without a clear reason I was restless today."],
+["Vandaag was ik onrustig en ik wist niet waarom.","Today I was restless and I didn't know why."],
+["Ik was vandaag gespannen, zonder echte reden.","I was tense today, without a real reason."],
+["Er was vandaag een onrust in mij die ik niet kon verklaren.","There was a restlessness in me today that I couldn't explain."],
+["Vandaag voelde ik me niet op mijn gemak, en ik weet niet waarom.","Today I didn't feel at ease, and I don't know why."],
+["Om onduidelijke redenen voelde ik me vandaag onrustig.","For unclear reasons I felt restless today."],
+["Waarom was ik vandaag zo onrustig? Ik weet het niet.","Why was I so restless today? I don't know."],
+["Vandaag zat ik niet lekker in mijn vel, zonder duidelijke oorzaak.","Today I didn't feel comfortable in my own skin, without a clear cause."],
+["Ik voelde onrust vandaag, maar de reden was niet duidelijk.","I felt restlessness today, but the reason was not clear."]]],
+["Schrijven helpt me om mijn gedachten te ordenen.","Writing helps me to put my thoughts in order.",[
+["Als ik schrijf, orden ik mijn gedachten.","When I write, I put my thoughts in order."],
+["Door te schrijven krijg ik mijn gedachten op een rij.","By writing I get my thoughts lined up."],
+["Schrijven brengt orde in mijn hoofd.","Writing brings order to my head."],
+["Dankzij het schrijven worden mijn gedachten helderder.","Thanks to writing my thoughts become clearer."],
+["Ik schrijf om mijn gedachten te ordenen.","I write to put my thoughts in order."],
+["Schrijven is voor mij een manier om na te denken.","Writing is a way for me to think."],
+["Mijn gedachten worden duidelijker als ik ze opschrijf.","My thoughts become clearer when I write them down."],
+["Op papier vinden mijn gedachten hun plaats.","On paper my thoughts find their place."],
+["Het helpt me om mijn gedachten op te schrijven.","It helps me to write down my thoughts."],
+["Wil ik helder denken, dan ga ik schrijven.","If I want to think clearly, I start writing."]]],
+["Ik ben dankbaar voor kleine dingen.","I am grateful for small things.",[
+["Ik ben blij met kleine dingen.","I am happy with small things."],
+["Kleine dingen maken me dankbaar.","Small things make me grateful."],
+["Ik waardeer de kleine dingen.","I appreciate the small things."],
+["Voor kleine dingen ben ik dankbaar.","For small things I am grateful."],
+["Ik voel dankbaarheid voor kleine dingen.","I feel gratitude for small things."],
+["De kleine dingen in het leven maken me gelukkig.","The small things in life make me happy."],
+["Ik ben dankbaar voor wat klein en eenvoudig is.","I am grateful for what is small and simple."],
+["Ook kleine dingen verdienen mijn dank.","Small things deserve my thanks too."],
+["Ik geniet van kleine dingen en ben er dankbaar voor.","I enjoy small things and am grateful for them."],
+["Kleine dingen? Daar ben ik dankbaar voor.","Small things? I am grateful for those."]]]],
+sim:[[["Ik voel me vandaag goed.","Ik voel mij me vandaag goed.","Ik voelt me vandaag goed.","Ik voel zich vandaag goed."],"I feel good today.","ik voel me; zich is for hij, zij and zij (plural)."],
+[["Hij voelt zich onrustig.","Hij voelt hem onrustig.","Hij voel zich onrustig.","Hij voelt me onrustig."],"He feels restless.","hij voelt zich."],
+[["Toen ik had geschreven, werd ik rustiger.","Toen ik had geschreven, ik werd rustiger.","Toen ik geschreven had, ik rustiger werd.","Toen had ik geschreven, werd ik rustiger."],"When I had written, I became calmer.","The toen-clause is the first element: the main verb comes right after the comma."],
+[["Schrijven helpt me om te denken.","Schrijven helpt me om denken.","Schrijven helpt me te om denken.","Schrijven helpt me om te denkt."],"Writing helps me to think.","om … te + infinitive."]],
+form:[["Ik voel me vandaag rustig.","I feel calm today."],["Schrijven helpt me om te ontspannen.","Writing helps me to relax."],["Ik ben dankbaar voor een goed gesprek.","I am grateful for a good conversation."],["Toen ik had gewandeld, werd ik blijer.","When I had walked, I became happier."]],
+gaps:[["Wij voelen ___ vandaag heel goed.",["ons","zich","je","me"],"We feel very good today.","wij voelen ons."],
+["Na het schrijven ___ ik rustiger.",["werd","werden","wordt geworden","geworden"],"After writing I became calmer.","ik werd (singular past of worden)."],
+["Ik schrijf om mijn gedachten ___ ordenen.",["te","om","aan","voor"],"I write to put my thoughts in order.","om … te + infinitive."],
+["Ik ben dankbaar ___ kleine dingen.",["voor","van","aan","op"],"I am grateful for small things.","dankbaar voor."]],
+write:{lv:"B1",prompt:"Schrijf over een gevoel van deze week. Wat voelde je, wanneer, en wat hielp je?",pen:"Write about a feeling from this week. What did you feel, when, and what helped you?",words:[70,120],
+model:"Deze week voelde ik me op maandag een beetje somber. Het regende en ik had weinig geslapen. Toen ik 's avonds een halfuur had gewandeld, werd ik rustiger. Ik heb ook een lange brief aan een oude vriend geschreven. Schrijven helpt me om te begrijpen wat ik voel. Nu voel ik me beter, en ik ben dankbaar voor die stille avond.",
+men:"This week I felt a little gloomy on Monday. It was raining and I had slept little. When I had walked for half an hour in the evening, I became calmer. I also wrote a long letter to an old friend. Writing helps me to understand what I feel. Now I feel better, and I am grateful for that quiet evening.",
+criteria:["A reflexive verb with the right pronoun (ik voel me)","At least one toen-sentence with the verb at the end of the clause","One sentence with om … te","Feeling words: rustig, somber, blij, dankbaar…"]}},
+
+/* ================= CV ================= */
+{id:"c-werk",m:"cv",lv:"B1–B2",em:"💼",t:"Profiel en werkervaring",en:"Profile and work experience",
+text:[["Profiel: gedreven docent Engels met vijftien jaar ervaring in het hoger onderwijs.","Profile: driven English lecturer with fifteen years of experience in higher education."],
+["Gespecialiseerd in academisch schrijven en literatuur.","Specialised in academic writing and literature."],
+["2015–heden: docent Engels aan een universiteit in Tunesië.","2015–present: English lecturer at a university in Tunisia."],
+["Verantwoordelijk voor colleges, werkgroepen en de begeleiding van studenten.","Responsible for lectures, seminars and supervising students."],
+["Ontwikkelde een nieuw lesprogramma voor professionele communicatie.","Developed a new curriculum for professional communication."]],
+gram:[["No subject in CV lines","Dutch CVs often drop ik: Ontwikkelde een lesprogramma. The profile is usually a noun phrase: Gedreven docent met…"],
+["Tense","Current job: present tense or nouns (Verantwoordelijk voor…). Past tasks: simple past (Gaf les, Leidde, Ontwikkelde) or nouns (Coördinatie van…)."],
+["Prepositions on a CV","ervaring in/met · gespecialiseerd in · verantwoordelijk voor · docent aan een universiteit · werkzaam bij een bedrijf."]],
+vocab:[["gedreven","driven, motivated","khuh-DRAY-vuh"],["de ervaring","the experience","er-VAH-ring"],["het hoger onderwijs","higher education","HOH-kher ON-der-waiss"],["verantwoordelijk","responsible","fer-ant-WOR-duh-luk"],["de begeleiding","supervision, guidance","buh-khuh-LAI-ding"],["ontwikkelen","to develop","ont-WIK-kuh-luh"],["heden","the present (now)","HAY-duh"]],
+syn:[["Parallel lists","Keep bullet points in one form: all past-tense verbs (Gaf…, Leidde…, Ontwikkelde…) or all nouns (Coördinatie…, Begeleiding…)."],["Numbers and dates","2015–heden, sinds 2015, van 2010 tot 2015. After a number use jaar, not jaren: vijftien jaar ervaring."]],
+key:[["Gedreven docent Engels met vijftien jaar ervaring in het hoger onderwijs.","Driven English lecturer with fifteen years of experience in higher education.",[
+["Gemotiveerde docent Engels met vijftien jaar ervaring in het hoger onderwijs.","Motivated English lecturer with fifteen years of experience in higher education."],
+["Ervaren docent Engels: vijftien jaar in het hoger onderwijs.","Experienced English lecturer: fifteen years in higher education."],
+["Ik ben een gedreven docent Engels met vijftien jaar ervaring.","I am a driven English lecturer with fifteen years of experience."],
+["Al vijftien jaar werk ik met passie als docent Engels in het hoger onderwijs.","For fifteen years I have worked with passion as an English lecturer in higher education."],
+["Docent Engels met ruim vijftien jaar onderwijservaring aan universiteiten.","English lecturer with more than fifteen years of teaching experience at universities."],
+["Enthousiaste docent Engels met een lange ervaring in het hoger onderwijs.","Enthusiastic English lecturer with long experience in higher education."],
+["Vijftien jaar ervaring als docent Engels in het hoger onderwijs.","Fifteen years of experience as an English lecturer in higher education."],
+["Bevlogen docent Engels, al vijftien jaar actief in het hoger onderwijs.","Passionate English lecturer, active in higher education for fifteen years."],
+["Gedreven en ervaren docent Engels (hoger onderwijs, vijftien jaar).","Driven and experienced English lecturer (higher education, fifteen years)."],
+["Als docent Engels heb ik vijftien jaar ervaring in het hoger onderwijs.","As an English lecturer I have fifteen years of experience in higher education."]]],
+["Verantwoordelijk voor colleges, werkgroepen en de begeleiding van studenten.","Responsible for lectures, seminars and supervising students.",[
+["Ik ben verantwoordelijk voor colleges, werkgroepen en studentbegeleiding.","I am responsible for lectures, seminars and student supervision."],
+["Taken: colleges, werkgroepen en begeleiding van studenten.","Tasks: lectures, seminars and supervision of students."],
+["Geeft colleges en werkgroepen en begeleidt studenten.","Gives lectures and seminars and supervises students."],
+["Verzorgt colleges en werkgroepen; begeleidt studenten.","Teaches lectures and seminars; supervises students."],
+["Belast met colleges, werkgroepen en de begeleiding van studenten.","In charge of lectures, seminars and the supervision of students."],
+["Mijn taken zijn colleges geven, werkgroepen leiden en studenten begeleiden.","My tasks are giving lectures, leading seminars and supervising students."],
+["Verantwoordelijkheden: onderwijs in colleges en werkgroepen, studentbegeleiding.","Responsibilities: teaching in lectures and seminars, student supervision."],
+["Ik geef colleges en werkgroepen en ik begeleid studenten.","I give lectures and seminars and I supervise students."],
+["Coördinatie van colleges en werkgroepen; begeleiding van studenten.","Coordination of lectures and seminars; supervision of students."],
+["Hoofdtaken: doceren, werkgroepen leiden, studenten coachen.","Main tasks: teaching, leading seminars, coaching students."]]],
+["Ontwikkelde een nieuw lesprogramma voor professionele communicatie.","Developed a new curriculum for professional communication.",[
+["Ik heb een nieuw lesprogramma voor professionele communicatie ontwikkeld.","I developed a new curriculum for professional communication."],
+["Ontwikkeling van een nieuw lesprogramma professionele communicatie.","Development of a new professional communication curriculum."],
+["Ontwierp een nieuw curriculum voor professionele communicatie.","Designed a new curriculum for professional communication."],
+["Heeft een nieuw programma voor professionele communicatie opgezet.","Set up a new programme for professional communication."],
+["Ik ontwikkelde een nieuw lesprogramma voor professionele communicatie.","I developed a new curriculum for professional communication."],
+["Initiatiefnemer van een nieuw lesprogramma voor professionele communicatie.","Initiator of a new curriculum for professional communication."],
+["Zette een nieuw vak professionele communicatie op.","Set up a new course in professional communication."],
+["Vernieuwde het lesprogramma voor professionele communicatie.","Renewed the curriculum for professional communication."],
+["Een nieuw lesprogramma voor professionele communicatie: door mij ontwikkeld.","A new curriculum for professional communication: developed by me."],
+["Verantwoordelijk voor de ontwikkeling van een nieuw lesprogramma voor professionele communicatie.","Responsible for developing a new curriculum for professional communication."]]]],
+sim:[[["Vijftien jaar ervaring in het onderwijs.","Vijftien jaren ervaring in het onderwijs.","Vijftien jaar ervaringen op het onderwijs.","Vijftien jaar ervaring van het onderwijs."],"Fifteen years of experience in education.","After a number: jaar. ervaring in."],
+[["Verantwoordelijk voor de planning.","Verantwoordelijk van de planning.","Verantwoordelijk aan de planning.","Verantwoordelijk om de planning."],"Responsible for the planning.","verantwoordelijk voor."],
+[["Docent aan de Universiteit Leiden.","Docent op de Universiteit Leiden te.","Docent in aan de Universiteit Leiden.","Docent naar de Universiteit Leiden."],"Lecturer at Leiden University.","docent aan een universiteit; werkzaam bij een bedrijf."],
+[["Gaf les, ontwikkelde cursussen en begeleidde studenten.","Gaf les, ontwikkeling cursussen en begeleidde studenten.","Geeft les, ontwikkelde cursussen en begeleiden studenten.","Gaf les, ontwikkelt cursussen en begeleidde studenten."],"Taught, developed courses and supervised students.","Keep the list parallel: all simple past."]],
+form:[["Docent Engels met tien jaar ervaring.","English lecturer with ten years of experience."],["Verantwoordelijk voor de begeleiding van studenten.","Responsible for supervising students."],["Ontwikkelde een nieuwe cursus academisch schrijven.","Developed a new course in academic writing."],["Gespecialiseerd in literatuur en communicatie.","Specialised in literature and communication."]],
+gaps:[["Ik ben gespecialiseerd ___ academisch schrijven.",["in","op","aan","van"],"I specialise in academic writing.","gespecialiseerd in."],
+["2015–heden: docent ___ de Universiteit Gent.",["aan","naar","uit","om"],"2015–present: lecturer at Ghent University.","docent aan een universiteit."],
+["Verantwoordelijk ___ de begeleiding van studenten.",["voor","van","aan","met"],"Responsible for supervising students.","verantwoordelijk voor."],
+["In 2019 ___ ik een nieuw lesprogramma.",["ontwikkelde","ontwikkeld","ontwikkelt","ontwikkelden"],"In 2019 I developed a new curriculum.","ontwikkel + de: l is not in ’t kofschip."]],
+write:{lv:"B1",prompt:"Schrijf het profiel en één functie (werkervaring) voor jouw Nederlandse cv.",pen:"Write the profile and one job (work experience) for your Dutch CV.",words:[50,90],
+model:"Profiel\nGedreven docent en onderzoeker met ruime ervaring in het hoger onderwijs. Gespecialiseerd in Engelse literatuur, academisch schrijven en professionele communicatie. Werkt graag in een internationale omgeving.\n\nWerkervaring\n2015–heden · Docent Engels, universiteit in Tunesië\n• Geeft colleges en werkgroepen aan bachelorstudenten.\n• Ontwikkelde nieuwe cursussen professionele communicatie.\n• Begeleidt studenten bij hun eindwerk.",
+men:"Profile\nDriven lecturer and researcher with broad experience in higher education. Specialised in English literature, academic writing and professional communication. Enjoys working in an international environment.\n\nWork experience\n2015–present · English lecturer, university in Tunisia\n• Teaches lectures and seminars to bachelor's students.\n• Developed new courses in professional communication.\n• Supervises students with their final projects.",
+criteria:["Profile as a noun phrase, without ik","Bullet points in a parallel form","CV prepositions: in, voor, aan, bij","Dates in Dutch style: 2015–heden"]}},
+
+{id:"c-vaardig",m:"cv",lv:"B1–B2",em:"🎓",t:"Opleiding, talen en vaardigheden",en:"Education, languages and skills",
+text:[["Opleiding: promotieonderzoek in de Engelse letterkunde (lopend).","Education: doctoral research in English literature (ongoing)."],
+["Mijn onderzoek gaat over profetie in de poëzie van T.S. Eliot en in de digitale cultuur.","My research is about prophecy in the poetry of T.S. Eliot and in digital culture."],
+["Talen: Arabisch (moedertaal), Frans en Engels (vloeiend), Nederlands (B1).","Languages: Arabic (native), French and English (fluent), Dutch (B1)."],
+["Digitale vaardigheden: HTML, CSS, JavaScript en het gebruik van AI-tools.","Digital skills: HTML, CSS, JavaScript and the use of AI tools."],
+["Ik werk nauwkeurig, zelfstandig en goed in een team.","I work accurately, independently and well in a team."]],
+gram:[["gaan over","Mijn onderzoek gaat over… = My research is about…. ‘Is over’ is an anglicism."],
+["Adverbs have no ending","nauwkeurig = accurate and accurately: Ik werk nauwkeurig. Never add -lijk or -e to an adverb."],
+["Skill nouns","Many skills end in -heid or -ing: nauwkeurigheid, zelfstandigheid, samenwerking."]],
+vocab:[["de opleiding","the education, training","OP-lay-ding"],["het promotieonderzoek","doctoral research","proh-MOH-tsee-on-der-zook"],["de letterkunde","literature (as a field)","LET-ter-kun-duh"],["de moedertaal","the mother tongue","MOO-der-tahl"],["vloeiend","fluent","VLOO-yunt"],["nauwkeurig","accurate, precise","now-KEU-rukh (eu as in French ‘peu’)"],["zelfstandig","independent","zelf-STAN-dukh"]],
+syn:[["Lists","Arabisch, Frans en Engels: no comma before en. Language names start with a capital letter."],["Levels in brackets","Nederlands (B1), Engels (C2): Dutch employers understand CEFR levels."]],
+key:[["Mijn onderzoek gaat over profetie in de poëzie van T.S. Eliot.","My research is about prophecy in the poetry of T.S. Eliot.",[
+["Mijn onderzoek richt zich op profetie in de poëzie van T.S. Eliot.","My research focuses on prophecy in the poetry of T.S. Eliot."],
+["In mijn onderzoek bestudeer ik profetie in de poëzie van Eliot.","In my research I study prophecy in Eliot's poetry."],
+["Het onderwerp van mijn onderzoek is profetie bij T.S. Eliot.","The subject of my research is prophecy in T.S. Eliot."],
+["Ik onderzoek de rol van profetie in Eliots poëzie.","I investigate the role of prophecy in Eliot's poetry."],
+["Mijn proefschrift behandelt profetie in het werk van T.S. Eliot.","My dissertation deals with prophecy in the work of T.S. Eliot."],
+["Profetie in de poëzie van T.S. Eliot: dat is mijn onderzoeksthema.","Prophecy in the poetry of T.S. Eliot: that is my research theme."],
+["Ik doe onderzoek naar profetie in de gedichten van Eliot.","I do research into prophecy in Eliot's poems."],
+["Centraal in mijn onderzoek staat de profetie bij Eliot.","At the centre of my research is prophecy in Eliot."],
+["Mijn onderzoek gaat over de dichter als profeet bij T.S. Eliot.","My research is about the poet as prophet in T.S. Eliot."],
+["Waarover gaat mijn onderzoek? Over profetie in Eliots poëzie.","What is my research about? About prophecy in Eliot's poetry."]]],
+["Talen: Arabisch (moedertaal), Frans en Engels (vloeiend), Nederlands (B1).","Languages: Arabic (native), French and English (fluent), Dutch (B1).",[
+["Ik spreek Arabisch als moedertaal, vloeiend Frans en Engels, en Nederlands op B1-niveau.","I speak Arabic as my mother tongue, fluent French and English, and Dutch at B1 level."],
+["Moedertaal: Arabisch. Vloeiend: Frans en Engels. Nederlands: B1.","Mother tongue: Arabic. Fluent: French and English. Dutch: B1."],
+["Naast mijn moedertaal Arabisch spreek ik vloeiend Frans en Engels.","Besides my mother tongue Arabic I speak fluent French and English."],
+["Ik beheers Arabisch, Frans en Engels; mijn Nederlands is op B1-niveau.","I have a command of Arabic, French and English; my Dutch is at B1 level."],
+["Talenkennis: Arabisch, Frans, Engels en Nederlands (B1).","Language skills: Arabic, French, English and Dutch (B1)."],
+["Mijn Nederlands heeft niveau B1 en wordt snel beter.","My Dutch is at level B1 and improving fast."],
+["Ik ben meertalig: Arabisch, Frans, Engels en Nederlands.","I am multilingual: Arabic, French, English and Dutch."],
+["Arabisch is mijn moedertaal; Frans en Engels spreek ik vloeiend.","Arabic is my mother tongue; French and English I speak fluently."],
+["Ik spreek vier talen, waaronder Nederlands op B1-niveau.","I speak four languages, including Dutch at B1 level."],
+["Ik leer Nederlands en zit nu op niveau B1.","I am learning Dutch and I am now at level B1."]]],
+["Ik werk nauwkeurig, zelfstandig en goed in een team.","I work accurately, independently and well in a team.",[
+["Ik werk precies en zelfstandig, en ik werk graag samen.","I work precisely and independently, and I like working with others."],
+["Nauwkeurig, zelfstandig en een echte teamspeler.","Accurate, independent and a real team player."],
+["Ik ben nauwkeurig en zelfstandig, maar ook een goede teamgenoot.","I am accurate and independent, but also a good teammate."],
+["Mijn sterke punten: nauwkeurigheid, zelfstandigheid en samenwerking.","My strengths: accuracy, independence and cooperation."],
+["Ik kan goed alleen werken, maar ook in een team.","I can work well alone, but also in a team."],
+["Collega's kennen mij als nauwkeurig en zelfstandig.","Colleagues know me as accurate and independent."],
+["Ik werk zorgvuldig en zelfstandig en voel me thuis in een team.","I work carefully and independently and feel at home in a team."],
+["Zowel zelfstandig als in een team werk ik nauwkeurig.","Both on my own and in a team I work accurately."],
+["Nauwkeurigheid en samenwerking zijn voor mij belangrijk.","Accuracy and cooperation are important to me."],
+["Ik ben iemand die nauwkeurig werkt en goed samenwerkt.","I am someone who works accurately and cooperates well."]]]],
+sim:[[["Mijn onderzoek gaat over poëzie.","Mijn onderzoek gaat van poëzie.","Mijn onderzoek is over poëzie.","Mijn onderzoek gaan over poëzie."],"My research is about poetry.","gaan over = to be about. ‘is over’ is an anglicism."],
+[["Ik spreek vloeiend Frans.","Ik spreek vloeiende Frans.","Ik spreek Frans vloeiendlijk.","Ik spreekt vloeiend Frans."],"I speak French fluently.","Adverbs take no ending."],
+[["Ik werk zelfstandig en nauwkeurig.","Ik werk zelfstandige en nauwkeurige.","Ik werk zelfstandiglijk en nauwkeurig.","Ik werkt zelfstandig en nauwkeurig."],"I work independently and accurately.","Adverbs take no ending; ik werk (no -t)."],
+[["Arabisch, Frans en Engels","Arabisch, Frans, en, Engels","Arabisch en Frans, en Engels,","arabisch, frans en engels"],"Arabic, French and English","Capital letters for languages; no comma before en."]],
+form:[["Mijn onderzoek gaat over moderne poëzie.","My research is about modern poetry."],["Ik spreek vloeiend Engels en Frans.","I speak English and French fluently."],["Ik werk graag in een team.","I like working in a team."],["Digitale vaardigheden: HTML en JavaScript.","Digital skills: HTML and JavaScript."]],
+gaps:[["Mijn onderzoek gaat ___ digitale cultuur.",["over","van","op","aan"],"My research is about digital culture.","gaan over."],
+["Ik spreek ___ Engels.",["vloeiend","vloeiende","vloeiends","gevloeid"],"I speak fluent English.","Adverb: no ending."],
+["Arabisch is mijn ___.",["moedertaal","moederstaal","moedertalen","moeder taal"],"Arabic is my mother tongue.","Compounds are one word: moedertaal."],
+["Ik werk ___ in een team.",["goed","goede","goeds","goedlijk"],"I work well in a team.","Adverb: no ending."]],
+write:{lv:"B1",prompt:"Schrijf de onderdelen Opleiding, Talen en Vaardigheden van je cv.",pen:"Write the Education, Languages and Skills sections of your CV.",words:[40,80],
+model:"Opleiding\nPromotieonderzoek Engelse letterkunde (lopend)\n\nTalen\nArabisch (moedertaal), Frans en Engels (vloeiend), Nederlands (B1)\n\nVaardigheden\nAcademisch schrijven en redigeren · lesgeven aan grote groepen · HTML, CSS en JavaScript · nauwkeurig en zelfstandig werken",
+men:"Education\nDoctoral research in English literature (ongoing)\n\nLanguages\nArabic (native), French and English (fluent), Dutch (B1)\n\nSkills\nAcademic writing and editing · teaching large groups · HTML, CSS and JavaScript · working accurately and independently",
+criteria:["Capital letters for languages","CEFR levels in brackets","Skills as nouns or adverbs without endings","No comma before en"]}},
+
+/* ================= ELIOT ================= */
+{id:"e-wasteland",m:"eliot",lv:"B2",em:"🏚️",t:"The Waste Land (1922)",en:"The Waste Land (1922)",
+text:[["The Waste Land verscheen in 1922 en geldt als een sleuteltekst van het modernisme.","The Waste Land appeared in 1922 and is regarded as a key text of modernism."],
+["Het gedicht bestaat uit vijf delen en wisselt voortdurend van stem, plaats en taal.","The poem consists of five parts and constantly switches voice, place and language."],
+["Eliot citeert onder meer Dante, Shakespeare en de Upanishads.","Among others, Eliot quotes Dante, Shakespeare and the Upanishads."],
+["De openingsregel, 'April is the cruellest month', keert de traditionele lentepoëzie om.","The opening line, ‘April is the cruellest month’, reverses traditional spring poetry."],
+["Veel lezers zien in het gedicht een beeld van Europa na de Eerste Wereldoorlog.","Many readers see in the poem an image of Europe after the First World War."]],
+gram:[["gelden als · beschouwd worden als","X geldt als een sleuteltekst = X is regarded as a key text. Passive: X wordt beschouwd als…"],
+["bestaan uit","Het gedicht bestaat uit vijf delen (consists of). Bestaan alone = to exist."],
+["Separable verbs in academic Dutch","omkeren → Eliot keert de traditie om; terugkeren → het motief keert terug. The prefix goes to the end of the main clause."]],
+vocab:[["verschijnen","to appear (be published)","fer-SKHAI-nuh"],["de sleuteltekst","the key text","SLEU-tul-tekst"],["het modernisme","modernism","moh-der-NIS-muh"],["voortdurend","constantly","VOHRT-dü-runt"],["citeren","to quote","see-TAY-ruh"],["de regel","the line (of verse)","RAY-khul"],["omkeren","to reverse","OM-kay-ruh"]],
+syn:[["A quotation between commas","De openingsregel, 'April is the cruellest month', keert…: the quoted line sits between commas, and the verb is still second."],["Hedging","Academic Dutch softens claims: Veel lezers zien…, Men kan stellen dat…, Het gedicht lijkt…"]],
+key:[["The Waste Land geldt als een sleuteltekst van het modernisme.","The Waste Land is regarded as a key text of modernism.",[
+["The Waste Land wordt beschouwd als een sleuteltekst van het modernisme.","The Waste Land is considered a key text of modernism."],
+["Men ziet The Waste Land als een kerntekst van het modernisme.","The Waste Land is seen as a core text of modernism."],
+["The Waste Land is een van de belangrijkste modernistische teksten.","The Waste Land is one of the most important modernist texts."],
+["Voor het modernisme is The Waste Land een sleuteltekst.","For modernism, The Waste Land is a key text."],
+["The Waste Land staat centraal in het modernisme.","The Waste Land is central to modernism."],
+["Wie het modernisme bestudeert, kan niet om The Waste Land heen.","Whoever studies modernism cannot get around The Waste Land."],
+["The Waste Land behoort tot de canon van het modernisme.","The Waste Land belongs to the canon of modernism."],
+["Critici noemen The Waste Land een sleuteltekst van het modernisme.","Critics call The Waste Land a key text of modernism."],
+["The Waste Land is een mijlpaal in de modernistische poëzie.","The Waste Land is a milestone in modernist poetry."],
+["Het modernisme heeft in The Waste Land een van zijn sleutelteksten.","In The Waste Land, modernism has one of its key texts."]]],
+["Het gedicht wisselt voortdurend van stem, plaats en taal.","The poem constantly switches voice, place and language.",[
+["In het gedicht veranderen stem, plaats en taal voortdurend.","In the poem, voice, place and language change constantly."],
+["Het gedicht springt steeds van de ene stem naar de andere.","The poem keeps jumping from one voice to another."],
+["Stemmen, plaatsen en talen wisselen elkaar in het gedicht voortdurend af.","Voices, places and languages constantly alternate in the poem."],
+["Het gedicht verschuift telkens van spreker, decor en taal.","The poem keeps shifting speaker, setting and language."],
+["Het gedicht kent geen vaste stem, plaats of taal.","The poem has no fixed voice, place or language."],
+["Voortdurend hoort de lezer een andere stem, op een andere plek, in een andere taal.","Constantly the reader hears another voice, in another place, in another language."],
+["Het gedicht is een wisselspel van stemmen, plaatsen en talen.","The poem is an interplay of voices, places and languages."],
+["Telkens als je denkt dat je de spreker kent, verandert de stem.","Every time you think you know the speaker, the voice changes."],
+["Het gedicht beweegt zich onophoudelijk tussen stemmen, plaatsen en talen.","The poem moves ceaselessly between voices, places and languages."],
+["Stem, plaats en taal: in het gedicht staat niets stil.","Voice, place and language: nothing stands still in the poem."]]],
+["De openingsregel keert de traditionele lentepoëzie om.","The opening line reverses traditional spring poetry.",[
+["De eerste regel zet de traditionele lentepoëzie op zijn kop.","The first line turns traditional spring poetry upside down."],
+["Met de openingsregel draait Eliot de lentetraditie om.","With the opening line Eliot reverses the spring tradition."],
+["De openingsregel is een omkering van de klassieke lentepoëzie.","The opening line is a reversal of classical spring poetry."],
+["In de openingsregel wordt de lente niet gevierd, maar gewantrouwd.","In the opening line spring is not celebrated, but mistrusted."],
+["Waar de traditie de lente bezingt, noemt Eliot april wreed.","Where tradition sings of spring, Eliot calls April cruel."],
+["De openingsregel gaat in tegen de traditionele lentepoëzie.","The opening line goes against traditional spring poetry."],
+["Eliot begint zijn gedicht met een omgekeerd lentebeeld.","Eliot begins his poem with an inverted image of spring."],
+["Al in de eerste regel breekt Eliot met de lentetraditie.","Already in the first line Eliot breaks with the spring tradition."],
+["De openingsregel ondermijnt het beeld van de lente als feest.","The opening line undermines the image of spring as a celebration."],
+["'April is the cruellest month': zo keert Eliot de lentepoëzie om.","‘April is the cruellest month’: that is how Eliot reverses spring poetry."]]]],
+sim:[[["Het gedicht bestaat uit vijf delen.","Het gedicht bestaat van vijf delen.","Het gedicht bestaat in vijf delen.","Het gedicht bestaan uit vijf delen."],"The poem consists of five parts.","bestaan uit."],
+[["Eliot keert de traditie om.","Eliot omkeert de traditie.","Eliot keert om de traditie.","Eliot keert de traditie omgekeerd."],"Eliot reverses the tradition.","Separable verb: om goes to the end of the main clause."],
+[["Het gedicht verscheen in 1922.","Het gedicht verschijnde in 1922.","Het gedicht is verschenen op 1922.","Het gedicht verscheen sinds 1922."],"The poem appeared in 1922.","verschijnen – verscheen – verschenen. Years take in."],
+[["Veel lezers zien er een beeld van Europa in.","Veel lezers zien er een beeld van Europa.","Veel lezers ziet er een beeld van Europa in.","Veel lezers zien in er een beeld van Europa."],"Many readers see an image of Europe in it.","er … in = in it: er in the middle, in at the end."]],
+form:[["Het gedicht verscheen na de Eerste Wereldoorlog.","The poem appeared after the First World War."],["Eliot citeert Dante en Shakespeare.","Eliot quotes Dante and Shakespeare."],["Het gedicht wisselt van stem en taal.","The poem switches voice and language."],["Veel lezers zien een beeld van Europa.","Many readers see an image of Europe."]],
+gaps:[["The Waste Land ___ in 1922.",["verscheen","verschijnde","verschenen","verscheent"],"The Waste Land appeared in 1922.","Strong verb, singular: verscheen."],
+["Het gedicht bestaat ___ vijf delen.",["uit","van","in","met"],"The poem consists of five parts.","bestaan uit."],
+["Het gedicht ___ als een sleuteltekst van het modernisme.",["geldt","gelden","geldt zich","gelden zich"],"The poem is regarded as a key text of modernism.","het gedicht → geldt; not reflexive."],
+["De openingsregel keert de traditie ___.",["om","op","uit","weg"],"The opening line reverses the tradition.","omkeren: om at the end."]],
+write:{lv:"B2",prompt:"Schrijf een korte alinea (5–7 zinnen) over The Waste Land voor een Nederlandstalig publiek: wanneer, welke vorm, en één belangrijk kenmerk.",pen:"Write a short paragraph (5–7 sentences) about The Waste Land for a Dutch-speaking audience: when, what form, and one important feature.",words:[70,120],
+model:"The Waste Land van T.S. Eliot verscheen in 1922, kort na de Eerste Wereldoorlog. Het gedicht bestaat uit vijf delen en heeft geen vaste verteller. Stemmen, plaatsen en talen wisselen elkaar voortdurend af. Daarnaast citeert Eliot veel andere teksten, van Dante tot de Upanishads. Daardoor moet de lezer zelf verbanden leggen. Veel critici zien het gedicht daarom als een sleuteltekst van het modernisme.",
+men:"T.S. Eliot's The Waste Land appeared in 1922, shortly after the First World War. The poem consists of five parts and has no fixed narrator. Voices, places and languages constantly alternate. In addition, Eliot quotes many other texts, from Dante to the Upanishads. As a result, the reader has to make connections. Many critics therefore see the poem as a key text of modernism.",
+criteria:["gelden als or beschouwd worden als for an evaluation","Linking words: daarnaast, daardoor, daarom","The verb second after those linking words","Correct past tense (verscheen) or present tense for analysis"]}},
+
+{id:"e-tiresias",m:"eliot",lv:"B2–C1",em:"👁️",t:"Tiresias, de ziener",en:"Tiresias, the seer",
+text:[["In The Waste Land verschijnt Tiresias, de blinde ziener uit de Griekse mythologie.","In The Waste Land Tiresias appears, the blind seer from Greek mythology."],
+["Volgens de mythe heeft hij als man én als vrouw geleefd.","According to the myth he lived as a man and as a woman."],
+["In zijn noten schrijft Eliot dat Tiresias het belangrijkste personage van het gedicht is.","In his notes Eliot writes that Tiresias is the most important character in the poem."],
+["Wat Tiresias ziet, is volgens Eliot de kern van het gedicht.","What Tiresias sees is, according to Eliot, the substance of the poem."],
+["De ziener kijkt, maar kan niets veranderen: hij is getuige, geen redder.","The seer watches, but cannot change anything: he is a witness, not a saviour."]],
+gram:[["Indirect speech with dat","Eliot schrijft dat Tiresias het belangrijkste personage is: after dat, the verb goes to the end."],
+["A wat-clause as subject","Wat Tiresias ziet, is de kern: the whole clause is the subject, and the main verb (is) follows the comma."],
+["Superlatives","belangrijk → belangrijker → het belangrijkst(e): het belangrijkste personage."]],
+vocab:[["de ziener","the seer","ZEE-ner"],["blind","blind","BLINT"],["het personage","the character","per-soh-NAH-zhuh"],["de kern","the core, substance","KERN"],["de getuige","the witness","khuh-TOW-khuh (ui ≈ ‘ow’ with rounded lips)"],["de redder","the saviour, rescuer","RED-der"],["volgens","according to","VOL-khuns"]],
+syn:[["volgens + source","Volgens Eliot…, Volgens de mythe…: the standard way to attribute a claim. The verb comes right after: Volgens Eliot is Tiresias…"],["Colon for a conclusion","…: hij is getuige, geen redder. A colon introduces an explanation or a sharp conclusion."]],
+key:[["Tiresias is de blinde ziener uit de Griekse mythologie.","Tiresias is the blind seer from Greek mythology.",[
+["In de Griekse mythologie is Tiresias een blinde ziener.","In Greek mythology Tiresias is a blind seer."],
+["Tiresias, een blinde ziener, komt uit de Griekse mythen.","Tiresias, a blind seer, comes from the Greek myths."],
+["De Griekse mythologie kent Tiresias als blinde ziener.","Greek mythology knows Tiresias as a blind seer."],
+["Tiresias is blind, maar hij ziet de toekomst.","Tiresias is blind, but he sees the future."],
+["Tiresias is een ziener die niet met zijn ogen ziet.","Tiresias is a seer who does not see with his eyes."],
+["Uit de Griekse mythologie stamt de blinde ziener Tiresias.","The blind seer Tiresias comes from Greek mythology."],
+["Tiresias is in de Griekse mythen een blinde profeet.","In the Greek myths Tiresias is a blind prophet."],
+["Als blinde ziener speelt Tiresias een rol in veel Griekse verhalen.","As a blind seer Tiresias plays a part in many Greek stories."],
+["Tiresias: blind, en toch de man die alles ziet.","Tiresias: blind, and yet the man who sees everything."],
+["Wie is Tiresias? Een blinde ziener uit de Griekse mythologie.","Who is Tiresias? A blind seer from Greek mythology."]]],
+["Eliot schrijft dat Tiresias het belangrijkste personage is.","Eliot writes that Tiresias is the most important character.",[
+["Volgens Eliot is Tiresias het belangrijkste personage.","According to Eliot, Tiresias is the most important character."],
+["Eliot noemt Tiresias het belangrijkste personage.","Eliot calls Tiresias the most important character."],
+["In zijn noten stelt Eliot dat Tiresias de belangrijkste figuur is.","In his notes Eliot states that Tiresias is the most important figure."],
+["Tiresias is volgens de dichter zelf het belangrijkste personage.","According to the poet himself, Tiresias is the most important character."],
+["Eliot beschouwt Tiresias als het belangrijkste personage.","Eliot considers Tiresias the most important character."],
+["Het belangrijkste personage is volgens Eliot Tiresias.","The most important character, according to Eliot, is Tiresias."],
+["Eliot beweert in een noot dat Tiresias de centrale figuur is.","Eliot claims in a note that Tiresias is the central figure."],
+["Geen personage is volgens Eliot belangrijker dan Tiresias.","According to Eliot, no character is more important than Tiresias."],
+["Eliot kent Tiresias de hoofdrol in het gedicht toe.","Eliot gives Tiresias the leading role in the poem."],
+["Wat zegt Eliot? Dat Tiresias het belangrijkste personage is.","What does Eliot say? That Tiresias is the most important character."]]],
+["De ziener kijkt, maar kan niets veranderen.","The seer watches, but cannot change anything.",[
+["De ziener ziet alles, maar verandert niets.","The seer sees everything, but changes nothing."],
+["Hoewel de ziener kijkt, kan hij niets veranderen.","Although the seer watches, he cannot change anything."],
+["De ziener is machteloos: hij kijkt alleen.","The seer is powerless: he only watches."],
+["Kijken kan de ziener wel, ingrijpen niet.","The seer can watch, but not intervene."],
+["De ziener ziet wat er gebeurt, zonder iets te kunnen doen.","The seer sees what happens, without being able to do anything."],
+["Al ziet de ziener alles, veranderen kan hij niets.","Even though the seer sees everything, he can change nothing."],
+["De ziener blijft toeschouwer en kan niets veranderen.","The seer remains a spectator and cannot change anything."],
+["De ziener is getuige, geen redder.","The seer is a witness, not a saviour."],
+["Wat de ziener ziet, kan hij niet veranderen.","What the seer sees, he cannot change."],
+["De ziener kijkt toe, maar zijn blik verandert de wereld niet.","The seer looks on, but his gaze does not change the world."]]]],
+sim:[[["Eliot schrijft dat Tiresias belangrijk is.","Eliot schrijft dat Tiresias is belangrijk.","Eliot schrijft dat is Tiresias belangrijk.","Eliot schrijft Tiresias dat belangrijk is."],"Eliot writes that Tiresias is important.","dat-clause: the verb at the end."],
+[["Volgens Eliot is Tiresias de kern.","Volgens Eliot Tiresias is de kern.","Volgens Eliot is de kern Tiresias is.","Volgens Eliot, Tiresias is de kern."],"According to Eliot, Tiresias is the core.","volgens + source counts as the first element: the verb comes next."],
+[["Wat hij ziet, is de kern van het gedicht.","Wat hij ziet, de kern van het gedicht is.","Wat ziet hij, is de kern van het gedicht.","Wat hij is ziet, de kern van het gedicht."],"What he sees is the core of the poem.","wat-clause first, then the main verb."],
+[["Hij is getuige, geen redder.","Hij is getuige, niet redder.","Hij is getuige, geen een redder.","Hij is getuige, nee redder."],"He is a witness, not a saviour.","geen negates a noun without een."]],
+form:[["Tiresias is een blinde ziener.","Tiresias is a blind seer."],["Volgens Eliot ziet Tiresias alles.","According to Eliot, Tiresias sees everything."],["De ziener kan niets veranderen.","The seer cannot change anything."],["Eliot schrijft dat de ziener getuige is.","Eliot writes that the seer is a witness."]],
+gaps:[["Tiresias is de ___ ziener uit de Griekse mythologie.",["blinde","blind","blindes","blinder"],"Tiresias is the blind seer from Greek mythology.","de + adjective + noun: -e."],
+["Eliot schrijft dat Tiresias het belangrijkste personage ___.",["is","zijn","was zijn","wordt is"],"Eliot writes that Tiresias is the most important character.","dat-clause: verb at the end."],
+["___ Eliot is Tiresias de kern van het gedicht.",["Volgens","Volgend","Gevolgd","Volg"],"According to Eliot, Tiresias is the core of the poem.","volgens = according to."],
+["De ziener kijkt, maar ___ niets veranderen.",["kan","kunnen","kant","gekund"],"The seer watches, but cannot change anything.","hij kan + infinitive at the end."]],
+write:{lv:"B2",prompt:"Beschrijf in 5–7 zinnen een zienersfiguur die je kent (uit literatuur, film of mythologie). Wat ziet deze figuur, en kan hij of zij iets veranderen?",pen:"Describe in 5–7 sentences a seer figure you know (from literature, film or mythology). What does this figure see, and can he or she change anything?",words:[60,110],
+model:"Cassandra is een figuur uit de Griekse mythologie. Ze kan de toekomst voorspellen, maar niemand gelooft haar. Zo waarschuwt ze de Trojanen voor het houten paard, maar ze luisteren niet. Volgens mij is Cassandra daarom een tragische ziener. Ze ziet alles, maar kan niets veranderen. Wat zij zegt, is waar, en toch heeft het geen effect.",
+men:"Cassandra is a figure from Greek mythology. She can predict the future, but nobody believes her. For example, she warns the Trojans about the wooden horse, but they don't listen. In my view Cassandra is therefore a tragic seer. She sees everything, but cannot change anything. What she says is true, and yet it has no effect.",
+criteria:["volgens + a source or volgens mij","At least one dat- or wat-clause with the verb at the end","Contrast with maar, toch or hoewel","Present tense for analysis"]}},
+
+{id:"e-fragment",m:"eliot",lv:"C1",em:"🧩",t:"Modernisme: fragment en mythe",en:"Modernism: fragment and myth",
+text:[["Modernistische schrijvers wantrouwden de grote, samenhangende verhalen van de negentiende eeuw.","Modernist writers distrusted the large, coherent narratives of the nineteenth century."],
+["In plaats daarvan werkten ze met fragmenten, citaten en abrupte overgangen.","Instead they worked with fragments, quotations and abrupt transitions."],
+["In 1923 sprak Eliot over de 'mythische methode': een oude mythe als ordenend kader voor de chaos van het heden.","In 1923 Eliot spoke of the ‘mythical method’: an old myth as an ordering framework for the chaos of the present."],
+["De lezer moet de stukken zelf met elkaar verbinden.","The reader has to connect the pieces him- or herself."],
+["Zo wordt lezen een actieve, bijna archeologische bezigheid.","In this way reading becomes an active, almost archaeological activity."]],
+gram:[["Simple past for literary history","wantrouwden, werkten, sprak: the simple past is the normal tense to describe a historical period."],
+["Pronominal adverbs","in plaats daarvan (instead of that), daardoor, waarmee: Dutch combines er/daar/waar with a preposition instead of ‘van dat’ or ‘met wat’."],
+["worden = to become","Zo wordt lezen een actieve bezigheid: worden + noun or adjective."]],
+vocab:[["wantrouwen","to distrust","WAN-trow-uh"],["samenhangend","coherent","SAH-muh-hang-unt"],["het citaat","the quotation","see-TAHT"],["de overgang","the transition","OH-ver-khang"],["het kader","the framework","KAH-der"],["het heden","the present","HAY-duh"],["de bezigheid","the activity","BAY-zukh-hait"]],
+syn:[["Linking adverbial first","In plaats daarvan werkten ze…: a linking phrase in first position, verb second, subject third. This ties sentences together."],["Nominal style","Academic Dutch likes nouns: het verbinden van fragmenten, de ordening van de chaos. Balance them with clear verbs so the text stays readable."]],
+key:[["Modernistische schrijvers wantrouwden de grote, samenhangende verhalen.","Modernist writers distrusted the large, coherent narratives.",[
+["Modernisten hadden weinig vertrouwen in grote, samenhangende verhalen.","Modernists had little faith in large, coherent narratives."],
+["De grote, samenhangende verhalen werden door modernisten gewantrouwd.","The large, coherent narratives were distrusted by modernists."],
+["Modernistische auteurs stonden argwanend tegenover het grote verhaal.","Modernist authors were suspicious of the grand narrative."],
+["Het modernisme brak met de grote, samenhangende verhalen.","Modernism broke with the large, coherent narratives."],
+["Voor modernistische schrijvers waren grote verhalen niet meer geloofwaardig.","For modernist writers grand narratives were no longer credible."],
+["Modernistische schrijvers geloofden niet langer in een samenhangend verhaal.","Modernist writers no longer believed in a coherent narrative."],
+["Grote, samenhangende verhalen? Die wantrouwden de modernisten.","Large, coherent narratives? The modernists distrusted those."],
+["Wantrouwen tegenover het grote verhaal kenmerkt het modernisme.","Distrust of the grand narrative characterises modernism."],
+["Modernistische schrijvers twijfelden aan de grote, samenhangende verhalen.","Modernist writers doubted the large, coherent narratives."],
+["Het modernisme verwierp de samenhang van het negentiende-eeuwse verhaal.","Modernism rejected the coherence of the nineteenth-century narrative."]]],
+["In plaats daarvan werkten ze met fragmenten en citaten.","Instead they worked with fragments and quotations.",[
+["Ze werkten in plaats daarvan met fragmenten en citaten.","They worked with fragments and quotations instead."],
+["Fragmenten en citaten namen de plaats in van het doorlopende verhaal.","Fragments and quotations took the place of the continuous narrative."],
+["Zij kozen voor fragmenten en citaten.","They opted for fragments and quotations."],
+["Hun teksten bestonden uit fragmenten en citaten.","Their texts consisted of fragments and quotations."],
+["Daartegenover stelden ze fragmenten en citaten.","Against that they set fragments and quotations."],
+["Fragmentatie en citaat werden hun belangrijkste technieken.","Fragmentation and quotation became their main techniques."],
+["Ze bouwden hun werk op uit fragmenten en citaten.","They built up their work from fragments and quotations."],
+["Ze vervingen het verhaal door fragmenten en citaten.","They replaced the narrative with fragments and quotations."],
+["Met fragmenten en citaten zochten ze een nieuwe vorm.","With fragments and quotations they sought a new form."],
+["Niet het verhaal, maar het fragment en het citaat stonden centraal.","Not the narrative, but the fragment and the quotation were central."]]],
+["De lezer moet de stukken zelf met elkaar verbinden.","The reader has to connect the pieces him- or herself.",[
+["Het is aan de lezer om de stukken te verbinden.","It is up to the reader to connect the pieces."],
+["De lezer legt zelf de verbanden tussen de fragmenten.","The reader makes the connections between the fragments."],
+["De stukken moeten door de lezer zelf verbonden worden.","The pieces have to be connected by the reader."],
+["De verbinding tussen de stukken is de taak van de lezer.","Connecting the pieces is the reader's task."],
+["De lezer wordt gedwongen de fragmenten zelf te verbinden.","The reader is forced to connect the fragments."],
+["Wie leest, moet de stukken zelf aan elkaar koppelen.","Whoever reads has to link the pieces together."],
+["De tekst laat het verbinden van de stukken aan de lezer over.","The text leaves the connecting of the pieces to the reader."],
+["Zonder een actieve lezer blijven de stukken los van elkaar.","Without an active reader the pieces remain separate."],
+["De lezer maakt van de losse stukken een geheel.","The reader makes a whole out of the separate pieces."],
+["Verbinden? Dat moet de lezer zelf doen.","Connecting? The reader has to do that."]]]],
+sim:[[["In plaats daarvan werkten ze met fragmenten.","In plaats daarvan ze werkten met fragmenten.","In plaats van dat werkten ze met fragmenten.","In plaats daarvan werkten met fragmenten ze."],"Instead they worked with fragments.","daarvan, not ‘van dat’; verb second, subject third."],
+[["De lezer moet de stukken verbinden.","De lezer moet verbinden de stukken.","De lezer moeten de stukken verbinden.","De lezer moet de stukken verbindt."],"The reader must connect the pieces.","Modal verb second, infinitive at the end."],
+[["Zo wordt lezen een actieve bezigheid.","Zo lezen wordt een actieve bezigheid.","Zo wordt lezen een actief bezigheid.","Zo is lezen geworden een actieve bezigheid."],"In this way reading becomes an active activity.","bezigheid is a de-word: een actieve bezigheid."],
+[["Eliot sprak over de mythische methode.","Eliot spreekte over de mythische methode.","Eliot sprak van de mythisch methode.","Eliot sprak over de mythische methodes is."],"Eliot spoke about the mythical method.","spreken – sprak – gesproken (strong verb)."]],
+form:[["Modernisten werkten met fragmenten.","Modernists worked with fragments."],["De lezer verbindt de citaten.","The reader connects the quotations."],["Lezen wordt een actieve bezigheid.","Reading becomes an active activity."],["Eliot gebruikte een oude mythe als kader.","Eliot used an old myth as a framework."]],
+gaps:[["Modernistische schrijvers ___ de grote verhalen.",["wantrouwden","wantrouwde","gewantrouwd","wantrouwt"],"Modernist writers distrusted the grand narratives.","Plural subject, past: wantrouwden."],
+["In plaats ___ werkten ze met fragmenten.",["daarvan","van dat","ervan dat","van het"],"Instead they worked with fragments.","in plaats daarvan."],
+["De lezer moet de stukken zelf met ___ verbinden.",["elkaar","zich","hen","ze"],"The reader has to connect the pieces with each other.","met elkaar = with each other."],
+["Zo ___ lezen een actieve bezigheid.",["wordt","worden","geworden","werd geworden"],"In this way reading becomes an active activity.","lezen (it) → wordt."]],
+write:{lv:"C1",prompt:"Leg in 6–8 zinnen uit wat ‘fragmentatie’ betekent in modernistische literatuur. Gebruik minstens twee verbindingswoorden (in plaats daarvan, daardoor, zo…).",pen:"Explain in 6–8 sentences what ‘fragmentation’ means in modernist literature. Use at least two linking words (in plaats daarvan, daardoor, zo…).",words:[90,140],
+model:"Fragmentatie is een van de opvallendste kenmerken van modernistische literatuur. Schrijvers als Eliot en Woolf vertelden geen doorlopend verhaal meer. In plaats daarvan boden ze losse scènes, stemmen en citaten aan. Daardoor ontbreekt een duidelijke verteller die alles uitlegt. De lezer moet zelf verbanden leggen tussen de stukken. Zo weerspiegelt de vorm een wereld die na de Eerste Wereldoorlog als gebroken werd ervaren. Fragmentatie is dus niet alleen een techniek, maar ook een manier van kijken.",
+men:"Fragmentation is one of the most striking features of modernist literature. Writers such as Eliot and Woolf no longer told a continuous story. Instead they offered separate scenes, voices and quotations. As a result there is no clear narrator who explains everything. The reader has to make connections between the pieces. In this way the form reflects a world that was experienced as broken after the First World War. Fragmentation is therefore not only a technique, but also a way of seeing.",
+criteria:["At least two linking adverbials (in plaats daarvan, daardoor, zo, dus)","Verb second after each of them","Simple past for literary history, present for your analysis","A balance of nouns and clear verbs"]}}
+];
+/* ===== Write & Build · Schrijven en bouwen: engine ===== */
+(function(){
+const css=`
+.wbmod{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 14px}
+.wbmod h2{margin:0 0 2px;font-size:20px;display:flex;align-items:center;gap:8px}
+.wbmod>p{margin:2px 0 10px;color:var(--mute);font-size:14px}
+.wbunits{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.wbu{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.wbu:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.wbu .em{font-size:28px;line-height:1}
+.wbu b{display:block;font-size:15px}.wbu small{color:var(--mute);font-size:12px}
+.wbdots{display:flex;gap:3px;margin-top:4px}.wbdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.wbdots i.on{background:var(--teal)}
+.wbback{border:0;background:none;color:var(--link);font:800 15px Nunito,sans-serif;padding:6px 0;cursor:pointer}
+.wbsec{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 12px}
+.wbsec h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wbl{display:flex;align-items:flex-start;gap:8px;margin:7px 0;color:var(--ink)}
+.wbl .mini{flex:none;margin-top:1px}
+.wbl>div{flex:1;min-width:0;text-align:left}
+.wbl .wbn{display:block;color:var(--ink);white-space:normal;overflow-wrap:anywhere;font-weight:800;font-size:16px;line-height:1.45}
+.wbsec{text-align:left;overflow:hidden}
+.wbl .wbe{display:block;color:var(--mute);font-size:13.5px;font-weight:600;text-align:left;margin:1px 0 0}
+.wbhide .wbe{display:none}
+.wbsets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wbset{border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.wbset b{display:block;font-size:14.5px}.wbset small{color:var(--mute);font-size:12px}
+.wbset.done{border-color:var(--teal)}.wbset.done b:after{content:" ✓";color:var(--teal)}
+.wbg h4{margin:8px 0 2px;font-size:15px}.wbg p{margin:0 0 6px;font-size:14.5px;line-height:1.5}
+.wbv{width:100%;border-collapse:collapse;font-size:14.5px}.wbv td{padding:5px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.wbv td:first-child{width:34px}.wbv .p{color:var(--violet,#7048e8);font-weight:700;font-size:13px}
+.wbk{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.wbk summary{cursor:pointer;color:var(--link);font-weight:800;font-size:14px;margin:4px 0}
+.wbk ol{margin:4px 0 0;padding-left:22px}.wbk li{margin:4px 0}
+.wbpk{font-size:13px;color:var(--mute);margin:6px 0 0}
+`;
+const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+const WB={u:null,en:true};
+const SETS=[["scene","1 · Rebuild the scene","Herbouw de scène"],["form","2 · Form & fill","Vormen en invullen"],["drill","3 · Say it differently","Zeg het anders"],["write","4 · Write your own","Schrijf zelf"]];
+const uById=id=>WB_UNITS.find(u=>u.id===id);
+const done=u=>((S.wbd||{})[u.id])||{};
+const spk=(t,slow)=>typeof canSpeak==="function"&&canSpeak()?`<button class="mini" data-act="say" ${slow?'data-slow="1"':""} data-t="${esc(t)}" aria-label="Listen">${slow?I.turtle:I.spk}</button>`:"";
+const line=(nl,en)=>`<div class="wbl">${spk(nl)}<div><span class="wbn" lang="nl">${esc(nl)}</span><span class="wbe">${esc(en)}</span></div></div>`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+window.writeView=function(){
+  if(WB.u&&uById(WB.u))return unitView(uById(WB.u));
+  return `<h1 style="font-size:40px;margin-bottom:6px">Write<span class="bi" lang="nl">Schrijven</span></h1>
+<p class="note" style="margin:0 0 14px">Build sentences from scrambled words, form new ones, say every key sentence ten ways, then write your own text. Every Dutch line has audio and an English translation.</p>`+
+  WB_MODS.map(m=>`<section class="wbmod"><h2><span>${m.em}</span>${esc(m.t)}</h2><p><span lang="nl">${esc(m.nl)}</span> · ${esc(m.d)}</p><div class="wbunits">${WB_UNITS.filter(u=>u.m===m.id).map(u=>{const d=done(u);return `<button class="wbu" data-wb="open" data-u="${u.id}"><span class="em">${u.em}</span><span><b lang="nl">${esc(u.t)}</b><small>${esc(u.en)} · ${esc(u.lv)}</small><span class="wbdots">${SETS.map(s=>`<i class="${d[s[0]]?"on":""}"></i>`).join("")}</span></span></button>`}).join("")}</div></section>`).join("");
+};
+
+function unitView(u){
+  const d=done(u),all=u.text.map(x=>x[0]).join(" ");
+  return `<button class="wbback" data-wb="back">← All topics · Alle onderwerpen</button>
+<h1 style="font-size:32px;margin:4px 0 2px"><span lang="nl">${esc(u.t)}</span></h1><p class="note" style="margin:0 0 12px">${esc(u.en)} · ${esc(u.lv)}</p>
+<div class="wbsec ${WB.en?"":"wbhide"}"><h3><span>${u.em} Model text · Modeltekst</span><span>${spk(all)}${spk(all,1)} <button class="btn ghost sm" data-wb="en">${WB.en?"Hide English":"Show English"}</button></span></h3>${u.text.map(x=>line(x[0],x[1])).join("")}</div>
+<div class="wbsec"><h3>Practise · Oefenen</h3><div class="wbsets">${SETS.map(s=>`<button class="wbset ${d[s[0]]?"done":""}" data-wb="run" data-s="${s[0]}"><b>${esc(s[1])}</b><small lang="nl">${esc(s[2])}</small></button>`).join("")}</div></div>
+<div class="wbsec wbg"><h3>Grammar · Grammatica</h3>${u.gram.map(g=>`<h4>${esc(g[0])}</h4><p>${esc(g[1])}</p>`).join("")}</div>
+<div class="wbsec"><h3>Vocabulary & pronunciation · Woorden en uitspraak</h3><table class="wbv">${u.vocab.map(v=>`<tr><td>${spk(v[0])}</td><td><b lang="nl">${esc(v[0])}</b><br><span class="p">[${esc(v[2])}]</span></td><td>${esc(v[1])}</td></tr>`).join("")}</table>
+<p class="wbpk">Sound guide: CAPITALS = stressed syllable · kh = the throaty Dutch g/ch · ui ≈ ‘ow’ with rounded lips · eu ≈ French ‘peu’ · final -en is said ‘-uh’. Tap 🔊 to hear it, or the turtle for slow speech.</p></div>
+<div class="wbsec wbg"><h3>Sentence building · Zinsbouw</h3>${u.syn.map(g=>`<h4>${esc(g[0])}</h4><p>${esc(g[1])}</p>`).join("")}</div>
+<div class="wbsec ${WB.en?"":"wbhide"}"><h3>Key sentences: 10 ways each · Kernzinnen: 10 manieren</h3>${u.key.map((k,i)=>`<div class="${i?"wbk":""}">${line(k[0],k[1])}<details class="wbk" style="border:0;margin:0;padding:0"><summary>Show 10 other ways to say it</summary><ol>${k[2].map(x=>`<li>${line(x[0],x[1])}</li>`).join("")}</ol></details></div>`).join("")}</div>`;
+}
+
+function items(u,s){
+  if(s==="scene")return u.text.map(x=>({k:"build",src:x[1],a:x[0],gen:1}))
+    .concat(u.sim.map(x=>({k:"mc",q:"Which sentence is correct? · Welke zin is juist?",o:x[0].slice(),a:0,tro:x[0].map(()=>""),tr:x[1],tip:x[2]})));
+  if(s==="form"){
+    let r=u.form.map(x=>({k:"build",src:x[1],a:x[0],gen:1,tip:"A new sentence made with words from the scene."}))
+      .concat(u.gaps.map(g=>({k:"mc",q:g[0],o:g[1].slice(),a:0,blank:true,tr:g[2],tip:g[3]})));
+    if(u.sort)r=r.concat(u.sort.map(x=>({k:"mc",q:"Action or state? · Handeling of toestand?",say:x[0],o:["Action · handeling","State · toestand"],a:x[1],fixed:true,tr:x[0]+" = "+x[2],tip:x[1]?"A state verb describes a situation, feeling or position.":"An action verb describes something you do."})));
+    return shuf(r);
+  }
+  if(s==="drill"){
+    let r=[];
+    u.key.forEach(k=>{const p=shuf(k[2]);
+      r.push({k:"build",src:p[0][1],a:p[0][0],gen:1,tip:"Another way to say: "+k[0]});
+      r.push({k:"build",src:p[1][1],a:p[1][0],gen:1,tip:"Another way to say: "+k[0]});
+      r.push({k:"mc",q:"Which sentence means the same as the key sentence? · Welke zin betekent hetzelfde?",say:k[0],o:[p[2][0]].concat(shuf(u.key.filter(o=>o!==k).map(o=>shuf(o[2])[0][0])).slice(0,2)),a:0,tro:null,tr:p[2][1]});
+      r.push({k:"speak",a:p[3][0],en:p[3][1]});
+    });
+    r.forEach(x=>{if(x.k==="mc"){if(x.o.length<3)x.o.push(u.text[u.text.length-1][0]);x.tro=x.o.map(()=>"")}});
+    return r;
+  }
+  if(s==="write")return [Object.assign({k:"write"},u.write)];
+  return [];
+}
+
+function run(u,s){
+  const it=items(u,s);
+  startRun("drill",it,{title:u.t});
+  if(R)R.wb={u:u.id,s};
+}
+
+const _finish=finish;
+finish=function(){
+  try{if(R&&R.wb){S.wbd=S.wbd||{};const d=S.wbd[R.wb.u]||(S.wbd[R.wb.u]={});d[R.wb.s]=1;save()}}catch(e){}
+  return _finish.apply(this,arguments);
+};
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-wb]");if(!b)return;
+  const a=b.dataset.wb;
+  if(a==="open"){WB.u=b.dataset.u;render();scrollTo(0,0)}
+  else if(a==="back"){WB.u=null;render();scrollTo(0,0)}
+  else if(a==="en"){WB.en=!WB.en;render()}
+  else if(a==="run"){const u=uById(WB.u);if(u)run(u,b.dataset.s)}
+});
+if(typeof C!=="undefined"&&C&&S&&S.view==="write")render();
+})();
+
 }
 </script>
 </body>
