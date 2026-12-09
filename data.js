@@ -36,6 +36,17 @@ window.SITE_DATA = {
       "file": "technical-translation-media-politics-booklet.pdf",
       "assetId": "mtt-media1",
       "added": 1792935000000
+    },
+    {
+      "id": "mtt-public-sphere",
+      "course": "Technical Translation · L3",
+      "cat": "booklets",
+      "title": "Translating the Public Sphere – Students' Booklet (Media, Politics, Art, Sports)",
+      "desc": "Four units, five texts each: Arabic → English and English → Arabic. Presentations, sources, notes and practice tasks.",
+      "date": "2026-12",
+      "file": "technical-translation-public-sphere-booklet.pdf",
+      "assetId": "mtt-public-sphere",
+      "added": 1796820742513
     }
   ],
   "courses": [
