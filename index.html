@@ -735,6 +735,107 @@ main.enter .section-head h2::after{animation:draw .9s cubic-bezier(.2,.7,.2,1) .
 .pwa-sheet ol{margin:0 0 12px;padding-left:20px}.pwa-sheet li{margin:4px 0}
 .pwa-sheet .pwa-close{float:right;background:none;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer;margin:-6px -4px 0 0}
 .pwa-sheet p{margin:0;color:var(--muted);font-size:13px}
+
+/* ===== Home page redesign v3 (Dec 2026): editorial hero, course index, latest materials ===== */
+.hero.hx{background:var(--teal);color:var(--on-teal);overflow:hidden;isolation:isolate;position:relative}
+.hero.hx::before{content:"";position:absolute;inset:0;width:auto;height:auto;transform:none;animation:none;opacity:1;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 80% at 85% 30%,rgba(226,128,90,.16),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(44,136,180,.22),transparent 70%)}
+.hero.hx::after{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:1px;animation:none;opacity:1;transform:none;background:linear-gradient(90deg,transparent,rgba(226,196,143,.45),transparent)}
+.hx-body{padding-block:clamp(40px,7vw,88px) clamp(44px,7vw,88px)}
+.hx-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hx-text{min-width:0}
+.hx-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2)}
+.hx-dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.hx-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(56px,9vw,112px);line-height:.92;letter-spacing:-.02em;margin:22px 0 0;color:var(--on-teal)}
+.hx-h1 em{font-style:italic;color:var(--gold-2)}
+.hx-lead{max-width:34ch;margin:24px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--on-teal);opacity:.86}
+.hx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hx-actions .btn{min-height:48px;padding:12px 22px;font-size:15px;transition:transform .18s cubic-bezier(.2,.7,.2,1),background .15s,border-color .15s,filter .15s}
+.hx-actions .btn:hover{transform:translateY(-2px)}
+.hx-actions .btn:active{transform:translateY(0) scale(.98)}
+.hx-btn svg{transition:transform .18s}
+.hx-btn:hover svg{transform:translateX(3px)}
+:root[data-mode="day"] .hx-btn{background:#E2805A;border-color:#E2805A;color:#1D0F08}
+.hx-ghost{background:rgba(255,255,255,.06);border:1px solid rgba(245,239,228,.28);color:var(--on-teal)}
+.hx-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(245,239,228,.5)}
+.hx-facts{display:flex;gap:clamp(20px,4vw,44px);margin:40px 0 0;padding-top:22px;border-top:1px solid rgba(245,239,228,.14);max-width:460px}
+.hx-facts div{margin:0}
+.hx-facts dt{font-family:var(--f-display);font-size:34px;line-height:1;color:var(--on-teal)}
+.hx-facts dd{margin:6px 0 0;font-size:12.5px;letter-spacing:.04em;color:var(--on-teal-muted)}
+.hx-extra{display:flex;flex-wrap:wrap;gap:6px 22px;margin:22px 0 0}
+.hx-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--on-teal-muted);text-decoration:none;cursor:pointer;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 78%;background-repeat:no-repeat;transition:background-size .25s,color .15s}
+.hx-link:hover{color:var(--on-teal);background-size:100% 1px}
+.hx-figure{margin:0;justify-self:end;width:min(100%,440px);position:relative}
+.hx-arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:#1F3A66;box-shadow:0 40px 80px -40px rgba(0,0,0,.7),0 0 0 1px rgba(226,196,143,.35);outline:1px solid rgba(226,196,143,.25);outline-offset:10px}
+.hx-arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hx-figure:hover .hx-arch img{transform:scale(1.03)}
+.hx-quote{position:absolute;left:-28px;bottom:28px;margin:0;max-width:250px;padding:16px 18px;border-radius:14px;background:rgba(11,15,29,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(226,196,143,.28);font-family:var(--f-display);font-style:italic;font-size:21px;line-height:1.2;color:#F5EFE4}
+.hx-quote cite{display:block;margin-top:8px;font-family:var(--f-mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E8CC98}
+/* entrance, once on load */
+@media (prefers-reduced-motion:no-preference){
+  .hx-eyebrow,.hx-h1,.hx-lead,.hx-actions,.hx-facts,.hx-extra{animation:hxUp .8s cubic-bezier(.2,.7,.2,1) both}
+  .hx-h1{animation-delay:.08s}.hx-lead{animation-delay:.16s}.hx-actions{animation-delay:.24s}.hx-facts{animation-delay:.32s}.hx-extra{animation-delay:.38s}
+  .hx-figure{animation:hxIn 1.1s cubic-bezier(.2,.7,.2,1) .1s both}
+}
+@keyframes hxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes hxIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+
+/* course index */
+.cx{padding-top:clamp(8px,2vw,24px)}
+.cx-head h2{font-family:var(--f-display);font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.02;letter-spacing:-.015em;margin:10px 0 0}
+.cx-head p{margin:12px 0 0;color:var(--muted);font-size:16px}
+.cx-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(28px,4vw,56px);margin-top:36px;align-items:start}
+.cx-col{min-width:0}
+.cx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
+.cx-row{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px 8px 28px 0;border-bottom:1px solid var(--line-2);cursor:pointer;outline:none;transition:background .2s}
+.cx-row::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.cx-row:hover::before,.cx-row:focus-visible::before{width:100%}
+.cx-row:focus-visible{box-shadow:0 0 0 3px var(--gold);border-radius:6px}
+.cx-num{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em;color:var(--gold);align-self:start;padding-top:12px}
+.cx-main{min-width:0}
+.cx-main h3{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.08;margin:0;text-wrap:balance;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.cx-row:hover h3{transform:translateX(4px)}
+.cx-main p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.cx-main .cc-counts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cx-level{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+.cx-go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line-2);font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.cx-row:hover .cx-go{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.cx-go svg{transition:transform .2s}.cx-row:hover .cx-go svg{transform:translateX(3px)}
+.cx-add{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:0 18px;margin-top:16px;border:1px dashed var(--line-2);border-radius:var(--r);background:none;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}
+.cx-add:hover{color:var(--ink);border-color:var(--gold)}
+.cx-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.cx-side .noticeboard{margin:0}
+.cx-latest{padding:22px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
+.cx-side-h{margin:0 0 10px;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.cx-latest ul{list-style:none;margin:0;padding:0}
+.cx-latest li+li{border-top:1px solid var(--line)}
+.cx-mat{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.cx-ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--s,var(--surface-2));color:var(--c,var(--gold));transition:transform .2s}
+.cx-mat:hover .cx-ic{transform:translateY(-2px)}
+.cx-ic.r-courses{--c:var(--c-courses);--s:var(--s-courses)}.cx-ic.r-notes{--c:var(--c-notes);--s:var(--s-notes)}.cx-ic.r-booklets{--c:var(--c-booklets);--s:var(--s-booklets)}.cx-ic.r-books{--c:var(--c-books);--s:var(--s-books)}
+.cx-mt{min-width:0}
+.cx-mt b{display:block;font-weight:600;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%}
+.cx-mat:hover .cx-mt b{color:var(--gold)}
+.cx-mt small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+
+@media (max-width:980px){
+  .cx-grid{grid-template-columns:1fr}
+  .cx-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+}
+@media (max-width:820px){
+  .hx-grid{grid-template-columns:1fr}
+  .hx-figure{justify-self:start;width:min(100%,380px);margin-top:8px}
+  .hx-quote{left:auto;right:-8px;bottom:20px}
+}
+@media (max-width:560px){
+  .hx-actions .btn{flex:1 1 100%}
+  .hx-figure{width:100%}
+  .hx-arch{aspect-ratio:4/3;border-radius:180px 180px 16px 16px}
+  .hx-quote{right:12px;left:12px;bottom:12px;max-width:none;font-size:18px}
+  .cx-row{grid-template-columns:1fr;gap:12px;padding:24px 0}
+  .cx-num{padding-top:0}
+  .cx-go{justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -826,19 +927,21 @@ function slot(id, html){ var el=document.getElementById(id); if (SLOTS[id]!==htm
 function hero(){
   var owner = cap.owner && cap.artifact;
   var nM = state.materials.length, nP = state.materials.filter(hasPdf).length, nC = state.courses.length;
-  return '<header class="hero"><div class="hero-bg" aria-hidden="true" style="background-image:url('+VIRGIL+')"></div>'+MOTES+''
-   + '<div class="wrap hero-body">'
+  return '<header class="hero hx">'
+   + '<div class="wrap hx-body">'
    + (owner ? '<div class="topline"><span></span><div class="owner-bar"><button class="btn btn-gold btn-sm" data-act="add">+ Add material</button></div></div>' : '')
-   + '<div class="hero-grid"><div class="hero-text">'
-   + '<span class="eyebrow">Researcher · Instructor</span>'
-   + '<h1>Issam <em>Matoussi</em></h1>'
-   + '<p class="role">Course materials, lecture notes, booklets and books for my students, free to read online and download.</p>'
-   + '<p class="latin"><span lang="la">“Musa, mihi causas memora…”</span> <small>Virgil, Aeneid I.8, the line on the scroll he holds</small></p>'
-   + '<div class="hero-meta"><span class="chip gold">Academic year 2026–2027</span><span class="chip">'+esc(state.settings.semester||"Autumn semester")+'</span>'
-   + '<button class="chip install-btn" data-act="install-app" type="button">⤓ Install the app</button><a class="chip dutch-app" href="dutch/" target="_blank" rel="noopener" title="Dutch with Van der Matoussi: learn Dutch">🇳🇱 Learn Dutch · Leer Nederlands</a><span class="stat"><b>'+nC+'</b> courses</span><span class="stat"><b>'+nM+'</b> materials</span><span class="stat"><b>'+nP+'</b> PDFs</span></div></div>'
-   + '<figure class="mosaic'+(TILES_DONE?' played':'')+'"><div class="year-card mosaic-arch"><span class="m-title">VERGILIVS</span><div class="m-frame"><img src="'+VIRGIL+'" alt="Roman mosaic of the poet Virgil, seated with a scroll of the Aeneid, between the Muses Clio and Melpomene" width="330" height="335">'+TESS+'</div></div>'
-   + '<figcaption>Virgil between the Muses Clio and Melpomene<span>Roman mosaic, 3rd century AD</span></figcaption></figure>'
-   + '</div></div><div class="waves" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="w1" d="M0 38 C 180 8 360 8 540 34 S 900 64 1080 38 S 1350 8 1440 26 V90 H0z"/><path class="w2" d="M0 56 C 200 30 380 34 560 54 S 920 82 1120 56 S 1360 34 1440 46 V90 H0z"/><path class="w3" d="M0 72 C 220 54 420 58 620 72 S 980 92 1180 74 S 1380 60 1440 66 V90 H0z"/></svg></div></header>';
+   + '<div class="hx-grid"><div class="hx-text">'
+   + '<p class="hx-eyebrow"><span>Faculty of Arts and Humanities of Sousse</span><span class="hx-dot" aria-hidden="true"></span><span>'+esc(state.settings.semester||"Autumn semester")+' 2026–2027</span></p>'
+   + '<h1 class="hx-h1">Issam <em>Matoussi</em></h1>'
+   + '<p class="hx-lead">Booklets, lecture notes and books for my L3 English courses. Read them here or download the PDF, free.</p>'
+   + '<div class="hx-actions"><a class="btn btn-gold hx-btn" href="#courses" data-act="hx-courses">Open the library '+svg('<path d="M5 12h14M13 6l6 6-6 6"/>',16)+'</a>'
+   + '<button class="btn hx-ghost" type="button" data-tab="ask">'+svg(TI.ask,16)+'Ask a question</button></div>'
+   + '<dl class="hx-facts"><div><dt>'+nC+'</dt><dd>courses</dd></div><div><dt>'+nM+'</dt><dd>materials</dd></div><div><dt>'+nP+'</dt><dd>PDFs to download</dd></div></dl>'
+   + '<p class="hx-extra"><a class="hx-link" href="dutch/" target="_blank" rel="noopener">🇳🇱 Learn Dutch with Van der Matoussi</a><button class="hx-link install-btn" data-act="install-app" type="button">⤓ Install the app</button></p>'
+   + '</div>'
+   + '<figure class="hx-figure"><div class="hx-arch"><img src="'+VIRGIL+'" alt="Roman mosaic of the poet Virgil, seated with a scroll of the Aeneid, between the Muses Clio and Melpomene" width="640" height="650" fetchpriority="high"></div>'
+   + '<blockquote class="hx-quote" lang="la">“Musa, mihi causas memora…”<cite lang="en">Virgil, Aeneid I.8</cite></blockquote></figure>'
+   + '</div></div></header>';
 }
 
 function nav(){
@@ -852,7 +955,8 @@ function nav(){
 
 function chooser(){
   var owner = cap.owner && cap.artifact;
-  var cards = state.courses.map(function(c){
+  function rank(m){ return m.added || Date.parse((m.date||"1970-01")+"-01") || 0; }
+  var rows = state.courses.map(function(c, i){
     var lab = cLabel(c), mats = state.materials.filter(function(m){ return m.course===lab; });
     var counts = CATS.map(function(k){ var n = mats.filter(function(m){return m.cat===k.id;}).length; return n ? '<span class="cc-chip r-'+k.id+'"><span class="dot"></span>'+n+' '+(n===1?k.one.toLowerCase():k.label.toLowerCase())+'</span>' : ''; }).join("");
     var oa = owner ? '<div class="owner-actions cc-owner">'
@@ -861,16 +965,22 @@ function chooser(){
                        : '<button class="btn btn-danger btn-sm" data-act="cdel-yes" data-id="'+c.id+'">Delete course</button><button class="btn btn-ghost btn-sm" data-act="cdel-no">Keep</button>')
         : '<button class="btn btn-ghost btn-sm" data-act="cedit" data-id="'+c.id+'">Edit</button><button class="btn btn-ghost btn-sm" data-act="cdel" data-id="'+c.id+'">Remove</button>')
       + '</div>' : '';
-    return '<div class="course-card" data-course="'+esc(lab)+'" role="link" tabindex="0" aria-label="Open '+esc(c.name)+'">'
-      + '<div class="cc-top"><span class="cc-arch">'+svg(RI.courses,22)+'</span>'+(c.level?'<span class="cc-level">'+esc(c.level)+'</span>':'')+'</div>'
-      + '<h3>'+esc(c.name)+'</h3>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')
-      + '<div class="cc-counts">'+(counts || '<span class="soon">Materials coming soon</span>')+'</div>'
-      + '<span class="cc-go">Open course '+I.arrow+'</span>'+oa+'</div>';
+    var n = String(i+1); if (n.length<2) n = "0"+n;
+    return '<li class="cx-row" data-course="'+esc(lab)+'" role="link" tabindex="0" aria-label="Open '+esc(c.name)+'">'
+      + '<span class="cx-num" aria-hidden="true">'+n+'</span>'
+      + '<div class="cx-main"><h3>'+esc(c.name)+'</h3>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')
+      + '<div class="cc-counts">'+(c.level?'<span class="cx-level">'+esc(c.level)+'</span>':'')+(counts || '<span class="soon">Materials coming soon</span>')+'</div>'+oa+'</div>'
+      + '<span class="cx-go">Open course '+svg('<path d="M5 12h14M13 6l6 6-6 6"/>',16)+'</span></li>';
   }).join("");
-  if (owner) cards += '<button class="course-card cc-add" data-act="add-course">'+svg('<path d="M12 5v14M5 12h14"/>',22)+'<span>Add a course</span></button>';
-  if (!state.courses.length && !owner) cards = '<div class="empty"><strong>Courses coming soon</strong>Your instructor is preparing the course spaces.</div>';
-  return '<div class="section-head"><div><span class="kicker">'+OLIVE_SVG+'<span class="ar-k" lang="ar">المكتبة</span>Library</span><h2>Choose your course</h2><p>Select your course to see its lecture notes, booklets and books.</p></div></div>' + noticeBoard(null)
-   + '<div class="courses-grid">'+cards+'</div>';
+  if (owner) rows += '<li><button class="cx-add" data-act="add-course">'+svg('<path d="M12 5v14M5 12h14"/>',20)+'<span>Add a course</span></button></li>';
+  var list = state.courses.length || owner ? '<ol class="cx-list">'+rows+'</ol>' : '<div class="empty"><strong>Courses coming soon</strong>Your instructor is preparing the course spaces.</div>';
+  var latest = state.materials.slice().sort(function(a,b){ return rank(b)-rank(a); }).slice(0,4);
+  var latestHtml = latest.length ? '<section class="cx-latest" aria-labelledby="cx-lt"><h3 id="cx-lt" class="cx-side-h">Latest materials</h3><ul>'
+    + latest.map(function(m){ var k = catOf(m.cat);
+        return '<li><button class="cx-mat" data-act="read" data-id="'+esc(m.id)+'"><span class="cx-ic r-'+k.id+'">'+svg(RI[k.id]||RI.booklets,18)+'</span><span class="cx-mt"><b>'+esc(m.title)+'</b><small>'+esc(m.course.split(" · ")[0])+' · '+esc(k.one)+(m.date?' · '+fmtDate(m.date):'')+'</small></span></button></li>'; }).join("")
+    + '</ul></section>' : '';
+  return '<div class="cx" id="courses"><div class="cx-head"><span class="kicker">'+OLIVE_SVG+'<span class="ar-k" lang="ar">المكتبة</span>Library</span><h2>Choose your course</h2><p>Pick your course to see its booklets, lecture notes and books.</p></div>'
+   + '<div class="cx-grid"><div class="cx-col">'+list+'</div><aside class="cx-side">'+latestHtml+noticeBoard(null)+'</aside></div></div>';
 }
 
 function library(){
@@ -1402,7 +1512,7 @@ function render(){
   if (slot("s-main", '<main><div class="wrap">'+body+'</div></main>') && view!==LAST_VIEW && LAST_VIEW!==null){ var mn=document.querySelector("#s-main main"); if(mn) mn.classList.add("enter"); }
   LAST_VIEW = view;
   slot("s-modal", modal());
-  slot("s-foot", '<div class="frieze" aria-hidden="true"></div><footer><div class="wrap"><div><div class="sig">Issam <em>Matoussi</em></div><div style="margin-top:8px">Researcher · Instructor · Academic year 2026–2027</div><div class="ver">Site version 2.6 · 27 Oct 2026</div></div><div style="display:flex;flex-direction:column;align-items:flex-end"><button class="foot-share" data-act="share">'+svg('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/>',15)+'Share this site · QR code</button></div></div></footer>');
+  slot("s-foot", '<div class="frieze" aria-hidden="true"></div><footer><div class="wrap"><div><div class="sig">Issam <em>Matoussi</em></div><div style="margin-top:8px">Researcher · Instructor · Academic year 2026–2027</div><div class="ver">Site version 3.0 · 14 Dec 2026</div></div><div style="display:flex;flex-direction:column;align-items:flex-end"><button class="foot-share" data-act="share">'+svg('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/>',15)+'Share this site · QR code</button></div></div></footer>');
   if (active){ var el = document.getElementById(active); if (el){ el.focus(); if (pos!=null && el.setSelectionRange) try{ el.setSelectionRange(pos,pos);}catch(e){} } }
 }
 
@@ -1438,6 +1548,7 @@ async function publish(){
 document.addEventListener("click", async function(ev){
   var t = ev.target.closest("[data-tab],[data-cat],[data-act],[data-course],[data-day]");
   if (!t) return;
+  if (t.dataset.act==="hx-courses"){ ev.preventDefault(); if (ui.tab!=="library"||ui.course!=="all"){ ui.tab="library"; ui.course="all"; render(); } var cx=document.getElementById("courses"), nv=document.querySelector("#s-nav .nav"); if (cx){ var y=cx.getBoundingClientRect().top+scrollY-(nv?nv.offsetHeight:0)-16; window.scrollTo({top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); } return; }
   if (t.dataset.day){ ui.calSel=t.dataset.day; var dd=new Date(t.dataset.day+"T00:00:00"); ui.calY=dd.getFullYear(); ui.calM=dd.getMonth(); ui.confirmEv=null; render(); return; }
   if (t.dataset.course && !t.dataset.act){ ui.course=t.dataset.course; ui.cat="all"; ui.q=""; ui.confirmCourse=null; render(); window.scrollTo({top:0}); return; }
   if (t.dataset.tab){ ev.preventDefault(); ui.tab=t.dataset.tab; ui.status=""; render(); window.scrollTo({top:0}); return; }
