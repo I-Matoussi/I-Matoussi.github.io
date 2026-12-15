@@ -572,6 +572,121 @@ h1,h2,h3{letter-spacing:-.01em}
 .vsel{width:100%;font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.giftw::before,.gift,.gift .gglow,.gift .gspark path,.ditem.active,.dcenter{animation:none!important}}
 .mute.dl{color:var(--blue)}.instc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 10%,var(--card)),var(--card))}.insti{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}.insti svg{width:26px;height:26px}.instt{flex:1 1 180px;display:flex;flex-direction:column}.instt span{font-size:14px;color:var(--mute)}.instb{display:flex;align-items:center;gap:6px}.instl{text-align:left;line-height:1.7;padding-left:20px}.instl svg{vertical-align:-3px}
+
+/* ===== Dialogue studio ===== */
+.dx-hero{display:flex;gap:18px;align-items:center;margin:0 0 18px;padding:20px;border-radius:22px;background:linear-gradient(135deg,var(--sea),var(--teal));color:#fff;box-shadow:0 5px 0 var(--sea-d)}
+.dx-hero h1{font-size:40px;margin:2px 0 6px;color:#fff}.dx-hero .bi{color:rgba(255,255,255,.8)}
+.dx-hero p{margin:0;max-width:56ch;color:rgba(255,255,255,.92);line-height:1.5}
+.dx-kick{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe08a}
+.dx-face{flex:none;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
+.dx-face svg{width:88%;height:auto}.dx-face.sm{width:72px;height:72px;margin:0 auto 6px;background:var(--card)}
+.dx-warn{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--badbg);font-size:14px;margin:0 0 16px}.dx-warn svg{width:20px;height:20px;flex:none}
+.dx-lv{margin:0 0 22px}
+.dx-lvh{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}
+.dx-lvh span{display:grid;place-items:center;min-width:44px;height:32px;border-radius:10px;background:var(--c);color:#fff;font-size:15px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
+.dx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5em,1fr));gap:12px}
+.dx-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.dx-card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 0 var(--c)}
+.dx-card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--c)}
+.dx-card b{font-size:18px;line-height:1.25;margin-top:4px}
+.dx-ctop{display:flex;justify-content:space-between;align-items:center}
+.dx-cen{font-weight:700;font-size:14px}.dx-cwhere{font-size:13px;color:var(--mute)}
+.dx-csteps{display:flex;gap:5px;align-items:center;margin-top:8px}
+.dx-csteps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;background:var(--lock);color:var(--mute)}
+.dx-csteps i.on{background:var(--c);color:#fff}.dx-csteps em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}
+.dx-stars{display:inline-flex;gap:1px}.dx-stars i{width:18px;height:18px;color:var(--lock-d)}.dx-stars i.on{color:#f5a623}.dx-stars svg{width:100%;height:100%}
+.dx-sum .dx-stars i{width:34px;height:34px}
+.dx-h2{font-size:26px;margin:28px 0 4px}.dx-ai{border-top:2px dashed var(--line);margin-top:10px}
+/* dialogue page */
+.dx-top{margin:0 0 16px}
+.dx-back{width:auto!important;flex:none!important;margin-bottom:10px}
+.dx-ttl h1{font-size:32px;margin:6px 0 2px}.dx-ttl p{margin:0}
+.dx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.dx-step{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:left;font-weight:800;box-shadow:0 3px 0 var(--line);cursor:pointer}
+.dx-step i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--lock);font-style:normal}.dx-step i svg{width:16px;height:16px}
+.dx-step small{display:block;font-weight:700;color:var(--mute);font-size:12px}
+.dx-step.done i{background:var(--c);color:#fff}
+.dx-step.on{border-color:var(--c);box-shadow:0 3px 0 var(--c)}.dx-step.on i{background:var(--c);color:#fff}
+.dx-cols{display:flex;flex-direction:column;gap:4px}
+.dx-side{display:flex;flex-direction:column;gap:0}
+.dx-side summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:32px}.dx-side summary::-webkit-details-marker{display:none}.dx-side summary::after{content:"▾";font-size:18px;color:var(--mute);transition:transform .2s}.dx-side details:not([open]) summary::after{transform:rotate(-90deg)}.dx-side summary h3{margin:0}.dx-side details[open] summary{margin-bottom:6px}
+.dx-side h3{margin:0 0 10px;font-size:17px}
+.dx-gram h4{margin:12px 0 4px;font-size:15px;color:var(--sea)}.dx-gram p{margin:0;font-size:14px;line-height:1.5}
+.dx-vocs{display:flex;flex-wrap:wrap;gap:6px;max-height:340px;overflow:auto}
+.dx-voc{display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.dx-voc:hover{border-color:var(--sea)}.dx-voc b{font-size:14px}.dx-voc span{font-size:12px;color:var(--mute)}
+.dx-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.dx-sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}.dx-sw input{width:20px;height:20px;accent-color:var(--sea)}
+.dx-line{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 12px;max-width:88%}
+.dx-line.me{margin-left:auto;align-items:flex-end}
+.dx-who{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 6px 4px}
+.dx-bub{padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--card);border:2px solid var(--line);width:100%;transition:border-color .2s,background .2s}
+.dx-line.me .dx-bub{border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--sea) 10%,var(--bg));border-color:color-mix(in srgb,var(--sea) 30%,var(--line))}
+.dx-line.cur .dx-bub{border-color:#f5a623;box-shadow:0 0 0 3px rgba(245,166,35,.25)}
+.dx-nl{margin:0;font-size:19px;line-height:1.55;font-weight:600}
+.dx-en{margin:4px 0 0;color:var(--mute);font-size:15px}
+.dx-hid{margin:0;color:var(--mute);letter-spacing:2px}
+.dx-wd{border:0;background:none;padding:0 1px;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:5px;transition:background .15s}
+.dx-wd.g{text-decoration:underline dotted color-mix(in srgb,var(--sea) 60%,transparent);text-underline-offset:4px}
+.dx-wd:hover,.dx-wd.sel{background:color-mix(in srgb,#f5a623 30%,transparent)}
+.dx-pop{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dx-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dx-tools button,.dx-tw{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;transition:transform .12s,border-color .12s}
+.dx-tools button:hover,.dx-tw:hover{border-color:var(--sea);transform:translateY(-1px)}.dx-tools button:active{transform:translateY(1px)}
+.dx-tools svg,.dx-tw svg{width:15px;height:15px}
+.dx-tools .dx-go{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 3px 0 var(--or-d)}
+.dx-g{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--violet) 8%,var(--bg));border-left:4px solid var(--violet);font-size:14px;line-height:1.5}.dx-g p{margin:0 0 4px}.dx-g p:last-child{margin:0}
+.dx-g b,.dx-gram b{color:var(--violet)}
+.dx-coach{margin-top:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--sea);background:var(--bg)}
+.dx-cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dx-x{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+.dx-heard{font-style:italic;color:var(--mute);font-size:14px}
+.dx-next{margin:18px 0}
+.dx-player{padding:12px;border:2px solid var(--line);border-radius:18px;background:var(--card);justify-content:flex-start}
+.dx-player>div:first-of-type{flex:1;min-width:150px}.dx-player b{display:block}
+.dx-play{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 4px 0 var(--or-d);cursor:pointer}.dx-play svg{width:26px;height:26px}
+.dx-play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--or-d)}
+.dx-seg button{display:inline-flex;align-items:center;gap:4px;padding:6px 12px}.dx-seg svg{width:16px;height:16px}
+.dx-q{border:0;margin:0 0 14px;padding:0}.dx-q legend{font-weight:800;margin-bottom:6px}
+.dx-opt{display:block;width:100%;text-align:left;min-height:44px;margin:0 0 6px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.dx-opt:hover:not(:disabled){border-color:var(--sea)}.dx-opt.ok{border-color:#2f9e44;background:var(--okbg)}.dx-opt.bad{border-color:var(--red);background:var(--badbg)}
+.dx-qres{font-weight:800}
+.dx-pick{max-width:640px}.dx-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.dx-role{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
+.dx-role:hover{transform:translateY(-2px);border-color:var(--c)}.dx-role b{font-size:18px}
+.dx-ava{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;font-size:24px;font-weight:800}
+.dx-rp{max-width:760px}.dx-rphead{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.dx-link{border:0;background:none;color:var(--link);font-weight:800;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.dx-line.mine .dx-bub{background:color-mix(in srgb,var(--sea) 10%,var(--bg))}
+.dx-sc{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:800;color:#fff}.dx-sc.hi{background:#2f9e44}.dx-sc.mid{background:#e8590c}.dx-sc.lo{background:var(--red)}
+.dx-turn{margin:6px 0 16px;padding:16px;border-radius:20px;border:3px solid var(--sea);background:var(--card);box-shadow:0 5px 0 var(--sea-d)}
+.dx-prompt{margin:4px 0 6px;font-size:20px;font-weight:800}
+.dx-hint{color:var(--sea)}
+.dx-mic{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+.dx-micb{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d);cursor:pointer;transition:transform .12s}
+.dx-micb.sm{width:52px;height:52px;box-shadow:0 3px 0 var(--or-d)}
+.dx-micb svg{width:30px;height:30px}.dx-micb.sm svg{width:22px;height:22px}
+.dx-micb:active{transform:translateY(3px);box-shadow:0 2px 0 var(--or-d)}
+.dx-micb.live{background:var(--red);animation:dxpulse 1.2s ease-in-out infinite}
+@keyframes dxpulse{0%,100%{box-shadow:0 0 0 0 rgba(224,49,49,.45),0 5px 0 var(--red-d)}50%{box-shadow:0 0 0 14px rgba(224,49,49,0),0 5px 0 var(--red-d)}}
+.dx-wait{font-style:italic}
+.dx-result{margin-top:10px}
+.dx-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}.dx-score b{font-size:34px;line-height:1}.dx-score span{font-weight:800}
+.dx-score.hi b{color:#2f9e44}.dx-score.mid b{color:#e8590c}.dx-score.lo b{color:var(--red)}
+.dx-marked{margin:0 0 6px;font-size:19px;line-height:1.9}
+.dx-m{display:inline;border:0;font:inherit;font-weight:700;padding:1px 4px;border-radius:6px;cursor:pointer}
+.dx-m.ok{background:color-mix(in srgb,#2f9e44 18%,transparent);color:inherit}.dx-m.near{background:color-mix(in srgb,#f59f00 30%,transparent);color:inherit}.dx-m.miss{background:color-mix(in srgb,var(--red) 20%,transparent);color:inherit;text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
+.dx-tips{margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f5a623 12%,var(--bg));font-size:14px;line-height:1.5}.dx-tips p{margin:0 0 6px}.dx-tips p:last-child{margin:0}
+.dx-legend{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 0}
+.dx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px}.dx-legend .ok{background:color-mix(in srgb,#2f9e44 45%,transparent)}.dx-legend .near{background:color-mix(in srgb,#f59f00 55%,transparent)}.dx-legend .miss{background:color-mix(in srgb,var(--red) 45%,transparent)}
+.dx-sum{text-align:center;max-width:520px;margin:10px auto}.dx-sum h3{margin:4px 0}.dx-sum .bi{color:var(--mute)}
+.dx-sumb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.dx-sumb .btn{flex:0 1 auto;width:auto}
+@media (max-width:640px){
+ .dx-hero{flex-direction:column;align-items:flex-start;padding:16px}.dx-hero h1{font-size:32px}.dx-face{width:72px;height:72px}
+ .dx-steps{gap:6px}.dx-step{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:6px 4px;font-size:13px}.dx-step small{display:none}
+ .dx-line{max-width:100%}.dx-nl{font-size:18px}.dx-roles{grid-template-columns:1fr 1fr}.dx-ttl h1{font-size:26px}
+ .dx-player .dx-seg{width:100%}.dx-player .dx-seg button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.dx-micb.live{animation:none}.dx-card,.dx-role{transition:none}}
 </style>
 </head>
 <body>
@@ -2980,6 +3095,457 @@ document.addEventListener("click",e=>{
 });
 if(typeof C!=="undefined"&&C&&S&&S.view==="write")render();
 })();
+
+
+/* ===== Dialogue studio (added Dec 2026) ===== */
+/* Dialogue studio content. Each line: s = speaker key, nl, en, g = grammar/syntax notes. words = glossary (lower-case form -> meaning · note). */
+const DLG=[
+/* ===================== A1 ===================== */
+{id:"d-kennis",lv:"A1",t:"Kennismaken op de faculteit",en:"Meeting someone at the faculty",where:"A corridor at the University of Amsterdam, first week",
+ roles:{A:"Sanne",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Hoi! Ben jij nieuw hier?",en:"Hi! Are you new here?",g:["Yes/no question: the verb comes first. <b>Jij bent</b> → <b>Ben jij…?</b> The -t drops when <i>jij</i> follows the verb."]},
+  {s:"B",nl:"Ja, ik ben Issam. Ik kom uit Tunesië.",en:"Yes, I'm Issam. I come from Tunisia.",g:["<b>zijn</b> (to be): ik ben, jij bent, hij is.","<b>komen uit</b> + country = to come from."]},
+  {s:"A",nl:"Leuk! Ik heet Sanne. Wat studeer je?",en:"Nice! My name is Sanne. What do you study?",g:["<b>Ik heet…</b> = my name is… (from <i>heten</i>).","Question word first, then the verb: <b>Wat studeer je?</b> Again no -t before <i>je</i>."]},
+  {s:"B",nl:"Ik doe onderzoek naar poëzie.",en:"I'm doing research on poetry.",g:["<b>onderzoek doen naar</b> = to do research on. Dutch uses <i>naar</i> (towards), not <i>op</i>."]},
+  {s:"A",nl:"Wat interessant! Spreek je al goed Nederlands?",en:"How interesting! Do you already speak Dutch well?",g:["Word order: verb – subject – <b>al</b> (already) – <b>goed</b> (well) – object."]},
+  {s:"B",nl:"Een beetje. Ik leer elke dag.",en:"A little. I learn every day.",g:["<b>elke dag</b> = every day; <i>elk</i> becomes <i>elke</i> before a de-word."]},
+  {s:"A",nl:"Super. Zullen we straks koffie drinken?",en:"Great. Shall we have coffee later?",g:["<b>Zullen we…?</b> = Shall we…? The main verb (<i>drinken</i>) goes to the end as an infinitive."]},
+  {s:"B",nl:"Graag! Tot straks.",en:"I'd love to! See you later.",g:["<b>Graag</b> = gladly; the standard polite yes."]}
+ ],
+ words:{"hoi":"hi","nieuw":"new","hier":"here","ja":"yes","kom":"come (komen)","uit":"from, out of","tunesië":"Tunisia","leuk":"nice, fun","heet":"am called (heten)","wat":"what","studeer":"study (studeren)","doe":"do (doen)","onderzoek":"research · het onderzoek","naar":"towards; here: on","poëzie":"poetry · de poëzie","interessant":"interesting","spreek":"speak (spreken)","al":"already","goed":"well, good","nederlands":"Dutch (language)","beetje":"bit · een beetje = a little","leer":"learn (leren)","elke":"every","dag":"day · de dag","zullen":"shall","straks":"later, in a bit","koffie":"coffee · de koffie","drinken":"to drink","graag":"gladly, please","tot":"until · tot straks = see you later"},
+ grammar:[{h:"Inversion in questions",p:"In a yes/no question the verb comes first: <b>Ben jij nieuw?</b> With a question word, the question word comes first and the verb second: <b>Wat studeer je?</b>"},{h:"The -t disappears",p:"With <i>jij/je</i> after the verb, drop the -t: <b>jij spreekt</b> but <b>spreek jij?</b>"}],
+ quiz:[{q:"Where does Issam come from?",o:["Tunisia","Morocco","Belgium"],a:0},{q:"What does Issam research?",o:["Poetry","History","Music"],a:0},{q:"What do they plan to do later?",o:["Drink coffee","Go to class","Play football"],a:0}]},
+
+{id:"d-bakker",lv:"A1",t:"Bij de bakker",en:"At the baker's",where:"A bakery on a Saturday morning",
+ roles:{A:"Bakker",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Goedemorgen! Wie is er aan de beurt?",en:"Good morning! Who's next?",g:["<b>aan de beurt zijn</b> = to be someone's turn. A fixed phrase you hear in every shop."]},
+  {s:"B",nl:"Ik. Mag ik een volkorenbrood, alstublieft?",en:"Me. May I have a wholemeal loaf, please?",g:["<b>Mag ik…?</b> = May I (have)…? The politest everyday way to order.","<b>alstublieft</b> = formal please; <b>alsjeblieft</b> = informal."]},
+  {s:"A",nl:"Heel of gesneden?",en:"Whole or sliced?",g:["<b>gesneden</b> is the past participle of <i>snijden</i> (to cut): ge- + sned + -en."]},
+  {s:"B",nl:"Gesneden graag. En twee croissants.",en:"Sliced, please. And two croissants.",g:["Plural with -s after an unstressed ending or a loanword: <b>croissants</b>."]},
+  {s:"A",nl:"Anders nog iets?",en:"Anything else?",g:["<b>Anders nog iets?</b> = Anything else? Answer: <i>Nee, dat was het.</i>"]},
+  {s:"B",nl:"Nee, dat was het. Hoeveel is het?",en:"No, that's all. How much is it?",g:["<b>Dat was het</b> literally 'that was it': the set phrase to finish ordering."]},
+  {s:"A",nl:"Dat is dan zes euro twintig.",en:"That comes to six euros twenty.",g:["Prices: <b>zes euro twintig</b> = €6.20. <i>Euro</i> stays singular after a number."]},
+  {s:"B",nl:"Kan ik met de kaart betalen?",en:"Can I pay by card?",g:["<b>met de kaart / pinnen</b> = pay by card. <b>Kan ik…?</b> + infinitive at the end."]}
+ ],
+ words:{"goedemorgen":"good morning","wie":"who","beurt":"turn · de beurt","mag":"may (mogen)","volkorenbrood":"wholemeal bread · het brood","alstublieft":"please (formal)","heel":"whole","of":"or","gesneden":"sliced (snijden)","graag":"please, gladly","twee":"two","anders":"else, other","nog":"still, more","iets":"something","nee":"no","hoeveel":"how much","dan":"then","zes":"six","euro":"euro","twintig":"twenty","kan":"can (kunnen)","kaart":"card · de kaart","betalen":"to pay"},
+ grammar:[{h:"Polite requests",p:"<b>Mag ik…?</b> and <b>Kan ik…?</b> put the main verb (if any) at the end: <i>Kan ik met de kaart <b>betalen</b>?</i>"},{h:"Formal and informal",p:"<b>alstublieft / u</b> for strangers and older people; <b>alsjeblieft / jij</b> for friends. In shops both are heard."}],
+ quiz:[{q:"What kind of bread does Issam buy?",o:["Wholemeal, sliced","White, whole","Rye, sliced"],a:0},{q:"How much does he pay?",o:["€6.20","€2.60","€16.20"],a:0},{q:"How does he want to pay?",o:["By card","In cash","Later"],a:0}]},
+
+{id:"d-station",lv:"A1",t:"Op het station",en:"At the station",where:"The ticket desk at Amsterdam Centraal",
+ roles:{A:"Issam",B:"Medewerker"},
+ lines:[
+  {s:"A",nl:"Goedemiddag. Ik wil naar Leiden.",en:"Good afternoon. I want to go to Leiden.",g:["<b>Ik wil naar…</b>: with <i>willen</i> + a direction, Dutch can leave out <i>gaan</i>."]},
+  {s:"B",nl:"Enkele reis of retour?",en:"Single or return?",g:["<b>enkele reis</b> = one-way; <b>retour</b> = return."]},
+  {s:"A",nl:"Een retourtje, tweede klas.",en:"A return, second class.",g:["<b>-tje</b> makes a diminutive: <i>retour</i> → <b>retourtje</b>. Very common and friendly."]},
+  {s:"B",nl:"Dat is negentien euro tachtig.",en:"That's nineteen euros eighty.",g:["Numbers: <b>negentien</b> (19), <b>tachtig</b> (80)."]},
+  {s:"A",nl:"Van welk spoor vertrekt de trein?",en:"Which platform does the train leave from?",g:["<b>welk</b> before a het-word (<i>het spoor</i>), <b>welke</b> before a de-word.","<b>vertrekken</b> = to depart; <b>van</b> starts the question here."]},
+  {s:"B",nl:"Spoor vijf. Hij vertrekt over tien minuten.",en:"Platform five. It leaves in ten minutes.",g:["<b>de trein → hij</b>: a de-word can be referred to with <i>hij</i>.","<b>over tien minuten</b> = in ten minutes (from now)."]},
+  {s:"A",nl:"Moet ik overstappen?",en:"Do I have to change trains?",g:["<b>overstappen</b> is a separable verb: <i>ik stap over</i>, but with a modal it stays together at the end."]},
+  {s:"B",nl:"Nee, de trein rijdt rechtstreeks.",en:"No, the train goes directly.",g:["<b>rijden</b> = to ride/drive; trains <i>rijden</i> in Dutch."]}
+ ],
+ words:{"goedemiddag":"good afternoon","wil":"want (willen)","naar":"to","enkele":"single","reis":"journey · de reis","retour":"return","retourtje":"a return ticket","tweede":"second","klas":"class · de klas","negentien":"nineteen","tachtig":"eighty","van":"from","welk":"which (het-words)","spoor":"platform, track · het spoor","vertrekt":"leaves (vertrekken)","trein":"train · de trein","vijf":"five","hij":"he; it (de-word)","over":"in (time), over","tien":"ten","minuten":"minutes · de minuut","moet":"must (moeten)","overstappen":"to change (trains)","rijdt":"runs, drives (rijden)","rechtstreeks":"directly"},
+ grammar:[{h:"Modal verb + infinitive",p:"<b>willen, moeten, kunnen, mogen</b> send the main verb to the end: <i>Moet ik <b>overstappen</b>?</i>"},{h:"Separable verbs",p:"<i>overstappen</i> splits in a simple sentence: <b>Ik stap in Leiden over.</b> With a modal it stays whole at the end."}],
+ quiz:[{q:"Where does Issam want to go?",o:["Leiden","Utrecht","Haarlem"],a:0},{q:"Which platform?",o:["Five","Nine","Ten"],a:0},{q:"Does he need to change trains?",o:["No","Yes, in Haarlem","Yes, twice"],a:0}]},
+
+/* ===================== A2 ===================== */
+{id:"d-kamer",lv:"A2",t:"Een kamer bekijken",en:"Viewing a room",where:"A student room in Amsterdam-Oost",
+ roles:{A:"Verhuurder",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Kom binnen. Dit is de kamer die vrijkomt.",en:"Come in. This is the room that is becoming free.",g:["<b>die</b> is a relative pronoun for de-words: <i>de kamer <b>die</b> vrijkomt</i>.","In the relative clause the verb goes to the end: <b>vrijkomt</b> (separable verb stays together)."]},
+  {s:"B",nl:"Hij is lichter dan ik dacht.",en:"It's brighter than I thought.",g:["Comparative: <b>licht → lichter</b> + <b>dan</b>.","<b>dacht</b> = past tense of <i>denken</i> (irregular)."]},
+  {s:"A",nl:"Ja, de ramen kijken uit op het park.",en:"Yes, the windows look out over the park.",g:["<b>uitkijken op</b> = to look out onto. Plural <i>het raam → de ramen</i>."]},
+  {s:"B",nl:"Wat kost de huur per maand?",en:"What does the rent cost per month?",g:["<b>kosten</b> = to cost; <b>de huur</b> = the rent."]},
+  {s:"A",nl:"Zeshonderd euro, inclusief gas en licht.",en:"Six hundred euros, including gas and electricity.",g:["<b>gas en licht</b> = utilities (literally gas and light)."]},
+  {s:"B",nl:"Mag ik me op dit adres inschrijven?",en:"May I register at this address?",g:["<b>zich inschrijven</b> = to register (reflexive + separable): <i>ik schrijf me in</i>; with <i>mag</i> the verb stays whole at the end.","Registering at the town hall (gemeente) is essential for a BSN."]},
+  {s:"A",nl:"Natuurlijk. Wanneer zou je willen verhuizen?",en:"Of course. When would you like to move in?",g:["<b>zou… willen</b> = would like to; polite. Two infinitives at the end: <i>willen verhuizen</i>."]},
+  {s:"B",nl:"Het liefst op één februari.",en:"Ideally on the first of February.",g:["<b>het liefst</b> = preferably (superlative of <i>graag</i>: graag – liever – het liefst)."]}
+ ],
+ words:{"kom":"come","binnen":"in, inside","dit":"this (het-words)","kamer":"room · de kamer","die":"that, which (de-words)","vrijkomt":"becomes free (vrijkomen)","lichter":"brighter","dan":"than","dacht":"thought (denken)","ramen":"windows · het raam","kijken":"look","uit":"out","park":"park · het park","kost":"costs (kosten)","huur":"rent · de huur","per":"per","maand":"month · de maand","zeshonderd":"six hundred","inclusief":"including","gas":"gas","licht":"light; here: electricity","adres":"address · het adres","inschrijven":"to register","natuurlijk":"of course","wanneer":"when","zou":"would (zullen)","willen":"to want","verhuizen":"to move house","liefst":"preferably","één":"one","februari":"February"},
+ grammar:[{h:"Relative clauses",p:"<b>die</b> for de-words and plurals, <b>dat</b> for het-words. The verb goes to the end: <i>het park <b>dat</b> naast het huis <b>ligt</b></i>."},{h:"graag – liever – het liefst",p:"Preference: <i>Ik woon graag hier. Ik woon liever in Oost. Ik woon het liefst bij het park.</i>"}],
+ quiz:[{q:"What do the windows look out on?",o:["The park","A canal","The station"],a:0},{q:"How much is the rent?",o:["€600 including utilities","€600 plus utilities","€500"],a:0},{q:"When does Issam want to move?",o:["1 February","1 January","Next week"],a:0}]},
+
+{id:"d-huisarts",lv:"A2",t:"Bij de huisarts",en:"At the GP",where:"A GP practice, a ten-minute appointment",
+ roles:{A:"Huisarts",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Goedendag. Wat kan ik voor u doen?",en:"Good day. What can I do for you?",g:["<b>u</b> = formal you; doctors and patients usually start with <i>u</i>."]},
+  {s:"B",nl:"Ik heb sinds drie dagen keelpijn en ik ben erg moe.",en:"I've had a sore throat for three days and I'm very tired.",g:["<b>sinds</b> + present tense: Dutch says <i>ik <b>heb</b> sinds…</i> where English uses 'I have had'.","Body + <b>pijn</b>: keelpijn, hoofdpijn, buikpijn."]},
+  {s:"A",nl:"Heeft u ook koorts gehad?",en:"Have you also had a fever?",g:["Perfect tense: <b>hebben + gehad</b>. The participle goes to the end."]},
+  {s:"B",nl:"Gisteravond had ik achtendertig graden koorts.",en:"Last night I had a temperature of thirty-eight.",g:["Time first → inversion: <b>Gisteravond had ik</b>, not <i>gisteravond ik had</i>. The verb is always second."]},
+  {s:"A",nl:"Doet u uw mond maar even open.",en:"Just open your mouth for a moment.",g:["<b>maar even</b> softens an instruction: very Dutch politeness.","<b>opendoen</b> is separable: <i>doet… open</i>."]},
+  {s:"B",nl:"Is het iets ernstigs?",en:"Is it something serious?",g:["<b>iets</b> + adjective + <b>-s</b>: iets ernstig<b>s</b>, iets lekker<b>s</b>, iets nieuw<b>s</b>."]},
+  {s:"A",nl:"Nee, het is een virus. Rust goed uit en drink veel water.",en:"No, it's a virus. Rest well and drink plenty of water.",g:["Imperative = verb stem: <b>rust uit</b>, <b>drink</b>. <i>uitrusten</i> is separable."]},
+  {s:"B",nl:"Dank u wel, dokter.",en:"Thank you, doctor.",g:["<b>Dank u wel</b> (formal) / <b>dank je wel</b> (informal)."]}
+ ],
+ words:{"goedendag":"good day","kan":"can","voor":"for","u":"you (formal)","doen":"do","heb":"have","sinds":"since, for","drie":"three","dagen":"days","keelpijn":"sore throat · de keel = throat","erg":"very","moe":"tired","heeft":"has","ook":"also","koorts":"fever · de koorts","gehad":"had (participle)","gisteravond":"last night","had":"had","achtendertig":"thirty-eight","graden":"degrees · de graad","doet":"do","uw":"your (formal)","mond":"mouth · de mond","maar":"just (softener); but","even":"for a moment","open":"open","iets":"something","ernstigs":"serious (iets ernstigs)","virus":"virus · het virus","rust":"rest","drink":"drink","veel":"a lot of","water":"water · het water","dank":"thanks","dokter":"doctor"},
+ grammar:[{h:"Verb second",p:"Whatever comes first, the finite verb is second: <i><b>Gisteravond</b> had ik koorts. <b>Nu</b> ben ik moe.</i>"},{h:"sinds + present",p:"<i>Ik woon sinds 2026 in Amsterdam.</i> = I have lived in Amsterdam since 2026."}],
+ quiz:[{q:"How long has Issam had a sore throat?",o:["Three days","A week","Since this morning"],a:0},{q:"What was his temperature?",o:["38 degrees","37 degrees","39 degrees"],a:0},{q:"What does the doctor advise?",o:["Rest and drink water","Antibiotics","Go to hospital"],a:0}]},
+
+{id:"d-weekend",lv:"A2",t:"Plannen voor het weekend",en:"Plans for the weekend",where:"Texting turned phone call with a friend",
+ roles:{A:"Daan",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Heb je zin om zaterdag naar Haarlem te gaan?",en:"Do you feel like going to Haarlem on Saturday?",g:["<b>zin hebben om … te</b> + infinitive = to feel like doing.","<b>om … te</b> wraps the rest of the clause: <i>om naar Haarlem te gaan</i>."]},
+  {s:"B",nl:"Ja, leuk! Hoe laat vertrekken we?",en:"Yes, nice! What time do we leave?",g:["<b>Hoe laat?</b> = At what time?"]},
+  {s:"A",nl:"Ik haal je om tien uur op.",en:"I'll pick you up at ten.",g:["<b>ophalen</b> is separable: <i>ik haal je … op</i>. The prefix goes to the very end.","Dutch often uses the present for the future."]},
+  {s:"B",nl:"Zullen we eerst het Frans Hals Museum bezoeken?",en:"Shall we visit the Frans Hals Museum first?",g:["<b>Zullen we</b> + infinitive at the end: a suggestion."]},
+  {s:"A",nl:"Goed idee. Daarna kunnen we op de Grote Markt lunchen.",en:"Good idea. After that we can have lunch on the Grote Markt.",g:["<b>Daarna</b> first → inversion: <i>Daarna <b>kunnen we</b></i>."]},
+  {s:"B",nl:"Ik neem mijn camera mee.",en:"I'll bring my camera.",g:["<b>meenemen</b> = to bring along: <i>ik neem … mee</i>."]},
+  {s:"A",nl:"Vergeet je paraplu niet, het gaat misschien regenen.",en:"Don't forget your umbrella, it might rain.",g:["<b>niet</b> comes after the object here: <i>Vergeet je paraplu <b>niet</b></i>.","<b>gaan</b> + infinitive = going to."]},
+  {s:"B",nl:"Doe ik. Tot zaterdag!",en:"Will do. See you Saturday!",g:["<b>Doe ik</b> (subject after verb, object dropped) = 'will do', very casual."]}
+ ],
+ words:{"zin":"desire · zin hebben = to feel like","om":"to (om…te); at (time)","zaterdag":"Saturday","naar":"to","haarlem":"Haarlem","te":"to","gaan":"go","leuk":"nice","hoe":"how","laat":"late · hoe laat = what time","vertrekken":"leave","haal":"fetch (halen)","op":"up; on","tien":"ten","uur":"o'clock, hour","eerst":"first","museum":"museum · het museum","bezoeken":"to visit","idee":"idea · het idee","daarna":"after that","kunnen":"can","grote":"big","markt":"market · de markt","lunchen":"to have lunch","neem":"take (nemen)","mijn":"my","camera":"camera","mee":"along","vergeet":"forget (vergeten)","paraplu":"umbrella · de paraplu","niet":"not","misschien":"maybe","regenen":"to rain","tot":"until"},
+ grammar:[{h:"Separable verbs",p:"Prefix to the end in a main clause: <i>Ik <b>haal</b> je om tien uur <b>op</b>.</i> Together after a modal: <i>Ik kan je <b>ophalen</b>.</i>"},{h:"om … te + infinitive",p:"<i>Ik heb zin <b>om</b> te <b>wandelen</b>. Het is leuk <b>om</b> Nederlands te <b>leren</b>.</i>"}],
+ quiz:[{q:"Where are they going?",o:["Haarlem","Utrecht","Delft"],a:0},{q:"What time does Daan pick Issam up?",o:["10 o'clock","9 o'clock","12 o'clock"],a:0},{q:"What should Issam not forget?",o:["His umbrella","His camera","His ticket"],a:0}]},
+
+/* ===================== B1 ===================== */
+{id:"d-begeleider",lv:"B1",t:"Een afspraak met de promotor",en:"A meeting with the supervisor",where:"The supervisor's office, thesis meeting",
+ roles:{A:"Promotor",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Hoe staat het met je tweede hoofdstuk?",en:"How is your second chapter coming along?",g:["<b>Hoe staat het met…?</b> = How are things with…? A standard academic opener."]},
+  {s:"B",nl:"Ik heb de eerste versie bijna af, maar de conclusie is nog zwak.",en:"I've almost finished the first draft, but the conclusion is still weak.",g:["<b>iets af hebben</b> = to have something finished.","<b>maar</b> joins two main clauses: normal word order after it."]},
+  {s:"A",nl:"Waarom vind je de conclusie zwak?",en:"Why do you find the conclusion weak?",g:["<b>vinden</b> = to think/find (opinion): <i>Ik vind het…</i>"]},
+  {s:"B",nl:"Omdat ik Tiresias nog niet goed met de digitale cultuur verbind.",en:"Because I don't yet connect Tiresias well with digital culture.",g:["<b>omdat</b> is a subordinating conjunction: the verb goes to the end (<b>verbind</b>).","Order of adverbs: <i>nog niet goed</i> (time – negation – manner)."]},
+  {s:"A",nl:"Dan zou ik een paragraaf over TikTok-profeten toevoegen.",en:"Then I would add a section on TikTok prophets.",g:["<b>Ik zou … toevoegen</b> = I would add: polite advice.","<b>toevoegen</b> (separable) stays whole at the end after <i>zou</i>."]},
+  {s:"B",nl:"Dat lijkt me een goed plan. Wanneer moet het klaar zijn?",en:"That seems a good plan to me. When does it need to be ready?",g:["<b>Dat lijkt me…</b> = That seems … to me (dative <i>me</i>).","Two verbs at the end: <i>klaar <b>zijn</b></i> after <i>moet</i>."]},
+  {s:"A",nl:"Als je het voor eind januari stuurt, lees ik het in februari.",en:"If you send it before the end of January, I'll read it in February.",g:["<b>als</b> (if) sends the verb to the end: <i>als je het … <b>stuurt</b></i>.","The subordinate clause comes first, so the main clause starts with the verb: <b>lees ik</b>."]},
+  {s:"B",nl:"Afgesproken. Ik stuur u ook mijn literatuurlijst.",en:"Agreed. I'll also send you my bibliography.",g:["<b>Afgesproken</b> = agreed/deal (participle of <i>afspreken</i>)."]}
+ ],
+ words:{"hoe":"how","staat":"stands","met":"with","tweede":"second","hoofdstuk":"chapter · het hoofdstuk","eerste":"first","versie":"version, draft · de versie","bijna":"almost","af":"finished","maar":"but","conclusie":"conclusion · de conclusie","nog":"still","zwak":"weak","waarom":"why","vind":"find, think (vinden)","omdat":"because (verb to the end)","tiresias":"Tiresias, the blind prophet","niet":"not","goed":"well","digitale":"digital","cultuur":"culture · de cultuur","verbind":"connect (verbinden)","zou":"would","paragraaf":"section · de paragraaf","over":"about","tiktok-profeten":"TikTok prophets · de profeet","toevoegen":"to add","lijkt":"seems (lijken)","me":"me, to me","plan":"plan · het plan","wanneer":"when","moet":"must","klaar":"ready, finished","zijn":"be","als":"if, when","voor":"before","eind":"end","januari":"January","stuurt":"send (sturen)","lees":"read (lezen)","afgesproken":"agreed","literatuurlijst":"bibliography · de lijst"},
+ grammar:[{h:"Subordinate clauses: verb to the end",p:"After <b>omdat, als, dat, hoewel, wanneer, terwijl</b> the conjugated verb goes to the end: <i>omdat ik het nog niet <b>verbind</b></i>."},{h:"Clause first, then verb–subject",p:"<i><b>Als je het stuurt</b>, <b>lees ik</b> het.</i> The whole subordinate clause counts as position one."},{h:"Advice with zou",p:"<i>Ik <b>zou</b> een paragraaf <b>toevoegen</b>.</i> Softer than <i>je moet</i>."}],
+ quiz:[{q:"What is still weak in the chapter?",o:["The conclusion","The introduction","The bibliography"],a:0},{q:"What does the supervisor suggest adding?",o:["A section on TikTok prophets","A new chapter on Virgil","More footnotes"],a:0},{q:"When should Issam send the chapter?",o:["Before the end of January","In February","Next week"],a:0}]},
+
+{id:"d-bieb",lv:"B1",t:"In de universiteitsbibliotheek",en:"At the university library",where:"The information desk of the library",
+ roles:{A:"Issam",B:"Bibliothecaris"},
+ lines:[
+  {s:"A",nl:"Ik zoek een boek dat volgens de catalogus uitgeleend is.",en:"I'm looking for a book that is on loan according to the catalogue.",g:["<b>dat</b> (relative) for a het-word: <i>het boek <b>dat</b></i>.","Passive state: <b>uitgeleend is</b> = is lent out; both verbs at the end of the relative clause."]},
+  {s:"B",nl:"U kunt het reserveren. Dan krijgt u een bericht zodra het terug is.",en:"You can reserve it. Then you'll get a message as soon as it's back.",g:["<b>zodra</b> = as soon as; verb to the end: <i>zodra het terug <b>is</b></i>."]},
+  {s:"A",nl:"Hoe lang duurt dat meestal?",en:"How long does that usually take?",g:["<b>duren</b> = to last/take (time)."]},
+  {s:"B",nl:"Meestal een week, tenzij iemand de uitleentermijn verlengt.",en:"Usually a week, unless someone extends the loan period.",g:["<b>tenzij</b> = unless; another conjunction that sends the verb to the end."]},
+  {s:"A",nl:"Is er ook een digitale versie beschikbaar?",en:"Is there also a digital version available?",g:["<b>Is er…?</b> = Is there…? <i>er</i> introduces an indefinite subject."]},
+  {s:"B",nl:"Ja, via de website kunt u het e-book lezen, mits u bent ingelogd.",en:"Yes, you can read the e-book via the website, provided you're logged in.",g:["<b>mits</b> = provided that (formal).","<b>ingelogd zijn</b>: in a subclause the order <i>bent ingelogd</i> or <i>ingelogd bent</i> are both correct."]},
+  {s:"A",nl:"Fijn. Kan ik hier ook artikelen scannen?",en:"Great. Can I also scan articles here?",g:["Plural: <i>het artikel → de artikelen</i>."]},
+  {s:"B",nl:"Zeker, de scanners staan op de tweede verdieping.",en:"Certainly, the scanners are on the second floor.",g:["Objects 'stand' (<b>staan</b>), 'lie' (<b>liggen</b>) or 'hang' (<b>hangen</b>) in Dutch, rarely just 'are'."]}
+ ],
+ words:{"zoek":"look for (zoeken)","boek":"book · het boek","dat":"that, which (het-words)","volgens":"according to","catalogus":"catalogue · de catalogus","uitgeleend":"lent out","kunt":"can","reserveren":"to reserve","krijgt":"get (krijgen)","bericht":"message · het bericht","zodra":"as soon as","terug":"back","lang":"long","duurt":"lasts (duren)","meestal":"usually","week":"week · de week","tenzij":"unless","iemand":"someone","uitleentermijn":"loan period · de termijn","verlengt":"extends (verlengen)","er":"there","digitale":"digital","versie":"version","beschikbaar":"available","via":"via","website":"website","lezen":"to read","mits":"provided that","ingelogd":"logged in","fijn":"great, nice","artikelen":"articles · het artikel","scannen":"to scan","zeker":"certainly","staan":"stand; here: are","verdieping":"floor, storey · de verdieping"},
+ grammar:[{h:"More conjunctions, same rule",p:"<b>zodra</b> (as soon as), <b>tenzij</b> (unless), <b>mits</b> (provided that): the finite verb goes to the end."},{h:"staan, liggen, hangen",p:"<i>De scanners <b>staan</b> boven. Het boek <b>ligt</b> op tafel. De kaart <b>hangt</b> aan de muur.</i>"}],
+ quiz:[{q:"Why can't Issam take the book now?",o:["It is on loan","It is lost","The library is closed"],a:0},{q:"When can he read the e-book?",o:["When he is logged in","Only in the library","Next week"],a:0},{q:"Where are the scanners?",o:["On the second floor","On the ground floor","In the basement"],a:0}]},
+
+{id:"d-klimaat",lv:"B1",t:"Een gesprek over het klimaat",en:"A conversation about the climate",where:"A café after a lecture on sustainability",
+ roles:{A:"Lotte",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Wat vond je van de lezing over de zeespiegel?",en:"What did you think of the lecture on sea level?",g:["<b>Wat vond je van…?</b> = What did you think of…? (past of <i>vinden</i>)."]},
+  {s:"B",nl:"Ik vond het indrukwekkend, maar ook een beetje beangstigend.",en:"I found it impressive, but also a bit frightening.",g:["Opinion: <b>Ik vind het</b> + adjective."]},
+  {s:"A",nl:"Een kwart van Nederland ligt onder zeeniveau, dus we hebben geen keus.",en:"A quarter of the Netherlands lies below sea level, so we have no choice.",g:["<b>dus</b> = so; normal word order after it in speech.","<b>geen</b> negates a noun: <i>geen keus</i> (not <i>niet een keus</i>)."]},
+  {s:"B",nl:"In Tunesië merken we vooral de droogte en de hitte.",en:"In Tunisia we notice mainly the drought and the heat.",g:["Place first → inversion: <b>In Tunesië merken we</b>."]},
+  {s:"A",nl:"Denk je dat individuele keuzes echt verschil maken?",en:"Do you think individual choices really make a difference?",g:["<b>dat</b> introduces a subclause: verb at the end (<b>maken</b>).","<b>verschil maken</b> = to make a difference."]},
+  {s:"B",nl:"Ik denk dat de politiek meer moet doen dan burgers.",en:"I think politics has to do more than citizens.",g:["Two verbs at the end of the subclause: <i>meer <b>moet doen</b></i> (also <i>doen moet</i>)."]},
+  {s:"A",nl:"Daar ben ik het helemaal mee eens.",en:"I completely agree with that.",g:["<b>het eens zijn met</b> = to agree with. With <i>daar</i>, <i>met</i> becomes <b>mee</b> and splits: <b>daar … mee</b>."]},
+  {s:"B",nl:"Toch probeer ik zelf ook minder te vliegen.",en:"Still, I try to fly less myself.",g:["<b>Toch</b> first → inversion: <b>Toch probeer ik</b>.","<b>proberen te</b> + infinitive."]}
+ ],
+ words:{"vond":"found, thought (vinden)","lezing":"lecture · de lezing","zeespiegel":"sea level · de zeespiegel","indrukwekkend":"impressive","beangstigend":"frightening","kwart":"quarter · het kwart","ligt":"lies (liggen)","onder":"below","zeeniveau":"sea level · het niveau","dus":"so","geen":"no, not a","keus":"choice · de keus","merken":"notice","vooral":"mainly, especially","droogte":"drought · de droogte","hitte":"heat · de hitte","denk":"think (denken)","individuele":"individual","keuzes":"choices","echt":"really","verschil":"difference · het verschil","maken":"make","politiek":"politics · de politiek","meer":"more","burgers":"citizens · de burger","daar":"there; that","helemaal":"completely","mee":"with (after daar/waar)","eens":"agreed · het eens zijn","toch":"still, nevertheless","probeer":"try (proberen)","zelf":"myself, self","minder":"less","vliegen":"to fly"},
+ grammar:[{h:"Giving an opinion",p:"<i>Ik vind dat…, Ik denk dat…, Volgens mij…</i> After <b>dat</b> the verb goes to the end; after <b>volgens mij</b> the verb comes next: <i>Volgens mij <b>is</b> het…</i>"},{h:"Pronominal adverbs",p:"<b>met + dat → daarmee</b>, often split: <i>Daar ben ik het mee eens. Waar denk je aan?</i>"}],
+ quiz:[{q:"How much of the Netherlands lies below sea level?",o:["A quarter","Half","A tenth"],a:0},{q:"What does Issam notice in Tunisia?",o:["Drought and heat","Flooding","Cold winters"],a:0},{q:"What does Issam try to do himself?",o:["Fly less","Eat less meat","Cycle more"],a:0}]},
+
+/* ===================== B2 ===================== */
+{id:"d-lezing",lv:"B2",t:"Vragen na de lezing",en:"Questions after the lecture",where:"A conference on modernist poetry: Issam asks the speaker a question",
+ roles:{A:"Spreker",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Dank u wel voor uw aandacht. Zijn er vragen uit de zaal?",en:"Thank you for your attention. Are there any questions from the audience?",g:["<b>uit de zaal</b> = from the floor/audience."]},
+  {s:"B",nl:"Graag. U stelt dat Tiresias bij Eliot geen personage is, maar een perspectief.",en:"Please. You argue that Tiresias in Eliot is not a character but a perspective.",g:["<b>stellen dat</b> = to argue/claim that (academic register).","<b>geen … maar</b> = not … but (rather)."]},
+  {s:"A",nl:"Inderdaad. In zijn eigen noot noemt Eliot hem de belangrijkste figuur van het gedicht.",en:"Indeed. In his own note Eliot calls him the most important figure in the poem.",g:["<b>Inderdaad</b> = indeed.","Superlative with the article: <b>de belangrijkste</b>."]},
+  {s:"B",nl:"Zou u kunnen toelichten hoe dat zich verhoudt tot de digitale profeet van vandaag?",en:"Could you explain how that relates to today's digital prophet?",g:["<b>Zou u kunnen…</b> = Could you… (very polite).","Embedded question with <b>hoe</b>: the verb goes to the end (<b>verhoudt</b>).","<b>zich verhouden tot</b> = to relate to."]},
+  {s:"A",nl:"Beiden zien alles, maar kunnen niets veranderen; dat maakt hen tragisch.",en:"Both see everything but can change nothing; that makes them tragic.",g:["<b>beiden</b> = both (people).","<b>alles … niets</b>: everything … nothing."]},
+  {s:"B",nl:"Toch hebben influencers juist wél invloed, terwijl Tiresias machteloos blijft.",en:"Yet influencers do have influence, whereas Tiresias remains powerless.",g:["<b>wél</b> with an accent = emphatic 'do' (contrast with <i>niet</i>).","<b>terwijl</b> = whereas/while: verb to the end (<b>blijft</b>)."]},
+  {s:"A",nl:"Een terechte kanttekening, waar ik in de gepubliceerde versie op terugkom.",en:"A fair point, which I'll come back to in the published version.",g:["<b>waar … op</b>: relative pronominal adverb (<i>terugkomen op</i> = to return to). The preposition joins the verb at the end: <b>op terugkom</b>."]},
+  {s:"B",nl:"Ik kijk ernaar uit om die te lezen.",en:"I look forward to reading it.",g:["<b>uitkijken naar</b> = to look forward to: <b>ernaar uit</b>, with <i>er</i> pointing ahead to the <i>om … te</i> clause."]}
+ ],
+ words:{"dank":"thanks","aandacht":"attention · de aandacht","vragen":"questions · de vraag","zaal":"hall, room; audience","stelt":"argue, claim (stellen)","eliot":"T. S. Eliot","personage":"character (in fiction) · het personage","perspectief":"perspective · het perspectief","inderdaad":"indeed","eigen":"own","noot":"note · de noot","noemt":"calls (noemen)","belangrijkste":"most important","figuur":"figure · de figuur","gedicht":"poem · het gedicht","toelichten":"to explain, clarify","verhoudt":"relates (zich verhouden)","profeet":"prophet · de profeet","vandaag":"today","beiden":"both","zien":"see","alles":"everything","niets":"nothing","veranderen":"to change","tragisch":"tragic","toch":"yet, still","influencers":"influencers","juist":"precisely, in fact","wél":"do (emphatic)","invloed":"influence · de invloed","terwijl":"whereas, while","machteloos":"powerless","blijft":"remains (blijven)","terechte":"fair, justified","kanttekening":"critical remark · de kanttekening","gepubliceerde":"published","terugkom":"come back (terugkomen)","kijk":"look","ernaar":"to it, towards it","uit":"out"},
+ grammar:[{h:"Academic verbs",p:"<b>stellen dat</b> (argue), <b>betogen dat</b> (contend), <b>toelichten</b> (clarify), <b>een kanttekening plaatsen bij</b> (make a critical remark on)."},{h:"Embedded questions",p:"<i>Hoe verhoudt dat zich?</i> → <i>Kunt u uitleggen <b>hoe</b> dat zich <b>verhoudt</b>?</i> The question word acts like a conjunction."},{h:"er / daar / waar + preposition",p:"<i>Ik kijk <b>ernaar</b> uit. <b>Waar</b> ik <b>op</b> terugkom.</i> The preposition often moves to just before the verbs at the end."}],
+ quiz:[{q:"How does the speaker see Tiresias?",o:["As a perspective, not a character","As a minor character","As Eliot himself"],a:0},{q:"What makes Tiresias and the digital prophet tragic?",o:["They see everything but change nothing","They are both blind","They are both forgotten"],a:0},{q:"What contrast does Issam point out?",o:["Influencers have influence, Tiresias is powerless","Tiresias is more famous","Influencers cannot see"],a:0}]},
+
+{id:"d-sollicitatie",lv:"B2",t:"Een sollicitatiegesprek",en:"A job interview",where:"Interview for a lecturer post at a Flemish university",
+ roles:{A:"Commissie",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Waarom bent u geïnteresseerd in deze functie?",en:"Why are you interested in this position?",g:["<b>geïnteresseerd zijn in</b> = to be interested in. Note the diaeresis: <i>ge-ïnteresseerd</i>."]},
+  {s:"B",nl:"Omdat ze mijn onderzoek naar poëzie combineert met onderwijs in academisch schrijven.",en:"Because it combines my research on poetry with teaching academic writing.",g:["<b>de functie → ze</b>: a feminine abstract noun can be referred to with <i>ze/zij</i>.","Verb to the end after <b>omdat</b>: <b>combineert</b>."]},
+  {s:"A",nl:"Welke ervaring heeft u met het begeleiden van studenten?",en:"What experience do you have supervising students?",g:["<b>het begeleiden van</b>: a verb used as a noun (always <i>het</i>)."]},
+  {s:"B",nl:"Ik geef al jaren les aan de universiteit van Sousse, onder meer communicatie en vertaling.",en:"I've been teaching at the University of Sousse for years, including communication and translation.",g:["<b>al jaren</b> + present = have been … for years.","<b>les geven</b> = to teach; <b>onder meer</b> = among other things."]},
+  {s:"A",nl:"Hoe zou u studenten motiveren die weinig belangstelling hebben?",en:"How would you motivate students who show little interest?",g:["<b>die</b> + verb at the end: <i>die weinig belangstelling <b>hebben</b></i>."]},
+  {s:"B",nl:"Door hen zelf teksten te laten kiezen die aansluiten bij hun leefwereld.",en:"By letting them choose texts that connect to their own world.",g:["<b>door … te</b> + infinitive = by doing.","<b>laten kiezen</b> = to let choose: <i>laten</i> + infinitive.","<b>aansluiten bij</b> = to connect with/match."]},
+  {s:"A",nl:"Spreekt u al voldoende Nederlands om te doceren?",en:"Do you already speak enough Dutch to teach?",g:["<b>om te</b> + infinitive expresses purpose: <i>om te doceren</i>."]},
+  {s:"B",nl:"Ik zit nu op B2-niveau en streef ernaar om binnen een jaar C1 te halen.",en:"I'm at B2 level now and aim to reach C1 within a year.",g:["<b>streven naar</b> = to strive for → <b>ernaar streven om … te</b>.","<b>op … niveau zitten</b> = to be at … level."]}
+ ],
+ words:{"waarom":"why","geïnteresseerd":"interested","deze":"this (de-words)","functie":"position, post · de functie","omdat":"because","ze":"she, it, they","onderzoek":"research","poëzie":"poetry","combineert":"combines (combineren)","onderwijs":"teaching, education · het onderwijs","academisch":"academic","schrijven":"writing","welke":"which (de-words)","ervaring":"experience · de ervaring","begeleiden":"supervising, guiding","studenten":"students","geef":"give (geven)","jaren":"years","les":"lesson · les geven = to teach","universiteit":"university · de universiteit","onder":"under · onder meer = among others","meer":"more","communicatie":"communication","vertaling":"translation · de vertaling","motiveren":"to motivate","weinig":"little, few","belangstelling":"interest · de belangstelling","door":"by, through","hen":"them","teksten":"texts","laten":"let","kiezen":"choose","aansluiten":"to connect, match","leefwereld":"world they live in · de leefwereld","voldoende":"enough, sufficient","doceren":"to teach (formal)","zit":"sit; here: am","niveau":"level","streef":"strive (streven)","ernaar":"towards it","binnen":"within","jaar":"year · het jaar","halen":"get, reach"},
+ grammar:[{h:"Verbs as nouns",p:"Any infinitive can be a het-noun: <i><b>het</b> begeleiden van studenten, <b>het</b> schrijven van een scriptie</i>."},{h:"door / om … te",p:"<b>door … te</b> = by (means): <i>door teksten te laten kiezen</i>. <b>om … te</b> = in order to: <i>om te doceren</i>."},{h:"laten + infinitive",p:"<i>Ik <b>laat</b> studenten zelf <b>kiezen</b>.</i> = I let students choose for themselves."}],
+ quiz:[{q:"Why does Issam want the job?",o:["It combines research and teaching writing","It pays well","It is close to home"],a:0},{q:"How would he motivate students?",o:["Let them choose texts","Give more tests","Shorter classes"],a:0},{q:"What is his goal for Dutch?",o:["C1 within a year","B2 next month","Native level"],a:0}]},
+
+{id:"d-profetie",lv:"B2",t:"Profetie in het digitale tijdperk",en:"Prophecy in the digital age",where:"A podcast recording with a colleague",
+ roles:{A:"Eva",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Jouw proefschrift heet 'Van Tiresias tot TikTok'. Wat bedoel je precies?",en:"Your thesis is called 'From Tiresias to TikTok'. What exactly do you mean?",g:["<b>Wat bedoel je?</b> = What do you mean? (<i>bedoelen</i>, not <i>betekenen</i>, for people)."]},
+  {s:"B",nl:"Ik onderzoek hoe de figuur van de ziener verandert naarmate de media veranderen.",en:"I examine how the figure of the seer changes as the media change.",g:["<b>naarmate</b> = (in proportion) as; verb to the end.","Embedded <b>hoe</b>-clause: verb to the end (<b>verandert</b>)."]},
+  {s:"A",nl:"Is een influencer die de toekomst voorspelt dan een moderne vates?",en:"So is an influencer who predicts the future a modern vates?",g:["Relative clause inside the subject: <i>een influencer <b>die</b> de toekomst <b>voorspelt</b></i>.","<b>dan</b> in a question = 'so, then'."]},
+  {s:"B",nl:"Niet helemaal: de vates spreekt namens de gemeenschap, terwijl de influencer vooral zichzelf verkoopt.",en:"Not quite: the vates speaks on behalf of the community, whereas the influencer mainly sells himself.",g:["<b>namens</b> = on behalf of.","<b>terwijl</b> = whereas; verb to the end (<b>verkoopt</b>)."]},
+  {s:"A",nl:"Hoewel algoritmes bepalen wie gehoord wordt, voelt het toch alsof iedereen een stem heeft.",en:"Although algorithms decide who gets heard, it still feels as if everyone has a voice.",g:["<b>hoewel</b> = although; verb to the end.","Passive: <b>gehoord wordt</b> = is heard.","<b>alsof</b> = as if; verb to the end (<b>heeft</b>)."]},
+  {s:"B",nl:"Precies, en die illusie is wat Eliot al voorzag in de stemmen van The Waste Land.",en:"Exactly, and that illusion is what Eliot already foresaw in the voices of The Waste Land.",g:["<b>wat</b> as a relative pronoun after <i>dat/die</i> as subject: <i>die illusie is <b>wat</b> Eliot voorzag</i>.","<b>voorzien</b> = to foresee (inseparable here: <i>voorzag</i>)."]},
+  {s:"A",nl:"Zou je kunnen zeggen dat de dichter de eerste algoritmekritiek schreef?",en:"Could you say that the poet wrote the first critique of algorithms?",g:["<b>Zou je kunnen zeggen dat…</b>: hedging, typical in academic Dutch."]},
+  {s:"B",nl:"Dat zou een mooie, zij het wat gewaagde, stelling zijn.",en:"That would be a fine, if somewhat bold, thesis.",g:["<b>zij het</b> = albeit, if (formal).","<b>gewaagd</b> = daring; <b>de stelling</b> = proposition (Dutch PhDs defend <i>stellingen</i>!)."]}
+ ],
+ words:{"jouw":"your (stressed)","proefschrift":"doctoral thesis · het proefschrift","heet":"is called","van":"from","tot":"to, until","bedoel":"mean (bedoelen)","precies":"exactly","onderzoek":"examine, research (onderzoeken)","hoe":"how","figuur":"figure","ziener":"seer · de ziener","verandert":"changes","naarmate":"as, in proportion as","media":"media","influencer":"influencer","die":"who, that","toekomst":"future · de toekomst","voorspelt":"predicts (voorspellen)","dan":"then, so","moderne":"modern","vates":"vates, poet-prophet","helemaal":"completely · niet helemaal = not quite","spreekt":"speaks","namens":"on behalf of","gemeenschap":"community · de gemeenschap","terwijl":"whereas","vooral":"mainly","zichzelf":"himself, itself","verkoopt":"sells (verkopen)","hoewel":"although","algoritmes":"algorithms","bepalen":"determine, decide","wie":"who","gehoord":"heard","wordt":"is (passive)","voelt":"feels","alsof":"as if","iedereen":"everyone","stem":"voice; vote · de stem","illusie":"illusion · de illusie","voorzag":"foresaw (voorzien)","stemmen":"voices","zou":"would","zeggen":"say","dichter":"poet · de dichter","algoritmekritiek":"critique of algorithms","schreef":"wrote (schrijven)","mooie":"fine, beautiful","zij":"she; zij het = albeit","wat":"what; somewhat","gewaagde":"bold, daring","stelling":"thesis, proposition · de stelling"},
+ grammar:[{h:"Linking ideas in academic Dutch",p:"<b>hoewel</b> (although), <b>terwijl</b> (whereas), <b>naarmate</b> (as), <b>alsof</b> (as if), <b>zodat</b> (so that): all send the verb to the end."},{h:"Hedging",p:"<i>Zou je kunnen zeggen dat…? Het lijkt erop dat… In zekere zin…</i> Dutch academics hedge often; it sounds careful, not weak."},{h:"Passive with worden",p:"<i>wie gehoord <b>wordt</b></i> (present) · <i>wie gehoord <b>werd</b></i> (past) · <i>wie gehoord <b>is</b></i> (perfect)."}],
+ quiz:[{q:"What does Issam's thesis examine?",o:["How the seer changes as media change","The history of TikTok","Greek tragedy only"],a:0},{q:"How is the vates different from the influencer?",o:["The vates speaks for the community","The vates is more famous","The influencer is blind"],a:0},{q:"What does Eva suggest about the poet?",o:["He wrote the first critique of algorithms","He predicted TikTok by name","He disliked prophecy"],a:0}]}
+];
+
+/* ================= Dialogue studio + pronunciation coach (v1, Dec 2026) ================= */
+let DX=null, DXtok=0;
+const DXLV={A1:"teal",A2:"sea",B1:"violet",B2:"tulip"};
+const DXCOMMON={"ik":"I","je":"you (unstressed); your","jij":"you (stressed)","u":"you (formal)","we":"we","wij":"we (stressed)","ze":"she; they","zij":"she; they (stressed)","hij":"he; it","het":"the (het-words); it","de":"the (de-words)","een":"a, an","en":"and","in":"in","op":"on, at","is":"is","er":"there","of":"or; whether","al":"already","me":"me","mij":"me (stressed)","dat":"that","die":"that, who","dit":"this","om":"at; around; in order to","te":"to; too","van":"of, from","met":"with","aan":"at, on, to","bij":"at, near, with","naar":"to, towards","voor":"for, before","uit":"out, from","ook":"also","nog":"still, yet","niet":"not","geen":"no, not a","maar":"but; just","als":"if, when, as","dan":"then, than","wat":"what","wie":"who","hoe":"how","zo":"so","nu":"now","ben":"am (zijn)","bent":"are (zijn)","heb":"have (hebben)","heeft":"has","was":"was","zijn":"to be; his"};
+const dxNl=()=>S.region==="BE"?"nl-BE":"nl-NL";
+const dxProg=id=>((S.dlg||{})[id])||{stars:0,best:0,steps:[]};
+const dxFold=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
+const dxKey=w=>String(w).toLowerCase().replace(/[’‘`´]/g,"'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+
+/* ---- speech out, with a promise so lines can follow each other ---- */
+function dxSpeak(t,slow){
+  return new Promise(res=>{
+    if(!t)return res();
+    const tok=DXtok, est=1400+String(t).length*(slow?110:75);
+    let done=false;const fin=()=>{if(!done){done=true;res()}};
+    try{musDuck(est)}catch(e){}
+    const dev=pickVoice();
+    if(TT&&!(S.voice==="device"&&dev)){TT.speak(String(t),{language:dxNl(),rate:slow?.7:1}).then(fin,fin);setTimeout(fin,est+6000);return}
+    if(dev&&hasSS){try{const u=new SpeechSynthesisUtterance(t);u.voice=dev;u.lang=dev.lang;u.rate=slow?.68:.95;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est+4000)}catch(e){setTimeout(fin,est)}return}
+    if(!DX||!DX.noVoiceWarned){toast("No Dutch voice on this device. Read the line, or pick a voice under Profile.");if(DX)DX.noVoiceWarned=1}
+    setTimeout(fin,est);
+  });
+}
+function dxHush(){DXtok++;try{if(hasSS)speechSynthesis.cancel()}catch(e){}if(DX){DX.playing=false;DX.auto=false}dxMicOff()}
+
+/* ---- pronunciation scoring ---- */
+const DXNUM=["nul","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
+const DXTENS=["","","twintig","dertig","veertig","vijftig","zestig","zeventig","tachtig","negentig"];
+function dxNumWord(n){n=+n;if(isNaN(n)||n<0||n>9999)return String(n);if(n<20)return DXNUM[n];if(n<100){const t=Math.floor(n/10),u=n%10;return u?(u===2||u===3?DXNUM[u]+"ën":DXNUM[u]+"en")+DXTENS[t]:DXTENS[t]}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;return (h===1?"":DXNUM[h])+"honderd"+(r?dxNumWord(r):"")}const k=Math.floor(n/1000),r=n%1000;return (k===1?"":dxNumWord(k))+"duizend"+(r?dxNumWord(r):"")}
+function dxPrep(s){return String(s).replace(/[’‘`´]/g,"'").replace(/€/g," euro ").replace(/(\d+)[,.](\d{2})\b/g,"$1 $2").replace(/(\d+)/g,m=>" "+dxNumWord(m)+" ").replace(/[-–—/]/g," ").replace(/[^\p{L}\p{N}' ]+/gu," ").split(/\s+/).filter(Boolean)}
+const dxToks=s=>dxPrep(s).map(w=>dxFold(w.toLowerCase()));
+function dxLev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const dxSim=(a,b)=>1-dxLev(a,b)/Math.max(a.length,b.length,1);
+function dxScore(target,heard){
+  const TD=dxPrep(target),T=TD.map(w=>dxFold(w.toLowerCase())),H=dxToks(heard),m=T.length,n=H.length;
+  const D=Array.from({length:m+1},()=>Array(n+1).fill(0)),B=Array.from({length:m+1},()=>Array(n+1).fill(""));
+  for(let i=1;i<=m;i++){D[i][0]=i;B[i][0]="u"}for(let j=1;j<=n;j++){D[0][j]=j*.6;B[0][j]="l"}
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const s=D[i-1][j-1]+(1-dxSim(T[i-1],H[j-1]))*1.6,u=D[i-1][j]+1,l=D[i][j-1]+.6;
+    if(s<=u&&s<=l){D[i][j]=s;B[i][j]="d"}else if(u<=l){D[i][j]=u;B[i][j]="u"}else{D[i][j]=l;B[i][j]="l"}}
+  const res=T.map((w,i)=>({w:TD[i],k:w,st:"miss",got:""}));let i=m,j=n;
+  while(i>0||j>0){const b=B[i][j];if(b==="d"){const sm=dxSim(T[i-1],H[j-1]);res[i-1].got=H[j-1];res[i-1].st=sm>=.8?"ok":sm>=.5?"near":"miss";i--;j--}else if(b==="u"){i--}else{j--}}
+  const pts=res.reduce((a,r)=>a+(r.st==="ok"?1:r.st==="near"?.6:0),0);
+  return {words:res,score:m?Math.round(100*pts/m):0};
+}
+/* map the folded target tokens back onto the displayed words */
+function dxDisplayWords(nl){return nl.split(/\s+/).filter(Boolean)}
+const DXTIPS=[
+  [/sch/,"sch","<b>sch</b> = s + the throaty Dutch g: say <i>s</i>, then breathe out roughly at the back of the throat. Never 'sh'."],
+  [/ui/,"ui","<b>ui</b> has no English twin: start with the 'ow' of <i>house</i> but round your lips tightly, as for French <i>œ</i>."],
+  [/ij|ei/,"ij / ei","<b>ij</b> and <b>ei</b> sound the same: between English <i>eye</i> and <i>day</i>. Keep the jaw fairly closed."],
+  [/eu/,"eu","<b>eu</b> is like French <i>peu</i>: say 'ay' with your lips rounded."],
+  [/ou|au/,"ou / au","<b>ou</b> and <b>au</b> are both like the 'ow' in <i>how</i>, with rounded lips."],
+  [/oe/,"oe","<b>oe</b> is the 'oo' of <i>book</i>, short and tight: <i>goed, boek</i>."],
+  [/uu|u(?![aeiou])/,"u / uu","<b>u</b> is the French <i>u</i> (tu): say 'ee' and round your lips. <b>uu</b> is the same, longer."],
+  [/g|ch/,"g / ch","<b>g</b> and <b>ch</b> are a soft rasp at the back of the throat, like Arabic <i>خ</i> (kh). Very useful for you!"],
+  [/aa|ee|oo/,"long vowels","Double vowels are long: <b>aa</b> as in <i>father</i>, <b>ee</b> as in <i>day</i> (without the glide), <b>oo</b> as in <i>go</i>."],
+  [/ie/,"ie","<b>ie</b> is a short, tight 'ee': <i>niet, die, lief</i>."],
+  [/r/,"r","Dutch <b>r</b> can be rolled like Arabic <i>ر</i>; at the end of a word it is often soft."],
+  [/w/,"w","Dutch <b>w</b> is softer than English: touch the lower lip lightly to the upper teeth, between <i>v</i> and <i>w</i>."],
+  [/en$/,"-en","Final <b>-en</b> is usually just <i>-e</i> (schwa): <i>maken</i> ≈ 'maa-kuh'."]
+];
+function dxTips(words){const bad=words.filter(r=>r.st!=="ok");const out=[],seen=new Set();for(const r of bad){const w=(r.k||r.w).toLowerCase();for(const [re,k,t] of DXTIPS){if(re.test(w)&&!seen.has(k)){seen.add(k);out.push({k,t,w:r.w});break}}if(out.length>=2)break}return out}
+
+/* ---- microphone ---- */
+let dxMicCb=null;
+function dxMicOff(){if(dxMicCb){dxMicCb=null;speakSink=null;if(dictLive&&DI)DI.stop().catch(()=>{})}}
+function dxListen(onPartial,onDone,onState){
+  if(!DI){onDone(null,"nomic");return}
+  if(dictLive){DI.stop().catch(()=>{});return}
+  let heard="",ended=false;dxMicCb=1;
+  const finish=()=>{if(ended)return;ended=true;dxMicCb=null;speakSink=null;onDone(heard.trim())};
+  speakSink={partial:t=>onPartial&&onPartial((heard+" "+t).trim()),final:t=>{heard=(heard+" "+t).trim();onPartial&&onPartial(heard)},state:st=>{onState&&onState(st);if(st!=="listening")setTimeout(finish,250)}};
+  DI.start().catch(err=>{ended=true;dxMicCb=null;speakSink=null;onDone(null,err&&err.code==="not_granted"?"denied":"error")});
+}
+
+/* ---- views ---- */
+const _dxTalkView=talkView;
+talkView=function(){
+  if(typeof CH!=="undefined"&&CH)return _dxTalkView();
+  if(DX)return dxView();
+  const ai=_dxTalkView().replace(/^<h1[^>]*>[\s\S]*?<\/h1>/,'<h2 class="dx-h2">Free conversation<span class="bi" lang="nl">Vrij gesprek</span></h2>');
+  return dxHome()+`<section class="dx-ai">${ai}</section>`;
+};
+function dxStars(n){return `<span class="dx-stars" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${I.star}</i>`).join("")}</span>`}
+function dxHome(){
+  const lvs=["A1","A2","B1","B2"];
+  const mic=DI?"":`<p class="dx-warn">${I.mic}<span>Speech checking needs Chrome, Edge or Safari with microphone access. Here you can still study, listen and self-check.</span></p>`;
+  return `<header class="dx-hero"><div class="dx-face">${ME}</div><div><span class="dx-kick">Dialogue studio · Dialoogstudio</span><h1>Talk<span class="bi" lang="nl">Praten</span></h1><p>Short real-life dialogues. <b>Study</b> each line with its grammar, <b>listen</b> to it, then <b>role-play</b> it out loud. Your coach checks every word you say.</p></div></header>${mic}
+  ${lvs.map(lv=>{const ds=DLG.filter(d=>d.lv===lv);return `<section class="dx-lv"><h2 class="dx-lvh" style="--c:var(--${DXLV[lv]})"><span>${lv}</span>${{A1:"Basics · Basis",A2:"Everyday life · Dagelijks leven",B1:"Study and opinions · Studie en mening",B2:"Academic Dutch · Academisch Nederlands"}[lv]}</h2><div class="dx-grid">${ds.map(d=>{const p=dxProg(d.id);return `<button class="dx-card" data-dx="open" data-id="${d.id}" style="--c:var(--${DXLV[lv]});--cd:var(--${DXLV[lv]}-d)"><span class="dx-ctop"><span class="chipb">${lv}</span>${dxStars(p.stars)}</span><b lang="nl">${esc(d.t)}</b><span class="dx-cen">${esc(d.en)}</span><span class="dx-cwhere">${esc(d.where)}</span><span class="dx-csteps">${["study","listen","role"].map((s,i)=>`<i class="${(p.steps||[]).includes(s)?"on":""}">${i+1}</i>`).join("")}${p.best?`<em>Best ${p.best}%</em>`:""}</span></button>`}).join("")}</div></section>`}).join("")}`;
+}
+const dxGloss=(d,k)=>d.words[k]||d.words[k.replace(/-.*/,"")]||DXCOMMON[k]||"";
+function dxWordBtn(tok,d,li,wi){const k=dxKey(tok);const g=dxGloss(d,k);return `<button class="dx-wd${g?" g":""}" data-dx="word" data-l="${li}" data-w="${wi}">${esc(tok)}</button>`}
+function dxLineNl(d,li){return dxDisplayWords(d.lines[li].nl).map((t,wi)=>dxWordBtn(t,d,li,wi)).join(" ")}
+function dxWho(d,s){return d.roles[s]}
+function dxView(){
+  const d=DX.d,p=dxProg(d.id),c=DXLV[d.lv];
+  const steps=[["study","Study","Bestuderen"],["listen","Listen","Luisteren"],["role","Role-play","Rollenspel"]];
+  const head=`<div class="dx-top" style="--c:var(--${c});--cd:var(--${c}-d)"><button class="btn ghost sm dx-back" data-dx="home">← All dialogues</button><div class="dx-ttl"><span class="chipb">${d.lv}</span><h1 lang="nl">${esc(d.t)}</h1><p>${esc(d.en)} · <span class="note">${esc(d.where)}</span></p></div>
+  <nav class="dx-steps" aria-label="Steps">${steps.map(([k,en,nl],i)=>`<button class="dx-step ${DX.step===k?"on":""} ${(p.steps||[]).includes(k)?"done":""}" data-dx="step" data-s="${k}" ${DX.step===k?'aria-current="step"':""}><i>${(p.steps||[]).includes(k)?I.check:i+1}</i><span>${en}<small lang="nl">${nl}</small></span></button>`).join("")}</nav></div>`;
+  return `<div class="dx-page" style="--c:var(--${c});--cd:var(--${c}-d)">`+head+(DX.step==="study"?dxStudy():DX.step==="listen"?dxListenView():dxRole())+`</div>`;
+}
+function dxBubble(d,li,inner,cls){const L=d.lines[li];const me=L.s==="B";return `<div class="dx-line ${me?"me":""} ${cls||""}" id="dxl${li}"><span class="dx-who">${esc(dxWho(d,L.s))}</span><div class="dx-bub">${inner}</div></div>`}
+function dxStudy(){
+  const d=DX.d,en=DX.showEn!==false;
+  const lines=d.lines.map((L,li)=>dxBubble(d,li,`<p class="dx-nl" lang="nl">${dxLineNl(d,li)}</p>${en?`<p class="dx-en">${esc(L.en)}</p>`:""}<div class="dx-pop" id="dxpop${li}" hidden></div>
+    <div class="dx-tools"><button data-dx="say" data-l="${li}">${I.spk}Listen</button><button data-dx="slow" data-l="${li}">${I.turtle}Slow</button><button data-dx="coach" data-l="${li}">${I.mic}Practise</button>${L.g&&L.g.length?`<button data-dx="gram" data-l="${li}" aria-expanded="false">Grammar</button>`:""}</div>
+    ${L.g&&L.g.length?`<div class="dx-g" id="dxg${li}" hidden>${L.g.map(x=>`<p>${x}</p>`).join("")}</div>`:""}<div class="dx-coach" id="dxc${li}" hidden></div>`)).join("");
+  const vocab=Object.entries(d.words).filter(([k])=>k.length>2).map(([k,v])=>`<button class="dx-voc" data-dx="sayw" data-t="${esc(k)}"><b lang="nl">${esc(k)}</b><span>${esc(v)}</span></button>`).join("");
+  return `<div class="dx-cols"><div class="dx-main"><div class="dx-bar"><p class="note">Tap any word for its meaning and sound. <b>Practise</b> lets the coach check your pronunciation.</p><label class="dx-sw"><input type="checkbox" data-dx="en" ${en?"checked":""}> English</label></div>${lines}
+  <div class="dx-next"><button class="btn" data-dx="step" data-s="listen" data-done="study">Next: Listen · Luisteren →</button></div></div>
+  <aside class="dx-side"><details class="card dx-gram" open><summary><h3>Grammar in this dialogue · Grammatica</h3></summary>${d.grammar.map(g=>`<h4>${esc(g.h)}</h4><p>${g.p}</p>`).join("")}</details><details class="card"><summary><h3>Words · Woorden (${Object.keys(d.words).length})</h3></summary><div class="dx-vocs">${vocab}</div></details></aside></div>`;
+}
+function dxListenView(){
+  const d=DX.d,mode=DX.mode||"nl";
+  const lines=d.lines.map((L,li)=>dxBubble(d,li,mode==="hide"?`<p class="dx-hid">${"▁ ".repeat(Math.max(3,Math.round(L.nl.split(" ").length*.8)))}</p>`:`<p class="dx-nl" lang="nl">${esc(L.nl)}</p>${mode==="both"?`<p class="dx-en">${esc(L.en)}</p>`:""}`,DX.cur===li?"cur":"")).join("");
+  const q=DX.quiz||{};
+  const quiz=d.quiz.map((x,qi)=>{const ans=q[qi];return `<fieldset class="dx-q"><legend>${qi+1}. ${esc(x.q)}</legend>${x.o.map((o,oi)=>{const pick=ans===oi,right=oi===x.a;return `<button class="dx-opt ${ans!=null&&right?"ok":""} ${pick&&!right?"bad":""}" data-dx="quiz" data-q="${qi}" data-o="${oi}" ${ans!=null?"disabled":""}>${esc(o)}</button>`}).join("")}</fieldset>`}).join("");
+  const allDone=d.quiz.every((_,qi)=>q[qi]!=null),right=d.quiz.filter((x,qi)=>q[qi]===x.a).length;
+  return `<div class="dx-cols"><div class="dx-main"><div class="dx-bar dx-player"><button class="dx-play" data-dx="playall" aria-label="${DX.playing?"Stop":"Play the whole dialogue"}">${DX.playing?I.stop:I.spk}</button><div><b>${DX.playing?"Playing…":"Play the whole dialogue"}</b><span class="note">${DX.slow?"Slow speed":"Normal speed"} · try it first with the text hidden</span></div>
+   <div class="seg dx-seg"><button class="${!DX.slow?"on":""}" data-dx="speed" data-v="0">Normal</button><button class="${DX.slow?"on":""}" data-dx="speed" data-v="1">${I.turtle}Slow</button></div>
+   <div class="seg dx-seg"><button class="${mode==="hide"?"on":""}" data-dx="mode" data-v="hide">Hide text</button><button class="${mode==="nl"?"on":""}" data-dx="mode" data-v="nl">Dutch</button><button class="${mode==="both"?"on":""}" data-dx="mode" data-v="both">+ English</button></div></div>${lines}</div>
+  <aside class="dx-side"><div class="card"><h3>Did you understand? · Begrepen?</h3>${quiz}${allDone?`<p class="dx-qres">${right}/3 right. ${right===3?"Perfect! · Perfect!":"Listen once more, then try the role-play."}</p><button class="btn" data-dx="step" data-s="role" data-done="listen">Next: Role-play · Rollenspel →</button>`:""}</div></aside></div>`;
+}
+function dxRole(){
+  const d=DX.d,R=DX.rp;
+  if(!R)return `<div class="card dx-pick"><h3>Choose your part · Kies je rol</h3><p class="note">The app speaks the other part. On your turn you see the English, say the Dutch line out loud, and the coach checks each word.</p>
+   <div class="dx-roles">${["A","B"].map(k=>`<button class="dx-role" data-dx="rpstart" data-r="${k}"><span class="dx-ava">${esc(d.roles[k][0])}</span><b>${esc(d.roles[k])}</b><span class="note">${d.lines.filter(l=>l.s===k).length} lines</span></button>`).join("")}</div>
+   <label class="dx-sw"><input type="checkbox" data-dx="hint" ${DX.hint?"checked":""}> Show the Dutch line on my turn (easier)</label></div>`;
+  const shown=d.lines.slice(0,R.i+(R.done?0:1)).map((L,li)=>{const mine=L.s===R.role,r=R.res[li];
+    if(li===R.i&&!R.done&&mine)return "";
+    return dxBubble(d,li,`<p class="dx-nl" lang="nl">${mine&&r?dxMarked(r):esc(L.nl)}</p>${mine&&r?`<span class="dx-sc ${dxBand(r.score)}">${r.score}%</span>`:""}`,mine?"mine":"")}).join("");
+  let turn="";
+  if(R.done){const sc=dxRpAvg();const st=dxStarsFor(sc);turn=`<div class="card dx-sum"><div class="dx-face sm">${ME}</div><h3>${sc>=85?"Uitstekend!":sc>=65?"Goed gedaan!":"Blijf oefenen!"} <span class="bi">${sc>=85?"Excellent!":sc>=65?"Well done!":"Keep practising!"}</span></h3>${dxStars(st)}<p>Pronunciation score: <b>${sc}%</b> · +${R.xp} XP</p>
+     <div class="dx-sumb"><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role==="A"?"B":"A"}">Swap roles · Wissel van rol</button><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role}">Try again</button><button class="btn sm" data-dx="home">More dialogues</button></div></div>`}
+  else{const L=d.lines[R.i];
+    if(L.s===R.role){const r=R.res[R.i];
+      turn=`<div class="dx-turn" id="dxturn"><span class="dx-who">Your turn · Jouw beurt (${esc(d.roles[R.role])})</span><p class="dx-prompt">${esc(L.en)}</p>${DX.hint||R.peek?`<p class="dx-nl dx-hint" lang="nl">${esc(L.nl)}</p>`:`<button class="dx-link" data-dx="peek">Show the Dutch</button>`}
+      <div id="dxres">${r?dxResult(r,L):""}</div>
+      <div class="dx-mic">${DI?`<button class="dx-micb" id="dxmicb" data-dx="rpmic" aria-label="Speak your line">${I.mic}</button><span class="note" id="dxmicst">${r?"Tap to try again":"Tap and say your line in Dutch"}</span>`:`<button class="btn ghost sm" data-dx="selfcheck">I said it · Ik heb het gezegd</button>`}<span class="dx-heard" id="dxheard"></span></div>
+      <div class="dx-tools"><button data-dx="say" data-l="${R.i}">${I.spk}Hear it</button><button data-dx="slow" data-l="${R.i}">${I.turtle}Slow</button>${r||!DI?`<button class="dx-go" data-dx="rpnext">Continue →</button>`:`<button data-dx="rpskip">Skip</button>`}</div></div>`}
+    else turn=`<p class="note dx-wait">${esc(d.roles[L.s])} is speaking…</p>`}
+  return `<div class="dx-rp"><div class="dx-rphead"><span class="note">You are <b>${esc(d.roles[R.role])}</b> · line ${Math.min(R.i+1,d.lines.length)} of ${d.lines.length}</span><button class="dx-link" data-dx="rpreset">Change part</button></div>${shown}${turn}</div>`;
+}
+const dxBand=s=>s>=85?"hi":s>=60?"mid":"lo";
+function dxMarked(r){return r.words.map(w=>`<span class="dx-m ${w.st}">${esc(w.w)}</span>`).join(" ")}
+function dxResult(r,L){
+  const tips=dxTips(r.words);
+  return `<div class="dx-result"><div class="dx-score ${dxBand(r.score)}"><b>${r.score}%</b><span>${r.score>=85?"Great pronunciation":r.score>=60?"Nearly there":"Let's try that again"}</span></div>
+  <p class="dx-marked" lang="nl">${r.words.map(w=>`<button class="dx-m ${w.st}" data-dx="sayw" data-t="${esc(w.w)}" title="${w.st==="ok"?"Heard correctly":w.st==="near"?"Close: heard “"+esc(w.got)+"”":"Not heard"}">${esc(w.w)}</button>`).join(" ")}</p>
+  <p class="note">Heard: “${esc(r.heard||"…")}”</p>
+  ${tips.length?`<div class="dx-tips">${tips.map(t=>`<p><button class="dx-tw" data-dx="slowt" data-t="${esc(t.w)}">${I.turtle}${esc(t.w)}</button> ${t.t}</p>`).join("")}</div>`:""}
+  <p class="dx-legend"><i class="ok"></i>right <i class="near"></i>close <i class="miss"></i>not heard · tap a word to hear it</p></div>`;
+}
+const dxRpAvg=()=>{const R=DX.rp,v=Object.values(R.res).map(r=>r.score);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+const dxStarsFor=s=>s>=85?3:s>=65?2:1;
+
+/* ---- progress ---- */
+function dxMark(step){const id=DX.d.id;S.dlg=S.dlg||{};const p=S.dlg[id]=S.dlg[id]||{stars:0,best:0,steps:[]};if(!p.steps.includes(step)){p.steps.push(step);S.xp+=5;bumpDay(5)}save()}
+function dxFinishRole(){
+  const R=DX.rp,sc=dxRpAvg(),st=dxStarsFor(sc);R.done=true;
+  const id=DX.d.id;S.dlg=S.dlg||{};const p=S.dlg[id]=S.dlg[id]||{stars:0,best:0,steps:[]};
+  const xp=10+st*5;R.xp=xp;S.xp+=xp;bumpDay(xp);S.coins=(S.coins||0)+st*5;
+  p.best=Math.max(p.best||0,sc);p.stars=Math.max(p.stars||0,st);if(!p.steps.includes("role"))p.steps.push("role");save();
+  try{if(st===3)confetti(40)}catch(e){}
+  render();
+}
+
+/* ---- role-play engine ---- */
+async function dxRpRun(){
+  const R=DX&&DX.rp;if(!R||R.done)return;const tok=++DXtok;
+  while(DX&&DX.rp===R&&!R.done&&tok===DXtok){
+    if(R.i>=DX.d.lines.length){dxFinishRole();return}
+    const L=DX.d.lines[R.i];
+    if(L.s===R.role){render();dxScrollTurn();return}
+    render();dxScrollTurn();await dxSpeak(L.nl);if(tok!==DXtok)return;
+    await new Promise(r=>setTimeout(r,350));if(tok!==DXtok)return;R.i++;
+  }
+}
+function dxScrollTurn(){setTimeout(()=>{const t=$("dxturn")||document.querySelector(".dx-wait")||document.querySelector(".dx-line:last-of-type");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},60)}
+function dxRpMic(){
+  const R=DX.rp,L=DX.d.lines[R.i],b=$("dxmicb"),st=$("dxmicst"),h=$("dxheard");
+  try{if(hasSS)speechSynthesis.cancel()}catch(e){}
+  dxListen(t=>{if(h)h.textContent=t},(heard,err)=>{
+    if(err){toast(err==="denied"?"Microphone blocked. Allow it in the browser, or use self-check.":"The microphone did not start. Try again.");if(b)b.classList.remove("live");return}
+    if(!heard){if(st)st.textContent="I didn't hear anything. Tap and try again.";if(b)b.classList.remove("live");return}
+    const r=dxScore(L.nl,heard);r.heard=heard;R.res[R.i]=r;
+    render();dxScrollTurn();
+  },s=>{if(b)b.classList.toggle("live",s==="listening");if(st&&s==="listening")st.textContent="Listening… tap to stop"});
+}
+function dxCoach(li){
+  const box=$("dxc"+li),L=DX.d.lines[li];if(!box)return;
+  box.hidden=false;
+  const draw=(r)=>{box.innerHTML=`<div class="dx-cbar">${DI?`<button class="dx-micb sm" id="dxcm${li}" data-dx="cmic" data-l="${li}" aria-label="Speak this line">${I.mic}</button><span class="note" id="dxcs${li}">${r?"Tap to try again":"Tap, then say the line"}</span>`:`<span class="note">Say the line aloud, then compare with <b>Listen</b>. Automatic checking needs Chrome, Edge or Safari.</span>`}<span class="dx-heard" id="dxch${li}"></span><button class="dx-x" data-dx="cclose" data-l="${li}" aria-label="Close the coach">×</button></div>${r?dxResult(r,L):""}`};
+  draw(DX.coach&&DX.coach[li]);
+}
+function dxCoachMic(li){
+  const L=DX.d.lines[li],b=$("dxcm"+li),st=$("dxcs"+li),h=$("dxch"+li);
+  try{if(hasSS)speechSynthesis.cancel()}catch(e){}
+  dxListen(t=>{if(h)h.textContent=t},(heard,err)=>{
+    if(err||!heard){if(b)b.classList.remove("live");if(st)st.textContent=err==="denied"?"Microphone blocked in this browser":"Nothing heard. Tap and try again.";return}
+    const r=dxScore(L.nl,heard);r.heard=heard;DX.coach=DX.coach||{};DX.coach[li]=r;S.xp+=1;bumpDay(1);save();dxCoach(li);
+  },s=>{if(b)b.classList.toggle("live",s==="listening");if(st&&s==="listening")st.textContent="Listening… tap to stop"});
+}
+async function dxPlayAll(){
+  if(DX.playing){dxHush();DX.cur=null;render();return}
+  const tok=++DXtok;DX.playing=true;
+  for(let li=0;li<DX.d.lines.length;li++){
+    if(tok!==DXtok||!DX)return;DX.cur=li;render();const el=$("dxl"+li);if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});
+    await dxSpeak(DX.d.lines[li].nl,DX.slow);if(tok!==DXtok)return;await new Promise(r=>setTimeout(r,450));
+  }
+  if(DX&&tok===DXtok){DX.playing=false;DX.cur=null;render()}
+}
+
+/* ---- events ---- */
+document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest('[data-act="view"]')&&DX){dxHush()}
+  const b=e.target.closest&&e.target.closest("[data-dx]");if(!b||b.disabled)return;
+  if(b.tagName==="INPUT")return;
+  const a=b.dataset.dx;
+  if(a==="open"){const d=DLG.find(x=>x.id===b.dataset.id);if(!d)return;dxHush();DX={d,step:"study",showEn:true,hint:false,mode:"nl"};render();window.scrollTo(0,0);return}
+  if(!DX)return;const d=DX.d;
+  if(a==="home"){dxHush();DX=null;render();window.scrollTo(0,0)}
+  else if(a==="step"){dxHush();if(b.dataset.done)dxMark(b.dataset.done);DX.step=b.dataset.s;DX.cur=null;if(DX.step!=="role")DX.rp=null;render();window.scrollTo(0,0)}
+  else if(a==="say"){dxHush();dxSpeak(d.lines[+b.dataset.l].nl,false)}
+  else if(a==="slow"){dxHush();dxSpeak(d.lines[+b.dataset.l].nl,true)}
+  else if(a==="sayw"){dxHush();dxSpeak(b.dataset.t,false)}
+  else if(a==="slowt"){dxHush();dxSpeak(b.dataset.t,true)}
+  else if(a==="word"){const li=+b.dataset.l,wi=+b.dataset.w,tok=dxDisplayWords(d.lines[li].nl)[wi],k=dxKey(tok),g=dxGloss(d,k);
+    dxHush();dxSpeak(k||tok);const pop=$("dxpop"+li);if(pop){pop.hidden=false;pop.innerHTML=`<b lang="nl">${esc(k)}</b> ${g?"— "+esc(g):""}<button class="dx-tw" data-dx="slowt" data-t="${esc(k)}">${I.turtle}slow</button>`}
+    document.querySelectorAll(".dx-wd.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
+  else if(a==="gram"){const g=$("dxg"+b.dataset.l);if(g){g.hidden=!g.hidden;b.setAttribute("aria-expanded",String(!g.hidden))}}
+  else if(a==="coach"){dxCoach(+b.dataset.l)}
+  else if(a==="cclose"){dxMicOff();const c=$("dxc"+b.dataset.l);if(c)c.hidden=true}
+  else if(a==="cmic"){dxCoachMic(+b.dataset.l)}
+  else if(a==="playall"){dxPlayAll()}
+  else if(a==="speed"){DX.slow=b.dataset.v==="1";render()}
+  else if(a==="mode"){DX.mode=b.dataset.v;render()}
+  else if(a==="quiz"){DX.quiz=DX.quiz||{};DX.quiz[+b.dataset.q]=+b.dataset.o;const ok=d.quiz[+b.dataset.q].a===+b.dataset.o;if(ok){S.xp+=1;bumpDay(1);save()}render()}
+  else if(a==="rpstart"){dxHush();DX.step="role";DX.rp={role:b.dataset.r,i:0,res:{},done:false};render();dxRpRun()}
+  else if(a==="rpreset"){dxHush();DX.rp=null;render()}
+  else if(a==="rpmic"){dxRpMic()}
+  else if(a==="peek"){DX.rp.peek=true;render()}
+  else if(a==="rpskip"){dxMicOff();DX.rp.res[DX.rp.i]={words:dxPrep(d.lines[DX.rp.i].nl).map(w=>({w,st:"miss"})),score:0,heard:""};DX.rp.i++;DX.rp.peek=false;dxRpRun()}
+  else if(a==="selfcheck"){DX.rp.res[DX.rp.i]={words:dxPrep(d.lines[DX.rp.i].nl).map(w=>({w,st:"ok"})),score:100,heard:"(self-checked)",self:true};dxSpeak(d.lines[DX.rp.i].nl);render()}
+  else if(a==="rpnext"){dxMicOff();DX.rp.i++;DX.rp.peek=false;dxRpRun()}
+});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.dx||!DX)return;
+  if(t.dataset.dx==="en"){DX.showEn=t.checked;render()}else if(t.dataset.dx==="hint"){DX.hint=t.checked}});
 
 }
 </script>
