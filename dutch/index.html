@@ -572,121 +572,219 @@ h1,h2,h3{letter-spacing:-.01em}
 .vsel{width:100%;font:inherit;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.giftw::before,.gift,.gift .gglow,.gift .gspark path,.ditem.active,.dcenter{animation:none!important}}
 .mute.dl{color:var(--blue)}.instc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 10%,var(--card)),var(--card))}.insti{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}.insti svg{width:26px;height:26px}.instt{flex:1 1 180px;display:flex;flex-direction:column}.instt span{font-size:14px;color:var(--mute)}.instb{display:flex;align-items:center;gap:6px}.instl{text-align:left;line-height:1.7;padding-left:20px}.instl svg{vertical-align:-3px}
+.dx-page [hidden]{display:none!important}
 
-/* ===== Dialogue studio ===== */
-.dx-hero{display:flex;gap:18px;align-items:center;margin:0 0 18px;padding:20px;border-radius:22px;background:linear-gradient(135deg,var(--sea),var(--teal));color:#fff;box-shadow:0 5px 0 var(--sea-d)}
-.dx-hero h1{font-size:40px;margin:2px 0 6px;color:#fff}.dx-hero .bi{color:rgba(255,255,255,.8)}
-.dx-hero p{margin:0;max-width:56ch;color:rgba(255,255,255,.92);line-height:1.5}
-.dx-kick{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe08a}
-.dx-face{flex:none;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;overflow:hidden}
-.dx-face svg{width:88%;height:auto}.dx-face.sm{width:72px;height:72px;margin:0 auto 6px;background:var(--card)}
-.dx-warn{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--badbg);font-size:14px;margin:0 0 16px}.dx-warn svg{width:20px;height:20px;flex:none}
-.dx-lv{margin:0 0 22px}
-.dx-lvh{display:flex;align-items:center;gap:10px;font-size:20px;margin:0 0 10px}
-.dx-lvh span{display:grid;place-items:center;min-width:44px;height:32px;border-radius:10px;background:var(--c);color:#fff;font-size:15px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000)}
-.dx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5em,1fr));gap:12px}
-.dx-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
-.dx-card:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 6px 0 var(--c)}
-.dx-card:active{transform:translateY(2px);box-shadow:0 2px 0 var(--c)}
-.dx-card b{font-size:18px;line-height:1.25;margin-top:4px}
-.dx-ctop{display:flex;justify-content:space-between;align-items:center}
-.dx-cen{font-weight:700;font-size:14px}.dx-cwhere{font-size:13px;color:var(--mute)}
-.dx-csteps{display:flex;gap:5px;align-items:center;margin-top:8px}
-.dx-csteps i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:12px;font-weight:800;background:var(--lock);color:var(--mute)}
-.dx-csteps i.on{background:var(--c);color:#fff}.dx-csteps em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}
-.dx-stars{display:inline-flex;gap:1px}.dx-stars i{width:18px;height:18px;color:var(--lock-d)}.dx-stars i.on{color:#f5a623}.dx-stars svg{width:100%;height:100%}
-.dx-sum .dx-stars i{width:34px;height:34px}
-.dx-h2{font-size:26px;margin:28px 0 4px}.dx-ai{border-top:2px dashed var(--line);margin-top:10px}
-/* dialogue page */
-.dx-top{margin:0 0 16px}
-.dx-back{width:auto!important;flex:none!important;margin-bottom:10px}
-.dx-ttl h1{font-size:32px;margin:6px 0 2px}.dx-ttl p{margin:0}
-.dx-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.dx-step{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);text-align:left;font-weight:800;box-shadow:0 3px 0 var(--line);cursor:pointer}
-.dx-step i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--lock);font-style:normal}.dx-step i svg{width:16px;height:16px}
+/* ===== Dialogue studio v2 ===== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dx-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr;gap:18px;margin:0 0 16px;padding:26px 26px 24px;border-radius:24px;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,rgba(255,201,60,.28),transparent 45%),radial-gradient(90% 120% at 0% 100%,rgba(15,124,122,.9),transparent 60%),linear-gradient(135deg,#173f73,#1c6ea4 55%,#0f7c7a);box-shadow:0 24px 48px -28px rgba(19,78,117,.9),inset 0 1px 0 rgba(255,255,255,.18)}
+.dx-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(255,255,255,.06);pointer-events:none}
+.dx-kick{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffe08a}
+.dx-hero h1{font-size:44px;line-height:1;margin:8px 0 8px;color:#fff;letter-spacing:-.01em}.dx-hero .bi{color:rgba(255,255,255,.72)}
+.dx-hero p{margin:0;max-width:52ch;color:rgba(255,255,255,.9);line-height:1.5;font-size:15.5px}
+.dx-hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+.dx-hstats div{min-width:0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.16)}
+.dx-hstats b{display:block;font-size:26px;line-height:1.05;font-variant-numeric:tabular-nums}.dx-hstats b small{font-size:13px;opacity:.7;font-weight:700}
+.dx-hstats span{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.dx-warn{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--badbg);font-size:14px;margin:0 0 14px}.dx-warn svg{width:20px;height:20px;flex:none}
+.dx-cont{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 16px;padding:14px 16px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--or) 35%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--or) 10%,var(--bg)),var(--bg));color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.dx-cont:hover{transform:translateY(-2px);box-shadow:0 14px 26px -18px var(--or)}
+.dx-contic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font-size:15px;box-shadow:0 3px 0 var(--or-d)}
+.dx-cont small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--or)}.dx-cont b{display:block;font-size:17px}.dx-cont .note{display:block;font-size:13px}
+.dx-cont>span:nth-child(2){flex:1;min-width:0}
+.dx-cgo{font-size:20px;color:var(--mute);transition:transform .2s}
+.dx-tools-bar{display:flex;flex-direction:column;gap:8px;margin:0 0 6px}
+.dx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.dx-chips::-webkit-scrollbar{display:none}
+.dx-chip{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.dx-chip:hover{border-color:var(--sea)}.dx-chip:active{transform:scale(.97)}
+.dx-chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dx-search input{width:100%;min-height:44px;padding:8px 14px 8px 40px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg) no-repeat 14px 50%/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646d85' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");color:var(--ink);font:inherit;font-size:15px}
+.dx-search input:focus{outline:none;border-color:var(--sea);box-shadow:0 0 0 3px color-mix(in srgb,var(--sea) 25%,transparent)}
+.dx-count{margin:8px 0 10px}
+.dx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5em,1fr));gap:14px}
+.dx-card{display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:0 1px 0 var(--line),0 12px 28px -24px rgba(20,30,70,.5);transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s,border-color .18s}
+.dx-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,var(--line));box-shadow:0 18px 34px -22px var(--c)}
+.dx-card:hover .dx-cgo{transform:translateX(3px);color:var(--c)}
+.dx-card:active{transform:translateY(0) scale(.99)}
+.dx-cband{display:flex;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 16%,var(--bg)),color-mix(in srgb,var(--c) 5%,var(--bg)));border-bottom:1px solid color-mix(in srgb,var(--c) 18%,var(--line))}
+.dx-cemo{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--bg);font-size:18px;box-shadow:0 2px 6px -3px rgba(0,0,0,.25)}
+.dx-clv{padding:2px 9px;border-radius:8px;background:var(--c);color:#fff;font-weight:800;font-size:12.5px}
+.dx-cth{font-size:12.5px;font-weight:700;color:var(--mute)}
+.dx-cbody{display:flex;flex-direction:column;gap:3px;padding:12px 14px 4px;flex:1}
+.dx-cbody b{font-size:18px;line-height:1.25}
+.dx-cen{font-weight:700;font-size:14px}.dx-cwhere{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.dx-cfoot{display:flex;align-items:center;gap:10px;padding:10px 14px 14px}
+.dx-cmeta{display:flex;flex-direction:column;gap:1px;flex:1}.dx-cmeta em{font-style:normal;font-size:12px;font-weight:700;color:var(--mute)}
+.dx-ring{--sz:52px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--sz);height:var(--sz);border-radius:50%;background:conic-gradient(var(--rc,var(--c,var(--sea))) calc(var(--p)*1%),color-mix(in srgb,var(--line) 80%,transparent) 0)}
+.dx-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.dx-ring b{position:relative;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.dx-ring.sm{--sz:40px}.dx-ring.sm::before{inset:4px}.dx-ring.sm b{font-size:11px}
+.dx-ring.big{--sz:92px}.dx-ring.big::before{inset:8px}.dx-ring.big b{font-size:24px}
+.dx-ring.hi{--rc:#2f9e44}.dx-ring.mid{--rc:#e8590c}.dx-ring.lo{--rc:var(--red)}
+.dx-stars{display:inline-flex;gap:1px}.dx-stars i{width:16px;height:16px;color:var(--lock-d)}.dx-stars i.on{color:#f5a623}.dx-stars svg{width:100%;height:100%}
+.dx-stars.big i{width:30px;height:30px}
+.dx-h2{font-size:24px;margin:30px 0 4px}.dx-ai{border-top:1.5px dashed var(--line);margin-top:24px}
+/* ---- dialogue page ---- */
+.dx-top{margin:0 0 14px}
+.dx-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--mute);font-weight:800;font-size:14px;cursor:pointer}.dx-back:hover{color:var(--ink)}
+.dx-crumbs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.dx-crumbs span+span::before{content:"·";margin-right:12px;opacity:.6}
+.dx-crumbs .dx-lvb+span::before{content:none}
+.dx-lvb{padding:2px 9px;border-radius:8px;background:var(--c);color:#fff!important;font-weight:800}
+.dx-ttl h1{font-size:34px;line-height:1.1;margin:8px 0 4px;letter-spacing:-.01em}.dx-ttl p{margin:0}
+.dx-cast{display:flex;gap:16px;margin:12px 0 0}
+.dx-castm{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.dx-ava{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:16px;color:#fff;overflow:hidden}
+.dx-ava.rA{background:linear-gradient(135deg,var(--sea),var(--teal))}.dx-ava.rB{background:linear-gradient(135deg,var(--or),var(--tulip))}
+.dx-ava.me{background:color-mix(in srgb,var(--sea) 16%,var(--bg));border:2px solid color-mix(in srgb,var(--sea) 30%,var(--line))}.dx-ava.me svg{width:118%;height:auto;margin-top:12%}
+.dx-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;padding:6px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.dx-step{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:0;border-radius:13px;background:transparent;color:var(--ink);text-align:left;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
+.dx-step:hover:not(.on){background:color-mix(in srgb,var(--c) 8%,transparent)}
+.dx-step i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--lock);font-style:normal;font-size:14px;transition:background .2s}.dx-step i svg{width:15px;height:15px}
 .dx-step small{display:block;font-weight:700;color:var(--mute);font-size:12px}
-.dx-step.done i{background:var(--c);color:#fff}
-.dx-step.on{border-color:var(--c);box-shadow:0 3px 0 var(--c)}.dx-step.on i{background:var(--c);color:#fff}
-.dx-cols{display:flex;flex-direction:column;gap:4px}
-.dx-side{display:flex;flex-direction:column;gap:0}
-.dx-side summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:32px}.dx-side summary::-webkit-details-marker{display:none}.dx-side summary::after{content:"▾";font-size:18px;color:var(--mute);transition:transform .2s}.dx-side details:not([open]) summary::after{transform:rotate(-90deg)}.dx-side summary h3{margin:0}.dx-side details[open] summary{margin-bottom:6px}
-.dx-side h3{margin:0 0 10px;font-size:17px}
-.dx-gram h4{margin:12px 0 4px;font-size:15px;color:var(--sea)}.dx-gram p{margin:0;font-size:14px;line-height:1.5}
-.dx-vocs{display:flex;flex-wrap:wrap;gap:6px;max-height:340px;overflow:auto}
-.dx-voc{display:flex;flex-direction:column;align-items:flex-start;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
-.dx-voc:hover{border-color:var(--sea)}.dx-voc b{font-size:14px}.dx-voc span{font-size:12px;color:var(--mute)}
-.dx-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 12px}
-.dx-sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;cursor:pointer}.dx-sw input{width:20px;height:20px;accent-color:var(--sea)}
-.dx-line{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 12px;max-width:88%}
-.dx-line.me{margin-left:auto;align-items:flex-end}
-.dx-who{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 6px 4px}
-.dx-bub{padding:12px 16px;border-radius:18px 18px 18px 6px;background:var(--card);border:2px solid var(--line);width:100%;transition:border-color .2s,background .2s}
-.dx-line.me .dx-bub{border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--sea) 10%,var(--bg));border-color:color-mix(in srgb,var(--sea) 30%,var(--line))}
-.dx-line.cur .dx-bub{border-color:#f5a623;box-shadow:0 0 0 3px rgba(245,166,35,.25)}
-.dx-nl{margin:0;font-size:19px;line-height:1.55;font-weight:600}
-.dx-en{margin:4px 0 0;color:var(--mute);font-size:15px}
-.dx-hid{margin:0;color:var(--mute);letter-spacing:2px}
-.dx-wd{border:0;background:none;padding:0 1px;margin:0;font:inherit;color:inherit;cursor:pointer;border-radius:5px;transition:background .15s}
-.dx-wd.g{text-decoration:underline dotted color-mix(in srgb,var(--sea) 60%,transparent);text-underline-offset:4px}
-.dx-wd:hover,.dx-wd.sel{background:color-mix(in srgb,#f5a623 30%,transparent)}
-.dx-pop{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px dashed var(--line);font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.dx-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.dx-tools button,.dx-tw{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;transition:transform .12s,border-color .12s}
-.dx-tools button:hover,.dx-tw:hover{border-color:var(--sea);transform:translateY(-1px)}.dx-tools button:active{transform:translateY(1px)}
+.dx-step.done i{background:color-mix(in srgb,var(--c) 25%,var(--bg));color:var(--c)}
+.dx-step.on{background:var(--bg);box-shadow:0 6px 16px -10px rgba(20,30,70,.5),0 0 0 1.5px var(--c)}.dx-step.on i{background:var(--c);color:#fff}
+.dx-steprail{display:none}
+.dx-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:4px 0 14px}
+.dx-bar .note{flex:1;min-width:220px;margin:0}
+.dx-barr{display:flex;align-items:center;gap:12px}
+.dx-pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}.dx-pill svg{width:16px;height:16px}.dx-pill:hover{border-color:var(--c)}
+.dx-sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;position:relative}
+.dx-sw input{position:absolute;opacity:0;width:44px;height:26px;margin:0;cursor:pointer}
+.dx-swt{position:relative;flex:none;width:44px;height:26px;border-radius:999px;background:var(--lock-d);transition:background .2s}
+.dx-swt::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.dx-sw input:checked+.dx-swt{background:var(--c,var(--sea))}.dx-sw input:checked+.dx-swt::after{transform:translateX(18px)}
+.dx-sw input:focus-visible+.dx-swt{outline:3px solid var(--sea);outline-offset:2px}
+.dx-convo{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
+.dx-line{display:flex;align-items:flex-end;gap:10px;max-width:90%}
+.dx-line.me{flex-direction:row-reverse;margin-left:auto}
+.dx-lcol{display:flex;flex-direction:column;min-width:0;flex:1}.dx-line.me .dx-lcol{align-items:flex-end}
+.dx-who{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 8px 5px}
+.dx-bub{position:relative;padding:13px 16px;border-radius:20px 20px 20px 6px;background:var(--bg);border:1.5px solid var(--line);width:100%;box-shadow:0 1px 0 var(--line),0 10px 24px -22px rgba(20,30,70,.6);transition:border-color .25s,box-shadow .25s}
+.dx-line.me .dx-bub{border-radius:20px 20px 6px 20px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border-color:color-mix(in srgb,var(--c) 22%,var(--line))}
+.dx-line.cur .dx-bub{border-color:#f5a623;box-shadow:0 0 0 4px rgba(245,166,35,.18),0 14px 28px -22px rgba(245,166,35,.8)}
+.dx-line.hid .dx-bub{background:var(--card)}
+.dx-nl{margin:0;font-size:19.5px;line-height:1.55;font-weight:600;letter-spacing:.005em}
+.dx-en{margin:5px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.dx-hid{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.dx-hid i{display:block;height:12px;border-radius:6px;background:color-mix(in srgb,var(--mute) 22%,transparent);width:var(--w,46px)}
+.dx-hid i:nth-child(3n){--w:28px}.dx-hid i:nth-child(4n){--w:62px}
+.dx-wd{display:inline;border:0;background:none;padding:1px 2px;margin:0 -1px;font:inherit;color:inherit;cursor:pointer;border-radius:6px;transition:background .15s,color .15s}
+button.dx-wd.g{text-decoration:underline dotted color-mix(in srgb,var(--c) 55%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px}
+button.dx-wd:hover,.dx-wd.sel{background:color-mix(in srgb,#f5a623 26%,transparent)}
+.dx-nl.speaking .dx-wd{color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.dx-nl.speaking .dx-wd.kd{color:var(--ink)}
+.dx-nl.speaking .dx-wd.k{color:var(--ink);background:color-mix(in srgb,#f5a623 38%,transparent)}
+.dx-pop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,#f5a623 10%,var(--bg));border:1px solid color-mix(in srgb,#f5a623 30%,var(--line));font-size:14px;animation:dxin .2s ease}
+.dx-pop b{font-size:15px}.dx-pop b+span::before{content:"— ";color:var(--mute)}
+@keyframes dxin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.dx-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dx-tools button,.dx-tw{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+.dx-tools button:hover,.dx-tw:hover{border-color:var(--c,var(--sea));transform:translateY(-1px)}.dx-tools button:active,.dx-tw:active{transform:translateY(1px)}
+.dx-tools button.on{background:color-mix(in srgb,var(--violet) 12%,var(--bg));border-color:var(--violet);color:var(--violet)}
 .dx-tools svg,.dx-tw svg{width:15px;height:15px}
-.dx-tools .dx-go{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 3px 0 var(--or-d)}
-.dx-g{margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--violet) 8%,var(--bg));border-left:4px solid var(--violet);font-size:14px;line-height:1.5}.dx-g p{margin:0 0 4px}.dx-g p:last-child{margin:0}
-.dx-g b,.dx-gram b{color:var(--violet)}
-.dx-coach{margin-top:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--sea);background:var(--bg)}
-.dx-cbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.dx-x{margin-left:auto;width:36px;height:36px;border:0;border-radius:50%;background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
-.dx-heard{font-style:italic;color:var(--mute);font-size:14px}
-.dx-next{margin:18px 0}
-.dx-player{padding:12px;border:2px solid var(--line);border-radius:18px;background:var(--card);justify-content:flex-start}
-.dx-player>div:first-of-type{flex:1;min-width:150px}.dx-player b{display:block}
-.dx-play{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 4px 0 var(--or-d);cursor:pointer}.dx-play svg{width:26px;height:26px}
-.dx-play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--or-d)}
-.dx-seg button{display:inline-flex;align-items:center;gap:4px;padding:6px 12px}.dx-seg svg{width:16px;height:16px}
-.dx-q{border:0;margin:0 0 14px;padding:0}.dx-q legend{font-weight:800;margin-bottom:6px}
-.dx-opt{display:block;width:100%;text-align:left;min-height:44px;margin:0 0 6px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
-.dx-opt:hover:not(:disabled){border-color:var(--sea)}.dx-opt.ok{border-color:#2f9e44;background:var(--okbg)}.dx-opt.bad{border-color:var(--red);background:var(--badbg)}
-.dx-qres{font-weight:800}
-.dx-pick{max-width:640px}.dx-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-.dx-role{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer;transition:transform .15s,border-color .15s}
-.dx-role:hover{transform:translateY(-2px);border-color:var(--c)}.dx-role b{font-size:18px}
-.dx-ava{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;font-size:24px;font-weight:800}
-.dx-rp{max-width:760px}.dx-rphead{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
-.dx-link{border:0;background:none;color:var(--link);font-weight:800;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
-.dx-line.mine .dx-bub{background:color-mix(in srgb,var(--sea) 10%,var(--bg))}
-.dx-sc{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:800;color:#fff}.dx-sc.hi{background:#2f9e44}.dx-sc.mid{background:#e8590c}.dx-sc.lo{background:var(--red)}
-.dx-turn{margin:6px 0 16px;padding:16px;border-radius:20px;border:3px solid var(--sea);background:var(--card);box-shadow:0 5px 0 var(--sea-d)}
-.dx-prompt{margin:4px 0 6px;font-size:20px;font-weight:800}
-.dx-hint{color:var(--sea)}
-.dx-mic{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
-.dx-micb{display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d);cursor:pointer;transition:transform .12s}
+.dx-gi{font-family:Georgia,serif;font-weight:700;font-size:13px}
+.dx-sp{flex:1}
+.dx-tools .dx-go{min-height:44px;padding:6px 18px;background:var(--or);border-color:var(--or);color:#fff;font-size:15px;box-shadow:0 3px 0 var(--or-d)}
+.dx-tools .dx-go:hover{border-color:var(--or)}
+.dx-g{margin-top:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--violet) 7%,var(--bg));border-left:3px solid var(--violet);font-size:14px;line-height:1.55;animation:dxin .2s ease}.dx-g p{margin:0 0 4px}.dx-g p:last-child{margin:0}
+.dx-g b,.dx-gcard b{color:var(--violet)}
+.dx-coach{margin-top:12px;padding:12px 14px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--bg);animation:dxin .2s ease}
+.dx-cbar{display:flex;align-items:center;gap:12px}.dx-cbar>div{flex:1;min-width:0}.dx-cbar b{display:block;font-size:14px}
+.dx-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+.dx-heard{display:block;font-style:italic;color:var(--mute);font-size:13.5px}
+.dx-panels{display:grid;gap:10px;margin:6px 0 4px}
+.dx-panel{border:1.5px solid var(--line);border-radius:18px;background:var(--bg);overflow:hidden}
+.dx-panel summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 16px;cursor:pointer;list-style:none}.dx-panel summary::-webkit-details-marker{display:none}
+.dx-panel summary small{color:var(--mute);font-weight:700;font-size:13px;margin-left:auto}
+.dx-panel summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s}
+.dx-panel[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.dx-pi{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--violet) 12%,var(--bg));color:var(--violet);font-family:Georgia,serif;font-weight:700}.dx-pi svg{width:16px;height:16px}
+.dx-pbody{padding:0 16px 16px}
+.dx-gcard{padding:10px 0;border-top:1px solid var(--line)}.dx-gcard:first-child{border-top:0;padding-top:0}
+.dx-gcard h4{margin:0 0 4px;font-size:15px;color:var(--ink)}.dx-gcard p{margin:0;font-size:14.5px;line-height:1.55}
+.dx-vocs{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:6px}
+.dx-voc{display:flex;flex-direction:column;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;min-height:44px;transition:border-color .15s,transform .12s}
+.dx-voc:hover{border-color:var(--c);transform:translateY(-1px)}.dx-voc b{font-size:14px}.dx-voc span{font-size:12px;color:var(--mute);line-height:1.3}
+.dx-next{margin:18px 0 8px}
+/* listen */
+.dx-player{position:sticky;top:72px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:4px 0 16px;padding:12px 14px;border-radius:20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border:1.5px solid var(--line);box-shadow:0 14px 30px -24px rgba(20,30,70,.7)}
+.dx-play{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 4px 0 var(--or-d),0 10px 20px -10px var(--or);cursor:pointer;transition:transform .12s}.dx-play svg{width:24px;height:24px}
+.dx-play:hover{transform:translateY(-1px)}.dx-play:active{transform:translateY(2px);box-shadow:0 2px 0 var(--or-d)}
+.dx-play.on{background:var(--ink);color:var(--bg);box-shadow:0 4px 0 #000}
+.dx-pinfo{flex:1;min-width:170px}.dx-pinfo b{display:block;font-size:15px}.dx-pinfo .note{display:block;font-size:12.5px}
+.dx-ptrack{display:block;height:5px;margin-top:8px;border-radius:5px;background:var(--lock);overflow:hidden}.dx-ptrack span{display:block;height:100%;border-radius:5px;background:var(--or);transition:width .4s ease}
+.dx-pctl{display:flex;flex-wrap:wrap;gap:8px}
+.dx-seg{border-width:1.5px;border-radius:12px}.dx-seg button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px;font-size:13.5px;color:var(--ink)}.dx-seg svg{width:16px;height:16px}
+.dx-seg button.on{background:var(--ink);color:var(--bg)}
+.dx-quiz{margin:8px 0 10px;padding:18px;border-radius:20px;background:var(--card);border:1.5px solid var(--line)}
+.dx-quiz h3{margin:0 0 14px;font-size:19px}.dx-quiz .bi{display:inline;margin-left:6px;font-size:.8em}
+.dx-q{border:0;margin:0 0 16px;padding:0}.dx-q legend{display:flex;align-items:flex-start;gap:10px;font-weight:800;margin-bottom:8px;padding:0}
+.dx-q legend span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:13px}
+.dx-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
+.dx-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:48px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;transition:border-color .15s,transform .12s}
+.dx-opt:hover:not(:disabled){border-color:var(--c);transform:translateY(-1px)}
+.dx-opt.ok{border-color:#2f9e44;background:color-mix(in srgb,#2f9e44 10%,var(--bg))}.dx-opt i{display:block;width:18px;height:18px;color:#2f9e44}.dx-opt i svg{width:100%;height:100%}
+.dx-opt.bad{border-color:var(--red);background:var(--badbg)}.dx-opt:disabled{cursor:default;opacity:1}
+.dx-qres{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-top:6px}.dx-qres p{margin:0;flex:1}.dx-qres .btn{flex:1 1 100%}
+/* role-play */
+.dx-pick{padding:22px;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
+.dx-pick h3{margin:0 0 6px;font-size:22px}.dx-pick .bi{display:inline;margin-left:6px;font-size:.75em}
+.dx-roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 10px}
+.dx-role{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 14px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dx-role:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 16px 30px -22px var(--c)}
+.dx-role .dx-ava{width:64px;height:64px;font-size:26px}.dx-role b{font-size:18px}
+.dx-keys{margin:10px 0 0;font-size:13px}.dx-keys kbd{display:inline-block;min-width:22px;padding:1px 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:var(--bg);font:700 12px/1.5 ui-monospace,monospace;text-align:center}
+.dx-rp{max-width:780px}
+.dx-rphead{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.dx-rptrack{display:flex;gap:4px;flex:1}.dx-rptrack i{flex:1;height:6px;border-radius:6px;background:var(--lock);transition:background .3s}
+.dx-rptrack i.m{background:color-mix(in srgb,var(--c) 25%,var(--lock))}.dx-rptrack i.d{background:var(--mute)}.dx-rptrack i.d.m{background:var(--c)}.dx-rptrack i.c{background:#f5a623}
+.dx-link{border:0;background:none;color:var(--link);font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0}
+.dx-sc{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}.dx-sc.hi{background:#2f9e44}.dx-sc.mid{background:#e8590c}.dx-sc.lo{background:var(--red)}
+.dx-turn{margin:6px 0 18px;padding:18px;border-radius:24px;border:2px solid var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--bg)),var(--bg) 60%);box-shadow:0 22px 44px -30px var(--c);animation:dxin .25s ease}
+.dx-turnh{display:flex;align-items:center;gap:8px}.dx-turnh .dx-who{margin:0;color:var(--c)}
+.dx-prompt{margin:10px 0 8px;font-size:22px;line-height:1.3;font-weight:800}
+.dx-hint{color:var(--c);font-size:18px}
+.dx-mic{display:flex;align-items:center;gap:14px;margin:14px 0 4px}.dx-mic>div{flex:1;min-width:0}.dx-mic b{display:block;font-size:15px}
+.dx-micb{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;border:0;background:var(--or);color:#fff;box-shadow:0 5px 0 var(--or-d),0 14px 26px -12px var(--or);cursor:pointer;transition:transform .12s,background .2s}
 .dx-micb.sm{width:52px;height:52px;box-shadow:0 3px 0 var(--or-d)}
-.dx-micb svg{width:30px;height:30px}.dx-micb.sm svg{width:22px;height:22px}
-.dx-micb:active{transform:translateY(3px);box-shadow:0 2px 0 var(--or-d)}
-.dx-micb.live{background:var(--red);animation:dxpulse 1.2s ease-in-out infinite}
-@keyframes dxpulse{0%,100%{box-shadow:0 0 0 0 rgba(224,49,49,.45),0 5px 0 var(--red-d)}50%{box-shadow:0 0 0 14px rgba(224,49,49,0),0 5px 0 var(--red-d)}}
-.dx-wait{font-style:italic}
-.dx-result{margin-top:10px}
-.dx-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}.dx-score b{font-size:34px;line-height:1}.dx-score span{font-weight:800}
-.dx-score.hi b{color:#2f9e44}.dx-score.mid b{color:#e8590c}.dx-score.lo b{color:var(--red)}
-.dx-marked{margin:0 0 6px;font-size:19px;line-height:1.9}
-.dx-m{display:inline;border:0;font:inherit;font-weight:700;padding:1px 4px;border-radius:6px;cursor:pointer}
-.dx-m.ok{background:color-mix(in srgb,#2f9e44 18%,transparent);color:inherit}.dx-m.near{background:color-mix(in srgb,#f59f00 30%,transparent);color:inherit}.dx-m.miss{background:color-mix(in srgb,var(--red) 20%,transparent);color:inherit;text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
-.dx-tips{margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f5a623 12%,var(--bg));font-size:14px;line-height:1.5}.dx-tips p{margin:0 0 6px}.dx-tips p:last-child{margin:0}
-.dx-legend{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0 0}
-.dx-legend i{display:inline-block;width:12px;height:12px;border-radius:3px}.dx-legend .ok{background:color-mix(in srgb,#2f9e44 45%,transparent)}.dx-legend .near{background:color-mix(in srgb,#f59f00 55%,transparent)}.dx-legend .miss{background:color-mix(in srgb,var(--red) 45%,transparent)}
-.dx-sum{text-align:center;max-width:520px;margin:10px auto}.dx-sum h3{margin:4px 0}.dx-sum .bi{color:var(--mute)}
-.dx-sumb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.dx-sumb .btn{flex:0 1 auto;width:auto}
+.dx-micb svg{position:relative;z-index:1;width:30px;height:30px}.dx-micb.sm svg{width:22px;height:22px}
+.dx-micb:hover{transform:translateY(-1px)}.dx-micb:active{transform:translateY(3px);box-shadow:0 2px 0 var(--or-d)}
+.dx-waves{position:absolute;inset:0}.dx-waves i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--red);opacity:0}
+.dx-micb.live{background:var(--red);box-shadow:0 5px 0 var(--red-d)}
+.dx-micb.live .dx-waves i{animation:dxwave 1.6s ease-out infinite}.dx-micb.live .dx-waves i:nth-child(2){animation-delay:.5s}.dx-micb.live .dx-waves i:nth-child(3){animation-delay:1s}
+@keyframes dxwave{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+.dx-turnt{align-items:center;margin-top:14px}
+.dx-wait{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:700}
+.dx-dots{display:inline-flex;gap:4px}.dx-dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dxdot 1s infinite}.dx-dots i:nth-child(2){animation-delay:.15s}.dx-dots i:nth-child(3){animation-delay:.3s}
+@keyframes dxdot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.dx-result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:var(--bg);border:1.5px solid var(--line);animation:dxin .25s ease}
+.dx-result .dx-ring{--sz:76px}.dx-result .dx-ring::before{inset:7px}.dx-result .dx-ring b{font-size:19px}
+.dx-rh{display:block;font-size:15px;margin-bottom:4px}
+.dx-tips,.dx-legend{grid-column:1/-1}
+.dx-marked{margin:0 0 4px;font-size:18.5px;line-height:1.9}
+.dx-m{display:inline;border:0;font:inherit;font-weight:700;padding:1px 5px;border-radius:7px;cursor:pointer;color:inherit}
+button.dx-m:hover{filter:brightness(.95)}
+.dx-m.ok{background:color-mix(in srgb,#2f9e44 16%,transparent)}.dx-m.near{background:color-mix(in srgb,#f59f00 28%,transparent)}.dx-m.miss{background:color-mix(in srgb,var(--red) 16%,transparent);text-decoration:underline wavy var(--red) 1px;text-underline-offset:4px}
+.dx-tips{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#f5a623 10%,var(--bg));border:1px solid color-mix(in srgb,#f5a623 25%,var(--line));font-size:14px;line-height:1.55}.dx-tips p{display:flex;gap:8px;align-items:flex-start;margin:0 0 6px}.dx-tips p:last-child{margin:0}.dx-tips .dx-tw{flex:none}
+.dx-legend{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 0}
+.dx-legend i{display:inline-block;width:11px;height:11px;border-radius:3px}.dx-legend .ok{background:color-mix(in srgb,#2f9e44 45%,transparent)}.dx-legend .near{background:color-mix(in srgb,#f59f00 55%,transparent)}.dx-legend .miss{background:color-mix(in srgb,var(--red) 45%,transparent)}
+.dx-sum{margin:8px 0 18px;padding:22px;border-radius:24px;background:var(--bg);border:1.5px solid var(--line);box-shadow:0 22px 44px -32px rgba(20,30,70,.7);animation:dxin .3s ease}
+.dx-sumtop{display:flex;align-items:center;gap:18px}.dx-sumtop h3{margin:0 0 6px;font-size:24px}.dx-sumtop .bi{display:inline;margin-left:6px;font-size:.6em}.dx-sumtop .note{margin:6px 0 0}
+.dx-sumsec{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.dx-sumsec h4{margin:0 0 10px;font-size:15px}
+.dx-misses{display:flex;flex-wrap:wrap;gap:6px}
+.dx-sumlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}.dx-sumlist li{display:flex;align-items:center;gap:10px}.dx-sumlist li span[lang]{flex:1;font-weight:600}.dx-sumlist .dx-sc{margin:0;min-width:48px;text-align:center}
+.dx-sumb{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.dx-sumb .btn{flex:1 1 auto;width:auto}
 @media (max-width:640px){
- .dx-hero{flex-direction:column;align-items:flex-start;padding:16px}.dx-hero h1{font-size:32px}.dx-face{width:72px;height:72px}
- .dx-steps{gap:6px}.dx-step{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:6px 4px;font-size:13px}.dx-step small{display:none}
- .dx-line{max-width:100%}.dx-nl{font-size:18px}.dx-roles{grid-template-columns:1fr 1fr}.dx-ttl h1{font-size:26px}
- .dx-player .dx-seg{width:100%}.dx-player .dx-seg button{flex:1}
+ .dx-hero{padding:20px 18px}.dx-hero h1{font-size:36px}.dx-hstats b{font-size:21px}
+ .dx-steps{padding:4px;gap:4px}.dx-step{flex-direction:column;justify-content:center;text-align:center;gap:3px;padding:6px 2px;font-size:12.5px;min-height:58px}.dx-step small{display:none}
+ .dx-line{max-width:100%}.dx-ava{width:32px;height:32px;font-size:14px}.dx-nl{font-size:18px}.dx-ttl h1{font-size:27px}
+ .dx-player{top:8px}.dx-pctl{width:100%}.dx-pctl .dx-seg{flex:1}.dx-pctl .dx-seg button{flex:1;justify-content:center}
+ .dx-tools button span:not(.dx-gi){display:none}.dx-tools .dx-go span,.dx-turnt button span{display:inline}
+ .dx-prompt{font-size:19px}.dx-result{grid-template-columns:1fr}.dx-result .dx-ring{justify-self:start}
+ .dx-sumtop{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){.dx-micb.live{animation:none}.dx-card,.dx-role{transition:none}}
+@media (max-width:640px),(hover:none){.dx-keys{display:none}}
+@media (prefers-reduced-motion:reduce){.dx-micb.live .dx-waves i,.dx-dots i{animation:none}.dx-card,.dx-role,.dx-cont,.dx-pop,.dx-g,.dx-coach,.dx-turn,.dx-result,.dx-sum{transition:none;animation:none}}
 </style>
 </head>
 <body>
@@ -3297,30 +3395,244 @@ const DLG=[
  quiz:[{q:"What does Issam's thesis examine?",o:["How the seer changes as media change","The history of TikTok","Greek tragedy only"],a:0},{q:"How is the vates different from the influencer?",o:["The vates speaks for the community","The vates is more famous","The influencer is blind"],a:0},{q:"What does Eva suggest about the poet?",o:["He wrote the first critique of algorithms","He predicted TikTok by name","He disliked prophecy"],a:0}]}
 ];
 
-/* ================= Dialogue studio + pronunciation coach (v1, Dec 2026) ================= */
-let DX=null, DXtok=0;
+/* Dialogue studio: second set (life journey + teaching in Sousse) */
+DLG.push(
+/* ---------- A1 · life journey ---------- */
+{id:"d-oma",lv:"A1",th:"journey",t:"Oma is jarig",en:"It's Grandma's birthday",where:"At home: the family visits Grandma",
+ roles:{A:"Mama",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Issam, vandaag is oma jarig. Ze wordt tachtig!",en:"Issam, today is Grandma's birthday. She's turning eighty!",g:["<b>jarig zijn</b> = to have your birthday. Dutch says <i>Oma is jarig</i>, not 'it is Grandma's birthday'.","<b>worden</b> = to become: <i>ze wordt tachtig</i> = she turns eighty."]},
+  {s:"B",nl:"Mogen we taart eten?",en:"May we eat cake?",g:["<b>Mogen we…?</b> = May we…? The infinitive <i>eten</i> goes to the end."]},
+  {s:"A",nl:"Ja, maar eerst geef je oma een kus.",en:"Yes, but first you give Grandma a kiss.",g:["<b>eerst</b> first → the verb comes second: <i>eerst <b>geef</b> je</i>."]},
+  {s:"B",nl:"Gefeliciteerd, oma! Hier is een tekening voor jou.",en:"Happy birthday, Grandma! Here's a drawing for you.",g:["<b>Gefeliciteerd!</b> = Congratulations! / Happy birthday!","<b>voor jou</b>: after a preposition use <i>jou</i>, not <i>jij</i>."]},
+  {s:"A",nl:"Wat lief! Zeg je ook 'lang zal ze leven'?",en:"How sweet! Will you also say 'long may she live'?",g:["<b>Lang zal ze leven</b> is the Dutch birthday song.","<b>Wat lief!</b> = How sweet! (<i>wat</i> + adjective = how …!)"]},
+  {s:"B",nl:"Ja! En daarna wil ik een stuk taart.",en:"Yes! And after that I want a piece of cake.",g:["<b>daarna</b> first → inversion: <i>daarna <b>wil ik</b></i>.","<b>een stuk taart</b> = a piece of cake (no 'of' in Dutch)."]},
+  {s:"A",nl:"Goed zo. Wil je ook limonade?",en:"Good. Do you want lemonade too?",g:["<b>Goed zo</b> = well done, good (said to children)."]},
+  {s:"B",nl:"Ja, graag, met een rietje!",en:"Yes please, with a straw!",g:["<b>-tje</b> again: <i>het riet</i> (reed) → <b>het rietje</b> (straw)."]}
+ ],
+ words:{"vandaag":"today","oma":"grandma · de oma","jarig":"having a birthday","wordt":"becomes (worden)","tachtig":"eighty","mogen":"may","taart":"cake · de taart","eten":"to eat","eerst":"first","geef":"give (geven)","kus":"kiss · de kus","gefeliciteerd":"congratulations, happy birthday","hier":"here","tekening":"drawing · de tekening","jou":"you (object)","lief":"sweet, kind","zeg":"say (zeggen)","lang":"long","zal":"shall, will","leven":"live","daarna":"after that","wil":"want","stuk":"piece · het stuk","goed":"good","limonade":"lemonade, squash · de limonade","graag":"please","rietje":"straw · het rietje"},
+ grammar:[{h:"jarig zijn and worden",p:"<i>Ik <b>ben</b> morgen <b>jarig</b>. Ik <b>word</b> zeven.</i> = It's my birthday tomorrow. I'm turning seven."},{h:"Object pronouns",p:"After a preposition: <b>voor jou, met mij, bij hem, aan haar, voor ons</b>."}],
+ quiz:[{q:"How old is Grandma turning?",o:["Eighty","Seventy","Ninety"],a:0},{q:"What does Issam give Grandma?",o:["A drawing","Flowers","A cake"],a:0},{q:"What does Issam want with his lemonade?",o:["A straw","Ice","A biscuit"],a:0}]},
+
+{id:"d-juf",lv:"A1",th:"journey",t:"De eerste dag bij de juf",en:"The first day with the teacher",where:"Group 3 of a primary school",
+ roles:{A:"Juf Anke",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Welkom in groep drie! Hoe heet jij?",en:"Welcome to group three! What's your name?",g:["Dutch primary school counts <b>groep 1–8</b>; <i>groep 3</i> is when children learn to read.","<b>juf</b> = Miss (female teacher); <b>meester</b> = Sir (male teacher)."]},
+  {s:"B",nl:"Ik heet Issam. Ik ben zes jaar.",en:"My name is Issam. I'm six years old.",g:["Age uses <b>zijn</b>, as in English: <b>Ik ben zes (jaar)</b>."]},
+  {s:"A",nl:"Wat mooi. Hang je jas maar aan de kapstok.",en:"How nice. Just hang your coat on the coat rack.",g:["<b>maar</b> softens the imperative: a friendly instruction.","<b>hangen aan</b> = to hang on."]},
+  {s:"B",nl:"Waar mag ik zitten, juf?",en:"Where may I sit, Miss?",g:["<b>Waar</b> (where) first, verb second: <i>Waar <b>mag</b> ik</i>, infinitive <i>zitten</i> at the end."]},
+  {s:"A",nl:"Naast Fatima, bij het raam.",en:"Next to Fatima, by the window.",g:["<b>naast</b> = next to; <b>bij</b> = by, near."]},
+  {s:"B",nl:"Gaan we vandaag lezen?",en:"Are we going to read today?",g:["<b>gaan</b> + infinitive = going to (future)."]},
+  {s:"A",nl:"Ja, en we gaan ook zingen en tekenen.",en:"Yes, and we're also going to sing and draw.",g:["Several infinitives can follow one <i>gaan</i>: <i>zingen en tekenen</i>."]},
+  {s:"B",nl:"Leuk! Ik vind tekenen het allerleukst.",en:"Great! I like drawing best of all.",g:["<b>Ik vind … leuk</b> = I like…","<b>aller-</b> + superlative = the very …-est: <i>het <b>aller</b>leukst</i>."]}
+ ],
+ words:{"welkom":"welcome","groep":"group, class · de groep","drie":"three","heet":"am called","zes":"six","jaar":"year(s)","mooi":"nice, beautiful","hang":"hang (hangen)","jas":"coat · de jas","kapstok":"coat rack · de kapstok","waar":"where","mag":"may","zitten":"to sit","juf":"Miss, teacher","naast":"next to","fatima":"Fatima (a classmate)","raam":"window · het raam","gaan":"go; going to","vandaag":"today","lezen":"to read","zingen":"to sing","tekenen":"to draw","leuk":"nice, fun","vind":"find (vinden)","allerleukst":"most fun of all"},
+ grammar:[{h:"gaan + infinitive",p:"<i>We <b>gaan</b> lezen.</i> = We're going to read. Very common for plans."},{h:"vinden for likes",p:"<i>Ik <b>vind</b> tekenen leuk.</i> = I like drawing. <i>Ik vind rekenen moeilijk.</i> = I find maths hard."}],
+ quiz:[{q:"Which group is Issam in?",o:["Group three","Group one","Group eight"],a:0},{q:"Where does Issam sit?",o:["Next to Fatima by the window","At the front","Next to the teacher"],a:0},{q:"What does Issam like best?",o:["Drawing","Reading","Singing"],a:0}]},
+
+{id:"d-artis",lv:"A1",th:"journey",t:"In de dierentuin",en:"At the zoo",where:"Artis zoo, Amsterdam, a sunny Saturday",
+ roles:{A:"Papa",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Kijk, daar zijn de olifanten!",en:"Look, there are the elephants!",g:["<b>Kijk!</b> = Look! Imperative = verb stem.","<b>daar zijn</b> = there are (plural)."]},
+  {s:"B",nl:"Wat zijn ze groot! Hoeveel weegt een olifant?",en:"They're so big! How much does an elephant weigh?",g:["<b>Wat zijn ze groot!</b> = How big they are! (exclamation with <i>wat</i>).","<b>wegen</b> = to weigh: <i>hij weegt</i>."]},
+  {s:"A",nl:"Wel vijfduizend kilo.",en:"As much as five thousand kilos.",g:["<b>wel</b> before a number = as much as, at least."]},
+  {s:"B",nl:"Mogen we nu naar de apen?",en:"Can we go to the monkeys now?",g:["Motion verb left out again: <i>naar de apen (gaan)</i>.","Plural: <i>de aap → de apen</i> (one <i>a</i> in an open syllable)."]},
+  {s:"A",nl:"Eerst gaan we een ijsje kopen.",en:"First we're going to buy an ice cream.",g:["<b>Eerst</b> first → <b>gaan we</b>. Then the infinitive <i>kopen</i> at the end."]},
+  {s:"B",nl:"Ik wil een ijsje met aardbeiensmaak.",en:"I want a strawberry ice cream.",g:["Compound nouns: <b>aardbei</b> + <b>-en-</b> + <b>smaak</b> = strawberry flavour."]},
+  {s:"A",nl:"Prima. Pas op, de pinguïns krijgen nu eten!",en:"Fine. Watch out, the penguins are getting food now!",g:["<b>Pas op!</b> = Watch out! (<i>oppassen</i>, separable).","The diaeresis in <b>pinguïns</b> shows <i>i</i> starts a new syllable."]},
+  {s:"B",nl:"Snel, ik wil het zien!",en:"Quick, I want to see it!",g:["<b>willen</b> + infinitive at the end: <i>ik wil het <b>zien</b></i>."]}
+ ],
+ words:{"kijk":"look","daar":"there","olifanten":"elephants · de olifant","groot":"big","hoeveel":"how much","weegt":"weighs (wegen)","olifant":"elephant","wel":"as much as; indeed","vijfduizend":"five thousand","kilo":"kilo","nu":"now","apen":"monkeys · de aap","eerst":"first","ijsje":"ice cream · het ijsje","kopen":"to buy","aardbeiensmaak":"strawberry flavour","prima":"fine, great","pas":"watch (oppassen)","op":"out; on","pinguïns":"penguins · de pinguïn","krijgen":"get","eten":"food; to eat","snel":"quick","zien":"to see"},
+ grammar:[{h:"Exclamations with wat",p:"<i><b>Wat</b> zijn ze groot! <b>Wat</b> een mooie dag!</i> = How big they are! What a lovely day!"},{h:"Plurals: one vowel or two?",p:"<i>de aap → de apen, het jaar → de jaren</i>: in an open syllable one vowel letter is enough for a long sound."}],
+ quiz:[{q:"How much does an elephant weigh?",o:["About 5,000 kilos","About 500 kilos","About 50,000 kilos"],a:0},{q:"What do they do first?",o:["Buy an ice cream","See the monkeys","Feed the penguins"],a:0},{q:"Which flavour does Issam want?",o:["Strawberry","Chocolate","Vanilla"],a:0}]},
+
+/* ---------- A2 ---------- */
+{id:"d-fiets",lv:"A2",th:"journey",t:"Een fiets huren",en:"Renting a bike",where:"A bike shop near the canals",
+ roles:{A:"Issam",B:"Verkoper"},
+ lines:[
+  {s:"A",nl:"Goedemorgen, ik wil graag een fiets huren voor een week.",en:"Good morning, I'd like to rent a bike for a week.",g:["<b>Ik wil graag…</b> = I'd like to… (polite: <i>graag</i> softens <i>willen</i>)."]},
+  {s:"B",nl:"Natuurlijk. Wilt u een gewone fiets of een elektrische?",en:"Of course. Would you like a regular bike or an electric one?",g:["<b>Wilt u</b>: with formal <i>u</i>, both <i>wilt</i> and <i>wil</i> are correct.","<b>een elektrische (fiets)</b>: the noun can be left out after the adjective."]},
+  {s:"A",nl:"Een gewone is genoeg. Hoeveel kost dat?",en:"A regular one is enough. How much does that cost?",g:["Adjective with <i>-e</i> standing alone: <b>een gewone</b> (= a regular one)."]},
+  {s:"B",nl:"Twaalf euro per dag, of zestig voor de hele week.",en:"Twelve euros a day, or sixty for the whole week.",g:["<b>de hele week</b> = the whole week; <i>heel</i> gets <i>-e</i> after <i>de</i>."]},
+  {s:"A",nl:"Dan neem ik hem voor de hele week. Zit er een slot bij?",en:"Then I'll take it for the whole week. Does it come with a lock?",g:["<b>de fiets → hem</b>: de-words are often 'he/him'.","<b>Zit er … bij?</b> = Is … included?"]},
+  {s:"B",nl:"Ja, twee zelfs. Zet hem altijd op slot, ook als je even weggaat.",en:"Yes, two in fact. Always lock it, even if you're only away briefly.",g:["<b>op slot zetten</b> = to lock. Bike theft is common in Amsterdam!","<b>als</b> sends the verb to the end: <i>als je even <b>weggaat</b></i>."]},
+  {s:"A",nl:"Goede tip. Moet ik een borg betalen?",en:"Good tip. Do I have to pay a deposit?",g:["<b>de borg</b> = deposit. <i>Moet ik</i> + infinitive at the end."]},
+  {s:"B",nl:"Ja, vijftig euro. Die krijgt u terug als u de fiets inlevert.",en:"Yes, fifty euros. You'll get it back when you return the bike.",g:["<b>Die</b> (that one) at the start for emphasis: <i>Die krijgt u terug</i>.","<b>inleveren</b> = to hand in, return."]}
+ ],
+ words:{"goedemorgen":"good morning","wil":"want","graag":"gladly","fiets":"bike · de fiets","huren":"to rent","voor":"for","week":"week","natuurlijk":"of course","wilt":"want (with u)","gewone":"regular, ordinary","elektrische":"electric","genoeg":"enough","hoeveel":"how much","kost":"costs","twaalf":"twelve","euro":"euro","per":"per","dag":"day","zestig":"sixty","hele":"whole","neem":"take","hem":"him, it","zit":"sits; is included","slot":"lock · het slot","bij":"with, included","zelfs":"even, in fact","zet":"put","altijd":"always","even":"briefly","weggaat":"go away (weggaan)","tip":"tip","moet":"must","borg":"deposit · de borg","betalen":"to pay","vijftig":"fifty","terug":"back","inlevert":"return (inleveren)"},
+ grammar:[{h:"De-words as hij/hem",p:"Things that are de-words can be <b>hij/hem</b>: <i>De fiets? Ik neem <b>hem</b>.</i> Het-words are <b>het</b>: <i>Het slot? Ik heb <b>het</b>.</i>"},{h:"Adjective standing alone",p:"<i>een gewone, de elektrische, de rode</i>: keep the <i>-e</i> when the noun is understood."}],
+ quiz:[{q:"How long does Issam rent the bike?",o:["A week","A day","A month"],a:0},{q:"How much is the deposit?",o:["€50","€60","€12"],a:0},{q:"What tip does the seller give?",o:["Always lock the bike","Ride on the left","Avoid the canals"],a:0}]},
+
+{id:"d-cafe",lv:"A2",th:"journey",t:"In het studentencafé",en:"At the student café",where:"A café near the Roeterseiland campus, Friday evening",
+ roles:{A:"Daan",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Wat wil je drinken? Ik trakteer.",en:"What do you want to drink? My treat.",g:["<b>trakteren</b> = to treat (someone). Students say <i>ik trakteer</i> when paying a round."]},
+  {s:"B",nl:"Dank je! Doe maar een muntthee.",en:"Thanks! I'll have a mint tea.",g:["<b>Doe maar…</b> = I'll have… (casual way to order).","Mint tea is called <b>verse muntthee</b> in Dutch cafés."]},
+  {s:"A",nl:"Hoe was je eerste week aan de universiteit?",en:"How was your first week at the university?",g:["Past of <i>zijn</i>: <b>was</b> (singular), <b>waren</b> (plural)."]},
+  {s:"B",nl:"Druk, maar heel leuk. Ik heb al drie colleges gehad.",en:"Busy, but really fun. I've already had three lectures.",g:["<b>het college</b> = lecture (not 'college'!).","Perfect: <b>heb … gehad</b>, participle at the end."]},
+  {s:"A",nl:"Kom je morgen ook naar de voetbalwedstrijd?",en:"Are you coming to the football match tomorrow too?",g:["Present for the future: <i>Kom je morgen…?</i>"]},
+  {s:"B",nl:"Graag, als ik mijn essay op tijd af krijg.",en:"I'd love to, if I get my essay finished in time.",g:["<b>af krijgen</b> = to get finished; after <b>als</b>, the verb goes to the end.","<b>op tijd</b> = in time."]},
+  {s:"A",nl:"Zal ik je helpen met het nakijken?",en:"Shall I help you check it?",g:["<b>Zal ik…?</b> = Shall I…? An offer.","<b>het nakijken</b>: verb used as a noun (= checking)."]},
+  {s:"B",nl:"Dat zou fantastisch zijn. Jij bent een echte vriend.",en:"That would be fantastic. You're a real friend.",g:["<b>zou … zijn</b> = would be: conditional."]}
+ ],
+ words:{"wat":"what","wil":"want","drinken":"drink","trakteer":"treat (trakteren)","dank":"thanks","doe":"do; here: I'll have","maar":"just","muntthee":"mint tea · de thee","hoe":"how","was":"was","eerste":"first","week":"week","universiteit":"university","druk":"busy","heel":"very","leuk":"fun","heb":"have","al":"already","drie":"three","colleges":"lectures · het college","gehad":"had","kom":"come","morgen":"tomorrow","voetbalwedstrijd":"football match · de wedstrijd","graag":"gladly","als":"if","essay":"essay · het essay","tijd":"time","af":"finished","krijg":"get","zal":"shall","helpen":"help","nakijken":"checking, correcting","zou":"would","fantastisch":"fantastic","echte":"real","vriend":"friend · de vriend"},
+ grammar:[{h:"Offers and suggestions",p:"<b>Zal ik…?</b> (Shall I…?) · <b>Zullen we…?</b> (Shall we…?) · <b>Doe maar…</b> (I'll have…)."},{h:"False friends",p:"<b>het college</b> = lecture · <b>de hogeschool</b> = university of applied sciences · <b>de les</b> = class."}],
+ quiz:[{q:"Who pays?",o:["Daan","Issam","They split it"],a:0},{q:"What does Issam order?",o:["Mint tea","Coffee","Beer"],a:0},{q:"What does Daan offer?",o:["To help check the essay","To lend a book","To drive him home"],a:0}]},
+
+{id:"d-eerstecollege",lv:"A2",th:"teaching",t:"Mijn eerste les van het semester",en:"My first class of the semester",where:"Issam's classroom in Sousse, with a Dutch exchange student",
+ roles:{A:"Issam",B:"Student"},
+ lines:[
+  {s:"A",nl:"Goedemorgen allemaal. Welkom bij Professional Oral Communication.",en:"Good morning, everyone. Welcome to Professional Oral Communication.",g:["<b>allemaal</b> = everyone, all of you.","<b>Welkom bij</b> + course/event."]},
+  {s:"B",nl:"Goedemorgen. Is het goed als ik in het Nederlands vragen stel?",en:"Good morning. Is it all right if I ask questions in Dutch?",g:["<b>een vraag stellen</b> = to ask a question (not <i>vragen vragen</i>).","After <b>als</b>, the verb goes to the end: <b>stel</b>."]},
+  {s:"A",nl:"Natuurlijk, dan oefen ik ook mijn Nederlands.",en:"Of course, then I'll practise my Dutch too.",g:["<b>dan</b> first → <b>oefen ik</b>."]},
+  {s:"B",nl:"Hoeveel presentaties moeten we dit semester geven?",en:"How many presentations do we have to give this semester?",g:["<b>Hoeveel</b> + plural noun = how many.","<b>een presentatie geven</b> = to give a presentation."]},
+  {s:"A",nl:"Twee: één in groepjes en één alleen.",en:"Two: one in small groups and one on your own.",g:["<b>groepjes</b>: diminutive plural (-<i>jes</i>) = small groups."]},
+  {s:"B",nl:"Telt de deelname in de les ook mee?",en:"Does participation in class count as well?",g:["<b>meetellen</b> = to count (towards): separable → <i>telt … mee</i>."]},
+  {s:"A",nl:"Ja, die is tien procent van het eindcijfer.",en:"Yes, it's ten percent of the final mark.",g:["<b>het eindcijfer</b> = final grade. Dutch grades go from 1 to 10."]},
+  {s:"B",nl:"Duidelijk. Ik heb er zin in!",en:"Clear. I'm looking forward to it!",g:["<b>Ik heb er zin in!</b> = I'm looking forward to it / I'm up for it. Very common."]}
+ ],
+ words:{"goedemorgen":"good morning","allemaal":"all, everyone","welkom":"welcome","bij":"to, at","goed":"fine, good","als":"if","nederlands":"Dutch","vragen":"questions","stel":"ask (stellen)","natuurlijk":"of course","dan":"then","oefen":"practise (oefenen)","mijn":"my","hoeveel":"how many","presentaties":"presentations","moeten":"must","dit":"this","semester":"semester · het semester","geven":"give","twee":"two","één":"one","groepjes":"small groups","alleen":"alone","telt":"counts","deelname":"participation · de deelname","les":"class, lesson","mee":"along","procent":"percent","eindcijfer":"final grade · het cijfer","duidelijk":"clear","zin":"desire · ergens zin in hebben = to look forward to"},
+ grammar:[{h:"Separable verbs in questions",p:"<i>Telt de deelname <b>mee</b>?</i> The prefix still goes to the end of the clause."},{h:"zin hebben in",p:"<i>Ik heb <b>zin in</b> koffie. Ik heb <b>er zin in</b>.</i> = I feel like coffee. I'm looking forward to it."}],
+ quiz:[{q:"How many presentations are there?",o:["Two","One","Three"],a:0},{q:"How much does participation count?",o:["10%","20%","Nothing"],a:0},{q:"Why does Issam welcome questions in Dutch?",o:["He can practise his Dutch","It is required","The course is in Dutch"],a:0}]},
+
+/* ---------- B1 ---------- */
+{id:"d-uitstel",lv:"B1",th:"teaching",t:"Een student vraagt uitstel",en:"A student asks for an extension",where:"Office hours at the Faculty of Arts and Humanities of Sousse",
+ roles:{A:"Student",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Meneer, zou ik een week uitstel kunnen krijgen voor mijn essay?",en:"Sir, could I get a week's extension for my essay?",g:["<b>Zou ik … kunnen krijgen?</b> = Could I get…? Very polite: three verbs, two infinitives at the end.","<b>uitstel</b> (het) = extension, postponement."]},
+  {s:"B",nl:"Dat hangt ervan af. Wat is er aan de hand?",en:"That depends. What's going on?",g:["<b>afhangen van</b> = to depend on → <b>Dat hangt ervan af</b>.","<b>Wat is er aan de hand?</b> = What's the matter?"]},
+  {s:"A",nl:"Mijn moeder ligt in het ziekenhuis, dus ik heb weinig tijd gehad.",en:"My mother is in hospital, so I haven't had much time.",g:["<b>in het ziekenhuis liggen</b> = to be in hospital (literally 'lie').","<b>weinig</b> = little, not much."]},
+  {s:"B",nl:"Wat vervelend. Ik hoop dat ze snel beter wordt.",en:"I'm sorry to hear that. I hope she gets better soon.",g:["<b>Wat vervelend</b> = How annoying / I'm sorry to hear that.","<b>beter worden</b> = to get better; after <b>dat</b> the verb goes to the end."]},
+  {s:"A",nl:"Dank u. Ik heb de inleiding al geschreven.",en:"Thank you. I've already written the introduction.",g:["Perfect: <b>heb … geschreven</b> (from <i>schrijven</i>, irregular)."]},
+  {s:"B",nl:"Goed. Je krijgt uitstel tot volgende vrijdag, mits je me de inleiding vandaag mailt.",en:"Fine. You get an extension until next Friday, provided you email me the introduction today.",g:["<b>mits</b> = provided that; verb to the end (<b>mailt</b>).","Indirect object before direct object: <i>je <b>me</b> de inleiding mailt</i>."]},
+  {s:"A",nl:"Dat doe ik meteen. Heel erg bedankt voor uw begrip.",en:"I'll do it right away. Thank you so much for your understanding.",g:["<b>meteen</b> = immediately.","<b>begrip</b> (het) = understanding."]},
+  {s:"B",nl:"Graag gedaan. Laat het me weten als je hulp nodig hebt.",en:"You're welcome. Let me know if you need help.",g:["<b>Graag gedaan</b> = You're welcome.","<b>laten weten</b> = to let know; <b>nodig hebben</b> = to need."]}
+ ],
+ words:{"meneer":"sir · de meneer","zou":"would","week":"week","uitstel":"extension · het uitstel","kunnen":"be able to","krijgen":"get","voor":"for","essay":"essay","hangt":"hangs; depends","ervan":"on it","af":"off; afhangen = depend","hand":"hand · aan de hand = going on","moeder":"mother · de moeder","ligt":"lies","ziekenhuis":"hospital · het ziekenhuis","dus":"so","weinig":"little","tijd":"time","gehad":"had","vervelend":"annoying, unpleasant","hoop":"hope (hopen)","snel":"soon, quickly","beter":"better","wordt":"becomes","inleiding":"introduction · de inleiding","geschreven":"written","goed":"fine","tot":"until","volgende":"next","vrijdag":"Friday","mits":"provided that","vandaag":"today","mailt":"email (mailen)","doe":"do","meteen":"right away","bedankt":"thanks","begrip":"understanding · het begrip","graag":"gladly","gedaan":"done","laat":"let (laten)","weten":"to know","hulp":"help · de hulp","nodig":"needed · nodig hebben = to need"},
+ grammar:[{h:"Asking very politely",p:"<i><b>Zou</b> ik … <b>kunnen krijgen</b>? <b>Zou</b> u … <b>willen</b> nakijken?</i> Two infinitives at the end."},{h:"Conditions",p:"<b>als</b> (if), <b>mits</b> (provided that), <b>tenzij</b> (unless): all send the verb to the end."}],
+ quiz:[{q:"Why does the student need more time?",o:["Their mother is in hospital","They were travelling","They lost the file"],a:0},{q:"Until when is the extension?",o:["Next Friday","Tomorrow","The end of the month"],a:0},{q:"What is the condition?",o:["Email the introduction today","Write two extra pages","Come to class daily"],a:0}]},
+
+{id:"d-tentamen",lv:"B1",th:"teaching",t:"Overleg over het tentamen",en:"Discussing the exam with a colleague",where:"The staff room, two weeks before the mid-year exams",
+ roles:{A:"Collega",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Heb je de tentamenvragen voor schrijfvaardigheid al klaar?",en:"Have you finished the exam questions for writing skills yet?",g:["<b>klaar hebben</b> = to have ready.","<b>schrijfvaardigheid</b> = writing skills (<i>-heid</i> words are always <i>de</i>)."]},
+  {s:"B",nl:"Bijna. Ik twijfel nog over de lengte van de tekst.",en:"Almost. I'm still unsure about the length of the text.",g:["<b>twijfelen over</b> = to be in doubt about."]},
+  {s:"A",nl:"Vorig jaar was de tekst te lang, waardoor veel studenten niet klaar kwamen.",en:"Last year the text was too long, so many students didn't finish.",g:["<b>waardoor</b> = as a result of which; verb to the end (<b>kwamen</b>).","<b>klaar komen</b> = to finish (here, in time)."]},
+  {s:"B",nl:"Dan kies ik een kortere tekst van ongeveer driehonderd woorden.",en:"Then I'll choose a shorter text of about three hundred words.",g:["Comparative + <b>-e</b> before a noun: <b>een kortere tekst</b>."]},
+  {s:"A",nl:"Goed idee. En gebruiken we dezelfde beoordelingscriteria als vorig jaar?",en:"Good idea. And shall we use the same marking criteria as last year?",g:["<b>dezelfde … als</b> = the same … as.","<b>de beoordelingscriteria</b> = assessment criteria."]},
+  {s:"B",nl:"Ik zou de criteria voor samenhang iets duidelijker formuleren.",en:"I would formulate the criteria for coherence a bit more clearly.",g:["<b>Ik zou … formuleren</b>: polite suggestion.","<b>iets</b> + comparative = a bit more…"]},
+  {s:"A",nl:"Prima. Wil jij dat aanpassen, dan kijk ik het daarna na?",en:"Fine. Will you adjust that, and then I'll check it afterwards?",g:["<b>aanpassen</b> (adjust) and <b>nakijken</b> (check) are both separable: <i>kijk … na</i>."]},
+  {s:"B",nl:"Afgesproken. Je hebt het vóór vrijdag in je mailbox.",en:"Agreed. You'll have it in your inbox before Friday.",g:["<b>vóór</b> with accents = before (time), to distinguish from <i>voor</i> (for)."]}
+ ],
+ words:{"heb":"have","tentamenvragen":"exam questions · het tentamen","schrijfvaardigheid":"writing skills · de vaardigheid","al":"already","klaar":"ready","bijna":"almost","twijfel":"doubt (twijfelen)","nog":"still","lengte":"length · de lengte","tekst":"text · de tekst","vorig":"last, previous","jaar":"year","te":"too","lang":"long","waardoor":"as a result of which","veel":"many","studenten":"students","kwamen":"came (komen)","kies":"choose (kiezen)","kortere":"shorter","ongeveer":"about, approximately","driehonderd":"three hundred","woorden":"words · het woord","idee":"idea","gebruiken":"use","dezelfde":"the same","beoordelingscriteria":"assessment criteria","zou":"would","criteria":"criteria","samenhang":"coherence · de samenhang","iets":"somewhat","duidelijker":"clearer","formuleren":"to formulate","prima":"fine","aanpassen":"to adjust","kijk":"look","daarna":"afterwards","na":"after; nakijken = check","afgesproken":"agreed","vóór":"before","vrijdag":"Friday","mailbox":"inbox"},
+ grammar:[{h:"Linking cause and result",p:"<b>waardoor</b> (as a result of which), <b>omdat</b> (because), <b>zodat</b> (so that): verb to the end. <b>dus</b> (so): normal order."},{h:"voor or vóór",p:"<i>Het is <b>voor</b> jou</i> (for you) · <i><b>vóór</b> vrijdag</i> (before Friday). The accents are optional but help."}],
+ quiz:[{q:"What went wrong last year?",o:["The text was too long","The questions were too easy","The exam was too short"],a:0},{q:"How long will the new text be?",o:["About 300 words","About 600 words","About 100 words"],a:0},{q:"What will Issam improve?",o:["The criteria for coherence","The grammar section","The deadline"],a:0}]},
+
+{id:"d-bruiloft",lv:"B1",th:"journey",t:"De bruiloft plannen",en:"Planning the wedding",where:"At the kitchen table with his fiancée",
+ roles:{A:"Noor",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Zullen we de bruiloft in juni houden, als het lekker weer is?",en:"Shall we hold the wedding in June, when the weather is nice?",g:["<b>een bruiloft houden</b> = to hold a wedding.","<b>lekker weer</b> = nice weather (<i>lekker</i> is not only for food!)."]},
+  {s:"B",nl:"Goed plan, maar dan moeten we de zaal nu al reserveren.",en:"Good plan, but then we have to book the venue now already.",g:["<b>nu al</b> = already now. Infinitive <i>reserveren</i> at the end."]},
+  {s:"A",nl:"Hoeveel gasten wil jij uitnodigen?",en:"How many guests do you want to invite?",g:["<b>uitnodigen</b> = to invite (separable: <i>ik nodig … uit</i>)."]},
+  {s:"B",nl:"Mijn familie uit Tunesië komt ook, dus minstens honderd.",en:"My family from Tunisia is coming too, so at least a hundred.",g:["<b>de familie</b> = extended family; <b>het gezin</b> = household (parents + children).","<b>minstens</b> = at least."]},
+  {s:"A",nl:"Dan moeten ze op tijd een visum aanvragen.",en:"Then they need to apply for a visa in time.",g:["<b>aanvragen</b> = to apply for (separable)."]},
+  {s:"B",nl:"Klopt. Ik stuur ze deze week een uitnodiging, zodat ze genoeg tijd hebben.",en:"Right. I'll send them an invitation this week, so they have enough time.",g:["<b>Klopt</b> = right, that's correct.","<b>zodat</b> = so that; verb to the end (<b>hebben</b>)."]},
+  {s:"A",nl:"Wat vind je van couscous én stamppot op het menu?",en:"What do you think of couscous and stamppot on the menu?",g:["<b>én</b> with accent = both … and (emphasis)."]},
+  {s:"B",nl:"Perfect, dan voelt iedereen zich thuis.",en:"Perfect, then everyone will feel at home.",g:["<b>zich thuis voelen</b> = to feel at home (reflexive).","<b>iedereen</b> takes a singular verb: <i>iedereen <b>voelt</b></i>."]}
+ ],
+ words:{"zullen":"shall","bruiloft":"wedding · de bruiloft","juni":"June","houden":"hold","als":"when, if","lekker":"nice","weer":"weather · het weer","goed":"good","plan":"plan","dan":"then","moeten":"must","zaal":"hall, venue · de zaal","nu":"now","al":"already","reserveren":"to book","hoeveel":"how many","gasten":"guests · de gast","uitnodigen":"to invite","familie":"family · de familie","tunesië":"Tunisia","komt":"comes","ook":"too","dus":"so","minstens":"at least","honderd":"hundred","tijd":"time","visum":"visa · het visum","aanvragen":"to apply for","klopt":"right, correct","stuur":"send","deze":"this","week":"week","uitnodiging":"invitation · de uitnodiging","zodat":"so that","genoeg":"enough","hebben":"have","vind":"think (vinden)","couscous":"couscous","én":"and (emphatic)","stamppot":"stamppot, Dutch mash","menu":"menu","perfect":"perfect","voelt":"feels","iedereen":"everyone","zich":"oneself","thuis":"at home"},
+ grammar:[{h:"zodat and dus",p:"<i>Ik stuur ze nu een uitnodiging, <b>zodat</b> ze genoeg tijd <b>hebben</b>.</i> (verb to the end) vs <i>…, <b>dus</b> ze <b>hebben</b> genoeg tijd.</i> (normal order)"},{h:"familie or gezin",p:"<b>het gezin</b> = parents and children at home · <b>de familie</b> = all relatives."}],
+ quiz:[{q:"When do they want the wedding?",o:["In June","In December","Next spring"],a:0},{q:"How many guests will there be?",o:["At least a hundred","About fifty","Only family, twenty"],a:0},{q:"What will be on the menu?",o:["Couscous and stamppot","Only stamppot","Pizza"],a:0}]},
+
+{id:"d-gemeente",lv:"B1",th:"journey",t:"Bij de gemeente",en:"At the town hall",where:"The citizens' desk of the municipality of Amsterdam",
+ roles:{A:"Medewerker",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Waarmee kan ik u helpen?",en:"How can I help you?",g:["<b>waarmee</b> = with what (<i>met + wat</i>)."]},
+  {s:"B",nl:"Ik wil me inschrijven voor het inburgeringsexamen.",en:"I'd like to register for the civic integration exam.",g:["<b>zich inschrijven voor</b> = to sign up for.","<b>het inburgeringsexamen</b> tests Dutch and knowledge of Dutch society."]},
+  {s:"A",nl:"Heeft u al een verblijfsvergunning?",en:"Do you already have a residence permit?",g:["<b>de verblijfsvergunning</b>: long compounds are normal in official Dutch."]},
+  {s:"B",nl:"Ja, die heb ik sinds vorig jaar.",en:"Yes, I've had it since last year.",g:["<b>Die</b> first for emphasis → inversion: <b>heb ik</b>.","<b>sinds</b> + present tense = have had since."]},
+  {s:"A",nl:"Dan kunt u zich online aanmelden via de website van DUO.",en:"Then you can register online via the DUO website.",g:["<b>zich aanmelden</b> = to register/sign up.","<b>DUO</b> is the government agency for education and integration."]},
+  {s:"B",nl:"Moet ik eerst een cursus volgen, of mag ik direct examen doen?",en:"Do I have to take a course first, or can I take the exam straight away?",g:["<b>een cursus volgen</b> = to take a course.","<b>examen doen</b> = to sit an exam."]},
+  {s:"A",nl:"Dat mag u zelf kiezen, maar de meeste mensen volgen eerst een cursus.",en:"You can choose that yourself, but most people take a course first.",g:["<b>de meeste mensen</b> + plural verb: <i>volgen</i>."]},
+  {s:"B",nl:"Bedankt voor de informatie. Dan ga ik me vandaag nog aanmelden.",en:"Thanks for the information. Then I'll register today.",g:["<b>vandaag nog</b> = this very day.","Reflexive <b>me</b> stays close to the conjugated verb: <i>ga ik <b>me</b> … aanmelden</i>."]}
+ ],
+ words:{"waarmee":"with what","kan":"can","helpen":"help","wil":"want","me":"myself","inschrijven":"register","inburgeringsexamen":"civic integration exam","heeft":"has","al":"already","verblijfsvergunning":"residence permit · de vergunning","die":"that one","sinds":"since","vorig":"last","jaar":"year","kunt":"can","zich":"yourself","online":"online","aanmelden":"to register, sign up","via":"via","website":"website","duo":"DUO (education agency)","moet":"must","eerst":"first","cursus":"course · de cursus","volgen":"follow; take (a course)","mag":"may","direct":"directly","examen":"exam · het examen","doen":"do","zelf":"yourself","kiezen":"choose","meeste":"most","mensen":"people · de mens","bedankt":"thanks","informatie":"information","vandaag":"today","nog":"still; vandaag nog = today"},
+ grammar:[{h:"Reflexive verbs",p:"<b>zich inschrijven, zich aanmelden, zich voelen</b>: ik … me, jij … je, u … zich (or u), hij … zich, wij … ons."},{h:"Official compounds",p:"<i>verblijf + s + vergunning</i>: the linking <b>-s-</b> often appears between parts."}],
+ quiz:[{q:"What does Issam want to register for?",o:["The civic integration exam","A driving test","A library card"],a:0},{q:"Where does he register?",o:["Online via DUO","At the desk now","At the university"],a:0},{q:"What do most people do first?",o:["Take a course","Take the exam","Find a job"],a:0}]},
+
+/* ---------- B2 ---------- */
+{id:"d-feedback",lv:"B2",th:"teaching",t:"Feedback op een essay",en:"Feedback on an essay",where:"A one-to-one feedback session on an academic essay",
+ roles:{A:"Issam",B:"Student"},
+ lines:[
+  {s:"A",nl:"Je stelling is origineel, maar je onderbouwt haar nog onvoldoende.",en:"Your thesis is original, but you don't support it well enough yet.",g:["<b>onderbouwen</b> = to substantiate (inseparable: <i>je onderbouwt</i>).","<b>de stelling → haar</b>: abstract feminine nouns can take <i>haar</i>."]},
+  {s:"B",nl:"Bedoelt u dat ik meer bronnen moet aanhalen?",en:"Do you mean that I need to cite more sources?",g:["<b>bronnen aanhalen</b> = to cite sources.","After <b>dat</b>: <i>moet aanhalen</i> at the end."]},
+  {s:"A",nl:"Niet per se meer, wel betere: recente en gezaghebbende studies.",en:"Not necessarily more, but better ones: recent and authoritative studies.",g:["<b>niet per se</b> = not necessarily.","<b>wel</b> contrasts with the preceding <i>niet</i>: 'but rather'."]},
+  {s:"B",nl:"En hoe zit het met de opbouw van mijn alinea's?",en:"And what about the structure of my paragraphs?",g:["<b>Hoe zit het met…?</b> = What about…?","Plural with apostrophe: <b>alinea's</b> (word ends in a vowel)."]},
+  {s:"A",nl:"Die is helder, al zou ik elke alinea met een kernzin beginnen.",en:"It's clear, although I would start every paragraph with a topic sentence.",g:["<b>al</b> + <i>zou</i> = although (literary, keeps verb-second order here).","<b>de kernzin</b> = topic sentence."]},
+  {s:"B",nl:"Zou het helpen als ik de conclusie herschrijf aan de hand van uw opmerkingen?",en:"Would it help if I rewrote the conclusion on the basis of your comments?",g:["<b>aan de hand van</b> = on the basis of, using.","<b>herschrijven</b> (inseparable) = to rewrite."]},
+  {s:"A",nl:"Zeker. Probeer daarbij je eigen stem te laten horen, in plaats van bronnen samen te vatten.",en:"Certainly. While doing so, try to let your own voice be heard, instead of summarising sources.",g:["<b>daarbij</b> = in doing so.","<b>in plaats van … te</b> + infinitive = instead of …-ing.","<b>samenvatten</b>: <i>te</i> goes between the parts: <b>samen te vatten</b>."]},
+  {s:"B",nl:"Dank u wel, nu weet ik precies waar ik aan moet werken.",en:"Thank you, now I know exactly what I need to work on.",g:["<b>werken aan</b> → <b>waar … aan</b>: the preposition moves to just before the verbs."]}
+ ],
+ words:{"je":"your","stelling":"thesis statement · de stelling","origineel":"original","maar":"but","onderbouwt":"substantiate (onderbouwen)","haar":"her; it","nog":"still","onvoldoende":"insufficiently","bedoelt":"mean","dat":"that","meer":"more","bronnen":"sources · de bron","moet":"must","aanhalen":"to cite","niet":"not","per":"per · per se = necessarily","se":"(per se)","wel":"but rather","betere":"better","recente":"recent","gezaghebbende":"authoritative","studies":"studies","hoe":"how","zit":"sits; hoe zit het = what about","opbouw":"structure · de opbouw","alinea's":"paragraphs · de alinea","die":"that one","helder":"clear","al":"although","zou":"would","elke":"every","alinea":"paragraph","kernzin":"topic sentence","beginnen":"begin","helpen":"help","als":"if","conclusie":"conclusion","herschrijf":"rewrite","hand":"hand · aan de hand van = based on","opmerkingen":"comments · de opmerking","zeker":"certainly","probeer":"try","daarbij":"in doing so","eigen":"own","stem":"voice","laten":"let","horen":"hear","plaats":"place · in plaats van = instead of","samen":"together","vatten":"grasp · samenvatten = summarise","weet":"know (weten)","precies":"exactly","waar":"where; what","aan":"on","werken":"work"},
+ grammar:[{h:"Feedback language",p:"<i>Je onderbouwt … onvoldoende. Ik zou … Probeer … Wat goed werkt, is …</i> Dutch feedback is direct but uses <b>zou</b> to soften."},{h:"te inside separable verbs",p:"<i>samen<b>te</b>vatten → samen te vatten</i>, <i>uit te leggen, aan te halen</i>."},{h:"in plaats van / zonder … te",p:"<i><b>In plaats van</b> samen <b>te</b> vatten. <b>Zonder</b> bronnen <b>te</b> noemen.</i>"}],
+ quiz:[{q:"What is the main weakness of the essay?",o:["The thesis is not well supported","The thesis is not original","It is too short"],a:0},{q:"What does Issam advise for paragraphs?",o:["Start each with a topic sentence","Make them longer","Use more quotations"],a:0},{q:"What should the student do in the conclusion?",o:["Let their own voice be heard","Summarise all sources","Add new sources"],a:0}]},
+
+{id:"d-ouderavond",lv:"B2",th:"journey",t:"De ouderavond",en:"Parents' evening",where:"A secondary school in Amsterdam, meeting the mentor",
+ roles:{A:"Mentor",B:"Issam"},
+ lines:[
+  {s:"A",nl:"Fijn dat u er bent. Uw dochter doet het over het algemeen uitstekend.",en:"Good of you to come. Your daughter is doing excellently on the whole.",g:["<b>Fijn dat u er bent</b> = Nice that you're here (standard opener).","<b>over het algemeen</b> = on the whole, generally."]},
+  {s:"B",nl:"Dat is goed om te horen. Zijn er ook punten waar ze aan moet werken?",en:"That's good to hear. Are there also points she needs to work on?",g:["<b>waar … aan</b> (werken aan): the preposition goes to the end, before the verbs."]},
+  {s:"A",nl:"Bij wiskunde haakt ze soms af zodra de stof abstracter wordt.",en:"In maths she sometimes switches off as soon as the material becomes more abstract.",g:["<b>afhaken</b> = to drop out, lose interest (separable).","<b>zodra</b> = as soon as; verb to the end (<b>wordt</b>)."]},
+  {s:"B",nl:"Dat herken ik. Thuis zegt ze dat ze het nut er niet van inziet.",en:"I recognise that. At home she says she doesn't see the point of it.",g:["<b>het nut inzien van</b> = to see the point of → <b>er … van inziet</b>."]},
+  {s:"A",nl:"Misschien helpt het als we wiskunde koppelen aan haar interesse in muziek.",en:"Perhaps it would help if we linked maths to her interest in music.",g:["<b>koppelen aan</b> = to link to.","<b>Misschien</b> first → <b>helpt het</b>."]},
+  {s:"B",nl:"Een uitstekend idee; ritme is tenslotte ook een kwestie van breuken.",en:"An excellent idea; rhythm is, after all, also a matter of fractions.",g:["<b>tenslotte</b> = after all.","<b>een kwestie van</b> = a matter of."]},
+  {s:"A",nl:"Precies. Zullen we over zes weken evalueren of het werkt?",en:"Exactly. Shall we evaluate in six weeks whether it's working?",g:["<b>of</b> = whether: verb to the end (<b>werkt</b>)."]},
+  {s:"B",nl:"Graag. Ik houd u op de hoogte van hoe het thuis gaat.",en:"Gladly. I'll keep you informed about how things are going at home.",g:["<b>iemand op de hoogte houden</b> = to keep someone informed.","<b>houd</b> (also written <i>hou</i>)."]}
+ ],
+ words:{"fijn":"nice, good","dat":"that","u":"you","er":"there","bent":"are","uw":"your","dochter":"daughter · de dochter","doet":"does","over":"over · over het algemeen = generally","algemeen":"general","uitstekend":"excellent(ly)","goed":"good","om":"to","horen":"hear","zijn":"are","punten":"points · het punt","waar":"where; what","aan":"on","moet":"must","werken":"work","bij":"in, at","wiskunde":"mathematics · de wiskunde","haakt":"(afhaken) switches off","soms":"sometimes","af":"off","zodra":"as soon as","stof":"material, subject matter · de stof","abstracter":"more abstract","wordt":"becomes","herken":"recognise (herkennen)","thuis":"at home","zegt":"says","nut":"use, point · het nut","inziet":"see (inzien)","misschien":"maybe","helpt":"helps","koppelen":"to link","interesse":"interest · de interesse","muziek":"music","idee":"idea","ritme":"rhythm · het ritme","tenslotte":"after all","kwestie":"matter · de kwestie","breuken":"fractions · de breuk","precies":"exactly","zullen":"shall","zes":"six","weken":"weeks","evalueren":"to evaluate","of":"whether","werkt":"works","graag":"gladly","houd":"keep (houden)","hoogte":"height · op de hoogte = informed","gaat":"goes"},
+ grammar:[{h:"er + preposition, split",p:"<i>Ze ziet het nut <b>er</b> niet <b>van</b> in.</i> <i>Er</i> stays near the verb, the preposition goes before the final verb part."},{h:"of = whether",p:"<i>We evalueren <b>of</b> het <b>werkt</b>.</i> In indirect yes/no questions use <b>of</b> + verb at the end."}],
+ quiz:[{q:"How is the daughter doing overall?",o:["Excellently","Poorly","Average"],a:0},{q:"Where does she struggle?",o:["Maths, when it gets abstract","Dutch spelling","Sports"],a:0},{q:"What idea do they agree on?",o:["Link maths to music","Extra homework","A new school"],a:0}]}
+);
+/* theme tags for the first set */
+{const TH={"d-kennis":"academic","d-bakker":"daily","d-station":"daily","d-kamer":"daily","d-huisarts":"daily","d-weekend":"daily","d-begeleider":"academic","d-bieb":"academic","d-klimaat":"daily","d-lezing":"academic","d-sollicitatie":"teaching","d-profetie":"academic"};DLG.forEach(d=>{if(!d.th)d.th=TH[d.id]||"daily"})}
+
+/* ================= Dialogue studio + pronunciation coach (v2, Dec 2026) ================= */
+let DX=null, DXtok=0, DXF={lv:"all",th:"all",q:""};
 const DXLV={A1:"teal",A2:"sea",B1:"violet",B2:"tulip"};
-const DXCOMMON={"ik":"I","je":"you (unstressed); your","jij":"you (stressed)","u":"you (formal)","we":"we","wij":"we (stressed)","ze":"she; they","zij":"she; they (stressed)","hij":"he; it","het":"the (het-words); it","de":"the (de-words)","een":"a, an","en":"and","in":"in","op":"on, at","is":"is","er":"there","of":"or; whether","al":"already","me":"me","mij":"me (stressed)","dat":"that","die":"that, who","dit":"this","om":"at; around; in order to","te":"to; too","van":"of, from","met":"with","aan":"at, on, to","bij":"at, near, with","naar":"to, towards","voor":"for, before","uit":"out, from","ook":"also","nog":"still, yet","niet":"not","geen":"no, not a","maar":"but; just","als":"if, when, as","dan":"then, than","wat":"what","wie":"who","hoe":"how","zo":"so","nu":"now","ben":"am (zijn)","bent":"are (zijn)","heb":"have (hebben)","heeft":"has","was":"was","zijn":"to be; his"};
+const DXTH={daily:["Daily life","Dagelijks leven","🏙️"],journey:["Life journey","Levensreis","🌱"],teaching:["Teaching","Lesgeven","🎓"],academic:["Academic","Academisch","📚"]};
+const DXCOMMON={"ik":"I","je":"you (unstressed); your","jij":"you (stressed)","u":"you (formal)","we":"we","wij":"we (stressed)","ze":"she; they","zij":"she; they (stressed)","hij":"he; it","het":"the (het-words); it","de":"the (de-words)","een":"a, an","en":"and","in":"in","op":"on, at","is":"is","er":"there","of":"or; whether","al":"already","me":"me","mij":"me (stressed)","dat":"that","die":"that, who","dit":"this","om":"at; around; in order to","te":"to; too","van":"of, from","met":"with","aan":"at, on, to","bij":"at, near, with","naar":"to, towards","voor":"for, before","uit":"out, from","ook":"also","nog":"still, yet","niet":"not","geen":"no, not a","maar":"but; just","als":"if, when, as","dan":"then, than","wat":"what","wie":"who","hoe":"how","zo":"so","nu":"now","ben":"am (zijn)","bent":"are (zijn)","heb":"have (hebben)","heeft":"has","was":"was","zijn":"to be; his","mijn":"my","jouw":"your","uw":"your (formal)","haar":"her","hem":"him","ons":"us; our","jullie":"you (plural)","hier":"here","daar":"there","ja":"yes","nee":"no"};
 const dxNl=()=>S.region==="BE"?"nl-BE":"nl-NL";
 const dxProg=id=>((S.dlg||{})[id])||{stars:0,best:0,steps:[]};
 const dxFold=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"");
 const dxKey=w=>String(w).toLowerCase().replace(/[’‘`´]/g,"'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"");
+const dxGloss=(d,k)=>d.words[k]||d.words[k.replace(/-.*/,"")]||DXCOMMON[k]||"";
+const dxRM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---- speech out, with a promise so lines can follow each other ---- */
-function dxSpeak(t,slow){
+/* ---- speech out with word-by-word highlighting (karaoke) ---- */
+function dxKara(el,i){if(!el)return;const ws=el.querySelectorAll(".dx-wd");ws.forEach((w,j)=>{w.classList.toggle("k",j===i);w.classList.toggle("kd",i>=0&&j<i)})}
+function dxSpeak(t,slow,el){
   return new Promise(res=>{
     if(!t)return res();
-    const tok=DXtok, est=1400+String(t).length*(slow?110:75);
-    let done=false;const fin=()=>{if(!done){done=true;res()}};
+    const tok=DXtok;
+    const words=String(t).split(/\s+/).filter(Boolean);
+    const est=1400+String(t).length*(slow?110:75);
+    let done=false,timer=null,bound=false;
+    const fin=()=>{if(done)return;done=true;clearInterval(timer);if(el){dxKara(el,-1);el.classList.remove("speaking")}res()};
+    const startTimer=rate=>{if(!el)return;el.classList.add("speaking");const tot=words.reduce((a,w)=>a+w.length+2,0),per=(String(t).length*68/(rate||1))/tot;let i=0,acc=0,t0=Date.now();dxKara(el,0);
+      timer=setInterval(()=>{if(tok!==DXtok){fin();return}if(bound)return;const ms=Date.now()-t0;while(i<words.length-1&&acc+(words[i].length+2)*per<ms){acc+=(words[i].length+2)*per;i++}dxKara(el,i)},70)};
     try{musDuck(est)}catch(e){}
     const dev=pickVoice();
-    if(TT&&!(S.voice==="device"&&dev)){TT.speak(String(t),{language:dxNl(),rate:slow?.7:1}).then(fin,fin);setTimeout(fin,est+6000);return}
-    if(dev&&hasSS){try{const u=new SpeechSynthesisUtterance(t);u.voice=dev;u.lang=dev.lang;u.rate=slow?.68:.95;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est+4000)}catch(e){setTimeout(fin,est)}return}
+    if(TT&&!(S.voice==="device"&&dev)){startTimer(slow?.7:1);TT.speak(String(t),{language:dxNl(),rate:slow?.7:1}).then(fin,fin);setTimeout(fin,est+6000);return}
+    if(dev&&hasSS){try{const u=new SpeechSynthesisUtterance(t);u.voice=dev;u.lang=dev.lang;u.rate=slow?.68:.95;
+        const offs=[];{let p=0;for(const w of words){p=String(t).indexOf(w,p);offs.push(p);p+=w.length}}
+        u.onstart=()=>startTimer(u.rate);
+        u.onboundary=e=>{if(e.name&&e.name!=="word")return;bound=true;let k=0;while(k<offs.length-1&&offs[k+1]<=e.charIndex)k++;dxKara(el,k)};
+        u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est+4000)}catch(e){setTimeout(fin,est)}return}
     if(!DX||!DX.noVoiceWarned){toast("No Dutch voice on this device. Read the line, or pick a voice under Profile.");if(DX)DX.noVoiceWarned=1}
-    setTimeout(fin,est);
+    startTimer(1);setTimeout(fin,est);
   });
 }
-function dxHush(){DXtok++;try{if(hasSS)speechSynthesis.cancel()}catch(e){}if(DX){DX.playing=false;DX.auto=false}dxMicOff()}
+function dxHush(){DXtok++;try{if(hasSS)speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".dx-nl.speaking").forEach(e=>{e.classList.remove("speaking");dxKara(e,-1)});if(DX){DX.playing=false}dxMicOff()}
 
 /* ---- pronunciation scoring ---- */
 const DXNUM=["nul","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
@@ -3373,88 +3685,127 @@ function dxListen(onPartial,onDone,onState){
   DI.start().catch(err=>{ended=true;dxMicCb=null;speakSink=null;onDone(null,err&&err.code==="not_granted"?"denied":"error")});
 }
 
+
+/* ---- small pieces ---- */
+const DXSTOP='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+const dxMeKey=d=>/^issam$/i.test(d.roles.A)?"A":"B";
+const dxBand=s=>s>=85?"hi":s>=60?"mid":"lo";
+const dxStarsFor=s=>s>=85?3:s>=65?2:1;
+function dxStars(n,big){return `<span class="dx-stars${big?" big":""}" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${I.star}</i>`).join("")}</span>`}
+function dxRing(pct,label,cls){const p=Math.max(0,Math.min(100,pct));return `<span class="dx-ring ${cls||""}" style="--p:${p}" role="img" aria-label="${esc(label||p+"%")}"><b>${label!=null?label:p+"%"}</b></span>`}
+function dxAva(d,k){const n=d.roles[k];if(/^issam$/i.test(n))return `<span class="dx-ava me">${ME}</span>`;return `<span class="dx-ava r${k}">${esc(n.replace(/^(Juf|Meneer|Mevrouw)\s+/i,"")[0])}</span>`}
+function dxDone(id){const p=dxProg(id);return (p.steps||[]).length}
+function dxStats(){const ids=DLG.map(d=>d.id),ps=ids.map(dxProg);const done=ps.filter(p=>(p.steps||[]).includes("role")).length,stars=ps.reduce((a,p)=>a+(p.stars||0),0),bests=ps.filter(p=>p.best).map(p=>p.best);return {done,stars,avg:bests.length?Math.round(bests.reduce((a,b)=>a+b,0)/bests.length):0}}
+
 /* ---- views ---- */
 const _dxTalkView=talkView;
 talkView=function(){
   if(typeof CH!=="undefined"&&CH)return _dxTalkView();
   if(DX)return dxView();
-  const ai=_dxTalkView().replace(/^<h1[^>]*>[\s\S]*?<\/h1>/,'<h2 class="dx-h2">Free conversation<span class="bi" lang="nl">Vrij gesprek</span></h2>');
+  const ai=_dxTalkView().replace(/^<h1[^>]*>[\s\S]*?<\/h1>/,'<h2 class="dx-h2">Free conversation with AI<span class="bi" lang="nl">Vrij gesprek</span></h2>');
   return dxHome()+`<section class="dx-ai">${ai}</section>`;
 };
-function dxStars(n){return `<span class="dx-stars" aria-label="${n} of 3 stars">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">${I.star}</i>`).join("")}</span>`}
+function dxMatch(d){const q=dxFold(DXF.q.trim().toLowerCase());return (DXF.lv==="all"||d.lv===DXF.lv)&&(DXF.th==="all"||d.th===DXF.th)&&(!q||dxFold((d.t+" "+d.en+" "+d.where).toLowerCase()).includes(q))}
+function dxCard(d){const p=dxProg(d.id),c=DXLV[d.lv],th=DXTH[d.th]||DXTH.daily,n=dxDone(d.id);
+  return `<button class="dx-card" data-dx="open" data-id="${d.id}" style="--c:var(--${c});--cd:var(--${c}-d)">
+   <span class="dx-cband"><span class="dx-cemo" aria-hidden="true">${th[2]}</span><span class="dx-clv">${d.lv}</span><span class="dx-cth">${esc(th[0])}</span></span>
+   <span class="dx-cbody"><b lang="nl">${esc(d.t)}</b><span class="dx-cen">${esc(d.en)}</span><span class="dx-cwhere">${esc(d.where)}</span></span>
+   <span class="dx-cfoot">${dxRing(Math.round(n/3*100),n+"/3","sm")}<span class="dx-cmeta">${dxStars(p.stars)}<em>${p.best?"Best "+p.best+"%":n?"In progress":"Not started"}</em></span><span class="dx-cgo" aria-hidden="true">→</span></span></button>`}
 function dxHome(){
-  const lvs=["A1","A2","B1","B2"];
+  const st=dxStats(),list=DLG.filter(dxMatch),order={A1:0,A2:1,B1:2,B2:3};list.sort((a,b)=>order[a.lv]-order[b.lv]);
+  const last=S.dlgLast&&DLG.find(d=>d.id===S.dlgLast.id);
+  const lastP=last?dxProg(last.id):null;
+  const cont=last&&!(lastP.steps||[]).includes("role")?`<button class="dx-cont" data-dx="open" data-id="${last.id}" data-step="${esc(S.dlgLast.step||"study")}"><span class="dx-contic">▶</span><span><small>Continue · Verder</small><b lang="nl">${esc(last.t)}</b><span class="note">${esc(last.en)} · step ${({study:1,listen:2,role:3})[S.dlgLast.step]||1} of 3</span></span><span class="dx-cgo">→</span></button>`:"";
   const mic=DI?"":`<p class="dx-warn">${I.mic}<span>Speech checking needs Chrome, Edge or Safari with microphone access. Here you can still study, listen and self-check.</span></p>`;
-  return `<header class="dx-hero"><div class="dx-face">${ME}</div><div><span class="dx-kick">Dialogue studio · Dialoogstudio</span><h1>Talk<span class="bi" lang="nl">Praten</span></h1><p>Short real-life dialogues. <b>Study</b> each line with its grammar, <b>listen</b> to it, then <b>role-play</b> it out loud. Your coach checks every word you say.</p></div></header>${mic}
-  ${lvs.map(lv=>{const ds=DLG.filter(d=>d.lv===lv);return `<section class="dx-lv"><h2 class="dx-lvh" style="--c:var(--${DXLV[lv]})"><span>${lv}</span>${{A1:"Basics · Basis",A2:"Everyday life · Dagelijks leven",B1:"Study and opinions · Studie en mening",B2:"Academic Dutch · Academisch Nederlands"}[lv]}</h2><div class="dx-grid">${ds.map(d=>{const p=dxProg(d.id);return `<button class="dx-card" data-dx="open" data-id="${d.id}" style="--c:var(--${DXLV[lv]});--cd:var(--${DXLV[lv]}-d)"><span class="dx-ctop"><span class="chipb">${lv}</span>${dxStars(p.stars)}</span><b lang="nl">${esc(d.t)}</b><span class="dx-cen">${esc(d.en)}</span><span class="dx-cwhere">${esc(d.where)}</span><span class="dx-csteps">${["study","listen","role"].map((s,i)=>`<i class="${(p.steps||[]).includes(s)?"on":""}">${i+1}</i>`).join("")}${p.best?`<em>Best ${p.best}%</em>`:""}</span></button>`}).join("")}</div></section>`}).join("")}`;
+  const chip=(k,v,lab,cur)=>`<button class="dx-chip ${cur===v?"on":""}" data-dx="f${k}" data-v="${v}" aria-pressed="${cur===v}">${lab}</button>`;
+  return `<header class="dx-hero"><div class="dx-htxt"><span class="dx-kick">Dialogue studio · Dialoogstudio</span><h1>Talk<span class="bi" lang="nl">Praten</span></h1><p>Real-life dialogues from A1 to B2. Study every line, listen, then role-play it out loud while your coach checks each word.</p></div>
+   <div class="dx-hstats"><div><b>${st.done}<small>/${DLG.length}</small></b><span>dialogues done</span></div><div><b>${st.stars}<small>/${DLG.length*3}</small></b><span>stars</span></div><div><b>${st.avg?st.avg+"%":"–"}</b><span>avg. pronunciation</span></div></div></header>
+  ${mic}${cont}
+  <div class="dx-tools-bar" role="search"><div class="dx-chips" aria-label="Level">${chip("lv","all","All levels",DXF.lv)}${["A1","A2","B1","B2"].map(l=>chip("lv",l,l,DXF.lv)).join("")}</div>
+   <div class="dx-chips" aria-label="Theme">${chip("th","all","All themes",DXF.th)}${Object.entries(DXTH).map(([k,v])=>chip("th",k,v[2]+" "+v[0],DXF.th)).join("")}</div>
+   <label class="dx-search"><span class="sr">Search dialogues</span><input id="dxq" type="search" placeholder="Search · Zoeken" value="${esc(DXF.q)}" autocomplete="off"></label></div>
+  <p class="note dx-count">${list.length} dialogue${list.length===1?"":"s"}</p>
+  <div class="dx-grid" id="dxgrid">${list.length?list.map(dxCard).join(""):`<p class="note">No dialogues match. Try another level or theme.</p>`}</div>`;
 }
-const dxGloss=(d,k)=>d.words[k]||d.words[k.replace(/-.*/,"")]||DXCOMMON[k]||"";
 function dxWordBtn(tok,d,li,wi){const k=dxKey(tok);const g=dxGloss(d,k);return `<button class="dx-wd${g?" g":""}" data-dx="word" data-l="${li}" data-w="${wi}">${esc(tok)}</button>`}
-function dxLineNl(d,li){return dxDisplayWords(d.lines[li].nl).map((t,wi)=>dxWordBtn(t,d,li,wi)).join(" ")}
-function dxWho(d,s){return d.roles[s]}
+function dxLineNl(d,li,plain){const ws=d.lines[li].nl.split(/\s+/).filter(Boolean);return plain?ws.map(t=>`<span class="dx-wd">${esc(t)}</span>`).join(" "):ws.map((t,wi)=>dxWordBtn(t,d,li,wi)).join(" ")}
 function dxView(){
-  const d=DX.d,p=dxProg(d.id),c=DXLV[d.lv];
+  const d=DX.d,p=dxProg(d.id),c=DXLV[d.lv],th=DXTH[d.th]||DXTH.daily,si=["study","listen","role"].indexOf(DX.step);
   const steps=[["study","Study","Bestuderen"],["listen","Listen","Luisteren"],["role","Role-play","Rollenspel"]];
-  const head=`<div class="dx-top" style="--c:var(--${c});--cd:var(--${c}-d)"><button class="btn ghost sm dx-back" data-dx="home">← All dialogues</button><div class="dx-ttl"><span class="chipb">${d.lv}</span><h1 lang="nl">${esc(d.t)}</h1><p>${esc(d.en)} · <span class="note">${esc(d.where)}</span></p></div>
-  <nav class="dx-steps" aria-label="Steps">${steps.map(([k,en,nl],i)=>`<button class="dx-step ${DX.step===k?"on":""} ${(p.steps||[]).includes(k)?"done":""}" data-dx="step" data-s="${k}" ${DX.step===k?'aria-current="step"':""}><i>${(p.steps||[]).includes(k)?I.check:i+1}</i><span>${en}<small lang="nl">${nl}</small></span></button>`).join("")}</nav></div>`;
+  const head=`<div class="dx-top"><button class="dx-back" data-dx="home"><span aria-hidden="true">←</span> All dialogues</button>
+   <div class="dx-ttl"><div class="dx-crumbs"><span class="dx-lvb">${d.lv}</span><span>${th[2]} ${esc(th[0])}</span><span>${d.lines.length} lines</span><span>≈ ${Math.max(5,Math.round(d.lines.length*.9))} min</span></div><h1 lang="nl">${esc(d.t)}</h1><p>${esc(d.en)} <span class="note">· ${esc(d.where)}</span></p></div>
+   <div class="dx-cast">${["A","B"].map(k=>`<span class="dx-castm">${dxAva(d,k)}<span>${esc(d.roles[k])}</span></span>`).join("")}</div>
+   <nav class="dx-steps" aria-label="Steps" style="--si:${si}">${steps.map(([k,en,nl],i)=>`<button class="dx-step ${DX.step===k?"on":""} ${(p.steps||[]).includes(k)?"done":""}" data-dx="step" data-s="${k}" ${DX.step===k?'aria-current="step"':""}><i>${(p.steps||[]).includes(k)?I.check:i+1}</i><span>${en}<small lang="nl">${nl}</small></span></button>`).join("")}<span class="dx-steprail" aria-hidden="true"><span></span></span></nav></div>`;
   return `<div class="dx-page" style="--c:var(--${c});--cd:var(--${c}-d)">`+head+(DX.step==="study"?dxStudy():DX.step==="listen"?dxListenView():dxRole())+`</div>`;
 }
-function dxBubble(d,li,inner,cls){const L=d.lines[li];const me=L.s==="B";return `<div class="dx-line ${me?"me":""} ${cls||""}" id="dxl${li}"><span class="dx-who">${esc(dxWho(d,L.s))}</span><div class="dx-bub">${inner}</div></div>`}
+function dxBubble(d,li,inner,cls){const L=d.lines[li];const me=DX&&DX.rp&&DX.step==="role"?L.s===DX.rp.role:L.s===dxMeKey(d);return `<div class="dx-line ${me?"me":""} ${cls||""}" id="dxl${li}">${dxAva(d,L.s)}<div class="dx-lcol"><span class="dx-who">${esc(d.roles[L.s])}</span><div class="dx-bub">${inner}</div></div></div>`}
 function dxStudy(){
   const d=DX.d,en=DX.showEn!==false;
-  const lines=d.lines.map((L,li)=>dxBubble(d,li,`<p class="dx-nl" lang="nl">${dxLineNl(d,li)}</p>${en?`<p class="dx-en">${esc(L.en)}</p>`:""}<div class="dx-pop" id="dxpop${li}" hidden></div>
-    <div class="dx-tools"><button data-dx="say" data-l="${li}">${I.spk}Listen</button><button data-dx="slow" data-l="${li}">${I.turtle}Slow</button><button data-dx="coach" data-l="${li}">${I.mic}Practise</button>${L.g&&L.g.length?`<button data-dx="gram" data-l="${li}" aria-expanded="false">Grammar</button>`:""}</div>
+  const lines=d.lines.map((L,li)=>dxBubble(d,li,`<p class="dx-nl" lang="nl" id="dxn${li}">${dxLineNl(d,li)}</p>${en?`<p class="dx-en">${esc(L.en)}</p>`:""}<div class="dx-pop" id="dxpop${li}" hidden></div>
+    <div class="dx-tools"><button data-dx="say" data-l="${li}" aria-label="Listen to this line">${I.spk}<span>Listen</span></button><button data-dx="slow" data-l="${li}" aria-label="Listen slowly">${I.turtle}<span>Slow</span></button><button data-dx="coach" data-l="${li}" aria-label="Practise pronunciation">${I.mic}<span>Practise</span></button>${L.g&&L.g.length?`<button data-dx="gram" data-l="${li}" aria-expanded="false"><span class="dx-gi">Aa</span><span>Grammar</span></button>`:""}</div>
     ${L.g&&L.g.length?`<div class="dx-g" id="dxg${li}" hidden>${L.g.map(x=>`<p>${x}</p>`).join("")}</div>`:""}<div class="dx-coach" id="dxc${li}" hidden></div>`)).join("");
   const vocab=Object.entries(d.words).filter(([k])=>k.length>2).map(([k,v])=>`<button class="dx-voc" data-dx="sayw" data-t="${esc(k)}"><b lang="nl">${esc(k)}</b><span>${esc(v)}</span></button>`).join("");
-  return `<div class="dx-cols"><div class="dx-main"><div class="dx-bar"><p class="note">Tap any word for its meaning and sound. <b>Practise</b> lets the coach check your pronunciation.</p><label class="dx-sw"><input type="checkbox" data-dx="en" ${en?"checked":""}> English</label></div>${lines}
-  <div class="dx-next"><button class="btn" data-dx="step" data-s="listen" data-done="study">Next: Listen · Luisteren →</button></div></div>
-  <aside class="dx-side"><details class="card dx-gram" open><summary><h3>Grammar in this dialogue · Grammatica</h3></summary>${d.grammar.map(g=>`<h4>${esc(g.h)}</h4><p>${g.p}</p>`).join("")}</details><details class="card"><summary><h3>Words · Woorden (${Object.keys(d.words).length})</h3></summary><div class="dx-vocs">${vocab}</div></details></aside></div>`;
+  return `<div class="dx-bar"><p class="note">Tap any word for its meaning and sound. <b>Practise</b> checks your pronunciation of one line.</p><div class="dx-barr"><button class="dx-pill" data-dx="playall-study">${I.spk}Play all</button><label class="dx-sw"><input type="checkbox" data-dx="en" ${en?"checked":""}><span class="dx-swt" aria-hidden="true"></span>English</label></div></div>
+  <div class="dx-convo">${lines}</div>
+  <div class="dx-panels"><details class="dx-panel" open><summary><span class="dx-pi">Aa</span><b>Grammar in this dialogue</b><small lang="nl">Grammatica</small></summary><div class="dx-pbody">${d.grammar.map(g=>`<div class="dx-gcard"><h4>${esc(g.h)}</h4><p>${g.p}</p></div>`).join("")}</div></details>
+   <details class="dx-panel"><summary><span class="dx-pi">${I.book||"📖"}</span><b>Words</b><small lang="nl">Woorden · ${Object.keys(d.words).length}</small></summary><div class="dx-pbody"><div class="dx-vocs">${vocab}</div></div></details></div>
+  <div class="dx-next"><button class="btn" data-dx="step" data-s="listen" data-done="study">Next: Listen · Luisteren →</button></div>`;
 }
 function dxListenView(){
-  const d=DX.d,mode=DX.mode||"nl";
-  const lines=d.lines.map((L,li)=>dxBubble(d,li,mode==="hide"?`<p class="dx-hid">${"▁ ".repeat(Math.max(3,Math.round(L.nl.split(" ").length*.8)))}</p>`:`<p class="dx-nl" lang="nl">${esc(L.nl)}</p>${mode==="both"?`<p class="dx-en">${esc(L.en)}</p>`:""}`,DX.cur===li?"cur":"")).join("");
+  const d=DX.d,mode=DX.mode||"nl",n=d.lines.length,cur=DX.cur==null?-1:DX.cur;
+  const lines=d.lines.map((L,li)=>dxBubble(d,li,mode==="hide"&&cur!==li?`<p class="dx-hid" aria-label="Text hidden">${"<i></i>".repeat(Math.max(3,Math.round(L.nl.split(" ").length*.7)))}</p>`:`<p class="dx-nl" lang="nl" id="dxn${li}">${dxLineNl(d,li,true)}</p>${mode==="both"?`<p class="dx-en">${esc(L.en)}</p>`:""}`,(cur===li?"cur ":"")+(mode==="hide"&&cur!==li?"hid":""))).join("");
   const q=DX.quiz||{};
-  const quiz=d.quiz.map((x,qi)=>{const ans=q[qi];return `<fieldset class="dx-q"><legend>${qi+1}. ${esc(x.q)}</legend>${x.o.map((o,oi)=>{const pick=ans===oi,right=oi===x.a;return `<button class="dx-opt ${ans!=null&&right?"ok":""} ${pick&&!right?"bad":""}" data-dx="quiz" data-q="${qi}" data-o="${oi}" ${ans!=null?"disabled":""}>${esc(o)}</button>`}).join("")}</fieldset>`}).join("");
+  const quiz=d.quiz.map((x,qi)=>{const ans=q[qi];return `<fieldset class="dx-q"><legend><span>${qi+1}</span>${esc(x.q)}</legend><div class="dx-opts">${x.o.map((o,oi)=>{const pick=ans===oi,right=oi===x.a;return `<button class="dx-opt ${ans!=null&&right?"ok":""} ${pick&&!right?"bad":""}" data-dx="quiz" data-q="${qi}" data-o="${oi}" ${ans!=null?"disabled":""}>${esc(o)}${ans!=null&&right?`<i>${I.check}</i>`:""}</button>`}).join("")}</div></fieldset>`}).join("");
   const allDone=d.quiz.every((_,qi)=>q[qi]!=null),right=d.quiz.filter((x,qi)=>q[qi]===x.a).length;
-  return `<div class="dx-cols"><div class="dx-main"><div class="dx-bar dx-player"><button class="dx-play" data-dx="playall" aria-label="${DX.playing?"Stop":"Play the whole dialogue"}">${DX.playing?I.stop:I.spk}</button><div><b>${DX.playing?"Playing…":"Play the whole dialogue"}</b><span class="note">${DX.slow?"Slow speed":"Normal speed"} · try it first with the text hidden</span></div>
-   <div class="seg dx-seg"><button class="${!DX.slow?"on":""}" data-dx="speed" data-v="0">Normal</button><button class="${DX.slow?"on":""}" data-dx="speed" data-v="1">${I.turtle}Slow</button></div>
-   <div class="seg dx-seg"><button class="${mode==="hide"?"on":""}" data-dx="mode" data-v="hide">Hide text</button><button class="${mode==="nl"?"on":""}" data-dx="mode" data-v="nl">Dutch</button><button class="${mode==="both"?"on":""}" data-dx="mode" data-v="both">+ English</button></div></div>${lines}</div>
-  <aside class="dx-side"><div class="card"><h3>Did you understand? · Begrepen?</h3>${quiz}${allDone?`<p class="dx-qres">${right}/3 right. ${right===3?"Perfect! · Perfect!":"Listen once more, then try the role-play."}</p><button class="btn" data-dx="step" data-s="role" data-done="listen">Next: Role-play · Rollenspel →</button>`:""}</div></aside></div>`;
+  return `<div class="dx-player"><button class="dx-play ${DX.playing?"on":""}" data-dx="playall" aria-label="${DX.playing?"Stop":"Play the whole dialogue"}">${DX.playing?DXSTOP:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>'}</button>
+   <div class="dx-pinfo"><b>${DX.playing?"Playing line "+(cur+1)+" of "+n:"Play the whole dialogue"}</b><span class="note">Tip: listen first with the text hidden</span><span class="dx-ptrack"><span style="width:${cur<0?(DX.heard?100:0):Math.round((cur+1)/n*100)}%"></span></span></div>
+   <div class="dx-pctl"><div class="seg dx-seg" aria-label="Speed"><button class="${!DX.slow?"on":""}" data-dx="speed" data-v="0">1×</button><button class="${DX.slow?"on":""}" data-dx="speed" data-v="1">${I.turtle}<span class="sr">Slow</span></button></div>
+   <div class="seg dx-seg" aria-label="Text"><button class="${mode==="hide"?"on":""}" data-dx="mode" data-v="hide">Hidden</button><button class="${mode==="nl"?"on":""}" data-dx="mode" data-v="nl">NL</button><button class="${mode==="both"?"on":""}" data-dx="mode" data-v="both">NL + EN</button></div></div></div>
+  <div class="dx-convo">${lines}</div>
+  <section class="dx-quiz"><h3>Did you understand? <span class="bi" lang="nl">Begrepen?</span></h3>${quiz}${allDone?`<div class="dx-qres ${right===3?"hi":"mid"}">${dxRing(Math.round(right/3*100),right+"/3",right===3?"hi":"mid")}<p><b>${right===3?"Perfect! · Perfect!":"Listen once more, then go on."}</b></p><button class="btn" data-dx="step" data-s="role" data-done="listen">Next: Role-play · Rollenspel →</button></div>`:""}</section>`;
 }
 function dxRole(){
   const d=DX.d,R=DX.rp;
-  if(!R)return `<div class="card dx-pick"><h3>Choose your part · Kies je rol</h3><p class="note">The app speaks the other part. On your turn you see the English, say the Dutch line out loud, and the coach checks each word.</p>
-   <div class="dx-roles">${["A","B"].map(k=>`<button class="dx-role" data-dx="rpstart" data-r="${k}"><span class="dx-ava">${esc(d.roles[k][0])}</span><b>${esc(d.roles[k])}</b><span class="note">${d.lines.filter(l=>l.s===k).length} lines</span></button>`).join("")}</div>
-   <label class="dx-sw"><input type="checkbox" data-dx="hint" ${DX.hint?"checked":""}> Show the Dutch line on my turn (easier)</label></div>`;
+  if(!R)return `<div class="dx-pick"><h3>Choose your part <span class="bi" lang="nl">Kies je rol</span></h3><p class="note">The app speaks the other part. On your turn you see the English, say the Dutch line out loud, and the coach checks each word.</p>
+   <div class="dx-roles">${["A","B"].map(k=>`<button class="dx-role" data-dx="rpstart" data-r="${k}">${dxAva(d,k)}<b>${esc(d.roles[k])}</b><span class="note">${d.lines.filter(l=>l.s===k).length} lines to say</span></button>`).join("")}</div>
+   <label class="dx-sw"><input type="checkbox" data-dx="hint" ${DX.hint?"checked":""}><span class="dx-swt" aria-hidden="true"></span>Show the Dutch line on my turn (easier)</label>
+   <p class="note dx-keys">Keyboard: <kbd>Space</kbd> speak · <kbd>Enter</kbd> continue · <kbd>H</kbd> hear the line</p></div>`;
+  const n=d.lines.length;
   const shown=d.lines.slice(0,R.i+(R.done?0:1)).map((L,li)=>{const mine=L.s===R.role,r=R.res[li];
     if(li===R.i&&!R.done&&mine)return "";
-    return dxBubble(d,li,`<p class="dx-nl" lang="nl">${mine&&r?dxMarked(r):esc(L.nl)}</p>${mine&&r?`<span class="dx-sc ${dxBand(r.score)}">${r.score}%</span>`:""}`,mine?"mine":"")}).join("");
+    return dxBubble(d,li,`<p class="dx-nl" lang="nl" id="dxn${li}">${mine&&r?dxMarked(r,false):dxLineNl(d,li,true)}</p>${mine&&r?`<span class="dx-sc ${dxBand(r.score)}">${r.self?"self-checked":r.score+"%"}</span>`:""}`,mine?"mine":"")}).join("");
   let turn="";
-  if(R.done){const sc=dxRpAvg();const st=dxStarsFor(sc);turn=`<div class="card dx-sum"><div class="dx-face sm">${ME}</div><h3>${sc>=85?"Uitstekend!":sc>=65?"Goed gedaan!":"Blijf oefenen!"} <span class="bi">${sc>=85?"Excellent!":sc>=65?"Well done!":"Keep practising!"}</span></h3>${dxStars(st)}<p>Pronunciation score: <b>${sc}%</b> · +${R.xp} XP</p>
-     <div class="dx-sumb"><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role==="A"?"B":"A"}">Swap roles · Wissel van rol</button><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role}">Try again</button><button class="btn sm" data-dx="home">More dialogues</button></div></div>`}
+  if(R.done)turn=dxSummary();
   else{const L=d.lines[R.i];
     if(L.s===R.role){const r=R.res[R.i];
-      turn=`<div class="dx-turn" id="dxturn"><span class="dx-who">Your turn · Jouw beurt (${esc(d.roles[R.role])})</span><p class="dx-prompt">${esc(L.en)}</p>${DX.hint||R.peek?`<p class="dx-nl dx-hint" lang="nl">${esc(L.nl)}</p>`:`<button class="dx-link" data-dx="peek">Show the Dutch</button>`}
-      <div id="dxres">${r?dxResult(r,L):""}</div>
-      <div class="dx-mic">${DI?`<button class="dx-micb" id="dxmicb" data-dx="rpmic" aria-label="Speak your line">${I.mic}</button><span class="note" id="dxmicst">${r?"Tap to try again":"Tap and say your line in Dutch"}</span>`:`<button class="btn ghost sm" data-dx="selfcheck">I said it · Ik heb het gezegd</button>`}<span class="dx-heard" id="dxheard"></span></div>
-      <div class="dx-tools"><button data-dx="say" data-l="${R.i}">${I.spk}Hear it</button><button data-dx="slow" data-l="${R.i}">${I.turtle}Slow</button>${r||!DI?`<button class="dx-go" data-dx="rpnext">Continue →</button>`:`<button data-dx="rpskip">Skip</button>`}</div></div>`}
-    else turn=`<p class="note dx-wait">${esc(d.roles[L.s])} is speaking…</p>`}
-  return `<div class="dx-rp"><div class="dx-rphead"><span class="note">You are <b>${esc(d.roles[R.role])}</b> · line ${Math.min(R.i+1,d.lines.length)} of ${d.lines.length}</span><button class="dx-link" data-dx="rpreset">Change part</button></div>${shown}${turn}</div>`;
+      turn=`<div class="dx-turn" id="dxturn"><div class="dx-turnh">${dxAva(d,R.role)}<span class="dx-who">Your turn · Jouw beurt</span></div><p class="dx-prompt">${esc(L.en)}</p>${DX.hint||R.peek?`<p class="dx-nl dx-hint" lang="nl" id="dxn${R.i}">${dxLineNl(d,R.i,true)}</p>`:`<button class="dx-link" data-dx="peek">Show the Dutch</button>`}
+      <div class="dx-mic">${DI?`<button class="dx-micb" id="dxmicb" data-dx="rpmic" aria-label="Speak your line"><span class="dx-waves" aria-hidden="true"><i></i><i></i><i></i></span>${I.mic}</button><div><b id="dxmicst">${r?"Tap to try again":"Tap and say it in Dutch"}</b><span class="dx-heard" id="dxheard"></span></div>`:`<button class="btn ghost sm" data-dx="selfcheck">I said it · Ik heb het gezegd</button>`}</div>
+      <div id="dxres">${r?dxResult(r):""}</div>
+      <div class="dx-tools dx-turnt"><button data-dx="say" data-l="${R.i}">${I.spk}<span>Hear it</span></button><button data-dx="slow" data-l="${R.i}">${I.turtle}<span>Slow</span></button><span class="dx-sp"></span>${r||!DI?`<button class="dx-go" data-dx="rpnext">Continue <span aria-hidden="true">→</span></button>`:`<button data-dx="rpskip">Skip</button>`}</div></div>`}
+    else turn=`<p class="dx-wait"><span class="dx-dots" aria-hidden="true"><i></i><i></i><i></i></span>${esc(d.roles[L.s])} is speaking…</p>`}
+  return `<div class="dx-rp"><div class="dx-rphead"><span class="note">You are <b>${esc(d.roles[R.role])}</b></span><span class="dx-rptrack" aria-label="Line ${Math.min(R.i+1,n)} of ${n}">${d.lines.map((L,li)=>`<i class="${li<R.i||R.done?"d":""} ${li===R.i&&!R.done?"c":""} ${L.s===R.role?"m":""}"></i>`).join("")}</span><button class="dx-link" data-dx="rpreset">Change part</button></div><div class="dx-convo">${shown}</div>${turn}</div>`;
 }
-const dxBand=s=>s>=85?"hi":s>=60?"mid":"lo";
-function dxMarked(r){return r.words.map(w=>`<span class="dx-m ${w.st}">${esc(w.w)}</span>`).join(" ")}
-function dxResult(r,L){
+function dxMarked(r,btn){return r.words.map(w=>btn?`<button class="dx-m ${w.st}" data-dx="sayw" data-t="${esc(w.w)}" title="${w.st==="ok"?"Heard correctly":w.st==="near"?"Close: heard “"+esc(w.got)+"”":"Not heard"}">${esc(w.w)}</button>`:`<span class="dx-m ${w.st}">${esc(w.w)}</span>`).join(" ")}
+function dxResult(r){
   const tips=dxTips(r.words);
-  return `<div class="dx-result"><div class="dx-score ${dxBand(r.score)}"><b>${r.score}%</b><span>${r.score>=85?"Great pronunciation":r.score>=60?"Nearly there":"Let's try that again"}</span></div>
-  <p class="dx-marked" lang="nl">${r.words.map(w=>`<button class="dx-m ${w.st}" data-dx="sayw" data-t="${esc(w.w)}" title="${w.st==="ok"?"Heard correctly":w.st==="near"?"Close: heard “"+esc(w.got)+"”":"Not heard"}">${esc(w.w)}</button>`).join(" ")}</p>
-  <p class="note">Heard: “${esc(r.heard||"…")}”</p>
-  ${tips.length?`<div class="dx-tips">${tips.map(t=>`<p><button class="dx-tw" data-dx="slowt" data-t="${esc(t.w)}">${I.turtle}${esc(t.w)}</button> ${t.t}</p>`).join("")}</div>`:""}
-  <p class="dx-legend"><i class="ok"></i>right <i class="near"></i>close <i class="miss"></i>not heard · tap a word to hear it</p></div>`;
+  return `<div class="dx-result">${dxRing(r.score,null,dxBand(r.score))}<div class="dx-rbody"><b class="dx-rh">${r.score>=85?"Great pronunciation · Uitstekend":r.score>=60?"Nearly there · Bijna":"Let's try that again · Nog een keer"}</b>
+  <p class="dx-marked" lang="nl">${dxMarked(r,true)}</p><p class="note">Heard: “${esc(r.heard||"…")}”</p></div>
+  ${tips.length?`<div class="dx-tips">${tips.map(t=>`<p><button class="dx-tw" data-dx="slowt" data-t="${esc(t.w)}">${I.turtle}${esc(t.w)}</button> <span>${t.t}</span></p>`).join("")}</div>`:""}
+  <p class="dx-legend"><i class="ok"></i>right <i class="near"></i>close <i class="miss"></i>not heard <span>· tap a word to hear it</span></p></div>`;
 }
 const dxRpAvg=()=>{const R=DX.rp,v=Object.values(R.res).map(r=>r.score);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
-const dxStarsFor=s=>s>=85?3:s>=65?2:1;
+function dxSummary(){
+  const d=DX.d,R=DX.rp,sc=dxRpAvg(),st=dxStarsFor(sc);
+  const miss=[],seen=new Set();Object.values(R.res).forEach(r=>r.words.forEach(w=>{const k=(w.k||w.w).toLowerCase();if(w.st!=="ok"&&!seen.has(k)){seen.add(k);miss.push(w.w)}}));
+  const rows=d.lines.map((L,li)=>L.s===R.role&&R.res[li]?`<li><span class="dx-sc ${dxBand(R.res[li].score)}">${R.res[li].self?"✓":R.res[li].score+"%"}</span><span lang="nl">${esc(L.nl)}</span><button class="dx-tw" data-dx="say" data-l="${li}" aria-label="Hear this line">${I.spk}</button></li>`:"").join("");
+  return `<div class="dx-sum"><div class="dx-sumtop">${dxRing(sc,null,dxBand(sc)+" big")}<div><h3>${sc>=85?"Uitstekend!":sc>=65?"Goed gedaan!":"Blijf oefenen!"} <span class="bi">${sc>=85?"Excellent!":sc>=65?"Well done!":"Keep practising!"}</span></h3>${dxStars(st,true)}<p class="note">Pronunciation score · +${R.xp} XP · +${st*5} dubbeltjes</p></div></div>
+   ${miss.length?`<div class="dx-sumsec"><h4>Words to practise · Oefenwoorden</h4><div class="dx-misses">${miss.slice(0,12).map(w=>`<button class="dx-tw" data-dx="slowt" data-t="${esc(w)}">${I.turtle}${esc(w)}</button>`).join("")}</div></div>`:`<div class="dx-sumsec"><h4>Every word was clear. Knap gedaan!</h4></div>`}
+   <div class="dx-sumsec"><h4>Your lines · Jouw zinnen</h4><ul class="dx-sumlist">${rows}</ul></div>
+   <div class="dx-sumb"><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role==="A"?"B":"A"}">Swap roles · Wissel</button><button class="btn ghost sm" data-dx="rpstart" data-r="${R.role}">Try again</button><button class="btn sm" data-dx="nextdlg">Next dialogue →</button></div></div>`;
+}
 
 /* ---- progress ---- */
+function dxSetLast(){if(!DX)return;S.dlgLast={id:DX.d.id,step:DX.step};save()}
 function dxMark(step){const id=DX.d.id;S.dlg=S.dlg||{};const p=S.dlg[id]=S.dlg[id]||{stars:0,best:0,steps:[]};if(!p.steps.includes(step)){p.steps.push(step);S.xp+=5;bumpDay(5)}save()}
 function dxFinishRole(){
   const R=DX.rp,sc=dxRpAvg(),st=dxStarsFor(sc);R.done=true;
@@ -3462,7 +3813,7 @@ function dxFinishRole(){
   const xp=10+st*5;R.xp=xp;S.xp+=xp;bumpDay(xp);S.coins=(S.coins||0)+st*5;
   p.best=Math.max(p.best||0,sc);p.stars=Math.max(p.stars||0,st);if(!p.steps.includes("role"))p.steps.push("role");save();
   try{if(st===3)confetti(40)}catch(e){}
-  render();
+  render();dxScrollTurn();
 }
 
 /* ---- role-play engine ---- */
@@ -3472,71 +3823,75 @@ async function dxRpRun(){
     if(R.i>=DX.d.lines.length){dxFinishRole();return}
     const L=DX.d.lines[R.i];
     if(L.s===R.role){render();dxScrollTurn();return}
-    render();dxScrollTurn();await dxSpeak(L.nl);if(tok!==DXtok)return;
+    render();dxScrollTurn();await dxSpeak(L.nl,false,$("dxn"+R.i));if(tok!==DXtok)return;
     await new Promise(r=>setTimeout(r,350));if(tok!==DXtok)return;R.i++;
   }
 }
-function dxScrollTurn(){setTimeout(()=>{const t=$("dxturn")||document.querySelector(".dx-wait")||document.querySelector(".dx-line:last-of-type");if(t)t.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},60)}
+function dxScrollTurn(){setTimeout(()=>{const t=$("dxturn")||document.querySelector(".dx-sum")||document.querySelector(".dx-wait");if(t)t.scrollIntoView({block:"center",behavior:dxRM()?"auto":"smooth"})},60)}
 function dxRpMic(){
   const R=DX.rp,L=DX.d.lines[R.i],b=$("dxmicb"),st=$("dxmicst"),h=$("dxheard");
   try{if(hasSS)speechSynthesis.cancel()}catch(e){}
-  dxListen(t=>{if(h)h.textContent=t},(heard,err)=>{
+  dxListen(t=>{if(h)h.textContent="“"+t+"”"},(heard,err)=>{
     if(err){toast(err==="denied"?"Microphone blocked. Allow it in the browser, or use self-check.":"The microphone did not start. Try again.");if(b)b.classList.remove("live");return}
-    if(!heard){if(st)st.textContent="I didn't hear anything. Tap and try again.";if(b)b.classList.remove("live");return}
-    const r=dxScore(L.nl,heard);r.heard=heard;R.res[R.i]=r;
-    render();dxScrollTurn();
+    if(!heard){if(st)st.textContent="Nothing heard. Tap and try again.";if(b)b.classList.remove("live");return}
+    const r=dxScore(L.nl,heard);r.heard=heard;R.res[R.i]=r;render();dxScrollTurn();
   },s=>{if(b)b.classList.toggle("live",s==="listening");if(st&&s==="listening")st.textContent="Listening… tap to stop"});
 }
 function dxCoach(li){
   const box=$("dxc"+li),L=DX.d.lines[li];if(!box)return;
-  box.hidden=false;
-  const draw=(r)=>{box.innerHTML=`<div class="dx-cbar">${DI?`<button class="dx-micb sm" id="dxcm${li}" data-dx="cmic" data-l="${li}" aria-label="Speak this line">${I.mic}</button><span class="note" id="dxcs${li}">${r?"Tap to try again":"Tap, then say the line"}</span>`:`<span class="note">Say the line aloud, then compare with <b>Listen</b>. Automatic checking needs Chrome, Edge or Safari.</span>`}<span class="dx-heard" id="dxch${li}"></span><button class="dx-x" data-dx="cclose" data-l="${li}" aria-label="Close the coach">×</button></div>${r?dxResult(r,L):""}`};
-  draw(DX.coach&&DX.coach[li]);
+  box.hidden=false;const r=DX.coach&&DX.coach[li];
+  box.innerHTML=`<div class="dx-cbar">${DI?`<button class="dx-micb sm" id="dxcm${li}" data-dx="cmic" data-l="${li}" aria-label="Speak this line"><span class="dx-waves" aria-hidden="true"><i></i><i></i><i></i></span>${I.mic}</button><div><b id="dxcs${li}">${r?"Tap to try again":"Tap, then say the line"}</b><span class="dx-heard" id="dxch${li}"></span></div>`:`<span class="note">Say the line aloud, then compare with <b>Listen</b>. Automatic checking needs Chrome, Edge or Safari.</span>`}<button class="dx-x" data-dx="cclose" data-l="${li}" aria-label="Close the coach">×</button></div>${r?dxResult(r):""}`;
 }
 function dxCoachMic(li){
   const L=DX.d.lines[li],b=$("dxcm"+li),st=$("dxcs"+li),h=$("dxch"+li);
   try{if(hasSS)speechSynthesis.cancel()}catch(e){}
-  dxListen(t=>{if(h)h.textContent=t},(heard,err)=>{
+  dxListen(t=>{if(h)h.textContent="“"+t+"”"},(heard,err)=>{
     if(err||!heard){if(b)b.classList.remove("live");if(st)st.textContent=err==="denied"?"Microphone blocked in this browser":"Nothing heard. Tap and try again.";return}
     const r=dxScore(L.nl,heard);r.heard=heard;DX.coach=DX.coach||{};DX.coach[li]=r;S.xp+=1;bumpDay(1);save();dxCoach(li);
   },s=>{if(b)b.classList.toggle("live",s==="listening");if(st&&s==="listening")st.textContent="Listening… tap to stop"});
 }
-async function dxPlayAll(){
+async function dxPlayAll(fromStudy){
   if(DX.playing){dxHush();DX.cur=null;render();return}
   const tok=++DXtok;DX.playing=true;
   for(let li=0;li<DX.d.lines.length;li++){
-    if(tok!==DXtok||!DX)return;DX.cur=li;render();const el=$("dxl"+li);if(el)el.scrollIntoView({block:"nearest",behavior:"smooth"});
-    await dxSpeak(DX.d.lines[li].nl,DX.slow);if(tok!==DXtok)return;await new Promise(r=>setTimeout(r,450));
+    if(tok!==DXtok||!DX)return;DX.cur=li;
+    if(fromStudy){document.querySelectorAll(".dx-line.cur").forEach(e=>e.classList.remove("cur"));const l=$("dxl"+li);if(l)l.classList.add("cur")}else render();
+    const el=$("dxl"+li);if(el)el.scrollIntoView({block:"nearest",behavior:dxRM()?"auto":"smooth"});
+    await dxSpeak(DX.d.lines[li].nl,DX.slow,$("dxn"+li));if(tok!==DXtok)return;await new Promise(r=>setTimeout(r,450));
   }
-  if(DX&&tok===DXtok){DX.playing=false;DX.cur=null;render()}
+  if(DX&&tok===DXtok){DX.playing=false;DX.cur=null;DX.heard=true;if(fromStudy)document.querySelectorAll(".dx-line.cur").forEach(e=>e.classList.remove("cur"));else render()}
 }
 
 /* ---- events ---- */
+function dxOpen(id,step){const d=DLG.find(x=>x.id===id);if(!d)return;dxHush();DX={d,step:step||"study",showEn:true,hint:false,mode:"nl"};dxSetLast();render();window.scrollTo(0,0)}
 document.addEventListener("click",e=>{
   if(e.target.closest&&e.target.closest('[data-act="view"]')&&DX){dxHush()}
   const b=e.target.closest&&e.target.closest("[data-dx]");if(!b||b.disabled)return;
   if(b.tagName==="INPUT")return;
   const a=b.dataset.dx;
-  if(a==="open"){const d=DLG.find(x=>x.id===b.dataset.id);if(!d)return;dxHush();DX={d,step:"study",showEn:true,hint:false,mode:"nl"};render();window.scrollTo(0,0);return}
+  if(a==="open"){dxOpen(b.dataset.id,b.dataset.step);return}
+  if(a==="flv"||a==="fth"){DXF[a.slice(1)]=b.dataset.v;render();return}
   if(!DX)return;const d=DX.d;
   if(a==="home"){dxHush();DX=null;render();window.scrollTo(0,0)}
-  else if(a==="step"){dxHush();if(b.dataset.done)dxMark(b.dataset.done);DX.step=b.dataset.s;DX.cur=null;if(DX.step!=="role")DX.rp=null;render();window.scrollTo(0,0)}
-  else if(a==="say"){dxHush();dxSpeak(d.lines[+b.dataset.l].nl,false)}
-  else if(a==="slow"){dxHush();dxSpeak(d.lines[+b.dataset.l].nl,true)}
+  else if(a==="nextdlg"){const order={A1:0,A2:1,B1:2,B2:3};const L=DLG.slice().sort((x,y)=>order[x.lv]-order[y.lv]);const i=L.findIndex(x=>x.id===d.id);const nx=L.slice(i+1).concat(L.slice(0,i)).find(x=>!dxProg(x.id).steps.includes("role"))||L[(i+1)%L.length];dxOpen(nx.id)}
+  else if(a==="step"){dxHush();if(b.dataset.done)dxMark(b.dataset.done);DX.step=b.dataset.s;DX.cur=null;if(DX.step!=="role")DX.rp=null;dxSetLast();render();window.scrollTo(0,0)}
+  else if(a==="say"){dxHush();const li=+b.dataset.l;dxSpeak(d.lines[li].nl,false,$("dxn"+li))}
+  else if(a==="slow"){dxHush();const li=+b.dataset.l;dxSpeak(d.lines[li].nl,true,$("dxn"+li))}
   else if(a==="sayw"){dxHush();dxSpeak(b.dataset.t,false)}
   else if(a==="slowt"){dxHush();dxSpeak(b.dataset.t,true)}
-  else if(a==="word"){const li=+b.dataset.l,wi=+b.dataset.w,tok=dxDisplayWords(d.lines[li].nl)[wi],k=dxKey(tok),g=dxGloss(d,k);
-    dxHush();dxSpeak(k||tok);const pop=$("dxpop"+li);if(pop){pop.hidden=false;pop.innerHTML=`<b lang="nl">${esc(k)}</b> ${g?"— "+esc(g):""}<button class="dx-tw" data-dx="slowt" data-t="${esc(k)}">${I.turtle}slow</button>`}
+  else if(a==="word"){const li=+b.dataset.l,wi=+b.dataset.w,tok=d.lines[li].nl.split(/\s+/).filter(Boolean)[wi],k=dxKey(tok),g=dxGloss(d,k);
+    dxHush();dxSpeak(k||tok);const pop=$("dxpop"+li);if(pop){pop.hidden=false;pop.innerHTML=`<b lang="nl">${esc(k)}</b>${g?`<span>${esc(g)}</span>`:""}<button class="dx-tw" data-dx="slowt" data-t="${esc(k)}">${I.turtle}slow</button>`}
     document.querySelectorAll(".dx-wd.sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
-  else if(a==="gram"){const g=$("dxg"+b.dataset.l);if(g){g.hidden=!g.hidden;b.setAttribute("aria-expanded",String(!g.hidden))}}
+  else if(a==="gram"){const g=$("dxg"+b.dataset.l);if(g){g.hidden=!g.hidden;b.setAttribute("aria-expanded",String(!g.hidden));b.classList.toggle("on",!g.hidden)}}
   else if(a==="coach"){dxCoach(+b.dataset.l)}
   else if(a==="cclose"){dxMicOff();const c=$("dxc"+b.dataset.l);if(c)c.hidden=true}
   else if(a==="cmic"){dxCoachMic(+b.dataset.l)}
-  else if(a==="playall"){dxPlayAll()}
+  else if(a==="playall"){dxPlayAll(false)}
+  else if(a==="playall-study"){dxPlayAll(true)}
   else if(a==="speed"){DX.slow=b.dataset.v==="1";render()}
   else if(a==="mode"){DX.mode=b.dataset.v;render()}
   else if(a==="quiz"){DX.quiz=DX.quiz||{};DX.quiz[+b.dataset.q]=+b.dataset.o;const ok=d.quiz[+b.dataset.q].a===+b.dataset.o;if(ok){S.xp+=1;bumpDay(1);save()}render()}
-  else if(a==="rpstart"){dxHush();DX.step="role";DX.rp={role:b.dataset.r,i:0,res:{},done:false};render();dxRpRun()}
+  else if(a==="rpstart"){dxHush();DX.step="role";DX.rp={role:b.dataset.r,i:0,res:{},done:false};dxSetLast();render();dxRpRun()}
   else if(a==="rpreset"){dxHush();DX.rp=null;render()}
   else if(a==="rpmic"){dxRpMic()}
   else if(a==="peek"){DX.rp.peek=true;render()}
@@ -3546,6 +3901,15 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.dx||!DX)return;
   if(t.dataset.dx==="en"){DX.showEn=t.checked;render()}else if(t.dataset.dx==="hint"){DX.hint=t.checked}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="dxq"){DXF.q=e.target.value;const g=$("dxgrid"),c=document.querySelector(".dx-count");if(g){const order={A1:0,A2:1,B1:2,B2:3};const list=DLG.filter(dxMatch).sort((a,b)=>order[a.lv]-order[b.lv]);g.innerHTML=list.length?list.map(dxCard).join(""):`<p class="note">No dialogues match. Try another level or theme.</p>`;if(c)c.textContent=list.length+" dialogue"+(list.length===1?"":"s")}}});
+document.addEventListener("keydown",e=>{
+  if(!DX||S.view!=="talk"||e.altKey||e.ctrlKey||e.metaKey)return;const tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT")return;
+  if(DX.step==="role"&&DX.rp&&!DX.rp.done&&$("dxturn")){
+    if(e.code==="Space"&&$("dxmicb")){e.preventDefault();dxRpMic()}
+    else if(e.key==="Enter"){const g=document.querySelector('[data-dx="rpnext"]');if(g){e.preventDefault();g.click()}}
+    else if(e.key==="h"||e.key==="H"){dxHush();dxSpeak(DX.d.lines[DX.rp.i].nl,false,$("dxn"+DX.rp.i))}
+  }
+});
 
 }
 </script>
