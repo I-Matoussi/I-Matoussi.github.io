@@ -4,11 +4,11 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Issam Matoussi · Researcher, English lecturer, builder of learning apps</title>
-<meta name="description" content="Issam Matoussi: researcher and English lecturer at the Faculty of Arts and Humanities of Sousse. Research on prophecy and technology, courses for L3 English students, and the learning apps he builds.">
+<title>Issam Matoussi · English lecturer and builder of learning apps</title>
+<meta name="description" content="Issam Matoussi: English lecturer at the Faculty of Arts and Humanities of Sousse. Courses for L3 English students, a free course library, and the learning apps he builds.">
 <meta name="theme-color" content="#0B0F1D">
-<meta property="og:title" content="Issam Matoussi · Researcher, lecturer, builder">
-<meta property="og:description" content="Research, teaching and learning apps, with a free course library for students.">
+<meta property="og:title" content="Issam Matoussi · English lecturer and builder">
+<meta property="og:description" content="Teaching and learning apps, with a free course library for students.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i-matoussi.github.io/thumb.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -32,6 +32,7 @@
     <a href="#about">About</a>
     <a href="#route">Route</a>
     <a href="#work">Work</a>
+    <button class="sound is-waiting" id="sound" type="button" aria-pressed="false" aria-label="Turn the music on"><i></i><i></i><i></i><i></i></button>
     <a class="pill pill--solid" href="library/">Course library</a>
   </nav>
 </header>
@@ -91,8 +92,8 @@
     </svg>
 
     <div class="hero__lead" aria-hidden="true">
-      <p class="mono hero__lead-top">Researcher · Lecturer · Builder</p>
-      <p class="mono hero__lead-bottom">Scroll to open the door</p>
+      <p class="mono hero__lead-top">Lecturer · Builder</p>
+      <p class="mono hero__lead-bottom">Scroll to open the door<span class="hero__tap"> · tap for soft music</span></p>
     </div>
 
     <div class="hero__hud mono" aria-hidden="true">
@@ -103,34 +104,29 @@
     <div class="hero__copy">
       <p class="eyebrow mono">Faculty of Arts and Humanities · Sousse</p>
       <h1 id="hero-title">Issam <em>Matoussi</em></h1>
-      <p class="hero__sub">Researcher, English lecturer and builder of learning apps.</p>
+      <p class="hero__sub">English lecturer and builder of learning apps.</p>
     </div>
   </div>
 </section>
 
 <!-- Ticker: the subjects, moving with scroll speed -->
 <section class="marquee" aria-hidden="true">
-  <div class="marquee__row"><div class="marquee__track"><span>Tiresias</span><span>TikTok</span><span>Eliot</span><span>Augustine</span><span>Eco</span><span>Sousse</span><span>Dutch</span></div></div>
-  <div class="marquee__row marquee__row--outline"><div class="marquee__track"><span>Prophecy</span><span>Poetry</span><span>Translation</span><span>Writing</span><span>Speaking</span><span>Quizzes</span><span>Code</span></div></div>
+  <div class="marquee__row"><div class="marquee__track"><span>Teaching</span><span>Translation</span><span>Writing</span><span>Speaking</span><span>Sousse</span><span>Dutch</span><span>Quizzes</span></div></div>
+  <div class="marquee__row marquee__row--outline"><div class="marquee__track"><span>Booklets</span><span>Apps</span><span>Arabic</span><span>English</span><span>Tunisia</span><span>Pharmacy</span><span>Code</span></div></div>
 </section>
 
 <!-- 2 · ABOUT. Ordinary section, quiet reveals. -->
 <section class="about" id="about" aria-labelledby="about-title">
   <p class="eyebrow mono" data-reveal>About</p>
-  <h2 id="about-title" data-split>Research, teaching and the <em>code</em> in between</h2>
+  <h2 id="about-title" data-split>Teaching and the <em>code</em> in between</h2>
   <ul class="cards">
     <li class="card" data-reveal style="--i:0">
-      <p class="mono card__no">01 · Research</p>
-      <h3>Prophecy, poetry and the feed</h3>
-      <p>My PhD, <i>From Tiresias to TikTok</i>, follows the seer (the <i lang="la">vates</i>) from T. S. Eliot to prophecy in digital culture. Alongside it, an article on Salvius, Augustine and Eco's <i>The Name of the Rose</i>.</p>
-    </li>
-    <li class="card" data-reveal style="--i:1">
-      <p class="mono card__no">02 · Teaching</p>
+      <p class="mono card__no">01 · Teaching</p>
       <h3>Writing, speaking, translating</h3>
       <p>Written Professional Communication, Professional Oral Communication, Academic Writing and Technical Translation, for L3 English students at the Faculty of Arts and Humanities of Sousse.</p>
     </li>
-    <li class="card" data-reveal style="--i:2">
-      <p class="mono card__no">03 · Building</p>
+    <li class="card" data-reveal style="--i:1">
+      <p class="mono card__no">02 · Building</p>
       <h3>Apps for learners</h3>
       <p>A course library, a Dutch course, a quiz on Tunisian history and two pharmacy quizzes. Each one runs in the browser, and most install on a phone like an app.</p>
     </li>
@@ -188,7 +184,7 @@
     <div class="route__step" aria-hidden="true">
       <p class="mono step-no">01 / 04</p>
       <h3 class="step-title">Read</h3>
-      <p class="step-body">Poets, prophets and printed pages.</p>
+      <p class="step-body">Books first: literature, language and ideas.</p>
     </div>
 
     <dl class="route__counts mono" aria-hidden="true">
@@ -198,8 +194,8 @@
     </dl>
 
     <ol class="route__list" id="route-list">
-      <li><h3>Read</h3><p>Poets, prophets and printed pages: Eliot, Augustine, Eco.</p></li>
-      <li><h3>Write</h3><p>A PhD in progress and academic articles, drafted slowly and revised often.</p></li>
+      <li><h3>Read</h3><p>Books first: literature, language and ideas.</p></li>
+      <li><h3>Write</h3><p>Course booklets and lecture notes, drafted slowly and revised often.</p></li>
       <li><h3>Teach</h3><p>Booklets, lecture notes and exams for L3 English students in Sousse.</p></li>
       <li><h3>Build</h3><p>Quizzes, a Dutch course and a course library, written as small web apps.</p></li>
     </ol>
@@ -331,5 +327,6 @@
 <script src="library/data.js"></script>
 <script src="vendor/lenis.min.js"></script>
 <script src="landing.js"></script>
+<script src="music.js"></script>
 </body>
 </html>

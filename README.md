@@ -7,6 +7,7 @@ Two parts, no build step (plain HTML, CSS and JavaScript, served by GitHub Pages
 | `/` (`index.html`, `landing.css`, `landing.js`) | The portfolio landing page with the scroll animations. |
 | `/library/` | The course library for students (the former home page). Booklets and `data.js` live here. |
 | `/dutch/`, `/golden-dinar/`, `dr-phil-quest.html`, `dr-phil-better.html` | The apps shown in the "Work" shelf. |
+| `music.js` | The soft background music, generated in the browser (no audio file). Starts on the first tap or key press; the speaker button in the menu turns it off. |
 | `vendor/` | Lenis (smooth scrolling), saved in the repo so the page does not depend on a CDN. |
 
 ## How to update the course library

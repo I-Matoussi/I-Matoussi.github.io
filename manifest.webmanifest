@@ -1,7 +1,7 @@
 {
   "name": "Issam Matoussi",
   "short_name": "I. Matoussi",
-  "description": "Researcher, English lecturer and builder of learning apps. Opens the course library for students.",
+  "description": "English lecturer and builder of learning apps. Opens the course library for students.",
   "id": "./",
   "start_url": "./library/",
   "scope": "./",
