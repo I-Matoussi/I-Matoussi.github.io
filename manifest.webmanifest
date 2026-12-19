@@ -1,33 +1,18 @@
 {
-  "name": "Issam Matoussi · Course Library",
+  "name": "Issam Matoussi",
   "short_name": "I. Matoussi",
-  "description": "Course materials, booklets, quizzes and calendar for Issam Matoussi's students.",
+  "description": "Researcher, English lecturer and builder of learning apps. Opens the course library for students.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./library/",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0B0F1D",
-  "theme_color": "#10183A",
+  "theme_color": "#0B0F1D",
   "lang": "en",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
