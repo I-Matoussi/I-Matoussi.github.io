@@ -23,6 +23,8 @@
 <body>
 
 <a class="skip" href="#about">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="cursor" aria-hidden="true"><span class="mono">Open</span></div>
 
 <header class="nav">
   <a class="nav__brand mono" href="#top" aria-label="Issam Matoussi, back to the top">I. Matoussi</a>
@@ -60,6 +62,11 @@
             <path d="M20 2 38 20 20 38 2 20Z"/>
           </g>
         </pattern>
+        <linearGradient id="sheen" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#F0EADF" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#F0EADF" stop-opacity=".16"/>
+          <stop offset="1" stop-color="#F0EADF" stop-opacity="0"/>
+        </linearGradient>
         <clipPath id="arch">
           <path d="M330 900V560A190 190 0 1 1 670 560V900Z"/>
         </clipPath>
@@ -75,16 +82,22 @@
           <rect x="499" y="260" width="221" height="660" fill="url(#zel-door)" opacity=".4"/>
           <rect x="499" y="260" width="5" height="660" fill="#0B0F1D"/>
         </g>
+        <rect class="sheen" x="-260" y="240" width="220" height="700" fill="url(#sheen)"/>
       </g>
       <path class="wall" fill="#121829" fill-rule="evenodd" d="M-600 -600H1600V1600H-600Z M330 900V560A190 190 0 1 1 670 560V900Z"/>
       <path fill="url(#zel)" fill-rule="evenodd" opacity=".07" d="M-600 -600H1600V1600H-600Z M330 900V560A190 190 0 1 1 670 560V900Z"/>
-      <path d="M330 900V560A190 190 0 1 1 670 560V900" fill="none" stroke="#E2805A" stroke-width="3"/>
-      <path d="M306 900V556A214 214 0 1 1 694 556V900" fill="none" stroke="#F0EADF" stroke-opacity=".18" stroke-width="1"/>
+      <path class="arch-line" pathLength="1" d="M330 900V560A190 190 0 1 1 670 560V900" fill="none" stroke="#E2805A" stroke-width="3"/>
+      <path class="arch-line arch-line--2" pathLength="1" d="M306 900V556A214 214 0 1 1 694 556V900" fill="none" stroke="#F0EADF" stroke-opacity=".18" stroke-width="1"/>
     </svg>
 
     <div class="hero__lead" aria-hidden="true">
       <p class="mono hero__lead-top">Researcher · Lecturer · Builder</p>
       <p class="mono hero__lead-bottom">Scroll to open the door</p>
+    </div>
+
+    <div class="hero__hud mono" aria-hidden="true">
+      <span>Sousse · <b id="clock">--:--</b></span>
+      <span class="hero__coords">35.83° N · 10.61° E</span>
     </div>
 
     <div class="hero__copy">
@@ -95,10 +108,16 @@
   </div>
 </section>
 
+<!-- Ticker: the subjects, moving with scroll speed -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee__row"><div class="marquee__track"><span>Tiresias</span><span>TikTok</span><span>Eliot</span><span>Augustine</span><span>Eco</span><span>Sousse</span><span>Dutch</span></div></div>
+  <div class="marquee__row marquee__row--outline"><div class="marquee__track"><span>Prophecy</span><span>Poetry</span><span>Translation</span><span>Writing</span><span>Speaking</span><span>Quizzes</span><span>Code</span></div></div>
+</section>
+
 <!-- 2 · ABOUT. Ordinary section, quiet reveals. -->
 <section class="about" id="about" aria-labelledby="about-title">
   <p class="eyebrow mono" data-reveal>About</p>
-  <h2 id="about-title" data-reveal>Research, teaching and the <em>code</em> in between</h2>
+  <h2 id="about-title" data-split>Research, teaching and the <em>code</em> in between</h2>
   <ul class="cards">
     <li class="card" data-reveal style="--i:0">
       <p class="mono card__no">01 · Research</p>
@@ -138,10 +157,10 @@
         <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M770 430C920 430 930 170 1080 170"/>
       </g>
       <g class="nodes">
-        <g class="node" transform="translate(120 430)"><circle r="7"/><text y="34" text-anchor="middle">01 · READ</text></g>
-        <g class="node" transform="translate(430 180)"><circle r="7"/><text y="-22" text-anchor="middle">02 · WRITE</text></g>
-        <g class="node" transform="translate(770 430)"><circle r="7"/><text y="34" text-anchor="middle">03 · TEACH</text></g>
-        <g class="node" transform="translate(1080 170)"><circle r="7"/><text y="-22" text-anchor="middle">04 · BUILD</text></g>
+        <g class="node" transform="translate(120 430)"><circle class="ring" r="7"/><circle r="7"/><text y="34" text-anchor="middle">01 · READ</text></g>
+        <g class="node" transform="translate(430 180)"><circle class="ring" r="7"/><circle r="7"/><text y="-22" text-anchor="middle">02 · WRITE</text></g>
+        <g class="node" transform="translate(770 430)"><circle class="ring" r="7"/><circle r="7"/><text y="34" text-anchor="middle">03 · TEACH</text></g>
+        <g class="node" transform="translate(1080 170)"><circle class="ring" r="7"/><circle r="7"/><text y="-22" text-anchor="middle">04 · BUILD</text></g>
       </g>
       <g class="rider"><circle r="14" fill="#E2805A" opacity=".22"/><circle r="5" fill="#F0EADF"/></g>
     </svg>
@@ -158,10 +177,10 @@
         <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M70 420C70 500 330 490 330 570"/>
       </g>
       <g class="nodes">
-        <g class="node" transform="translate(70 120)"><circle r="6"/><text x="16" y="5">01 · READ</text></g>
-        <g class="node" transform="translate(330 270)"><circle r="6"/><text x="-16" y="5" text-anchor="end">02 · WRITE</text></g>
-        <g class="node" transform="translate(70 420)"><circle r="6"/><text x="16" y="5">03 · TEACH</text></g>
-        <g class="node" transform="translate(330 570)"><circle r="6"/><text x="-16" y="5" text-anchor="end">04 · BUILD</text></g>
+        <g class="node" transform="translate(70 120)"><circle class="ring" r="6"/><circle r="6"/><text x="16" y="5">01 · READ</text></g>
+        <g class="node" transform="translate(330 270)"><circle class="ring" r="6"/><circle r="6"/><text x="-16" y="5" text-anchor="end">02 · WRITE</text></g>
+        <g class="node" transform="translate(70 420)"><circle class="ring" r="6"/><circle r="6"/><text x="16" y="5">03 · TEACH</text></g>
+        <g class="node" transform="translate(330 570)"><circle class="ring" r="6"/><circle r="6"/><text x="-16" y="5" text-anchor="end">04 · BUILD</text></g>
       </g>
       <g class="rider"><circle r="12" fill="#E2805A" opacity=".22"/><circle r="4.5" fill="#F0EADF"/></g>
     </svg>
@@ -271,7 +290,7 @@
   <div class="students__grid">
     <div data-reveal>
       <p class="eyebrow mono">For my students</p>
-      <h2 id="students-title">The course <em>library</em></h2>
+      <h2 id="students-title" data-split>The course <em>library</em></h2>
       <p class="students__lede">Booklets, lecture notes and books for my L3 English courses, academic year 2026–2027. Read them online or download the PDF, free.</p>
       <p class="students__actions">
         <a class="pill pill--solid" href="library/">Open the course library</a>
@@ -298,7 +317,7 @@
 </main>
 
 <footer class="foot">
-  <div class="foot__mark" aria-hidden="true"><span id="wordmark">Issam Matoussi</span></div>
+  <div class="foot__mark" aria-hidden="true"><span id="wordmark" data-letters>Issam Matoussi</span></div>
   <div class="foot__row mono">
     <span>Faculty of Arts and Humanities of Sousse · 2026–2027</span>
     <span class="foot__links">
