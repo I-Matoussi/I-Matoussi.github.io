@@ -1677,15 +1677,15 @@ function materialize(it){
 }
 function startRun(mode,items,o){
   o=o||{};
-  if(mode==="lesson"&&S.hearts<=0){openLesson();outOfHearts();return}
+  
   if(!items.length){toast("Nothing to practise yet");return}
   clearInterval(window.__gt);R={scene:o.scene,mode,q:items.slice(),pos:0,total:items.length,solved:0,mist:0,li:o.li,lv:o.lv,drill:o.drill,title:o.title||"",tally:{},results:[]};gInit();
   openLesson();renderEx();
 }
 function openLesson(){$("lesson").hidden=false;document.body.style.overflow="hidden"}
-const usesHearts=()=>R&&R.mode==="lesson";
+const usesHearts=()=>false; /* hearts no longer block learning (Dec 2026) */
 const requeue=()=>R&&(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill");
-function setBar(){$("pbar").style.width=(R?Math.min(100,(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill"?R.solved:R.pos)/R.total*100):0)+"%";$("lhp").innerHTML=usesHearts()?I.heart+S.hearts:R&&R.title?`<span class="chipb">${esc(R.title)}</span>`:I.heart+S.hearts;hud()}
+function setBar(){$("pbar").style.width=(R?Math.min(100,(R.mode==="lesson"||R.mode==="practice"||R.mode==="drill"?R.solved:R.pos)/R.total*100):0)+"%";$("lhp").innerHTML=R&&R.title?`<span class="chipb">${esc(R.title)}</span>`:"";hud()}
 function footCheck(label){$("foot").className="foot";$("foot").innerHTML=`<div class="fin"><button class="btn ghost sm" data-act="skip">${R.cur.k==="speak"&&!DI?"Can't speak now · Nu niet":"Skip · Overslaan"}</button><button class="btn" id="chk" data-act="check" disabled>${esc(label||"Check · Controleer")}</button></div>`}
 function passageHTML(p){const P=C.passages[p];return `<div class="passage"><div class="ph"><b lang="nl">${esc(P.t)}</b>${canSpeak()?`<button class="mini" data-act="say" data-t="${esc(P.text)}" aria-label="Listen to the text">${I.spk}</button>`:""}</div><div lang="nl">${esc(P.text)}</div>${P.en?`<details class="trd"><summary>Show English translation · Toon vertaling</summary><p>${esc(P.en)}</p></details>`:""}</div>`}
 function renderEx(){
@@ -3957,6 +3957,27 @@ document.addEventListener("click",e=>{
   window.__sxAll=b.dataset.sx==="all";S.view="learn";render();scrollTo(0,0);
 });
 if(typeof C!=="undefined"&&C&&S)render();
+
+/* ===== Variety moments inside lessons (Dec 2026) ===== */
+function sxBreak(kind){
+  const k=curStage();if(kind==="desc"?!(DESC[k]&&DISC[k]):!DISC[k])return;
+  const d=kind==="desc";
+  modal(`<div class="welcome"><div class="big">${tulip()}</div><h3>Quick break<span class="bi" lang="nl">Even pauze</span></h3><p class="wl">${d?"Describe a picture in Dutch.":"Name things around you."}</p><p class="note" lang="nl">${d?"Beschrijf de plaat in het Nederlands.":"Noem dingen om je heen."}</p><div class="acts"><button class="btn" data-sx2="${kind}">${d?"Describe · Beschrijf":"Discover · Ontdek"}</button><button class="btn ghost" data-act="mclose">Skip · Overslaan</button></div></div>`);
+}
+const _sxNext=next;
+next=function(){
+  _sxNext();
+  try{
+    if(R&&R.mode==="lesson"&&!$("lesson").hidden&&R.pos<R.q.length){
+      if(R.solved>=4&&!R.vm1&&R.total>=6){R.vm1=1;sxBreak("desc")}
+      else if(R.solved>=9&&!R.vm2&&R.total>=10){R.vm2=1;sxBreak("disc")}
+    }
+  }catch(e){console.error("vm",e)}
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-sx2]");if(!b)return;
+  const k=curStage();closeModal();if(b.dataset.sx2==="desc")descOpen(k);else discOpen(k);
+});
 
 }
 </script>
