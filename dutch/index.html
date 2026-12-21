@@ -3911,6 +3911,53 @@ document.addEventListener("keydown",e=>{
   }
 });
 
+/* ===== Simplified shell (Dec 2026): Today / Practice / Me ===== */
+const SX_PRACTICE=["practice","review","talk","write","puzzles"];
+renderNav=function(){
+  const due=dueIds().length;
+  const tabs=[["learn","Today","Vandaag",I.home,0],["practice","Practice","Oefenen",I.puz,due],["profile","Me","Ik",I.user,0]];
+  const on=v=>v==="practice"?SX_PRACTICE.includes(S.view):S.view===v;
+  $("nav").innerHTML=`<div class="brand">${ME}<span>Van der Matoussi<small>Dutch with</small></span></div>`+tabs.map(([v,l,nl,ic,n])=>`<button class="tab ${on(v)?"on":""}" data-act="view" data-v="${v}">${ic}<span class="tl">${l}<small lang="nl">${nl}</small></span>${n?`<span class="dot">${n>99?"99+":n}</span>`:""}</button>`).join("");
+};
+function sxToday(){
+  const i=Math.min(S.progress,LES.length-1),l=LES[i],due=dueIds().length;
+  return `<div class="card hero"><div class="mw">${tulip()}</div><div style="flex:1"><span class="note">Up next · Hierna</span><h3>${esc(l.t)}</h3><p>${dayXP()} of ${GOAL} XP today · ${streakNow()} day streak</p><button class="btn wide" data-act="node" data-i="${i}">Continue · Verder</button>${due?`<button class="btn ghost sm wide" style="margin-top:10px" data-act="review">Review ${Math.min(15,due)} due · Herhalen</button>`:""}</div></div>`;
+}
+function sxPracticeView(){
+  const due=dueIds().length;
+  const row=(attr,ic,t,nl,d)=>`<button class="card" ${attr} style="display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-bottom:12px"><span class="insti" style="background:var(--or)">${ic}</span><span><b style="font:800 20px 'Baloo 2',sans-serif">${t}</b> <span class="note" lang="nl">${nl}</span><br><span class="note">${d}</span></span></button>`;
+  const go=v=>`data-act="view" data-v="${v}"`;
+  return `<h1 style="font-size:40px;margin-bottom:6px">Practice<span class="bi" lang="nl">Oefenen</span></h1><p class="note" style="margin:0 0 14px">Choose freely here. On Today, the app picks for you.</p>`
+   +row(go("talk"),I.talk,"Dialogues","Dialogen","Real-life dialogues: study, listen, role-play, plus free chat")
+   +row(go("write"),I.pen,"Writing","Schrijven","Scrambled scenes, diary, CV, writing about poetry")
+   +row(go("review"),I.rev,"Review and drills","Herhalen","Spaced repetition and endless drills"+(due?` · ${due} due`:""))
+   +row('data-sx="all"',I.book,"Picture talk, language functions, literature","Plaatjes, functies, literatuur","Open the full course map")
+   +row(go("puzzles"),I.puz,"Games and rewards","Spelen","Rank, quests, blitz, wheel, puzzles and gifts");
+}
+const _sxRender=render;
+render=function(){
+  _sxRender();
+  try{
+    const v=$("view");
+    if(S.view==="practice"){v.innerHTML=sxPracticeView();return}
+    if(SX_PRACTICE.includes(S.view)&&!(S.view==="talk"&&typeof DX!=="undefined"&&DX))
+      v.insertAdjacentHTML("afterbegin",`<button class="dx-back" data-act="view" data-v="practice"><span aria-hidden="true">←</span> Practice · Oefenen</button>`);
+    if(S.view==="learn"){
+      v.insertAdjacentHTML("afterbegin",sxToday());
+      if(!window.__sxAll){
+        v.querySelectorAll(".teaser,.instc,.phhero,.jnow,.fnsec,.vxava,.vxparty").forEach(e=>{const t=(e.classList.contains("vxava")||e.classList.contains("vxparty"))?e.closest("section"):e;if(t)t.style.display="none"});
+        const cs=curStage();[...v.querySelectorAll("section.unit.stage")].forEach((s,i)=>{if(i!==cs)s.style.display="none"});
+        v.insertAdjacentHTML("beforeend",`<div class="acts"><button class="btn ghost" data-sx="all">Show every stage and extra · Alles tonen</button></div>`);setTimeout(()=>scrollTo(0,0),220);
+      }else v.insertAdjacentHTML("afterbegin",`<div class="acts"><button class="btn ghost sm" data-sx="focus">← Back to focus view</button></div>`);
+    }
+  }catch(e){console.error("shell",e)}
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-sx]");if(!b)return;
+  window.__sxAll=b.dataset.sx==="all";S.view="learn";render();scrollTo(0,0);
+});
+if(typeof C!=="undefined"&&C&&S)render();
+
 }
 </script>
 </body>
