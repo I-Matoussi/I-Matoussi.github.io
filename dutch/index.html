@@ -380,6 +380,7 @@ body{background:radial-gradient(1200px 600px at 110% -10%,color-mix(in srgb,var(
 .acard.wheel{background:linear-gradient(135deg,#0f7c7a,#1c6ea4);align-items:center;text-align:center}
 .acard:not(.wheel):not(.wager):hover{transform:translateY(-2px)}
 .wbtns{display:flex;gap:6px;margin-top:auto}.wbtns .btn{min-width:0;flex:1;--b:#1b2333;--bd:#000}.wbtns svg{width:18px;height:18px}
+@media(max-width:480px){.rankcard{flex-wrap:wrap}.rankcard .rk{flex:1;min-width:0}.rankcard .best{flex-basis:100%;display:flex;gap:8px;align-items:baseline;justify-content:flex-end}}
 .wheelw{position:relative;width:190px;height:190px;margin:4px auto}.wheelr{width:100%;height:100%;transition:transform 4.2s cubic-bezier(.12,.8,.18,1)}.wheelr svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:12px solid transparent;border-top:22px solid #ffc93c;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .acard.wheel .btn{--b:#ffc93c;--bd:#b07800;color:#3a2500;text-shadow:none;width:100%}
@@ -1013,7 +1014,7 @@ function renderNav(){
 }
 function renderStats(){
   const st=streakNow();
-  $("stats").innerHTML=`<span class="stat" title="Level">${I.medal.replace('fill="currentColor"','fill="var(--violet)"')}${esc(C.levels[curLv()].id)}</span><span class="stat ${st?"":"dim"}" title="Day streak">${st?I.flame:I.flameoff}${st}</span><span class="stat score" title="Points · rank ${esc(RANKS[rankOf(S.score||0)][1])}">${I.bolt}${(S.score||0).toLocaleString()}</span><span class="stat" title="Dubbeltjes" style="color:#d48806">${I.coin}${S.coins}</span><span class="stat" title="Hearts" style="color:var(--red)">${I.heart}${S.hearts}</span>${isStandalone()?"":`<button class="mute dl" data-act="install" aria-label="Download the app" title="Download the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>`}<button class="mute ${S.music!==false?"mon":""}" data-act="music" aria-label="${S.music===false?"Turn music on":"Turn music off"}" title="Music">${S.music===false?'<svg viewBox="0 0 24 24" fill="currentColor" opacity=".45"><path d="M9 17.5V6l11-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6l11-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg>'}</button><button class="mute" data-act="mute" aria-label="${S.coach===false?"Turn the coach voice on":"Mute the coach voice"}" title="${S.coach===false?"Voice off":"Voice on"}">${S.coach===false?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':I.spk}</button>`;
+  $("stats").innerHTML=`<span class="stat" title="Level">${I.medal.replace('fill="currentColor"','fill="var(--violet)"')}${esc(C.levels[curLv()].id)}</span><span class="stat ${st?"":"dim"}" title="Day streak">${st?I.flame:I.flameoff}${st}</span><span class="stat score" title="Points · rank ${esc(RANKS[rankOf(S.score||0)][1])}">${I.bolt}${(S.score||0).toLocaleString()}</span><span class="stat" title="Dubbeltjes" style="color:#d48806">${I.coin}${S.coins}</span>${isStandalone()?"":`<button class="mute dl" data-act="install" aria-label="Download the app" title="Download the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>`}<button class="mute ${S.music!==false?"mon":""}" data-act="music" aria-label="${S.music===false?"Turn music on":"Turn music off"}" title="Music">${S.music===false?'<svg viewBox="0 0 24 24" fill="currentColor" opacity=".45"><path d="M9 17.5V6l11-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6l11-2v11.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg>'}</button><button class="mute" data-act="mute" aria-label="${S.coach===false?"Turn the coach voice on":"Mute the coach voice"}" title="${S.coach===false?"Voice off":"Voice on"}">${S.coach===false?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':I.spk}</button>`;
 }
 const OFF=[0,60,90,60,0,-60,-90,-60];
 /* ---------- life journey ---------- */
@@ -1116,7 +1117,7 @@ function floatPts(t,cls){const l=$("lesson");if(!l||l.hidden)return;const d=docu
 function confetti(n){n=n||36;const w=document.createElement("div");w.className="confw";const cs=["#ff7a1a","#2d4fb3","#ffc93c","#c2255c","#0f7c7a","#5f3dc4"];
   for(let i=0;i<n;i++){const s=document.createElement("i");s.style.left=Math.random()*100+"%";s.style.background=cs[i%cs.length];s.style.animationDelay=Math.random()*.4+"s";s.style.setProperty("--r",(Math.random()*720-360)+"deg");s.style.setProperty("--x",(Math.random()*160-80)+"px");w.appendChild(s)}
   document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}
-const CHEST=[["+30 dubbeltjes",()=>{S.coins+=30}],["+1 heart · hartje",()=>{S.hearts=Math.min(5,S.hearts+1)}],["×2 points for 10 minutes · dubbele punten",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+10*60000}],["+60 dubbeltjes",()=>{S.coins+=60}],["A gift with a puzzle piece · een cadeau",()=>addGift(false,"Combo chest · Combokist")],["+50 bonus points",()=>{S.score=(S.score||0)+50;if(R&&R.g)R.g.pts+=50}]];
+const CHEST=[["+30 dubbeltjes",()=>{S.coins+=30}],["+15 dubbeltjes",()=>{S.coins+=15}],["×2 points for 10 minutes · dubbele punten",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+10*60000}],["+60 dubbeltjes",()=>{S.coins+=60}],["A gift with a puzzle piece · een cadeau",()=>addGift(false,"Combo chest · Combokist")],["+50 bonus points",()=>{S.score=(S.score||0)+50;if(R&&R.g)R.g.pts+=50}]];
 function comboChest(n){const l=$("lesson");if(!l||l.hidden||!R||$("exw").querySelector(".done,.giftw"))return;const d=document.createElement("div");d.className="chestpop";
   d.innerHTML=`<p class="ck">${n} in a row! · ${n} op rij!</p><button class="chest" data-act="chest" aria-label="Open the mystery chest">${CHEST_SVG}</button><p class="note">Tap the mystery chest · Tik op de kist</p>`;l.appendChild(d);beep(true);
   setTimeout(()=>{if(d.isConnected&&!d.dataset.open)d.remove()},6000)}
@@ -1130,7 +1131,7 @@ function quests(){const d=today();if(!S.q||S.q.d!==d){let s=[...d].reduce((a,c)=
 function questBump(k,v){if(!(v>0))return;const q=quests();q.l.forEach(x=>{if(x.k!==k||x.done)return;const def=QDEF.find(z=>z[0]===k);if(k==="combo"||k==="blitz")x.p=Math.max(x.p,v);else x.p+=v;if(x.p>=def[3]){x.done=true;setTimeout(()=>toast(`Quest complete · Opdracht klaar! Claim it in Play.`),900)}})}
 function claimQuest(i){const q=quests(),x=q.l[i];if(!x||!x.done||x.c)return;const def=QDEF.find(z=>z[0]===x.k);x.c=true;S.coins+=def[4];save();confetti(40);growSound();toast(`+${def[4]} dubbeltjes`);render()}
 /* wheel */
-const WHEEL=[["+10",()=>{S.coins+=10},"dubbeltjes"],["+50",()=>{S.coins+=50},"dubbeltjes"],["♥",()=>{S.hearts=Math.min(5,S.hearts+1)},"extra heart"],["×2",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+15*60000},"double points for 15 minutes"],["+25",()=>{S.coins+=25},"dubbeltjes"],["Gift",()=>addGift(false,"Lucky wheel · Rad van fortuin"),"a gift with a puzzle piece"],["+100",()=>{S.coins+=100},"dubbeltjes: jackpot!"],["+5",()=>{S.coins+=5},"dubbeltjes"]];
+const WHEEL=[["+10",()=>{S.coins+=10},"dubbeltjes"],["+50",()=>{S.coins+=50},"dubbeltjes"],["+15",()=>{S.coins+=15},"dubbeltjes"],["×2",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+15*60000},"double points for 15 minutes"],["+25",()=>{S.coins+=25},"dubbeltjes"],["Gift",()=>addGift(false,"Lucky wheel · Rad van fortuin"),"a gift with a puzzle piece"],["+100",()=>{S.coins+=100},"dubbeltjes: jackpot!"],["+5",()=>{S.coins+=5},"dubbeltjes"]];
 function wheelSvg(){const cs=["#ff7a1a","#2d4fb3","#c2255c","#5f3dc4","#0f7c7a","#e09a12","#1b2333","#1c6ea4"];let h="";
   WHEEL.forEach((w,i)=>{const a0=(i*45-90-22.5)*Math.PI/180,a1=((i+1)*45-90-22.5)*Math.PI/180;const x0=100+96*Math.cos(a0),y0=100+96*Math.sin(a0),x1=100+96*Math.cos(a1),y1=100+96*Math.sin(a1);const am=(i*45-90)*Math.PI/180;
     h+=`<path d="M100 100L${x0.toFixed(1)} ${y0.toFixed(1)}A96 96 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}z" fill="${cs[i]}" stroke="#fff" stroke-width="2"/><text x="${(100+64*Math.cos(am)).toFixed(1)}" y="${(100+64*Math.sin(am)+6).toFixed(1)}" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Baloo 2,Nunito,sans-serif" transform="rotate(${i*45} ${(100+64*Math.cos(am)).toFixed(1)} ${(100+64*Math.sin(am)).toFixed(1)})">${w[0]}</text>`});
@@ -1584,10 +1585,9 @@ function reviewView(){
   const due=dueIds();const nWords=Object.keys(S.srs).filter(k=>k.startsWith("v:")).length;
   const next=Object.values(S.srs).map(r=>r.due).filter(d=>d>today()).sort()[0];
   return `<h1 style="font-size:40px;margin-bottom:12px">Review<span class="bi" lang="nl">Herhalen</span></h1>
-  <div class="card hero"><div class="mw">${tulip()}</div><div><h3>${due.length?due.length+" due today":"All caught up"}</h3><p>${due.length?"Spaced repetition brings back each item just before you'd forget it. A session earns back a heart.":next?"Next items come due on "+esc(next)+".":"Finish a lesson to start your review queue."}</p>${due.length?`<button class="btn blue" data-act="review">Smart review · ${Math.min(15,due.length)} due</button>`:`<button class="btn ghost" data-act="weakest" ${Object.keys(S.srs).length?"":"disabled"}>Practise weakest items</button>`}</div></div>
+  <div class="card hero"><div class="mw">${tulip()}</div><div><h3>${due.length?due.length+" due today":"All caught up"}</h3><p>${due.length?"Spaced repetition brings back each item just before you'd forget it.":next?"Next items come due on "+esc(next)+".":"Finish a lesson to start your review queue."}</p>${due.length?`<button class="btn blue" data-act="review">Smart review · ${Math.min(15,due.length)} due</button>`:`<button class="btn ghost" data-act="weakest" ${Object.keys(S.srs).length?"":"disabled"}>Practise weakest items</button>`}</div></div>
   ${memCard()}
   <div class="card"><h3>Practice drills<span class="bi" lang="nl">Oefeningen</span></h3><p>Endless practice: new questions every time, 10 per round.</p><div class="scen">${Object.entries(DRILLS).map(([k,d])=>`<button data-act="drill2" data-k="${k}"><b>${esc(d.t)}</b><span lang="nl" style="color:var(--ink);font-weight:700">${esc(d.nl)}</span><span>${esc(d.d)}</span></button>`).join("")}</div></div>
-  <div class="card"><h3>Refill hearts</h3><p>You have ${S.hearts} of 5 hearts and ${S.coins} dubbeltjes.</p><button class="btn sm" data-act="refill" ${S.hearts>=5||S.coins<100?"disabled":""}>${I.coin} Refill for 100</button></div>
   <div class="card"><h3>Your words <span class="chipb">${nWords}</span></h3><label class="note" for="wq">Search Dutch or English</label><input class="wsearch" id="wq" type="search" autocomplete="off"><div id="wlist">${wordRows("")}</div></div>`;
 }
 let CH=null;
@@ -1853,7 +1853,7 @@ function finish(){
   addGift(false,"Lesson complete · Les voltooid");
   }else if(mode==="drill"){if(R.scene){const first=!(S.scenes||[]).includes(R.scene);if(first){S.scenes=(S.scenes||[]).concat(R.scene);addGift(false,"Scene complete · Scène voltooid")}const it=scById(R.scene);if(it&&it.vocab)it.vocab.forEach((v,i)=>{const id="v:"+it.id+":"+i;if(VOC[id]&&!S.srs[id])S.srs[id]={b:1,due:addDays(1)}})}xp=8;coins=5;head=perfect?"Flawless lesson!":"Lesson complete!";sub=perfect?"A perfect drill! · Een foutloze drill!":"Drill done · Drill klaar";if(R.scene){const k=(scById(R.scene)||{}).kind;sub=R.scene.startsWith("lit-")?"Literature task done · Literatuuropdracht klaar":k==="les"?"Theme lesson complete · Themales voltooid":k==="story"?"Story complete · Verhaal uit":"Scene complete · Scène voltooid"}if(perfect){S.perfectDrill=true;addGift(false,"Perfect drill · Foutloze drill")}
   }else if(mode==="blitz"||mode==="boss"||mode==="wager"){clearInterval(window.__gt);const r=gFinish(mode);xp=r.xp;coins=r.coins;head=r.head;sub=r.sub;if(r.win){setTimeout(()=>confetti(60),300)}
-  }else if(mode==="practice"){xp=5+R.total;coins=5;S.hearts=Math.min(5,S.hearts+1);head="Review done!";sub="You earned back a heart.";addGift(false,"Review done · Herhaling klaar")}
+  }else if(mode==="practice"){xp=5+R.total;coins=5;head="Review done!";sub="Those items are fresh again.";addGift(false,"Review done · Herhaling klaar")}
   else if(mode==="test"){
     const t=R.tally[R.lv]||{n:R.total,ok:R.solved};const pct=Math.round(R.solved/R.total*100);const lv=C.levels[R.lv];
     if(pct>=80){S.cert[lv.id]=true;xp=20;coins=30;if(S.progress<LVSTART[R.lv+1]&&R.lv+1<C.levels.length)S.progress=LVSTART[R.lv+1];else if(R.lv+1>=C.levels.length&&S.progress<LES.length)S.progress=LES.length;head=`${lv.id} passed!`;addGift(true,`${lv.id} passed · ${lv.id} gehaald`);sub=`${pct}% correct. ${R.lv+1<C.levels.length?C.levels[R.lv+1].t+" is now open.":"You have finished the course."}`}
@@ -1891,7 +1891,7 @@ function showGift(){
 function openGift(){
   const g=(S.gifts||[]).shift();if(!g)return;const b=$("giftb");if(b){if(b.classList.contains("open"))return;b.classList.add("open")}snapSound();const gw=document.querySelector(".giftw");if(gw)gw.classList.add("burst");setTimeout(()=>confetti(40),250);
   const pieces=[];for(let i=0;i<(g.big?3:1);i++){const a=awardPiece();if(a)pieces.push(a)}
-  let bonus;if(g.big){S.coins+=100;bonus=["+100","dubbeltjes",I.coin]}else{const r=Math.random();if(r<.35){S.coins+=25;bonus=["+25","dubbeltjes",I.coin]}else if(r<.6&&S.hearts<5){S.hearts++;bonus=["+1","heart · hartje",I.heart]}else if(r<.8){S.xp+=10;bonus=["+10","XP",I.bolt]}else{S.coins+=15;bonus=["+15","dubbeltjes",I.coin]}}
+  let bonus;if(g.big){S.coins+=100;bonus=["+100","dubbeltjes",I.coin]}else{const r=Math.random();if(r<.35){S.coins+=25;bonus=["+25","dubbeltjes",I.coin]}else if(r<.6){S.coins+=20;bonus=["+20","dubbeltjes",I.coin]}else if(r<.8){S.xp+=10;bonus=["+10","XP",I.bolt]}else{S.coins+=15;bonus=["+15","dubbeltjes",I.coin]}}
   save();
   const doneP=pieces.find(p=>p.done);
   setTimeout(()=>{const pr=$("prize");if(!pr)return;
@@ -3934,12 +3934,39 @@ function sxPracticeView(){
    +row('data-sx="all"',I.book,"Picture talk, language functions, literature","Plaatjes, functies, literatuur","Open the full course map")
    +row(go("puzzles"),I.puz,"Games and rewards","Spelen","Rank, quests, blitz, wheel, puzzles and gifts");
 }
+function sxGames(v){
+  const arena=v.querySelector("section.arena");if(!arena)return;
+  const open=window.__sxOpen||(window.__sxOpen={});
+  const fold=(key,title,nl,nodes,before)=>{
+    nodes=nodes.filter(Boolean);if(!nodes.length)return;
+    const d=document.createElement("details");d.className="card sxfold";d.open=!!open[key];
+    d.innerHTML=`<summary style="cursor:pointer;font:800 20px 'Baloo 2',sans-serif">${title} <span class="note" lang="nl">${nl}</span></summary><div style="margin-top:12px"></div>`;
+    d.addEventListener("toggle",()=>{open[key]=d.open});
+    before.parentNode.insertBefore(d,before);nodes.forEach(n=>d.lastChild.appendChild(n));
+  };
+  const grid=arena.querySelector(".agrid"),tro=arena.querySelector(".trophies");
+  const heads=[...arena.querySelectorAll("h3.ah")];
+  const mark=document.createElement("span");arena.appendChild(mark);
+  fold("games",S.wheel!==today()?"Games · free spin ready":"Games","Spellen",[grid],mark);
+  fold("trophies","Boss trophies","Trofeeën",[tro],mark);
+  heads.slice(1).forEach(h=>h.remove());mark.remove();
+  const h1=[...v.children].find(e=>e.tagName==="H1"&&/Puzzles/.test(e.textContent));
+  if(h1){
+    const rest=[];for(let e=h1.nextElementSibling;e;e=e.nextElementSibling)rest.push(e);
+    const gift=rest.find(e=>e.classList.contains("hero"));
+    if(gift)v.insertBefore(gift,arena);
+    const end=document.createElement("span");v.appendChild(end);
+    fold("puzzles","Puzzles","Puzzels",rest.filter(e=>e!==gift),end);
+    end.remove();h1.remove();
+  }
+}
 const _sxRender=render;
 render=function(){
   _sxRender();
   try{
     const v=$("view");
     if(S.view==="practice"){v.innerHTML=sxPracticeView();return}
+    if(S.view==="puzzles")sxGames(v);
     if(SX_PRACTICE.includes(S.view)&&!(S.view==="talk"&&typeof DX!=="undefined"&&DX))
       v.insertAdjacentHTML("afterbegin",`<button class="dx-back" data-act="view" data-v="practice"><span aria-hidden="true">←</span> Practice · Oefenen</button>`);
     if(S.view==="learn"){
