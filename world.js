@@ -52,6 +52,7 @@ function layout() {
   plate = { x: tall ? (W - pw) / 2 : (W - pw) * .84, y: tall ? (H - ph) * .72 : (H - ph) * .5, w: pw, h: ph };
   plate.ax = plate.x + pw * (tall ? .5 : .6746); plate.ay = plate.y + ph * (tall ? .626 : .6134);
   for (const p of [wall, vine]) { p.style.width = pw + 'px'; p.style.height = ph + 'px'; }
+  const sail = $('#sail'); sail.style.transform = `translate(calc(${plate.ax}px - 50%), calc(${plate.y + ph * (tall ? .655 : .70)}px - 50%))`;
   if (gl) { drawText(); sizeCanvas(); }
   dirty = true;
 }
@@ -224,7 +225,7 @@ function render(now) {
     if (settled) Object.assign(doorlink.style, { left: x + size * .40 + 'px', top: yy + size * .40 + 'px', width: size * .2 + 'px', height: size * .3 + 'px' });
   }
   // chrome
-  root.classList.toggle('night', t > 4.35 && t < 9.95); root.classList.toggle('away', t > .6);
+  root.classList.toggle('night', t > 4.35 && t < 9.95); root.classList.toggle('away', t > .25);
   let i = 0; while (i < 3 && t > STOPS[i + 1]) i++;
   boat.style.left = (i + clamp((t - STOPS[i]) / (STOPS[i + 1] - STOPS[i]))) * 25 + '%';
   const near1 = STOPS.reduce((a, b, j) => Math.abs(b - t) < Math.abs(STOPS[a] - t) ? j : a, 0);
@@ -246,7 +247,7 @@ function tick(now) {
   if (still && pos === before && !dirty) return;
   dirty = false; render(now);
   // keep it smooth on slower phones: lower the sea's resolution when frames run long
-  if (!window.SEA_SCALE && ready && dt < 100) { slow += dt; if (++count === 40) { const avg = slow / 40; if (avg > 24 && scale > .5) { scale = Math.max(.5, scale * .8); sizeCanvas(); } slow = count = 0; } }
+  if (!window.SEA_SCALE && ready && !document.hidden) { slow += dt; if (++count === 40) { const avg = slow / 40; if (avg > 24 && scale > .5) { scale = Math.max(.5, scale * .8); sizeCanvas(); } slow = count = 0; } }
 }
 
 /* ---- moving around ---- */

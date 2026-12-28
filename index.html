@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/forum.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="world.css">
+<link rel="stylesheet" href="world.css?2">
 </head>
 <body>
 <a class="skip" href="library/">Skip to the course library</a>
@@ -89,6 +89,8 @@
 
 <a class="doorlink" id="doorlink" href="library/" tabindex="-1" aria-hidden="true"></a>
 
+<button class="sail" id="sail" type="button" data-go="1">Scroll to sail out<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></button>
+
 <nav class="route" aria-label="Places on this page">
   <span class="route__line" aria-hidden="true"><i id="boat"></i></span>
   <button type="button" data-go="0"><span>Terrace</span></button>
@@ -100,7 +102,7 @@
 
 <div id="track" aria-hidden="true"></div>
 
-<script src="world.js"></script>
+<script src="world.js?2"></script>
 <script src="music.js"></script>
 </body>
 </html>

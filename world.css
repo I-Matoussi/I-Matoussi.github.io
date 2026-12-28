@@ -80,8 +80,9 @@ h1 br{display:none}
 .more a{padding:.7rem 0}
 .doorlink{position:fixed;z-index:2;display:none}
 
-.route{position:fixed;z-index:6;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));translate:-50% 0;width:min(38rem,calc(100vw - 2*var(--gut)));display:flex;justify-content:space-between;color:#fff;opacity:0;transition:opacity .3s}
-.away .route,.route:focus-within{opacity:1}
+.route{position:fixed;z-index:6;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));translate:-50% 0;width:min(38rem,calc(100vw - 2*var(--gut)));display:flex;justify-content:space-between;color:#fff}
+.route::before{content:"";position:absolute;inset:-.9rem -3.4rem -.35rem;border-radius:22px;background:rgb(6 35 64/.86);opacity:1;transition:opacity .3s}
+.away .route::before{opacity:0}
 .route__line{position:absolute;left:0;right:0;top:9px;height:1px;background:currentColor;opacity:.95}
 #boat{position:absolute;left:0;top:-5px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--flower);box-shadow:0 0 0 2px #fff}
 .route button{position:relative;width:88px;height:44px;margin:0 -44px;border:0;background:none;color:inherit;font:600 .875rem/1 var(--text);cursor:pointer;padding:22px 0 0}
@@ -113,3 +114,13 @@ h1 br{display:none}
 .world::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b4a8f,#072b57);opacity:0;transition:opacity .4s}
 .flat.night .world::after{opacity:1}
 .flat .passage [lang=ar]{font-family:Ruqaa,serif;margin-top:.5em}
+/* First screen: a clear way in */
+.sail{position:fixed;z-index:5;left:0;top:0;display:inline-flex;align-items:center;gap:.6rem;min-height:52px;padding:0 1.4rem;border:0;border-radius:99px;background:#fff;color:var(--navy);font:600 1.0625rem/1 var(--text);white-space:nowrap;cursor:pointer;box-shadow:0 12px 28px -12px rgb(6 35 64/.7);transition:opacity .25s}
+.sail svg{animation:dip 1.6s ease-in-out infinite alternate}
+@keyframes dip{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
+.away .sail{opacity:0;pointer-events:none;visibility:hidden}
+@media(min-aspect-ratio:9/10) and (max-aspect-ratio:8/5){
+  .hero{top:13vh}.hero p{margin:4vh 0 0;max-width:21vw}.hero .cta{display:none}
+}
+@media(max-aspect-ratio:9/10){.route{opacity:0;transition:opacity .3s}.away .route,.route:focus-within{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sail svg{animation:none!important}}
