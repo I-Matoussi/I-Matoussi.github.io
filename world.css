@@ -109,3 +109,7 @@ h1 br{display:none}
 @media(max-height:600px) and (min-aspect-ratio:9/10){.teach{top:17vh}.works li:nth-child(n){font-size:.9rem}.works a{padding:.3rem 0}.works img,.works i{width:36px;height:36px}.works h2,.teach h2,.harbour h2{font-size:2rem}h1{font-size:4rem}.hero{top:20vh}.hero p{margin:.7rem 0}.harbour{padding-top:16vh}.credit{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .harbour .credit{margin:.2rem 0 0;font-size:.875rem;line-height:1.45;color:#e2eefa}
+/* Devices without 3D graphics: plain deep water behind the white text */
+.world::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b4a8f,#072b57);opacity:0;transition:opacity .4s}
+.flat.night .world::after{opacity:1}
+.flat .passage [lang=ar]{font-family:Ruqaa,serif;margin-top:.5em}
