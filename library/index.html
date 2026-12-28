@@ -860,6 +860,16 @@ main.enter .section-head h2::after{animation:draw .9s cubic-bezier(.2,.7,.2,1) .
 .reader.ra-open .r-quote{bottom:170px}
 @media (max-width:560px){.ra-bar{left:8px;right:8px;width:auto;transform:none}.ra-fv{min-width:0;flex-basis:100%}}
 </style>
+<style id="mosaics">
+/* Mosaics from the Bardo and Sousse museums. Photos: Jona Lendering, Livius.org, CC0 */
+.hero.hx{background:linear-gradient(#0a3f7c,#072b57)}
+.hx-arch{background:#d9cfbf}.hx-arch img{object-position:50% 40%}
+.ship{margin:28px 0 0}.ship img{display:block;width:100%;height:auto;border:8px solid #e9e4da;border-radius:4px;box-shadow:0 18px 36px -22px rgb(2 10 25/.8)}
+.ship figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.cx-mos{width:clamp(64px,8vw,92px);height:auto;aspect-ratio:1;border-radius:50%;border:4px solid #e9e4da;box-shadow:0 0 0 1px rgb(10 63 124/.5);transition:transform .25s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover){.cx-row:hover .cx-mos{transform:rotate(-8deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.cx-mos{transition:none}.cx-row:hover .cx-mos{transform:none}}
+</style>
 </head>
 <body>
 <div id="root"></div>
@@ -903,7 +913,7 @@ function courses(){ return state.courses.map(cLabel); }
 function courseByLabel(l){ for (var i=0;i<state.courses.length;i++) if (cLabel(state.courses[i])===l) return state.courses[i]; return null; }
 
 function svg(d,w){ w=w||18; return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'; }
-var VIRGIL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Virgil_Mosaic_Bardo_Museum_Tunis.jpg/960px-Virgil_Mosaic_Bardo_Museum_Tunis.jpg';
+var VIRGIL = 'mosaic-virgil.webp';
 var OLIVE_SVG = '<svg class="olive" viewBox="0 0 34 16" aria-hidden="true"><path d="M1 9 C 10 7 22 7 33 8" stroke="currentColor" stroke-width="1.2" fill="none"/><ellipse cx="8" cy="5" rx="4" ry="1.6" transform="rotate(-28 8 5)" fill="currentColor"/><ellipse cx="14" cy="12" rx="4" ry="1.6" transform="rotate(28 14 12)" fill="currentColor" opacity=".8"/><ellipse cx="20" cy="4.5" rx="4" ry="1.6" transform="rotate(-25 20 4.5)" fill="currentColor"/><ellipse cx="26" cy="11.5" rx="4" ry="1.6" transform="rotate(25 26 11.5)" fill="currentColor" opacity=".8"/><circle cx="31" cy="5" r="1.8" fill="currentColor" opacity=".9"/></svg>';
 var RI = {
   all:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -990,7 +1000,7 @@ function chooser(){
       + '</div>' : '';
     var n = String(i+1); if (n.length<2) n = "0"+n;
     return '<li class="cx-row" data-course="'+esc(lab)+'" role="link" tabindex="0" aria-label="Open '+esc(c.name)+'">'
-      + '<span class="cx-num" aria-hidden="true">'+n+'</span>'
+      + '<img class="cx-mos" src="'+["m-scroll","m-clio","m-ulysses","m-fish"][i%4]+'.webp" alt="" width="240" height="240" loading="lazy">'
       + '<div class="cx-main"><h3>'+esc(c.name)+'</h3>'+(c.desc?'<p>'+esc(c.desc)+'</p>':'')
       + '<div class="cc-counts">'+(c.level?'<span class="cx-level">'+esc(c.level)+'</span>':'')+(counts || '<span class="soon">Materials coming soon</span>')+'</div>'+oa+'</div>'
       + '<span class="cx-go">Open course '+svg('<path d="M5 12h14M13 6l6 6-6 6"/>',16)+'</span></li>';
@@ -1002,6 +1012,7 @@ function chooser(){
     + latest.map(function(m){ var k = catOf(m.cat);
         return '<li><button class="cx-mat" data-act="read" data-id="'+esc(m.id)+'"><span class="cx-ic r-'+k.id+'">'+svg(RI[k.id]||RI.booklets,18)+'</span><span class="cx-mt"><b>'+esc(m.title)+'</b><small>'+esc(m.course.split(" · ")[0])+' · '+esc(k.one)+(m.date?' · '+fmtDate(m.date):'')+'</small></span></button></li>'; }).join("")
     + '</ul></section>' : '';
+  latestHtml += '<figure class="ship"><img src="mosaic-ship.webp" alt="Roman mosaic: Ulysses tied to the mast of his ship, his crew around him" width="796" height="506" loading="lazy"><figcaption>Ulysses and the Sirens, from Dougga. Bardo Museum, Tunis.</figcaption></figure>';
   return '<div class="cx" id="courses"><div class="cx-head"><span class="kicker">'+OLIVE_SVG+'<span class="ar-k" lang="ar">المكتبة</span>Library</span><h2>Choose your course</h2><p>Pick your course to see its booklets, lecture notes and books.</p></div>'
    + '<div class="cx-grid"><div class="cx-col">'+list+'</div><aside class="cx-side">'+latestHtml+noticeBoard(null)+'</aside></div></div>';
 }

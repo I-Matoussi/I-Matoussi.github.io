@@ -1,332 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Issam Matoussi · English lecturer and builder of learning apps</title>
-<meta name="description" content="Issam Matoussi: English lecturer at the Faculty of Arts and Humanities of Sousse. Courses for L3 English students, a free course library, and the learning apps he builds.">
-<meta name="theme-color" content="#0B0F1D">
-<meta property="og:title" content="Issam Matoussi · English lecturer and builder">
-<meta property="og:description" content="Teaching and learning apps, with a free course library for students.">
+<title>Issam Matoussi, English lecturer in Sousse</title>
+<meta name="description" content="Issam Matoussi teaches English at the Faculty of Arts and Humanities of Sousse and builds learning apps. Open the free course library.">
+<meta name="theme-color" content="#0b4a8f">
+<meta property="og:title" content="Issam Matoussi, English lecturer in Sousse">
+<meta property="og:description" content="Courses, a free course library and learning apps.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://i-matoussi.github.io/thumb.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Amiri&display=swap">
-<link rel="stylesheet" href="vendor/lenis.css">
-<link rel="stylesheet" href="landing.css">
+<link rel="preload" href="assets/forum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="world.css">
 </head>
 <body>
+<a class="skip" href="library/">Skip to the course library</a>
 
-<a class="skip" href="#about">Skip to content</a>
-<div class="progress" aria-hidden="true"><span></span></div>
-<div class="cursor" aria-hidden="true"><span class="mono">Open</span></div>
+<div class="world" aria-hidden="true">
+  <canvas id="sea"></canvas>
+  <div class="door" id="door"><img src="assets/door.webp" alt="" width="1800" height="1800" decoding="async"></div>
+</div>
 
-<header class="nav">
-  <a class="nav__brand mono" href="#top" aria-label="Issam Matoussi, back to the top">I. Matoussi</a>
-  <nav class="nav__links" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#route">Route</a>
-    <a href="#work">Work</a>
-    <button class="sound is-waiting" id="sound" type="button" aria-pressed="false" aria-label="Turn the music on"><i></i><i></i><i></i><i></i></button>
-    <a class="pill pill--solid" href="library/">Course library</a>
-  </nav>
+<div class="terrace" id="terrace">
+  <div class="plate" id="wall">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/wall-tall.webp"><img src="assets/wall-wide.webp" alt="" fetchpriority="high"></picture>
+  </div>
+  <div class="plate" id="vine">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/vine-tall.webp"><img src="assets/vine-wide.webp" alt=""></picture>
+  </div>
+</div>
+
+<header class="bar">
+  <a class="mark" href="#terrace-stop" data-go="0">Issam Matoussi</a>
+  <div class="bar__end">
+    <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Turn the music on"><i></i><i></i><i></i><i></i></button>
+    <a class="cta cta--small" href="library/">Open the library</a>
+  </div>
 </header>
 
-<main>
+<main class="copy">
+  <section class="block hero" data-win="0" aria-labelledby="t0">
+    <h1 id="t0">Issam <br>Matoussi</h1>
+    <p>English lecturer in Sousse, and builder of apps for people who are learning.</p>
+    <a class="cta" href="library/">Open the library</a>
+  </section>
 
-<!-- 1 · THE ARCH. Scrolling opens the doors, then the camera goes through. -->
-<section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="pin">
-    <div class="scene" aria-hidden="true">
-      <svg class="stars" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" focusable="false"></svg>
-      <div class="moon"></div>
-      <div class="sea"></div>
-      <div class="glint"></div>
-    </div>
-
-    <svg class="portal" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="zel" width="40" height="40" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#F0EADF" stroke-width="1">
-            <rect x="9" y="9" width="22" height="22"/>
-            <path d="M20 2 38 20 20 38 2 20Z"/>
-          </g>
-        </pattern>
-        <pattern id="zel-door" width="40" height="40" patternUnits="userSpaceOnUse">
-          <g fill="none" stroke="#E2805A" stroke-width="1">
-            <rect x="9" y="9" width="22" height="22"/>
-            <path d="M20 2 38 20 20 38 2 20Z"/>
-          </g>
-        </pattern>
-        <linearGradient id="sheen" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="#F0EADF" stop-opacity="0"/>
-          <stop offset=".5" stop-color="#F0EADF" stop-opacity=".16"/>
-          <stop offset="1" stop-color="#F0EADF" stop-opacity="0"/>
-        </linearGradient>
-        <clipPath id="arch">
-          <path d="M330 900V560A190 190 0 1 1 670 560V900Z"/>
-        </clipPath>
-      </defs>
-      <g clip-path="url(#arch)">
-        <g class="door door--l">
-          <rect x="280" y="260" width="221" height="660" fill="#10183A"/>
-          <rect x="280" y="260" width="221" height="660" fill="url(#zel-door)" opacity=".4"/>
-          <rect x="496" y="260" width="5" height="660" fill="#0B0F1D"/>
-        </g>
-        <g class="door door--r">
-          <rect x="499" y="260" width="221" height="660" fill="#10183A"/>
-          <rect x="499" y="260" width="221" height="660" fill="url(#zel-door)" opacity=".4"/>
-          <rect x="499" y="260" width="5" height="660" fill="#0B0F1D"/>
-        </g>
-        <rect class="sheen" x="-260" y="240" width="220" height="700" fill="url(#sheen)"/>
-      </g>
-      <path class="wall" fill="#121829" fill-rule="evenodd" d="M-600 -600H1600V1600H-600Z M330 900V560A190 190 0 1 1 670 560V900Z"/>
-      <path fill="url(#zel)" fill-rule="evenodd" opacity=".07" d="M-600 -600H1600V1600H-600Z M330 900V560A190 190 0 1 1 670 560V900Z"/>
-      <path class="arch-line" pathLength="1" d="M330 900V560A190 190 0 1 1 670 560V900" fill="none" stroke="#E2805A" stroke-width="3"/>
-      <path class="arch-line arch-line--2" pathLength="1" d="M306 900V556A214 214 0 1 1 694 556V900" fill="none" stroke="#F0EADF" stroke-opacity=".18" stroke-width="1"/>
-    </svg>
-
-    <div class="hero__lead" aria-hidden="true">
-      <p class="mono hero__lead-top">Lecturer · Builder</p>
-      <p class="mono hero__lead-bottom">Scroll to open the door<span class="hero__tap"> · tap for soft music</span></p>
-    </div>
-
-    <div class="hero__hud mono" aria-hidden="true">
-      <span>Sousse · <b id="clock">--:--</b></span>
-      <span class="hero__coords">35.83° N · 10.61° E</span>
-    </div>
-
-    <div class="hero__copy">
-      <p class="eyebrow mono">Faculty of Arts and Humanities · Sousse</p>
-      <h1 id="hero-title">Issam <em>Matoussi</em></h1>
-      <p class="hero__sub">English lecturer and builder of learning apps.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Ticker: the subjects, moving with scroll speed -->
-<section class="marquee" aria-hidden="true">
-  <div class="marquee__row"><div class="marquee__track"><span>Teaching</span><span>Translation</span><span>Writing</span><span>Speaking</span><span>Sousse</span><span>Dutch</span><span>Quizzes</span></div></div>
-  <div class="marquee__row marquee__row--outline"><div class="marquee__track"><span>Booklets</span><span>Apps</span><span>Arabic</span><span>English</span><span>Tunisia</span><span>Pharmacy</span><span>Code</span></div></div>
-</section>
-
-<!-- 2 · ABOUT. Ordinary section, quiet reveals. -->
-<section class="about" id="about" aria-labelledby="about-title">
-  <p class="eyebrow mono" data-reveal>About</p>
-  <h2 id="about-title" data-split>Teaching and the <em>code</em> in between</h2>
-  <ul class="cards">
-    <li class="card" data-reveal style="--i:0">
-      <p class="mono card__no">01 · Teaching</p>
-      <h3>Writing, speaking, translating</h3>
-      <p>Written Professional Communication, Professional Oral Communication, Academic Writing and Technical Translation, for L3 English students at the Faculty of Arts and Humanities of Sousse.</p>
-    </li>
-    <li class="card" data-reveal style="--i:1">
-      <p class="mono card__no">02 · Building</p>
-      <h3>Apps for learners</h3>
-      <p>A course library, a Dutch course, a quiz on Tunisian history and two pharmacy quizzes. Each one runs in the browser, and most install on a phone like an app.</p>
-    </li>
-  </ul>
-</section>
-
-<!-- 3 · THE ROUTE. One line draws itself through four stops. -->
-<section class="route" id="route" aria-labelledby="route-title">
-  <div class="pin">
-    <div class="route__head">
-      <p class="eyebrow mono">The route</p>
-      <h2 id="route-title">From the <em>page</em> to the screen</h2>
-    </div>
-
-    <svg class="route__svg route__svg--wide" viewBox="40 110 1120 400" aria-hidden="true" focusable="false">
-      <g class="ghost" fill="none" stroke="#F0EADF" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="3 7">
-        <path d="M120 430C270 430 280 180 430 180"/>
-        <path d="M430 180C580 180 620 430 770 430"/>
-        <path d="M770 430C920 430 930 170 1080 170"/>
-      </g>
-      <g class="legs" fill="none" stroke="#E2805A" stroke-width="2.5" stroke-linecap="round">
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M120 430C270 430 280 180 430 180"/>
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M430 180C580 180 620 430 770 430"/>
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M770 430C920 430 930 170 1080 170"/>
-      </g>
-      <g class="nodes">
-        <g class="node" transform="translate(120 430)"><circle class="ring" r="7"/><circle r="7"/><text y="34" text-anchor="middle">01 · READ</text></g>
-        <g class="node" transform="translate(430 180)"><circle class="ring" r="7"/><circle r="7"/><text y="-22" text-anchor="middle">02 · WRITE</text></g>
-        <g class="node" transform="translate(770 430)"><circle class="ring" r="7"/><circle r="7"/><text y="34" text-anchor="middle">03 · TEACH</text></g>
-        <g class="node" transform="translate(1080 170)"><circle class="ring" r="7"/><circle r="7"/><text y="-22" text-anchor="middle">04 · BUILD</text></g>
-      </g>
-      <g class="rider"><circle r="14" fill="#E2805A" opacity=".22"/><circle r="5" fill="#F0EADF"/></g>
-    </svg>
-
-    <svg class="route__svg route__svg--tall" viewBox="0 0 400 680" aria-hidden="true" focusable="false">
-      <g class="ghost" fill="none" stroke="#F0EADF" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="3 7">
-        <path d="M70 120C70 200 330 190 330 270"/>
-        <path d="M330 270C330 350 70 340 70 420"/>
-        <path d="M70 420C70 500 330 490 330 570"/>
-      </g>
-      <g class="legs" fill="none" stroke="#E2805A" stroke-width="2.5" stroke-linecap="round">
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M70 120C70 200 330 190 330 270"/>
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M330 270C330 350 70 340 70 420"/>
-        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M70 420C70 500 330 490 330 570"/>
-      </g>
-      <g class="nodes">
-        <g class="node" transform="translate(70 120)"><circle class="ring" r="6"/><circle r="6"/><text x="16" y="5">01 · READ</text></g>
-        <g class="node" transform="translate(330 270)"><circle class="ring" r="6"/><circle r="6"/><text x="-16" y="5" text-anchor="end">02 · WRITE</text></g>
-        <g class="node" transform="translate(70 420)"><circle class="ring" r="6"/><circle r="6"/><text x="16" y="5">03 · TEACH</text></g>
-        <g class="node" transform="translate(330 570)"><circle class="ring" r="6"/><circle r="6"/><text x="-16" y="5" text-anchor="end">04 · BUILD</text></g>
-      </g>
-      <g class="rider"><circle r="12" fill="#E2805A" opacity=".22"/><circle r="4.5" fill="#F0EADF"/></g>
-    </svg>
-
-    <div class="route__step" aria-hidden="true">
-      <p class="mono step-no">01 / 04</p>
-      <h3 class="step-title">Read</h3>
-      <p class="step-body">Books first: literature, language and ideas.</p>
-    </div>
-
-    <dl class="route__counts mono" aria-hidden="true">
-      <div><dt>Courses</dt><dd id="n-courses">0</dd></div>
-      <div><dt>Booklets</dt><dd id="n-booklets">0</dd></div>
-      <div><dt>Apps</dt><dd id="n-apps">0</dd></div>
-    </dl>
-
-    <ol class="route__list" id="route-list">
-      <li><h3>Read</h3><p>Books first: literature, language and ideas.</p></li>
-      <li><h3>Write</h3><p>Course booklets and lecture notes, drafted slowly and revised often.</p></li>
-      <li><h3>Teach</h3><p>Booklets, lecture notes and exams for L3 English students in Sousse.</p></li>
-      <li><h3>Build</h3><p>Quizzes, a Dutch course and a course library, written as small web apps.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 4 · THE REEL. Things I built; the scrollbar slides the row sideways. -->
-<section class="reel" id="work" aria-labelledby="work-title">
-  <div class="pin reel__pin">
-    <div class="reel__intro">
-      <p class="eyebrow mono">Work</p>
-      <h2 id="work-title">Five things I <em>built</em></h2>
-      <p class="reel__lede">Each one opens in the browser. Scroll to move along the shelf, or tap a card.</p>
-      <p class="reel__count mono" aria-hidden="true"><span class="now">01</span> / <span class="total">05</span> <span class="bar"><span></span></span></p>
-    </div>
-    <ol class="reel__track">
-      <li class="reel__card">
-        <a href="library/">
-          <figure>
-            <div class="reel__frame zellige"><span class="glyph glyph--mono" aria-hidden="true">L3</span></div>
-            <figcaption>
-              <span class="mono kind">01 · Course library</span>
-              <h3>Booklets, notes and books</h3>
-              <p>My courses in one place: read online or download the PDF. Installs on a phone and works offline.</p>
-              <span class="open mono">Open the library →</span>
-            </figcaption>
-          </figure>
-        </a>
-      </li>
-      <li class="reel__card">
-        <a href="dutch/">
-          <figure>
-            <div class="reel__frame zellige"><span class="glyph glyph--serif glyph--word" aria-hidden="true">Goedemorgen!</span></div>
-            <figcaption>
-              <span class="mono kind">02 · Language app</span>
-              <h3>Dutch with Van der Matoussi</h3>
-              <p>Dutch from first words to an academic defence, through short dialogues, listening and role-play.</p>
-              <span class="open mono">Open the app →</span>
-            </figcaption>
-          </figure>
-        </a>
-      </li>
-      <li class="reel__card">
-        <a href="golden-dinar/">
-          <figure>
-            <div class="reel__frame zellige"><span class="glyph glyph--arabic" lang="ar" dir="rtl" aria-hidden="true">الدينار</span></div>
-            <figcaption>
-              <span class="mono kind">03 · Quiz game</span>
-              <h3>The Golden Dinar</h3>
-              <p>A bilingual English and Arabic quiz on the history of Tunisia: dates, books, figures and rulers.</p>
-              <span class="open mono">Play the quiz →</span>
-            </figcaption>
-          </figure>
-        </a>
-      </li>
-      <li class="reel__card">
-        <a href="dr-phil-quest.html">
-          <figure>
-            <div class="reel__frame zellige"><span class="glyph glyph--serif" aria-hidden="true">Rx</span></div>
-            <figcaption>
-              <span class="mono kind">04 · Pharmacy quest</span>
-              <h3>Dr. Phil Better's Pharmacy Quest</h3>
-              <p>Pharmacology, pharmacy and medical English: walk the labyrinth from easy to legendary and earn a badge for each chamber.</p>
-              <span class="open mono">Start the quest →</span>
-            </figcaption>
-          </figure>
-        </a>
-      </li>
-      <li class="reel__card">
-        <a href="dr-phil-better.html">
-          <figure>
-            <div class="reel__frame zellige"><span class="glyph glyph--serif" aria-hidden="true">mg</span></div>
-            <figcaption>
-              <span class="mono kind">05 · Pharmacy quiz</span>
-              <h3>The pharmacology check-up</h3>
-              <p>A quick pharmacology and pharmacy quiz for medical and pharmacy students, hosted by Dr. Phil Better.</p>
-              <span class="open mono">Take the check-up →</span>
-            </figcaption>
-          </figure>
-        </a>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- 5 · FOR STUDENTS -->
-<section class="students" id="library" aria-labelledby="students-title">
-  <div class="students__grid">
-    <div data-reveal>
-      <p class="eyebrow mono">For my students</p>
-      <h2 id="students-title" data-split>The course <em>library</em></h2>
-      <p class="students__lede">Booklets, lecture notes and books for my L3 English courses, academic year 2026–2027. Read them online or download the PDF, free.</p>
-      <p class="students__actions">
-        <a class="pill pill--solid" href="library/">Open the course library</a>
-        <a class="pill" href="library/#ask">Ask a question</a>
-      </p>
-    </div>
-    <div class="students__lists" data-reveal style="--i:1">
-      <h3 class="mono">Courses</h3>
-      <ul id="course-list">
-        <li>Written Professional Communication (TD) <span>L3 English · G1</span></li>
-        <li>Academic Writing <span>L3</span></li>
-        <li>Technical Translation <span>L3</span></li>
-      </ul>
-      <h3 class="mono">Latest booklets</h3>
-      <ul id="booklet-list">
-        <li><a href="library/academic-writing-booklet.pdf">Academic Writing – Course Booklet (Semesters 1 &amp; 2)</a><span>2026-10</span></li>
-        <li><a href="library/technical-translation-media-politics-booklet.pdf">Technical Translation – Students' Booklet, Semester 1</a><span>2026-10</span></li>
-        <li><a href="library/technical-translation-public-sphere-booklet.pdf">Translating the Public Sphere – Students' Booklet</a><span>2026-12</span></li>
+  <section class="block teach" data-win="1" aria-labelledby="t1">
+    <h2 id="t1">I teach people to write, speak and translate.</h2>
+    <div>
+      <p>Four courses for third-year English students at the Faculty of Arts and Humanities of Sousse.</p>
+      <ul>
+        <li>Written Professional Communication</li>
+        <li>Professional Oral Communication</li>
+        <li>Academic Writing</li>
+        <li>Technical Translation</li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="block passage" data-win="2" aria-label="Written on the sea">
+    <p id="passage">Every sentence begins as a wave. It gathers, it leans, then it breaks into meaning.</p>
+    <p lang="ar" dir="rtl">كل جملة تبدأ موجة</p>
+  </section>
+
+  <section class="block works" data-win="3" aria-labelledby="t3">
+    <h2 id="t3">Five things I built for learners</h2>
+    <ul>
+      <li><a href="library/"><img src="assets/icon-library.png" alt="" width="192" height="192"><b>Course library</b><span>Booklets and notes, online or as PDF</span></a></li>
+      <li><a href="https://i-matoussi.github.io/dutch/"><img src="assets/icon-dutch.png" alt="" width="192" height="192"><b>Dutch with Van der Matoussi</b><span>Dialogues, listening and role-play</span></a></li>
+      <li><a href="https://i-matoussi.github.io/golden-dinar/"><img src="assets/icon-dinar.png" alt="" width="192" height="192"><b>The Golden Dinar</b><span>Tunisian history quiz, English and Arabic</span></a></li>
+      <li><a href="https://i-matoussi.github.io/dr-phil-quest.html"><i aria-hidden="true">Rx</i><b>Dr. Phil Better’s Pharmacy Quest</b><span>A labyrinth of pharmacology and medical English</span></a></li>
+      <li><a href="https://i-matoussi.github.io/dr-phil-better.html"><i aria-hidden="true">mg</i><b>The pharmacology check-up</b><span>A quick quiz for medical and pharmacy students</span></a></li>
+    </ul>
+  </section>
+
+  <section class="block harbour" data-win="4" aria-labelledby="t4">
+    <h2 id="t4">The library is open.</h2>
+    <p>Booklets, lecture notes and books for my students, 2026–2027. Read them online or download the PDF, free.</p>
+    <a class="cta" href="library/">Open the library</a>
+    <div class="colophon">
+      <p class="more"><a href="library/#ask">Ask a question</a><a href="https://github.com/I-Matoussi" rel="noopener">GitHub</a></p>
+      <p class="credit">Mosaics: Virgil from Sousse and Ulysses from Dougga, Bardo Museum; fish, Sousse Archaeological Museum. Photos by Jona Lendering, <a href="https://www.livius.org/">Livius.org</a> (CC0).</p>
+    </div>
+  </section>
 </main>
 
-<footer class="foot">
-  <div class="foot__mark" aria-hidden="true"><span id="wordmark" data-letters>Issam Matoussi</span></div>
-  <div class="foot__row mono">
-    <span>Faculty of Arts and Humanities of Sousse · 2026–2027</span>
-    <span class="foot__links">
-      <a href="library/">Course library</a>
-      <a href="dutch/">Dutch</a>
-      <a href="https://github.com/I-Matoussi" rel="noopener">GitHub</a>
-    </span>
-  </div>
-</footer>
+<a class="doorlink" id="doorlink" href="library/" tabindex="-1" aria-hidden="true"></a>
 
-<script src="library/data.js"></script>
-<script src="vendor/lenis.min.js"></script>
-<script src="landing.js"></script>
+<nav class="route" aria-label="Places on this page">
+  <span class="route__line" aria-hidden="true"><i id="boat"></i></span>
+  <button type="button" data-go="0"><span>Terrace</span></button>
+  <button type="button" data-go="1"><span>Open sea</span></button>
+  <button type="button" data-go="2"><span>The page</span></button>
+  <button type="button" data-go="3"><span>Workshop</span></button>
+  <button type="button" data-go="4"><span>Harbour</span></button>
+</nav>
+
+<div id="track" aria-hidden="true"></div>
+
+<script src="world.js"></script>
 <script src="music.js"></script>
 </body>
 </html>
