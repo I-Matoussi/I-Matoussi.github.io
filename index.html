@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/forum.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="world.css?3">
+<link rel="stylesheet" href="world.css?4">
 </head>
 <body>
 <a class="skip" href="library/">Skip to the course library</a>
@@ -79,7 +79,7 @@
     <p>Booklets, lecture notes and books for my students, 2026–2027. Read them online or download the PDF, free.</p>
     <a class="cta" href="library/">Open the library</a>
     <div class="colophon">
-      <p class="more"><a href="library/#install">Install the app</a><a href="library/#ask">Ask a question</a><a href="https://github.com/I-Matoussi" rel="noopener">GitHub</a></p>
+      <p class="more"><a class="install" href="library/#install">Install the app</a><a href="library/#ask">Ask a question</a><a href="https://github.com/I-Matoussi" rel="noopener">GitHub</a></p>
       <p class="credit">Mosaics: Virgil from Sousse and Ulysses from Dougga, Bardo Museum; fish, Sousse Archaeological Museum. Photos by Jona Lendering, <a href="https://www.livius.org/">Livius.org</a> (CC0).</p>
     </div>
   </section>
@@ -102,5 +102,6 @@
 
 <script src="world.js?2"></script>
 <script src="music.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
 </html>

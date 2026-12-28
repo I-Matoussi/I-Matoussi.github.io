@@ -125,3 +125,4 @@ h1 br{display:none}
 @media(max-aspect-ratio:9/10){.route{opacity:0;transition:opacity .3s}.away .route,.route:focus-within{opacity:1}}
 @media(prefers-reduced-motion:reduce){.sail svg{animation:none!important}}
 @media(max-width:420px){.harbour .more{gap:1.1rem}}
+@media(display-mode:standalone){.install{display:none}}

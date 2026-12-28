@@ -3,12 +3,12 @@
   "short_name": "I. Matoussi",
   "description": "Course materials, booklets, quizzes and calendar for Issam Matoussi's students.",
   "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0B0F1D",
-  "theme_color": "#10183A",
+  "background_color": "#f3f6f7",
+  "theme_color": "#0b4a8f",
   "lang": "en",
   "icons": [
     {
