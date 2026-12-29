@@ -1429,17 +1429,17 @@ function confetti(n){n=n||36;const w=document.createElement("div");w.className="
   document.body.appendChild(w);setTimeout(()=>w.remove(),2600)}
 const CHEST=[["+30 dubbeltjes",()=>{S.coins+=30}],["+15 dubbeltjes",()=>{S.coins+=15}],["×2 points for 10 minutes · dubbele punten",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+10*60000}],["+60 dubbeltjes",()=>{S.coins+=60}],["A gift with a puzzle piece · een cadeau",()=>addGift(false,"Combo chest · Combokist")],["+50 bonus points",()=>{S.score=(S.score||0)+50;if(R&&R.g)R.g.pts+=50}]];
 function comboChest(n){const l=$("lesson");if(!l||l.hidden||!R||$("exw").querySelector(".done,.giftw"))return;const d=document.createElement("div");d.className="chestpop";
-  d.innerHTML=`<p class="ck">${n} in a row! · ${n} op rij!</p><button class="chest" data-act="chest" aria-label="Open the mystery chest">${CHEST_SVG}</button><p class="note">Tap the mystery chest · Tik op de kist</p>`;l.appendChild(d);beep(true);
+  d.innerHTML=`<p class="ck">${n} in a row! · ${n} op rij!</p><button class="chest" data-act="chest" aria-label="Open the mystery chest">${CHEST_SVG}</button><p class="note">Tap the mystery chest · Tik op de kist</p>`;l.appendChild(d);fx("chestIn");
   setTimeout(()=>{if(d.isConnected&&!d.dataset.open)d.remove()},6000)}
-function openChest(btn){const d=btn.closest(".chestpop");if(!d||d.dataset.open)return;d.dataset.open=1;const p=CHEST[Math.floor(Math.random()*CHEST.length)];p[1]();save();hud();
-  btn.classList.add("open");confetti(30);growSound();setTimeout(()=>{d.querySelector(".note").outerHTML=`<p class="prz">${esc(p[0])}</p>`},350);setTimeout(()=>d.remove(),2600)}
-function luckyDrop(){const v=5+Math.floor(Math.random()*3)*5;S.coins+=v;save();floatPts(`Lucky drop! +${v} dubbeltjes`,"gold");confetti(16)}
+function openCombo(btn){const d=btn.closest(".chestpop");if(!d||d.dataset.open)return;d.dataset.open=1;const ci=Math.floor(Math.random()*CHEST.length),p=CHEST[ci];p[1]();save();hud();
+  btn.classList.add("open");confetti(30);fxCombo(ci);setTimeout(()=>{d.querySelector(".note").outerHTML=`<p class="prz">${esc(p[0])}</p>`},350);setTimeout(()=>d.remove(),2600)}
+function luckyDrop(){const v=5+Math.floor(Math.random()*3)*5;S.coins+=v;save();floatPts(`Lucky drop! +${v} dubbeltjes`,"gold");confetti(16);fx("lucky")}
 const CHEST_SVG=`<svg viewBox="0 0 120 100"><defs><linearGradient id="chg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffcf5a"/><stop offset="1" stop-color="#e09a12"/></linearGradient></defs><g class="clid"><path d="M14 44c0-22 18-34 46-34s46 12 46 34z" fill="#8a4b1e"/><path d="M14 44c0-22 18-34 46-34s46 12 46 34" fill="none" stroke="url(#chg)" stroke-width="7"/></g><rect x="14" y="44" width="92" height="48" rx="6" fill="#a85a24"/><rect x="14" y="44" width="92" height="9" fill="url(#chg)"/><rect x="52" y="44" width="16" height="48" fill="url(#chg)"/><rect x="54" y="56" width="12" height="14" rx="3" fill="#5a2e0e"/><circle cx="60" cy="63" r="2.5" fill="#ffcf5a"/></svg>`;
 /* quests */
 const QDEF=[["combo","Reach a ×3 combo (9 right in a row)","Haal een combo van ×3 (9 op rij)",9,30],["items","Finish 2 scenes, stories or theme lessons","Voltooi 2 scènes, verhalen of themalessen",2,40],["pts","Earn 400 points today","Verdien vandaag 400 punten",400,40],["trap","Beat 2 traps","Versla 2 valkuilen",2,35],["perfect","Finish a lesson without a mistake","Maak een les foutloos af",1,30],["blitz","Score 150+ in one Blitz round","Haal 150+ punten in één Blitz",150,50],["lesson","Complete 2 core lessons","Voltooi 2 kernlessen",2,40],["wager","Win a wager","Win een weddenschap",1,40]];
 function quests(){const d=today();if(!S.q||S.q.d!==d){let s=[...d].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const idx=[];while(idx.length<3){s=(s*1103515245+12345)>>>0;const i=(s>>>8)%QDEF.length;if(!idx.includes(i))idx.push(i)}S.q={d,l:idx.map(i=>({k:QDEF[i][0],p:0,done:false,c:false}))}}return S.q}
 function questBump(k,v){if(!(v>0))return;const q=quests();q.l.forEach(x=>{if(x.k!==k||x.done)return;const def=QDEF.find(z=>z[0]===k);if(k==="combo"||k==="blitz")x.p=Math.max(x.p,v);else x.p+=v;if(x.p>=def[3]){x.done=true;setTimeout(()=>toast(`Quest complete · Opdracht klaar! Claim it in Quests.`),900)}})}
-function claimQuest(i){const q=quests(),x=q.l[i];if(!x||!x.done||x.c)return;const def=QDEF.find(z=>z[0]===x.k);x.c=true;S.coins+=def[4];save();confetti(40);growSound();toast(`+${def[4]} dubbeltjes`);render()}
+function claimQuest(i){const q=quests(),x=q.l[i];if(!x||!x.done||x.c)return;const def=QDEF.find(z=>z[0]===x.k);x.c=true;S.coins+=def[4];save();confetti(40);fx("quest");toast(`+${def[4]} dubbeltjes`);render()}
 /* wheel */
 const WHEEL=[["+10",()=>{S.coins+=10},"dubbeltjes"],["+50",()=>{S.coins+=50},"dubbeltjes"],["+15",()=>{S.coins+=15},"dubbeltjes"],["×2",()=>{S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+15*60000},"double points for 15 minutes"],["+25",()=>{S.coins+=25},"dubbeltjes"],["Gift",()=>addGift(false,"Lucky wheel · Rad van fortuin"),"a gift with a puzzle piece"],["+100",()=>{S.coins+=100},"dubbeltjes: jackpot!"],["+5",()=>{S.coins+=5},"dubbeltjes"]];
 function wheelSvg(){const cs=["#ff7a1a","#2d4fb3","#c2255c","#5f3dc4","#0f7c7a","#e09a12","#1b2333","#1c6ea4"];let h="";
@@ -1448,7 +1448,7 @@ function wheelSvg(){const cs=["#ff7a1a","#2d4fb3","#c2255c","#5f3dc4","#0f7c7a",
   return `<svg viewBox="0 0 200 200">${h}<circle cx="100" cy="100" r="16" fill="#fff"/><circle cx="100" cy="100" r="9" fill="#ff7a1a"/></svg>`}
 function spinWheel(btn){if(S.wheel===today())return;btn.disabled=true;const i=Math.floor(Math.random()*WHEEL.length);const el=$("wheelr");
   el.style.transform=`rotate(${360*6-i*45}deg)`;if(S.sfx!==false)try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;for(let k=0;k<28;k++){const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=900;g.gain.setValueAtTime(.05,t+k*k*.0045);g.gain.exponentialRampToValueAtTime(.0001,t+k*k*.0045+.03);o.connect(g);g.connect(AC.destination);o.start(t+k*k*.0045);o.stop(t+k*k*.0045+.04)}}catch(e){}
-  setTimeout(()=>{S.wheel=today();WHEEL[i][1]();save();confetti(50);growSound();modal(`<div class="grow"><h3>You won · Je wint! <span class="bi">${esc(WHEEL[i][0])}</span></h3><p>${esc(WHEEL[i][2])}</p><div class="acts"><button class="btn" data-act="growok">Great · Top!</button></div></div>`);btn.textContent="Back tomorrow · Morgen weer";renderNav();renderStats()},4300)}
+  setTimeout(()=>{S.wheel=today();WHEEL[i][1]();save();confetti(50);fxWheel(i);modal(`<div class="grow"><h3>You won · Je wint! <span class="bi">${esc(WHEEL[i][0])}</span></h3><p>${esc(WHEEL[i][2])}</p><div class="acts"><button class="btn" data-act="growok">Great · Top!</button></div></div>`);btn.textContent="Back tomorrow · Morgen weer";renderNav();renderStats()},4300)}
 /* arena modes */
 function learnedPool(){const ids=Object.keys(S.srs||{}).filter(k=>getItem(k));let items=ids.map(getItem).filter(x=>x&&x.k!=="speak"&&x.k!=="write"&&x.k!=="read"&&x.k!=="real"&&x.k!=="dict");
   if(items.length<12)items=items.concat(LES.slice(0,4).flatMap(l=>l.ex.filter(e=>["mc","gender","build","type","listen"].includes(e.k))));return shuffle(items)}
@@ -2199,7 +2199,7 @@ function showGift(){
   coach(["Wauw, een cadeautje voor jou!","Wow, a present for you!"],{ms:3000});
 }
 function openGift(){
-  const g=(S.gifts||[]).shift();if(!g)return;const b=$("giftb");if(b){if(b.classList.contains("open"))return;b.classList.add("open")}snapSound();const gw=document.querySelector(".giftw");if(gw)gw.classList.add("burst");setTimeout(()=>confetti(40),250);
+  const g=(S.gifts||[]).shift();if(!g)return;const b=$("giftb");if(b){if(b.classList.contains("open"))return;b.classList.add("open")}fxOpen(g.big);const gw=document.querySelector(".giftw");if(gw)gw.classList.add("burst");setTimeout(()=>confetti(40),250);
   const pieces=[];for(let i=0;i<(g.big?3:1);i++){const a=awardPiece();if(a)pieces.push(a)}
   let bonus;if(g.big){S.coins+=100;bonus=["+100","dubbeltjes",I.coin]}else{const r=Math.random();if(r<.35){S.coins+=25;bonus=["+25","dubbeltjes",I.coin]}else if(r<.6){S.coins+=20;bonus=["+20","dubbeltjes",I.coin]}else if(r<.8){S.xp+=10;bonus=["+10","XP",I.bolt]}else{S.coins+=15;bonus=["+15","dubbeltjes",I.coin]}}
   save();
@@ -2207,7 +2207,7 @@ function openGift(){
   setTimeout(()=>{const pr=$("prize");if(!pr)return;
     pr.innerHTML=`<div class="prize">${pieces.map(p=>`<div class="card"><div class="piece">${pzSvg(p.pz,p.cell)}</div><b>Puzzle piece</b><span class="note" style="display:block" lang="nl">Puzzelstukje: ${esc(p.pz.nl)}</span></div>`).join("")}<div class="card"><div style="width:56px;height:56px;margin:12px auto">${bonus[2]}</div><b>${esc(bonus[0])}</b><span class="note" style="display:block">${esc(bonus[1])}</span></div>${pieces.length?"":`<div class="card"><b>All puzzles complete!</b><span class="note" style="display:block" lang="nl">Alle puzzels compleet!</span></div>`}</div>${doneP?`<div class="card" style="margin-top:14px;text-align:left"><h3>Puzzle complete! <span class="bi" lang="nl">Puzzel compleet!</span></h3><div class="pz full" style="margin:8px 0">${[0,1,2,3,4,5,6,7,8].map(i=>`<div>${pzSvg(doneP.pz,i)}</div>`).join("")}</div><p style="color:var(--ink)">${esc(doneP.pz.fen)}</p><p lang="nl" style="color:var(--ink);font-weight:700">${esc(doneP.pz.fnl)}</p><p class="note">+100 dubbeltjes</p></div>`:""}`;
     $("foot").innerHTML=`<div class="fin"><span></span>${(S.gifts||[]).length?`<button class="btn" id="nxt" data-act="giftshow">Next gift · Volgend cadeau</button>`:`<button class="btn" id="nxt" data-act="close">Continue · Doorgaan</button>`}</div>`;
-    if(doneP){beep(true);coach([doneP.pz.fnl,"Puzzle complete! "+doneP.pz.fen],{ms:7000})}else{beep(true);coach(["Kijk eens wat erin zit!","Look what's inside!"],{ms:2500})}
+    fxPrize(g,pieces.length,doneP,bonus);setTimeout(()=>{if(!$("prize")||!$("prize").firstChild)return;if(doneP)coach([doneP.pz.fnl,"Puzzle complete! "+doneP.pz.fen],{ms:7000});else coach(["Kijk eens wat erin zit!","Look what's inside!"],{ms:2500})},doneP?2300:fxOn()?1500:0)
   },550);
 }
 function puzzlesView(){
@@ -2369,7 +2369,7 @@ document.addEventListener("click",e=>{
   else if(a==="vtest"){say("Goedemorgen, hoe gaat het?")}
   else if(a==="install"){doInstall()}
   else if(a==="insthide"){S.instHide=true;save();render()}
-  else if(a==="chest"){openChest(b)}
+  else if(a==="chest"){openCombo(b)}
   else if(a==="qclaim"){claimQuest(+b.dataset.i)}
   else if(a==="spin"){spinWheel(b)}
   else if(a==="blitz"){startBlitz()}
@@ -4539,8 +4539,8 @@ const treasCard=t=>`<div class="tcard"><span class="te" aria-hidden="true">${t[0
 function openChest(i){
   if((S.chests||[]).includes(i)||!isDone(LES[i]))return;S.chests=(S.chests||[]).concat(i);S.coins+=20;const t=newTreasure();if(!t)S.coins+=40;save();
   modal(`<div class="treas"><div class="tbox">${CHEST_SVG}</div><div class="tin"><h3>${t?"A Dutch treasure!":"Bonus coins!"}<span class="bi" lang="nl">${t?"Een Nederlandse schat!":"Extra dubbeltjes!"}</span></h3>${t?treasCard(t):""}<p class="note">+${t?20:60} dubbeltjes${t?` · ${S.treas.length} of ${TREAS.length} treasures found`:""}</p></div><div class="acts"><button class="btn" data-act="mclose">Collect · Pakken</button></div></div>`);
-  snapSound();if(S.sfx!==false)setTimeout(()=>vxCheer(false),380);if(!calm())setTimeout(()=>confetti(50),420);render();
-  if(t&&S.coach!==false)setTimeout(()=>{if(!$("modal").hidden)sayPair(t[4],t[3])},1500);
+  fxTreasure(t);if(!calm())setTimeout(()=>confetti(50),420);render();
+  if(t&&S.coach!==false)setTimeout(()=>{if(!$("modal").hidden)sayPair(t[4],t[3])},2200);
 }
 /* ---- every lesson ends with a visible step towards the certificate ---- */
 const FIN0=finish;
@@ -4762,7 +4762,7 @@ const storyCard=()=>{const s=ST(),fresh=s.d!==today()&&s.n<STORY.length,can=fres
   return `<button class="scard" data-h="eps">${picSvg("trophy")}<span><small>The Golden Tulip mystery</small><b>Case closed. Read it again.</b></span></button>`};
 function episode(i){
   const s=ST(),e=STORY[i];if(i>s.n||(i===s.n&&(s.d===today()||S.last!==today())))return;
-  if(i===s.n){s.n++;s.d=today();save()}
+  if(i===s.n){s.n++;s.d=today();save();fx("story")}
   const open=i===18,o=e[6].map((t,j)=>[t,j]);const sh=open?o:shuffle(o),done=s.a[i]!=null;
   modal(`<div class="epi"><div class="ept">${picSvg(e[2])}<div class="epl">${ME}</div></div><small>Episode ${i+1} of ${STORY.length}</small><h3 lang="nl">${esc(e[0])}<span class="bi">${esc(e[1])}</span></h3><p class="etx" lang="nl">${esc(e[3])}</p><div class="etb"><button class="btn ghost sm" data-act="say" data-t="${esc(e[3])}">${I.spk} Listen</button><button class="btn ghost sm" data-h="eptr">In English</button></div><p class="een" hidden>${esc(e[4])}</p><p class="eq" lang="nl">${esc(e[5])}</p><div class="eop">${sh.map(([t,j])=>`<button class="opt ${done&&!open&&j===0?"right":""}" data-h="epa" data-i="${i}" data-j="${j}" lang="nl" ${done?"disabled":""}>${esc(t)}</button>`).join("")}</div><div class="epf" aria-live="polite">${done?epEnd(i):""}</div><div class="acts"><button class="btn" data-act="mclose">${done?"Close · Sluiten":"Later · Straks"}</button></div></div>`);
 }
@@ -4785,7 +4785,7 @@ function planSheet(){
 /* one ritual a day: shown once, after the first practice */
 function dayCheck(){
   if(!C||S.view!=="learn"||R||CER||pOpen!=null||!$("lesson").hidden||!$("modal").hidden||S.last!==today()||S.dayShown===today())return;
-  if(!S.gradSeen)return;S.dayShown=today();save();todaySheet(true);if(S.sfx!==false)growSound();
+  if(!S.gradSeen)return;S.dayShown=today();save();todaySheet(true);fx("day");
 }
 /* difficulty follows the learner: help after two misses, a challenge after five right */
 const SFB1=showFeedback;
@@ -4890,10 +4890,10 @@ function build(k){
   const x=TWK(k),t=twn();if(S.coins<x.c||twOwn().includes(k))return;
   let i=TSEL!=null&&!t.p[TSEL]?TSEL:0;while(t.p[i])i++;
   const r0=tRankOf(twN())[1];S.coins-=x.c;t.p[i]=k;if(t.wish===k)t.wish=null;TSEL=null;save();openTown(i);
-  const r1=tRankOf(twN());if(r1[1]!==r0){cheerNow(true);toast(`Your town is now a ${r1[1].toLowerCase()} · ${r1[2]}!`)}else{cheerNow(false);toast(`${x.nl[0].toUpperCase()+x.nl.slice(1)} staat er!`)}
-  if(canSpeak())setTimeout(()=>say(x.s),1500);
+  const r1=tRankOf(twN());if(r1[1]!==r0){cheerNow(true);toast(`Your town is now a ${r1[1].toLowerCase()} · ${r1[2]}!`)}else{fxBuild(k);if(!calm())confetti(46);toast(`${x.nl[0].toUpperCase()+x.nl.slice(1)} staat er!`)}
+  if(canSpeak())setTimeout(()=>say(x.s),2300);
 }
-function seeSheet(i){const x=TWK(twn().p[i]);modal(`<div class="epi twx"><div class="twp">${twSvg(x.k)}</div><h3 lang="nl">${esc(x.nl)}<span class="bi">${esc(x.en)}</span></h3><p class="etx" lang="nl" style="text-align:center">${esc(x.s)}</p><p class="een" style="text-align:center">${esc(x.t)}</p><div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(x.s)}">${I.spk} Listen</button><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`)}
+function seeSheet(i){const x=TWK(twn().p[i]);fxT(x.k);modal(`<div class="epi twx"><div class="twp">${twSvg(x.k)}</div><h3 lang="nl">${esc(x.nl)}<span class="bi">${esc(x.en)}</span></h3><p class="etx" lang="nl" style="text-align:center">${esc(x.s)}</p><p class="een" style="text-align:center">${esc(x.t)}</p><div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(x.s)}">${I.spk} Listen</button><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`)}
 /* the nearest goal, on the finish screen and on Learn */
 function nextGoal(){const x=twNext();if(!x)return "";const can=S.coins>=x.c,p=Math.min(100,Math.round(S.coins/x.c*100));
   return `<button class="ngo ${can?"can":""}" data-t="town">${twSvg(x.k)}<span><b>${can?`You can build ${esc(x.en)}`:`${x.c-S.coins} dubbeltjes to ${esc(x.en)}`}</b><small lang="nl">${esc(x.nl)}</small><span class="meter"><i style="width:${p}%"></i></span></span></button>`}
@@ -5186,6 +5186,149 @@ bLesson=function(u,l){
   if(l===9){const m=mTake(u,l,41,9),g=shuffle(all);return [xGap(bs(u,g[0])),mBuild(m[0],2),xType(rw()),mListen(m[1]),mWord(m[2],2),mBuild(m[3],2),xGapT(bs(u,g[1])),mDict(m[4]),mGap(m[5]),mHear(m[6]),mBuild(m[7],2),mWord(m[8],2)]}
   return oldLesson(u,l);
 };
+/* ===== Reward sounds (Dec 2026): every sound is made here, so it works offline ===== */
+const FXB=new WeakMap();
+function fxRig(c){
+  let r=FXB.get(c);if(r)return r;
+  const m=c.createGain(),k=c.createDynamicsCompressor(),v=c.createConvolver(),w=c.createGain(),n=Math.floor(c.sampleRate*1.5),ir=c.createBuffer(2,n,c.sampleRate);
+  for(let q=0;q<2;q++){const d=ir.getChannelData(q);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.2)}
+  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  v.buffer=ir;w.gain.value=.2;m.gain.value=.85;k.threshold.value=-14;k.ratio.value=5;k.attack.value=.004;k.release.value=.18;m.connect(k);m.connect(w);w.connect(v);v.connect(k);k.connect(c.destination);
+  r={m,nb};FXB.set(c,r);return r;
+}
+/* a small orchestra: X(context, start time, transposition) */
+function fxKit(c,T,k,G=1){
+  const R=fxRig(c),bus=c.createGain(),env=(t,v,d,a)=>{const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(v,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);return g};
+  const out=(n,p)=>{if(p&&c.createStereoPanner){const s=c.createStereoPanner();s.pan.value=p;n.connect(s);s.connect(bus)}else n.connect(bus)};bus.gain.value=G;bus.connect(R.m);
+  const X={
+    /* tone: o = wave, slide target, attack, vibrato [Hz, depth], lowpass, pan */
+    n(f,at,d,v,o={}){const t=T+at,s=c.createOscillator(),g=env(t,v,d,Math.min(o.a||.008,d*.6));s.type=o.w||"sine";const q=o.raw?1:k;s.frequency.setValueAtTime(f*q,t);if(o.to)s.frequency.exponentialRampToValueAtTime(o.to*q,t+(o.sd||d));
+      if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib[0];lg.gain.value=f*o.vib[1];l.connect(lg);lg.connect(s.frequency);l.start(t);l.stop(t+d+.05)}
+      if(o.lp){const b=c.createBiquadFilter();b.type="lowpass";b.frequency.setValueAtTime(o.lp,t);if(o.lp2)b.frequency.exponentialRampToValueAtTime(o.lp2,t+(o.a||.02)+.08);s.connect(b);b.connect(g)}else s.connect(g);
+      out(g,o.p);s.start(t);s.stop(t+d+.05)},
+    /* filtered noise: paper, wind, water, cymbals */
+    h(at,d,v,f,o={}){const t=T+at,s=c.createBufferSource(),b=c.createBiquadFilter(),g=env(t,v,d,Math.min(o.a||.005,d*.8));s.buffer=R.nb;s.loop=true;b.type=o.w||"bandpass";b.Q.value=o.q||1;b.frequency.setValueAtTime(f,t);if(o.to)b.frequency.exponentialRampToValueAtTime(o.to,t+d);s.connect(b);b.connect(g);out(g,o.p);s.start(t,Math.random()*1.2);s.stop(t+d+.05)},
+    bell(f,at,v,d=1.1){[[1,1,1],[2.01,.5,.7],[2.99,.28,.5],[4.17,.18,.32],[5.43,.1,.2]].forEach(([m,a,l])=>X.n(f*m,at,d*l,v*a,{a:.003}))},
+    tower(f,at,v,d=2.2){[[.5,.5,1],[1,1,.8],[1.19,.45,.6],[1.5,.3,.45],[2,.5,.5],[2.67,.2,.3],[4.2,.12,.15]].forEach(([m,a,l])=>X.n(f*m,at,d*l,v*a,{a:.004}))},
+    box(f,at,v){X.n(f,at,.7,v,{a:.002});X.n(f*4,at,.12,v*.35,{a:.001});X.n(f*2,at,.35,v*.25,{a:.002})},
+    harp(f,at,v,p){X.n(f,at,.9,v,{w:"triangle",a:.003,p});X.n(f*2,at,.4,v*.25,{a:.002,p})},
+    mallet(f,at,v){X.n(f,at,.32,v,{a:.002});X.n(f*3.9,at,.06,v*.5,{a:.001})},
+    brass(f,at,d,v){[-4,4].forEach(x=>X.n(f*Math.pow(2,x/1200),at,d,v*.5,{w:"sawtooth",a:.03,lp:f*1.5,lp2:f*4.5}))},
+    organ(f,at,d,v){X.n(f,at,d,v,{w:"square",a:.012,lp:f*5});X.n(f*2,at,d,v*.5,{a:.012,vib:[6,.006]});X.h(at,.03,v*.5,f*4)},
+    coin(at,v=.12,p){const f=1480+Math.random()*320;X.n(f,at,.09,v,{w:"triangle",a:.002,raw:1,p});X.n(f*1.34,at+.055,.42,v,{w:"triangle",a:.002,raw:1,p});X.n(f*3.1,at+.055,.12,v*.35,{a:.001,raw:1,p})},
+    thump(at,v=.4,f=130){X.n(f,at,.2,v,{to:46,a:.003,raw:1});X.h(at,.05,v*.35,900,{w:"lowpass"})},
+    knock(at,v=.3){X.n(330,at,.07,v,{to:210,a:.002,raw:1});X.h(at,.03,v*.6,1700,{q:2})},
+    snare(at,v){X.h(at,.09,v,2100,{q:.6});X.n(185,at,.05,v*.5,{raw:1})},
+    cym(at,d,v){X.h(at,d,v,7200,{w:"highpass",a:.004})},
+    glit(at,n,v=.05,lo=2100){for(let i=0;i<n;i++)X.n(lo+Math.random()*3200,at+i*.055+Math.random()*.03,.35,v*(.6+Math.random()*.5),{a:.003,raw:1,p:Math.random()*1.4-.7})},
+    run(ns,at,st,f,...a){ns.forEach((m,i)=>f(523.25*Math.pow(2,m/12),at+i*st,...a))},
+    paper(at,n,v=.2){for(let i=0;i<n;i++)X.h(at+i*.045+Math.random()*.03,.03+Math.random()*.06,v*(.5+Math.random()*.7),2600+Math.random()*3400,{q:.8,p:Math.random()*.8-.4})},
+    pop(at,v=.4){X.n(210,at,.09,v,{to:760,a:.002,raw:1});X.h(at,.03,v*.5,1500)},
+    creak(at,v=.09){for(let i=0;i<13;i++)X.n(150+i*13+Math.random()*24,at+i*.034+Math.random()*.01,.035,v,{w:"sawtooth",a:.002,lp:1500,raw:1})},
+    spring(at,v=.18){X.n(190,at,.6,v,{to:620,vib:[17,.28],w:"triangle",raw:1})},
+    whoosh(at,d,v,a,b){X.h(at,d,v,a,{to:b,a:d*.6,q:1.6})},
+    drip(at,v=.2){const f=420+Math.random()*500;X.n(f,at,.1,v,{to:f*2.3,a:.004,raw:1})},
+    ring(at,v=.1){for(let i=0;i<9;i++)[2350,3120,4700].forEach((f,j)=>X.n(f,at+i*.036,.3,v/(j+1),{a:.001,raw:1}))},
+    crowd(at,d,v){X.h(at,d,v,1000,{q:.5,a:d*.35});X.h(at,d*.9,v*.7,2400,{q:.7,a:d*.3})}
+  };
+  return X;
+}
+const MAJ=[0,4,7,12,16,19,24];
+/* sound sets. Each set is played through completely, in random order, before one comes back */
+const FXS={
+ /* a gift is waiting */
+ arrive:[X=>{X.knock(0);X.knock(.16);X.box(1046,.42,.14);X.box(1318,.56,.14)},X=>{X.paper(0,5,.1);X.run([12,16,19],.25,.1,X.box,.13)},X=>{X.bell(1174,0,.11);X.bell(1568,.17,.1)},X=>{X.whoosh(0,.35,.13,500,2600);X.glit(.28,7)},X=>{X.run([7,12,7,16],0,.11,X.mallet,.22)}],
+ arriveBig:[X=>{X.thump(0,.45);X.thump(.3,.5);X.thump(.6,.55);X.brass(392,.85,.5,.16);X.brass(523,.85,.6,.16)},X=>{X.tower(392,0,.17);X.tower(523,.45,.17)},X=>{X.whoosh(0,.9,.2,200,1800);X.glit(.6,12);X.bell(784,.85,.13)}],
+ /* a small gift opens */
+ open:[
+  X=>{X.paper(0,12,.24);X.whoosh(.1,.4,.1,1500,5200);X.run([0,4,7,12],.5,.07,X.harp,.17)},
+  X=>{X.whoosh(0,.28,.2,700,6000);X.pop(.3,.45);X.glit(.36,13,.07)},
+  X=>{X.run([12,16,19,16,24],0,.12,X.box,.16);X.glit(.6,6,.04)},
+  X=>{[0,2,4,7,9,12,14,16,19,21,24,28].forEach((m,i)=>X.harp(392*Math.pow(2,m/12),i*.042,.13,i/8-.7));X.bell(1568,.56,.09)},
+  X=>{X.spring(0);X.pop(.34,.3);X.run([12,19,24],.42,.08,X.mallet,.24)},
+  X=>{X.ring(0,.055);X.run([7,12,16],.38,.09,X.bell,.12)},
+  X=>{for(let i=0;i<8;i++)X.drip(i*.065,.17);X.run([12,14,19],.52,.08,X.mallet,.22)},
+  X=>{[[523,0,.14],[659,.14,.14],[784,.28,.14],[1046,.42,.4]].forEach(n=>X.organ(n[0],n[1],n[2],.075));[262,196,262].forEach((f,i)=>X.organ(f,i*.21,.12,.07))},
+  X=>{X.run([12,7,4,7,12],0,.13,X.tower,.09,1.3)},
+  X=>{X.n(300,0,.5,.12,{to:1500,w:"triangle",vib:[9,.03]});X.glit(.2,14,.07,2500);X.bell(1318,.48,.12)}],
+ /* a big gift opens */
+ openBig:[
+  X=>{for(let i=0;i<17;i++)X.snare(i*.032,.05+i*.009);X.cym(.56,1.3,.15);X.thump(.56,.55);[392,523,659,784].forEach(f=>X.brass(f,.56,.8,.1));X.glit(.75,14,.05)},
+  X=>{X.run([12,11,9,7,5,4,2,0],0,.085,X.tower,.1,1.4);[262,330,392,523].forEach(f=>X.tower(f,.72,.09,2))},
+  X=>{const w=[[784,0],[659,.13],[784,.26],[1046,.39],[784,.52],[1318,.65]];w.forEach(n=>X.organ(n[0],n[1],.12,.07));[[131,0],[330,.13],[330,.26],[131,.39],[392,.52],[392,.65]].forEach(n=>X.organ(n[0],n[1],.09,.055));X.cym(.8,.8,.1);[523,659,1046].forEach(f=>X.organ(f,.8,.5,.055))},
+  X=>{[0,.17,.34].forEach((a,i)=>{X.n(500+i*150,a,.34,.08,{to:2000+i*300,raw:1});X.h(a+.36,.55,.28,1300,{to:300,q:.5,p:i*.6-.6});X.thump(a+.36,.38);X.glit(a+.42,7,.05)})},
+  X=>{X.whoosh(0,.6,.22,200,5000);X.run(MAJ,.08,.07,X.harp,.15);X.cym(.6,1.2,.13);[523,784,1046,1318].forEach(f=>X.bell(f,.6,.1,1.6))}],
+ /* what was inside */
+ coins:[X=>{for(let i=0;i<6;i++)X.coin(i*.085,.12,i/4-.6)},X=>{[0,.05,.13,.18,.3,.36,.5].forEach(a=>X.coin(a,.1,Math.random()-.5));X.knock(.02,.14)},X=>{X.coin(0,.17);X.coin(.2,.14);[.42,.5,.56,.6,.63].forEach(a=>X.coin(a,.07))},X=>{X.bell(2093,0,.11,.8);X.h(0,.1,.16,3800);X.coin(.14);X.coin(.24);X.coin(.32)}],
+ jackpot:[X=>{for(let i=0;i<20;i++)X.coin(i*.06+Math.random()*.02,.085,Math.random()*1.6-.8);X.run([0,4,7,12,16,19],0,.09,X.brass,.2,.11);X.cym(.56,1,.1)},X=>{for(let i=0;i<8;i++)X.ring(i*.1,.02);for(let i=0;i<16;i++)X.coin(.15+i*.065,.085,Math.random()*1.6-.8);[523,659,784,1046].forEach(f=>X.brass(f,.85,.6,.09))}],
+ xp:[X=>{X.run([0,3,7,10,12,15,19,24],0,.05,(f,a)=>X.n(f,a,.13,.1,{w:"square",lp:3200}))},X=>{X.n(220,0,.45,.13,{to:1320,w:"sawtooth",lp:2400});X.bell(1318,.42,.14)},X=>{[523,784,1046].forEach((f,i)=>{X.n(f,i*.1,.14,.13,{w:"triangle"});X.n(f*1.5,i*.1+.04,.14,.08,{w:"triangle"})});X.glit(.32,6)}],
+ boost:[X=>{X.h(0,.8,.22,300,{to:4200,a:.5,q:.8});X.n(110,0,.75,.13,{to:880,w:"sawtooth",lp:1500});X.cym(.72,.6,.12);X.bell(1568,.72,.12)},X=>{[0,.11,.2,.27,.33,.38,.42,.46].forEach((a,i)=>X.mallet(392*Math.pow(2,i*2/12),a,.24));X.brass(1046,.52,.4,.13)}],
+ piece:[X=>{X.knock(0,.36);X.knock(.11,.42);X.bell(1174,.2,.13,.8)},X=>{X.h(0,.13,.12,1900,{q:2});X.knock(.15,.44);X.run([12,19],.24,.09,X.box,.16)},X=>{X.pop(0,.24);X.knock(.13,.42);X.harp(1046,.22,.18);X.harp(1568,.3,.15)}],
+ puzzle:[X=>{[[523,0,.16],[523,.17,.08],[523,.26,.08],[784,.35,.32],[659,.68,.15],[784,.84,.15],[1046,1,.75]].forEach(n=>X.brass(n[0],n[1],n[2],.17));X.cym(1,1.1,.12);X.crowd(.9,1.3,.12)},X=>{X.run([0,4,7,12,7,12,16,19,24],0,.1,X.tower,.1,1.4);X.glit(.9,16,.05)}],
+ /* chests */
+ chestIn:[X=>{X.thump(0,.42);X.h(.04,.2,.1,500);X.bell(988,.18,.1);X.bell(1318,.32,.1)},X=>{X.n(330,0,.5,.12,{vib:[6,.03],w:"triangle"});X.n(415,.13,.5,.1,{vib:[6,.03],w:"triangle"});X.n(587,.26,.6,.1,{vib:[6,.03],w:"triangle"})},X=>{X.knock(0);X.knock(.1);X.knock(.2);X.glit(.3,6)}],
+ chest:[X=>{X.creak(0);X.thump(.46,.42);X.run([0,4,7,11,14],.5,.07,X.harp,.17);X.glit(.6,8)},X=>{X.ring(0,.02);X.h(.12,.04,.4,2500,{q:3});X.h(.2,.04,.4,1700,{q:3});X.creak(.26,.07);X.glit(.6,16,.07)},X=>{X.creak(0,.11);X.whoosh(.3,.4,.16,400,3600);[523,659,784,988].forEach(f=>X.bell(f,.62,.1,1.5))}],
+ lucky:[X=>{X.n(1900,0,.32,.09,{to:620,raw:1});X.coin(.32,.15);X.coin(.42)},X=>{X.drip(0,.24);X.coin(.12,.15);X.coin(.2)},X=>{X.run([24,19,16],0,.06,X.box,.13);X.coin(.2,.15)},X=>{X.pop(0,.3);X.coin(.1,.14);X.coin(.17,.12);X.coin(.23,.1)}],
+ /* claimed quests, badges, episodes, the first practice of the day */
+ quest:[X=>{X.h(0,.1,.2,3500);X.thump(.07,.4);X.run([7,12,16],.16,.09,X.brass,.24,.13);X.coin(.5)},X=>{X.run([0,7,12,19],0,.08,X.mallet,.27);X.coin(.36);X.coin(.45)},X=>{X.brass(523,0,.12,.17);X.brass(523,.15,.08,.17);X.brass(784,.25,.45,.18);X.coin(.55)}],
+ badge:[X=>{X.whoosh(0,.25,.1,900,5000);X.bell(784,.22,.13);X.bell(1174,.34,.13);X.bell(1568,.46,.14,1.6)},X=>{[523,659,784].forEach(f=>X.brass(f,0,.2,.08));[587,740,880].forEach(f=>X.brass(f,.24,.6,.09));X.cym(.24,.7,.08)}],
+ story:[X=>{X.creak(0,.06);X.n(220,.35,.9,.13,{vib:[5,.012],w:"triangle"});X.n(261,.55,.8,.1,{vib:[5,.012],w:"triangle"});X.n(311,.75,.9,.1,{vib:[5,.012],w:"triangle"})},X=>{X.h(0,.22,.15,2200,{to:5200});X.run([0,3,6,9],.2,.13,X.harp,.17)},X=>{X.tower(196,0,.18,2);X.run([12,15,18],.4,.14,X.box,.13)},X=>{[0,.24,.48].forEach(a=>X.h(a,.05,.2,900,{w:"lowpass"}));X.n(247,.7,.8,.13,{to:233,vib:[5,.015],w:"triangle"});X.box(1244,.75,.12)}],
+ day:[X=>X.run([0,4,7,12,16,19],0,.1,X.harp,.2),X=>{X.run([7,12,16,19,16,19,24],0,.09,X.box,.15)},X=>{[523,659,784,1046].forEach((f,i)=>X.bell(f,i*.13,.13))}],
+ cheer:[X=>{X.run([0,4,7,12,16,19],0,.11,(f,a)=>X.n(f,a,.45,.17,{w:"triangle",a:.03}))},X=>{[[523,0,.13],[659,.14,.13],[784,.28,.13],[1046,.42,.55]].forEach(n=>X.brass(n[0],n[1],n[2],.17));X.cym(.42,.8,.08)},X=>{[[784,0],[1046,.12],[1318,.24],[1046,.36],[1318,.48],[1568,.6]].forEach(n=>X.organ(n[0],n[1],.12,.07))},X=>{X.run([0,7,4,12,7,16,12,24],0,.075,X.mallet,.25);X.bell(2093,.62,.09)},X=>{X.run([12,16,14,19,24],0,.13,X.tower,.1,1.5)}]
+};
+/* the real thing: each building and each treasure sounds like itself */
+const gull=(X,a,p)=>{X.n(1500,a,.2,.09,{to:1050,w:"sawtooth",lp:2600,raw:1,p});X.n(1700,a+.24,.17,.08,{to:1150,w:"sawtooth",lp:2600,raw:1,p})},quack=(X,a,v=.13)=>X.n(330,a,.14,v,{to:215,w:"sawtooth",lp:1900,vib:[42,.12],raw:1}),wave=(X,a)=>X.h(a,1,.18,500,{to:1700,a:.55,q:.5}),
+ chirp=(X,a,f=2700)=>{X.n(f,a,.07,.1,{to:f*1.45,raw:1});X.n(f*1.35,a+.09,.08,.09,{to:f*.95,raw:1})},shopb=X=>{X.bell(1760,0,.12,.7);X.bell(2217,.1,.1,.7)},pour=(X,a)=>{for(let i=0;i<9;i++)X.n(420+i*45,a+i*.05,.08,.09,{to:600+i*60,raw:1});X.h(a,.5,.07,1400)},page=(X,a)=>X.h(a,.2,.2,1500,{to:5200,a:.08,q:.7}),crunch=(X,a)=>{for(let i=0;i<5;i++)X.h(a+i*.028+Math.random()*.02,.03,.27,1100+Math.random()*1900,{q:1.4})},clink=(X,a,f=2350)=>{X.n(f,a,.5,.12,{a:.001,raw:1});X.n(f*2.7,a,.22,.07,{a:.001,raw:1})};
+const FXT={
+ cottage:X=>{X.creak(0,.06);X.ring(.45,.02)},tree:X=>{X.h(0,.9,.09,3000,{a:.4,q:.5});chirp(X,.15);chirp(X,.45,3100);chirp(X,.7,2500)},bike:X=>{X.ring(0,.05);X.ring(.42,.05)},ducks:X=>{[0,.2,.4,.75].forEach(a=>quack(X,a));X.drip(.95);X.drip(1.05)},
+ baker:X=>{shopb(X);crunch(X,.35);crunch(X,.6)},field:X=>{X.h(0,1.1,.08,1800,{a:.5,q:.5});X.run([12,16,19,21,24],.1,.13,X.harp,.13)},row:X=>{X.run([12,16,14,7],0,.2,X.tower,.09,1.6)},cafe:X=>{pour(X,0);clink(X,.6);clink(X,.75,2700)},
+ cow:X=>{X.n(150,0,1,.2,{to:118,w:"sawtooth",a:.18,lp:380,lp2:850,vib:[5,.02],raw:1});X.bell(880,1,.08,.5)},cheese:X=>{shopb(X);X.knock(.35);X.knock(.55,.24);X.run([12,19],.75,.09,X.mallet,.2)},bridge:X=>{for(let i=0;i<3;i++){X.bell(1244,i*.22,.1,.35)}X.n(98,.7,.85,.17,{w:"sawtooth",a:.12,lp:500,raw:1})},
+ school:X=>{for(let i=0;i<14;i++)X.bell(1976,i*.05,.05,.3)},flowers:X=>{X.paper(0,6,.1);X.run([12,16,19,24,28],.25,.08,X.box,.12)},mill:X=>{for(let i=0;i<4;i++)X.whoosh(i*.3,.3,.16,300,900);X.creak(.5,.04)},huts:X=>{wave(X,0);gull(X,.35,-.5);gull(X,.85,.5)},
+ books:X=>{page(X,0);page(X,.28);X.thump(.58,.26);X.bell(1568,.66,.08)},church:X=>{[0,.55,1.1].forEach(a=>X.tower(262,a,.18,2.3))},light:X=>{X.n(92,0,1.1,.2,{w:"sawtooth",a:.1,lp:420,raw:1});X.n(138,0,1.1,.12,{w:"sawtooth",a:.1,lp:600,raw:1});wave(X,.4)},turb:X=>{for(let i=0;i<3;i++)X.whoosh(i*.38,.4,.18,200,700);X.n(110,0,1.2,.07,{a:.3,raw:1})},
+ station:X=>{X.run([12,16,19],0,.17,X.bell,.13);for(let i=0;i<4;i++){X.knock(.65+i*.2,.17);X.knock(.72+i*.2,.17)}},museum:X=>{X.run([0,7,12,16],0,.2,X.harp,.18);X.bell(1046,.8,.08,1.6)},row2:X=>{X.run([12,7,4,0,4,7,12],0,.13,X.tower,.09,1.6);X.coin(1)},
+ uni:X=>{[[392,0,.3],[523,.3,.3],[494,.6,.15],[523,.75,.15],[587,.9,.55]].forEach(n=>X.brass(n[0],n[1],n[2],.16))},castle:X=>{[[523,0,.1],[523,.12,.1],[523,.24,.1],[698,.36,.28],[523,.66,.12],[698,.8,.6]].forEach(n=>X.brass(n[0],n[1],n[2],.19));X.thump(.8,.45)},
+ /* treasures */
+ eat:X=>{crunch(X,0);crunch(X,.24);X.run([12,16],.5,.1,X.mallet,.22)},tulip:X=>{X.run([12,14,16,19,24],0,.1,X.harp,.16);chirp(X,.6)},fish:X=>{gull(X,0);X.drip(.45);X.drip(.55);wave(X,.35)},skate:X=>{[0,.32,.64].forEach((a,i)=>X.h(a,.3,.2,2600,{to:5800,a:.14,q:2.4,p:i%2?.5:-.5}));X.box(1568,.9,.1)},fry:X=>{X.h(0,.9,.12,5200,{w:"highpass",a:.15});for(let i=0;i<14;i++)X.h(Math.random()*.85,.02,.18,3000+Math.random()*3000,{q:3})},
+ water:X=>{for(let i=0;i<9;i++)X.drip(i*.1+Math.random()*.04,.15);wave(X,.2)},king:X=>{[[523,0,.12],[659,.13,.12],[784,.26,.12],[1046,.39,.5]].forEach(n=>X.brass(n[0],n[1],n[2],.16));X.snare(0,.16);X.snare(.26,.16);X.cym(.39,.8,.1);X.crowd(.4,1,.12)},bird:X=>{[0,.22,.44].forEach(a=>{X.n(1500,a,.16,.11,{to:2400,raw:1});X.n(2400,a+.13,.08,.08,{to:1700,raw:1})})},
+ lens:X=>{X.h(0,.03,.27,2600,{q:4});X.h(.13,.03,.27,2100,{q:4});for(let i=0;i<7;i++)X.n(900+i*170,.28+i*.06,.09,.09,{to:1500+i*200,raw:1})},china:X=>{clink(X,0);clink(X,.18,2790);clink(X,.36,3130)},peace:X=>{X.tower(392,0,.13,2);[523,659,784].forEach(f=>X.n(f,.35,1.1,.06,{a:.4}))},
+ clog:X=>{[0,.2,.4,.6].forEach((a,i)=>{X.n(i%2?520:640,a,.09,.3,{to:i%2?430:520,a:.002});X.h(a,.03,.18,1500,{q:3})});X.run([12,16,19],.8,.07,X.mallet,.2)},
+ soup:X=>{for(let i=0;i<10;i++)X.n(130+Math.random()*130,i*.08,.1,.18,{to:330,raw:1});clink(X,.9,1900)},lion:X=>{X.n(125,0,.95,.22,{to:72,w:"sawtooth",a:.16,lp:900,vib:[27,.16],raw:1});X.h(0,.9,.18,480,{to:260,a:.18,q:.6})}
+};
+const FXTR=["eat","bike","cheese","tulip","fish","skate","fry","museum","field","water","bridge","eat","king","cafe","bird","mill","lens","books","fry","china","peace","soup","lion","clog","castle"];
+/* play */
+const fxOn=()=>S.sfx!==false;
+/* measured levels, so no surprise is a whisper or a shout */
+const FXG=/*GAINS*/{"arrive0":1.5,"arrive1":1.47,"arrive2":1.82,"arrive3":6.94,"arrive4":1.32,"arriveBig0":1.03,"arriveBig1":0.85,"arriveBig2":1.54,"open0":1.06,"open1":1.75,"open2":1.2,"open3":1.49,"open4":1.04,"open5":1.17,"open6":1.13,"open7":2.95,"open8":1.32,"open9":1.55,"openBig0":1.14,"openBig1":0.97,"openBig2":2.57,"openBig3":1.34,"openBig4":1.06,"coins0":2.9,"coins1":3.14,"coins2":2.64,"coins3":2.09,"jackpot0":1.79,"jackpot1":3.05,"xp0":2.54,"xp1":1.46,"xp2":3.51,"boost0":1.5,"boost1":0.83,"piece0":1.47,"piece1":1.23,"piece2":1.31,"puzzle0":2.65,"puzzle1":1.43,"chestIn0":1.6,"chestIn1":2.77,"chestIn2":2.2,"chest0":0.91,"chest1":3.7,"chest2":0.9,"lucky0":2.14,"lucky1":2.09,"lucky2":1.39,"lucky3":1.94,"quest0":1.53,"quest1":0.95,"quest2":3.21,"badge0":1.06,"badge1":2.73,"story0":2.29,"story1":1.33,"story2":1.08,"story3":1.65,"day0":1.06,"day1":1.15,"day2":1.17,"cheer0":1.8,"cheer1":2.78,"cheer2":4.85,"cheer3":0.98,"cheer4":1.16,"cottage":5.91,"tree":4.44,"bike":2.79,"ducks":2.68,"baker":1.94,"field":1.64,"row":1.61,"cafe":1.91,"cow":1.76,"cheese":1.47,"bridge":2.19,"school":2.93,"flowers":1.36,"mill":9.0,"huts":4.43,"books":1.65,"church":0.78,"light":1.54,"turb":3.04,"station":1.3,"museum":1.65,"row2":1.2,"uni":3.11,"castle":1.15,"eat":1.33,"tulip":1.32,"fish":2.69,"skate":2.68,"fry":2.62,"water":2.73,"king":2.62,"bird":4.6,"lens":4.22,"china":2.12,"peace":1.41,"clog":1.21,"soup":2.38,"lion":1.59}/*END*/;
+function fxRun(f,at=0,g=1){if(!fxOn()||!vxAC())return;try{f(fxKit(AC,AC.currentTime+.02+at,Math.pow(2,[0,0,2,-2,3,5][Math.floor(Math.random()*6)]/12),g))}catch(e){}}
+function fxPick(set){const n=FXS[set].length,B=S.fxb||(S.fxb={});let q=(B[set]||[]).filter(i=>i<n);if(!q.length){q=shuffle(FXS[set].map((_,i)=>i));if(n>1&&q[0]===(B.l||{})[set])q.push(q.shift())}const i=q.shift();B[set]=q;(B.l||(B.l={}))[set]=i;return [FXS[set][i],FXG[set+i]||1]}
+const fx=(set,at)=>{if(!fxOn())return;const p=fxPick(set);fxRun(p[0],at,p[1]);save()};
+const fxT=(k,at)=>{if(FXT[k])fxRun(FXT[k],at,FXG[k]||1)};
+const fxBuzz=p=>{try{if(navigator.vibrate&&fxOn()&&!calm())navigator.vibrate(p)}catch(e){}};
+/* gifts */
+const SG0=showGift;
+showGift=function(){const g=(S.gifts||[])[0];SG0();if(g)fx(g.big?"arriveBig":"arrive",.1)};
+function fxOpen(big){fx(big?"openBig":"open");fxBuzz(big?[30,40,30,40,90]:[18,30,40])}
+function fxPrize(g,pieces,done,b){
+  const at=g.big?.75:.3;if(done){fx("puzzle",at);fxBuzz([40,50,40,50,120]);return}
+  if(pieces)fx("piece",at);fx(b[1]==="XP"?"xp":g.big?"jackpot":"coins",at+(pieces?.42:0));
+}
+/* combo chest and lucky wheel */
+function fxCombo(i){fx("chest");fx(i===2?"boost":i===3?"jackpot":i===4?"arrive":i===5?"xp":"coins",.6);fxBuzz([18,30,40])}
+function fxWheel(i){fx(i===6||i===1?"jackpot":i===3?"boost":i===5?"arrive":"coins")}
+function fxTreasure(t){fx("chest");if(t){const i=TREAS.indexOf(t);fxT(FXTR[i],.85)}else fx("jackpot",.7);fxBuzz([18,30,60])}
+function fxBuild(k){fxRun(X=>{[0,.15,.3].forEach((a,i)=>X.knock(a,.3+i*.05));X.glit(.45,6,.04)});fxT(k,.55);fxBuzz([20,60,20,60,40])}
+/* cheers rotate too */
+cheerNow=function(big){if(fxOn()){fx("cheer");setTimeout(()=>vxCheer(big),420)}if(!calm()){confetti(big?90:46);if(big){setTimeout(()=>confetti(70),900);setTimeout(()=>confetti(70),1900)}}};
+const CB0=checkBadges;
+checkBadges=function(){const r=CB0();if(r&&r.length)setTimeout(()=>fx("badge"),1200);return r};
+/* settings: hear them */
+const RENDFX=render;
+render=function(){
+  RENDFX();if(!C||S.view!=="profile")return;const b=$("view").querySelector('[data-k="sfx"]');if(!b)return;
+  b.parentNode.insertAdjacentHTML("afterend",`<button class="btn ghost sm" data-fx="try" style="margin:-2px 0 12px" ${fxOn()?"":"disabled"}>Hear a surprise sound · Verras me</button>`);
+};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fx=try]");if(!b||!S)return;const ks=[...Object.keys(FXS).filter(k=>!/^arrive/.test(k)).map(k=>[k]),...Object.keys(FXT).map(k=>[0,k])],p=ks[Math.floor(Math.random()*ks.length)];if(AC)fxMute();p[0]?fx(p[0]):fxT(p[1])});
+function fxMute(){const r=FXB.get(AC);if(r){r.m.gain.setTargetAtTime(0,AC.currentTime,.02);FXB.delete(AC)}}
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
