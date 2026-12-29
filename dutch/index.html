@@ -1081,6 +1081,18 @@ button.stat{border:0;background:none;padding:6px 2px;margin:-6px -2px;color:inhe
 .snt{cursor:pointer;border-radius:6px}.snt:active{background:color-mix(in srgb,var(--blue) 18%,transparent)}
 #foot [lang=nl],#ex .bubble{cursor:pointer}
 .novo{display:block;width:100%;margin-top:18px;border:2px dashed var(--edge);border-radius:14px;background:none;color:var(--ink);font:700 15px/1.4 Nunito,sans-serif;padding:12px}
+/* big course */
+.btr{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--lock);border-radius:18px;padding:5px;margin:12px 0}.btr button{border:0;background:none;color:var(--ink);border-radius:14px;padding:9px 6px;min-height:52px}.btr b{display:block;font:800 17px/1.1 "Baloo 2",Nunito,sans-serif}.btr small{font-size:13px;color:var(--mute);font-weight:600}.btr .on{background:var(--card);box-shadow:0 2px 0 var(--edge)}
+.bcan{position:relative;z-index:2;text-align:center;font-weight:700;margin:14px 20px 4px;color:var(--ink)!important}
+.bfin{border:2px solid var(--edge);border-radius:18px;padding:12px 14px;margin:14px 0;text-align:left}.bfin .str{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}.bfin .str span{color:var(--mute)}.bfin .meter{height:12px;border-radius:8px;background:var(--lock);overflow:hidden}.bfin .meter i{display:block;height:100%;background:var(--blue);border-radius:8px}.bfin .btn{margin-top:12px}
+.bun details{border:2px solid var(--edge);border-radius:18px;margin:10px 0;overflow:hidden}.bun summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}.bun summary::-webkit-details-marker{display:none}.bun summary b{font:800 24px/1 "Baloo 2",Nunito,sans-serif}.bun summary span{color:var(--mute)}.bun summary em{margin-left:auto;font-style:normal;font-weight:700}.bun .lst{border:0;border-top:2px solid var(--edge);border-radius:0;margin:0}.bun .now{background:var(--okbg)}.bun .lst small{color:var(--mute);font-weight:700}
+.bnum{width:40px;height:40px;border-radius:50%;background:var(--lock);display:grid;place-items:center;font-weight:800;flex:none}.bnum.ok{background:var(--teal);color:#fff}.bnum svg{width:20px;height:20px}
+.btip{text-align:left}.bex{border-left:0;background:var(--okbg);border-radius:16px;padding:12px 16px;margin:14px 0}.bex p{margin:6px 0 0;font-size:18px;color:var(--ink)!important}.bex b{color:var(--or-d)}:root[data-theme=dark] .bex b{color:#ffb27d}.bex small{display:block}
+.bwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}.bwl button{border:2px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;padding:8px 12px;min-height:56px}.bwl b,.bwl span{display:block}.bwl span{font-size:14px;color:var(--mute)}
+.bsub{margin-top:8px}
+.stop.pop:nth-last-child(-n+2){margin-bottom:180px}
+.bcan+.road .stop.first{margin-top:84px}
+.snt.dl{display:block;padding:7px 10px;margin:0 0 6px;background:var(--okbg);border-radius:12px;width:fit-content;max-width:92%}.snt.dl:nth-child(even){margin-left:auto;background:color-mix(in srgb,var(--or) 14%,var(--bg))}
 </style>
 </head>
 <body>
@@ -4805,7 +4817,7 @@ render=function(){
   if(S.view==="puzzles"){const h=[...$("view").querySelectorAll(".h2l")].find(x=>x.textContent==="Today"),g=regatta();if(h&&g)h.insertAdjacentHTML("beforebegin",g)}
   if(S.view==="profile"){const L=[...$("view").querySelectorAll(".lst")].pop();if(L){const d=document.createElement("div");d.innerHTML=SCI;L.appendChild(foldRow("sci","blue",picSvg("brain"),"Why this app works","The research behind it",[d.firstChild]))}}
 };
-const SCI=`<div class="card"><h3>Why</h3><ul class="sci">${[["Free choice, skill and connection","Games hold people when they feel free and capable. So you set the goal and the time.","Ryan, Rigby & Przybylski, 2006","https://doi.org/10.1007/s11031-006-9051-8"],["A story","Learning games work better on behaviour with a story in them. Hence the Golden Tulip.","Sailer & Homner, 2020","https://doi.org/10.1007/s10648-019-09498-w"],["Rest days","Goals with a small reserve kept people going after a failure.","Sharif & Shu, 2021","https://econpapers.repec.org/RePEc:eee:jobhdp:v:163:y:2021:i:c:p:17-29"],["Recovering a streak","Seeing a broken streak puts people off. So yours can be won back.","Silverman & Barasch, 2023","https://doi.org/10.1093/jcr/ucac029"],["A plan","Deciding when and where makes it likelier that you do it.","Gollwitzer & Sheeran, 2006","https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f"],["Your own town","People value things more when they built them themselves (the IKEA effect).","Norton, Mochon & Ariely, 2012","https://doi.org/10.1016/j.jcps.2011.08.002"],["The next goal","People try harder as a reward gets closer, so you always see how near it is.","Kivetz, Urminsky & Zheng, 2006","https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal"],["The right difficulty","In computer models, learning was fastest at about 85% right. The app adjusts as you go.","Wilson et al., 2019","https://doi.org/10.1038/s41467-019-12552-4"]].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a></li>`).join("")}</ul></div>`;
+const SCI=`<div class="card"><h3>Why</h3><ul class="sci">${[["Free choice, skill and connection","Games hold people when they feel free and capable. So you set the goal and the time.","Ryan, Rigby & Przybylski, 2006","https://doi.org/10.1007/s11031-006-9051-8"],["A story","Learning games work better on behaviour with a story in them. Hence the Golden Tulip.","Sailer & Homner, 2020","https://doi.org/10.1007/s10648-019-09498-w"],["Rest days","Goals with a small reserve kept people going after a failure.","Sharif & Shu, 2021","https://econpapers.repec.org/RePEc:eee:jobhdp:v:163:y:2021:i:c:p:17-29"],["Recovering a streak","Seeing a broken streak puts people off. So yours can be won back.","Silverman & Barasch, 2023","https://doi.org/10.1093/jcr/ucac029"],["A plan","Deciding when and where makes it likelier that you do it.","Gollwitzer & Sheeran, 2006","https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f"],["Your own town","People value things more when they built them themselves (the IKEA effect).","Norton, Mochon & Ariely, 2012","https://doi.org/10.1016/j.jcps.2011.08.002"],["The next goal","People try harder as a reward gets closer, so you always see how near it is.","Kivetz, Urminsky & Zheng, 2006","https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal"],["Words that come back","Spreading practice out had a medium-to-large effect on language learning. So older units return after 1, 2, 4, 8, 16 and 32 units.","Kim & Webb, 2022","https://eld.bl.uk/catalog/100152978253_0x000001"],["Four kinds of practice","A balanced course gives equal time to input, output, language study and fluency. Each unit is built from these.","Nation, 2007","https://doi.org/10.2167/illt039.0"],["The right difficulty","In computer models, learning was fastest at about 85% right. The app adjusts as you go.","Wilson et al., 2019","https://doi.org/10.1038/s41467-019-12552-4"]].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a></li>`).join("")}</ul></div>`;
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-h]");if(!b||!S)return;const h=b.dataset.h,i=+b.dataset.i;
   if(h==="today")todaySheet();else if(h==="ep")episode(i);else if(h==="eps")episodes();else if(h==="plan")planSheet();
@@ -4945,14 +4957,15 @@ const asnd=()=>S.asnd==null?2:S.asnd; /* 0 only the speaker buttons, 1 when tapp
 const NLW=new Set("de het een en van ik je jij hij zij ze wij jullie u zijn heeft hebben heb niet geen dat die dit deze met voor op aan bij naar uit om te er maar ook wel nog al dan als omdat want wat wie waar mijn jouw onze ons hun haar gaat ga ben bent wordt worden werd waren kan kun moet mag wil zal zou beste geachte hoi gij hooggeleerde heren doei dag uur half kwart over".split(" "));
 const ENW=new Set("the a an and to are were it i'm it's now we're out call shall he she they we you i that this those with for on at from by not no my your his their our be been has have had do does did will would can could should as or but which who what when where if about more than".split(" "));
 function isNlList(o){let n=0,e=0;o.forEach(t=>String(t).toLowerCase().split(/[^a-zà-ÿ']+/).forEach(w=>{if(NLW.has(w))n++;if(ENW.has(w))e++}));return n>e?1:e>n?-1:0}
-const optNl=ex=>ex.k==="mc"||ex.k==="read"?!ex.trn&&!!(ex.blank||(ex.tro&&isNlList(ex.o)>=0)||["name","pick","hear"].includes(ex.pic)||(!ex.pic&&!/ · (handeling|toestand)$/.test(ex.o[0])&&isNlList(ex.o)>0)):false;
+const optNl=ex=>ex.k==="mc"||ex.k==="read"?!ex.trn&&!!(ex.nlo||ex.blank||(ex.tro&&isNlList(ex.o)>=0)||["name","pick","hear"].includes(ex.pic)||(!ex.pic&&!/ · (handeling|toestand)$/.test(ex.o[0])&&isNlList(ex.o)>0)):false;
 const fillQ=(ex,t)=>String(ex.q).replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,t);
 const optSay=(ex,i)=>ex.blank||/___/.test(ex.q)?fillQ(ex,ex.o[i]):ex.o[i];
 const quoteNl=ex=>{const m=(String(ex.q).match(/“[^”]+”/g)||[]).map(x=>x.slice(1,-1).replace(/…$/,"")).filter(x=>x!=="Unreal City"&&!isEn(x));return m.sort((a,b)=>b.length-a.length)[0]||""};
 const isEn=t=>{const w=t.toLowerCase().split(/[^a-z']+/);return w.filter(x=>ENW.has(x)&&!NLW.has(x)&&!["we","in","is","was","of","had"].includes(x)).length>0};
 function ansNl(ex){
+  if(ex.full)return ex.full;if(ex.hearq)return ex.hearq;
   if(ex.pic&&ex.pic!=="art")return ex.pic==="sent"?ex.w[3]:ex.pic==="pairs"?"":ex.w[1];
-  if(ex.k==="mc"||ex.k==="read")return ex.trn&&ex.trn[ex.a]?ex.trn[ex.a]:optNl(ex)?optSay(ex,ex.a):ex.say&&isNlList([ex.say])>=0?ex.say:quoteNl(ex);
+  if(ex.k==="mc"||ex.k==="read")return ex.trn&&ex.trn[ex.a]?ex.trn[ex.a]:optNl(ex)?optSay(ex,ex.a):ex.say||quoteNl(ex);
   return ["type","build","listen","dict","gender","speak"].includes(ex.k)?answerText(ex):"";
 }
 const talking=()=>{try{return speechSynthesis.speaking}catch(e){return false}};
@@ -5007,6 +5020,137 @@ render=function(){
   RENDER6();if(!C||S.view!=="profile")return;const h=[...$("view").querySelectorAll("h3")].find(x=>/^Voice and speaking/.test(x.textContent));if(!h)return;
   h.insertAdjacentHTML("afterend",`<p style="margin-bottom:6px">Dutch sound on answers · Geluid bij antwoorden</p><div class="seg">${[[2,"Tap and check"],[1,"Tap only"],[0,"Off"]].map(([v,l])=>`<button class="${asnd()===v?"on":""}" data-q="asnd" data-v="${v}">${l}</button>`).join("")}</div><p class="note" style="margin:6px 0 12px">Tap and check: you hear each answer you tap, then the right answer after checking. The speaker buttons always work.</p>`);
 };
+/* ===== The Big Course: 100 units x 10 lessons (Dec 2026) ===== */
+let BG=[],BPIC={};
+const BLV=[["A1",0,25],["A2",25,55],["B1",55,79],["B2",79,100]],BLI={A1:0,A2:1,B1:2,B2:3};
+const INDEX0=index;
+index=function(){
+  INDEX0();BG=C.big||[];
+  BG.forEach((u,ui)=>{u.full=u.s.map(x=>x[0]+x[1][0]+x[2]);const L={id:"b"+ui,t:u.n,lv:BLI[u.l],vocab:u.w};u.w.forEach((w,i)=>{const id=`v:b${ui}:${i}`;VOC[id]={id,k:"vocab",nl:w[0],en:w[1],lesson:L}});
+    C.passages["big"+ui]={t:u.n,text:u.d.map(x=>"– "+x[0]).join(" "),en:u.d.map(x=>"– "+x[1]).join(" ")}});
+};
+const BL=[["Meet the words","Nieuwe woorden","See and hear five new words"],["Five more","Nog vijf woorden","New words, mixed with the first five"],["First sentences","Eerste zinnen","Understand the words in real sentences"],["The pattern","Het patroon","One grammar point, ten examples"],["Build it","Zelf bouwen","Make the sentences yourself"],["Listen","Luisteren","Understand it by ear"],["Say it","Spreken","Speak until it feels easy"],["The dialogue","Het gesprek","Read, follow and join a conversation"],["Mixed review","Herhalen","Older units come back, just in time"],["Unit check","Eindtoets","Eight out of ten earns the crown"]];
+const BIC=()=>[I.star,PI.tiles,PI.books,I.book,PI.tiles,I.spk,I.mic,PI.pic,I.rev,PI.cup];
+const bgS=()=>S.big||(S.big={d:{},c:{}}),bDone=(u,l)=>!!bgS().d[u+"-"+l],bN=u=>{let n=0;for(let i=0;i<10;i++)n+=bDone(u,i)?1:0;return n},bTot=()=>Object.keys(bgS().d).length;
+const bCur=()=>{const s=bgS();let from=s.at||0;for(let u=from;u<BG.length;u++)if(bN(u)<10)return u;for(let u=0;u<from;u++)if(bN(u)<10)return u;return BG.length-1};
+const bNextL=u=>{for(let i=0;i<10;i++)if(!bDone(u,i))return i;return -1};
+/* ---- exercise builder ---- */
+const nop=t=>t.replace(/[.!?]$/,"").replace(/,/g,"").trim(),pickN=(a,n)=>shuffle(a).slice(0,n);
+const bw=(u,i)=>({nl:BG[u].w[i][0],en:BG[u].w[i][1],u,i});
+const near=(u)=>{const a=[];for(let x=Math.max(0,u-2);x<=Math.min(BG.length-1,u+2);x++)BG[x].w.forEach((w,i)=>a.push({nl:w[0],en:w[1],u:x,i}));return a};
+const samePos=w=>/^(de|het) /.test(w)?0:/en$/.test(w)?1:2;
+function bOpts(w,key){const p=near(w.u).filter(x=>x[key]!==w[key]&&x.en!==w.en&&x.nl!==w.nl),same=shuffle(p.filter(x=>x.u===w.u)),o=same.filter(x=>samePos(x.nl)===samePos(w.nl)).concat(shuffle(p.filter(x=>x.u!==w.u&&samePos(x.nl)===samePos(w.nl))),same),r=[];for(const x of o){if(!r.includes(x[key]))r.push(x[key]);if(r.length===2)break}return [w[key],...r]}
+const xMean=w=>({k:"mc",q:"What does this mean?",say:w.nl,o:bOpts(w,"en"),a:0});
+const xWord=w=>{const pw=BPIC[w.nl];if(pw&&Math.random()<.75){const pool=[pw,...pickN(Object.values(BPIC).filter(x=>x!==pw),7)];return pq(Math.random()<.5?"pick":"name",pw,pool)}return {k:"mc",q:`How do you say “${w.en}”?`,o:bOpts(w,"nl"),a:0,nlo:true}};
+const xType=w=>/^(de|het) \S+$|^\S+$/.test(w.nl)?{k:"type",h:"Write it in Dutch",src:w.en,a:[w.nl],vocab:true,tip:/^(de|het) /.test(w.nl)?"Learn every noun with its article.":null}:xWord(w);
+const xArt=w=>/^(de|het) \S+$/.test(w.nl)?{k:"gender",w:w.nl.replace(/^\S+ /,""),en:w.en,a:w.nl.split(" ")[0]}:xWord(w);
+const xPairs=ws=>({k:"match",q:"Tap the matching pairs",pairs:ws.map(w=>[w.nl,w.en])});
+const bs=(u,i)=>{const s=BG[u].s[i];return {u,i,nl:BG[u].full[i],en:s[3],p:s[0],o:s[1],e:s[2]}};
+const xSent=s=>({k:"mc",q:"What does this mean?",say:s.nl,o:[s.en,...pickN(BG[s.u].s.filter((x,i)=>i!==s.i),2).map(x=>x[3])],a:0});
+const xGap=s=>({k:"mc",q:`${s.p}___${s.e} (${s.en})`,o:s.o.slice(),a:0,blank:true,tr:s.en,tip:BG[s.u].x});
+const xGapT=s=>({k:"type",h:"Write the missing word",src:`${s.p}____${s.e}`,sub:s.en,a:[s.o[0]],strict:true,full:s.nl,tr:s.en});
+const xBuild=(s,n)=>({k:"build",src:s.en,a:nop(s.nl),extra:(n?pickN(s.o.slice(1).flatMap(x=>x.split(" ")).filter(x=>!nop(s.nl).split(" ").includes(x)),n):[]),full:s.nl});
+const xListen=s=>({k:"listen",a:nop(s.nl),en:s.en,extra:pickN(s.o.slice(1).flatMap(x=>x.split(" ")).filter(x=>!nop(s.nl).split(" ").includes(x)),1)});
+const xDict=s=>({k:"dict",a:s.nl,en:s.en});
+const xSpeak=s=>({k:"speak",a:s.nl,en:s.en});
+const xHear=s=>({k:"mc",q:"Which sentence do you hear?",hearq:s.nl,o:[s.nl,...s.o.slice(1).map(x=>s.p+x+s.e)],a:0,tr:s.en,nlo:true});
+function xNext(u,i){const d=BG[u].d,o=[d[i+1][0]];const pool=shuffle([...d.filter((x,j)=>j!==i+1&&j!==i).map(x=>x[0]),...BG[(u+3)%BG.length].d.map(x=>x[0])]).slice(0,2);return {k:"mc",q:"What comes next in the conversation?",say:d[i][0],o:o.concat(pool),a:0,nlo:true,tr:`${d[i][1]} ${d[i+1][1]}`}}
+const older=u=>[1,2,4,8,16,32].map(n=>u-n).filter(x=>x>=0);
+function bLesson(u,l){
+  const W=n=>n.map(i=>bw(u,i)),X=n=>n.map(i=>bs(u,i)),A=[0,1,2,3,4],B=[5,6,7,8,9],all=[...A,...B],sh=n=>shuffle(n);
+  switch(l){
+    case 0:{const w=W(A);return [...w.slice(0,3).map(xMean),xWord(w[0]),xWord(w[1]),...w.slice(3).map(xMean),xWord(w[2]),xWord(w[3]),xArt(w[4]),xPairs(sh(w)),xWord(w[4]),xType(sh(w)[0])]}
+    case 1:{const w=W(B),o=sh(W(A));return [...w.slice(0,3).map(xMean),xWord(w[0]),xArt(o[0]),...w.slice(3).map(xMean),xWord(w[1]),xType(o[1]),xWord(w[3]),xPairs(sh([...w.slice(2),o[2]])),xWord(w[4]),xType(w[2])]}
+    case 2:{const s=X(A);return [xSent(s[0]),xBuild(s[0],0),xSent(s[1]),xGap(s[1]),xSent(s[2]),xBuild(s[2],1),xType(bw(u,sh(A)[0])),xSent(s[3]),xListen(s[3]),xSent(s[4]),xBuild(s[4],1),xPairs(sh(W(all)).slice(0,5))]}
+    case 3:{const s=X(all);return [...sh(s.slice(0,5)).map(xGap),...sh(s.slice(5)).map(xGap),xGapT(s[sh(all)[0]]),xGapT(s[sh(all)[1]])]}
+    case 4:{const s=X(B);return [xSent(s[0]),xBuild(s[0],1),xSent(s[1]),xBuild(s[1],1),xType(bw(u,sh(B)[0])),xSent(s[2]),xBuild(s[2],2),xBuild(s[3],2),xGapT(s[3]),xBuild(s[4],2),xType(bw(u,sh(A)[0])),xBuild(bs(u,sh(A)[0]),2)]}
+    case 5:{const s=X(sh(all));return [xHear(s[0]),xListen(s[1]),xHear(s[2]),xListen(s[3]),xDict(bw2(u,0)),xListen(s[4]),xHear(s[5]),xDict(s[6]),xListen(s[7]),xDict(bw2(u,1)),xDict(s[8]),xHear(s[9])]}
+    case 6:{const s=X(sh(all)),d=BG[u].d.map((x,i)=>({nl:x[0],en:x[1]}));return [xSpeak(bw2(u,2)),xSpeak(bw2(u,3)),xSpeak(s[0]),xBuild(s[1],1),xSpeak(s[1]),xSpeak(s[2]),xGap(s[3]),xSpeak(s[3]),xSpeak(d[0]),xSpeak(d[1]),xSpeak(d[2]),xSpeak(d[3])]}
+    case 7:{const d=BG[u].d,q=BG[u].q;const dl=i=>({nl:d[i][0],en:d[i][1]});return [{k:"read",p:"big"+u,q:q[0],o:q.slice(1),a:0},xNext(u,0),xDl(u,1),xNext(u,1),xBuild2(dl(0)),xNext(u,2),xBuild2(dl(2)),xListen2(dl(3)),xBuild2(dl(1)),xSpeak(dl(0)),xSpeak(dl(2)),xDict(shortest(d))]}
+    case 8:{let us=older(u);const mix=[];if(!us.length)us=[u];us.forEach(x=>{const s=sh(all);mix.push(xGap(bs(x,s[0])),xType(bw(x,s[1])),xBuild(bs(x,s[2]),1),xListen(bs(x,s[3])),xWord(bw(x,s[4])))});const own=sh(all);return sh([...pickN(mix,us.length>1?9:5),xGapT(bs(u,own[0])),xType(bw(u,own[1])),xBuild(bs(u,own[2]),1),...(us.length>1?[]:[xDict(bs(u,own[3])),xGap(bs(u,own[4])),xWord(bw(u,own[5])),xListen(bs(u,own[6]))])])}
+    default:{const s=X(sh(all)),w=W(sh(all));return [xGap(s[0]),xType(w[0]),xBuild(s[1],2),xDict(s[2]),xGapT(s[3]),xBuild(s[4],2),xType(w[1]),xNext(u,1),xListen(s[5]),xGapT(s[6])]}
+  }
+}
+const bw2=(u,i)=>{const w=BG[u].w[(i*3)%10];return {nl:w[0],en:w[1]}},shortest=d=>{const x=[...d].sort((a,b)=>a[0].length-b[0].length)[0];return {nl:x[0],en:x[1]}};
+const xDl=(u,i)=>{const d=BG[u].d;return {k:"mc",q:"What does this mean?",say:d[i][0],o:[d[i][1],...pickN(d.filter((x,j)=>j!==i),2).map(x=>x[1])],a:0}};
+const xBuild2=s=>({k:"build",src:s.en,a:s.nl.replace(/[.!?,]/g,"").trim(),extra:[],full:s.nl}),xListen2=s=>({k:"listen",a:s.nl.replace(/[.!?,]/g,"").trim(),en:s.en,extra:[]});
+/* ---- running and finishing a lesson ---- */
+function bStart(u,l){
+  closeModal();const go=()=>{startRun("drill",bLesson(u,l),{title:`${u+1}.${l+1}`});if(R)R.big={u,l,first:new Map()}};
+  const g=BG[u];if(l===3)modal(`<div class="epi btip"><small>${esc(g.l)}, unit ${u+1}</small><h3>${esc(g.g)}</h3><p class="etx" style="text-align:left">${esc(g.x)}</p><div class="bex">${g.s.slice(0,3).map((s,i)=>`<p lang="nl">${esc(s[0])}<b>${esc(s[1][0])}</b>${esc(s[2])}</p><small>${esc(s[3])}</small>`).join("")}</div><div class="acts"><button class="btn" data-b="go" data-u="${u}">Practise it · Oefenen</button></div></div>`),bGo=go;else go();
+}
+let bGo=null,BLAST=null;
+const SFB4=showFeedback;
+showFeedback=function(res){if(R&&R.big&&R.raw&&!R.big.first.has(R.raw))R.big.first.set(R.raw,!!res.ok);SFB4(res)};
+const FIN4=finish;
+finish=function(){
+  const b=R&&R.big,perf=R&&R.mist===0;if(!b){FIN4();return}
+  const f=[...b.first.values()],pct=f.length?f.filter(Boolean).length/f.length:0,test=b.l===9,pass=!test||pct>=.8,was=bDone(b.u,b.l),g=BG[b.u],s=bgS();
+  if(pass&&!was){s.d[b.u+"-"+b.l]=1;s.at=b.u;S.xp+=7;S.coins+=5;if(b.l<2)g.w.slice(b.l*5,b.l*5+5).forEach((w,i)=>{const id=`v:b${b.u}:${b.l*5+i}`;if(!S.srs[id])S.srs[id]={b:1,due:addDays(1)}})}
+  if(test&&pct>=.95)s.c[b.u]=1;
+  FIN4();if(pass&&!was){bumpDay(7);questBump("lesson",1);renderStats()}
+  const lvd=BLV.find(x=>b.u>=x[1]&&b.u<x[2]),unitUp=pass&&!was&&bN(b.u)===10,lvUp=unitUp&&Array.from({length:lvd[2]-lvd[1]},(_,i)=>bN(lvd[1]+i)).every(n=>n===10);
+  BLAST={u:b.u,l:b.l,unitUp};const dn=$("exw").querySelector(".done");
+  if(dn){const h=dn.querySelector("h2");
+    if(h)h.innerHTML=!pass?`Not yet: ${Math.round(pct*100)}%<span class="bi" lang="nl">Nog niet</span>`:lvUp?`${lvd[0]} complete!<span class="bi" lang="nl">${lvd[0]} voltooid!</span>`:unitUp?`Unit ${b.u+1} complete!<span class="bi" lang="nl">Unit voltooid!</span>`:h.innerHTML;
+    const p=dn.querySelector("h2+p");if(p)p.textContent=!pass?"You need 80% for the crown. Try once more, the questions change.":test?`${Math.round(pct*100)}% right the first time. You can now say: ${g.c.replace(/^I can /,"I can ")}.`:b.l<2?"Five words added to your reviews.":BL[b.l][2]+".";
+    if(pass&&!was)dn.querySelectorAll(".grid2 .tile b").forEach(x=>{if(x.textContent==="+8")x.textContent="+15";else if(x.textContent==="+5")x.textContent="+10"});
+    const n=bN(b.u),nx=bAfter(b.u,b.l),st=dn.querySelector(".ngo")||dn.querySelector(".grid2");
+    if(st)st.insertAdjacentHTML("beforebegin",`<div class="bfin"><div class="str"><b>${n} of 10 lessons in this unit</b><span>${bTot()} of 1,000</span></div><div class="meter"><i style="width:${n*10}%"></i></div>${nx?`<button class="btn ghost wide" data-b="open" data-u="${nx[0]}" data-l="${nx[1]}">Next: ${esc(BL[nx[1]][0])}${nx[0]!==b.u?`, unit ${nx[0]+1}`:""}</button>`:""}</div>`);
+  }
+  if(pass&&!was&&unitUp){cheerNow(true);addGift(lvUp,lvUp?`${lvd[0]} complete · ${lvd[0]} voltooid`:`Unit ${b.u+1} complete · Unit voltooid`)}save();
+};
+function bAfter(u,l){if(!bDone(u,l))return [u,l];const n=bNextL(u);if(n>=0)return [u,n];const c=bCur();return bN(c)<10?[c,Math.max(0,bNextL(c))]:null}
+/* ---- the path ---- */
+let bView=null,bOpen=null;
+const track=()=>S.track||"journey",curBU=()=>bView==null?bCur():bView;
+const segT=()=>`<div class="btr" role="tablist" aria-label="Course"><button role="tab" aria-selected="${track()==="journey"}" class="${track()==="journey"?"on":""}" data-b="track" data-v="journey"><b>Life journey</b><small>75 lessons, A1 to C1</small></button><button role="tab" aria-selected="${track()==="big"}" class="${track()==="big"?"on":""}" data-b="track" data-v="big"><b>Big course</b><small>1,000 lessons, A1 to B2</small></button></div>`;
+const BCOL=["or","blue","teal","tulip","sea","violet","teal"];
+function bigPath(){
+  const u=curBU(),g=BG[u],n=bN(u),cur=bCur(),nl=bNextL(u),k=u%7,c=C.journey.stages[k].c,ic=BIC();
+  let h=segT()+`<section class="land" style="--c:var(--${c});--cd:var(--${c}-d)"><div class="top">${pano(k)}</div><div class="sec"><button class="sl" data-b="units" aria-label="All units"><small>${PI.chev} Unit ${u+1} of 100, level ${g.l}<em>${n} of 10</em></small><b>${esc(g.t)}</b><span class="spb"><i style="width:${n*10}%"></i></span></button><button class="sr2" data-b="tip" data-u="${u}" aria-label="Grammar of this unit">${I.book}</button></div><p class="bcan">${esc(g.c)}</p><div class="road">`;
+  BL.forEach((b,j)=>{const d=bDone(u,j),can=d||j===0||bDone(u,j-1),cr=j===nl,up=bOpen===j,o=PX[j%8],m=j%8===2?"l":j%8===6?"r":"",sm=j===4?"l":j===8?"r":"";
+    h+=`<div class="stop ${j?"":"first"} ${cr&&j?"here":""} ${up?"pop":""}" style="--x:${o}" ${cr?'id="pcur"':""}>${m?`<div class="bigp ${m}" aria-hidden="true">${bigProp(k,(j>>2)+u)}</div>`:""}${sm?`<span class="scn ${sm} ${d?"":"off"}" aria-hidden="true">${picSvg(SMALL[k][(j>>2)%3])}</span>`:""}<button class="dn ${d||cr?"":"off"} ${d&&j===9?"gold":""} ${cr?"cur":""}" data-b="stop" data-j="${j}" aria-expanded="${up}" aria-label="${esc(b[0])}, ${d?"completed":cr?"start here":can?"open":"locked"}">${cr?'<span class="halo"></span>':""}${d&&j<9?I.check:!can?I.lock:ic[j]||I.star}</button>${up?`<div class="pp ${can?"":"off"}" role="dialog"><b>${esc(b[0])}</b><p>${esc(can?b[2]:"Finish the lesson above to open this one.")}</p>${can?`<button class="btn" data-b="start" data-u="${u}" data-l="${j}">${d?"Practise again · Nog een keer":"Start · Beginnen"}</button>`:""}</div>`:""}</div>`});
+  if(nl>=0)h+=boatHTML();
+  h+=`</div>`;
+  if(u!==cur)h+=`<button class="btn wide" data-b="unit" data-u="${cur}">Go to unit ${cur+1} · Naar mijn unit</button>`;
+  if(u+1<BG.length){const x=BG[u+1];h+=`<div class="card upn" style="--c:var(--${C.journey.stages[(u+1)%7].c})"><div class="wp">${pano((u+1)%7)}</div><p style="margin:0">Next, unit ${u+2}, ${x.l}</p><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p><button class="btn ghost sm" data-b="unit" data-u="${u+1}">Look ahead</button></div>`}
+  return h+`</section>`;
+}
+function unitsSheet(){
+  const cur=curBU();
+  modal(`<div class="bun"><h3>100 units<span class="bi" lang="nl">${bTot()} van 1000 lessen klaar</span></h3><p class="note">Every unit is open, so start where it feels right.</p>${BLV.map(([l,a,z])=>{let d=0;for(let i=a;i<z;i++)d+=bN(i);const inn=cur>=a&&cur<z;return `<details ${inn?"open":""}><summary><b>${l}</b><span>${z-a} units</span><em>${d} of ${(z-a)*10}</em></summary><div class="lst">${BG.slice(a,z).map((g,j)=>{const i=a+j,n=bN(i);return `<button data-b="unit" data-u="${i}" class="${i===cur?"now":""}"><span class="bnum ${n===10?"ok":""}">${n===10?I.check:i+1}</span><span class="lt"><b>${esc(g.t)}</b><span>${esc(g.g)}</span></span><small>${n?n+"/10":""}</small></button>`}).join("")}</div></details>`}).join("")}<div class="acts"><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`);
+  const n=document.querySelector("#mbox .now");if(n)n.scrollIntoView({block:"center"});
+}
+function tipSheet(u){const g=BG[u];modal(`<div class="epi btip"><small>${esc(g.l)}, unit ${u+1}</small><h3>${esc(g.g)}</h3><p class="etx" style="text-align:left">${esc(g.x)}</p><div class="bex">${g.s.slice(0,4).map(s=>`<p lang="nl">${esc(s[0])}<b>${esc(s[1][0])}</b>${esc(s[2])}</p><small>${esc(s[3])}</small>`).join("")}</div><h3 style="font-size:20px;margin-top:18px">Words</h3><div class="bwl">${g.w.map(w=>`<button data-act="say" data-t="${esc(w[0])}"><b lang="nl">${esc(w[0])}</b><span>${esc(w[1])}</span></button>`).join("")}</div><div class="acts"><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`)}
+const PATH0=pathView;
+pathView=function(){if(!BG.length)return PATH0();if(!Object.keys(BPIC).length)PW.flat().forEach(w=>BPIC[w[1]]=w);return track()==="big"?bigPath():segT()+PATH0()};
+/* extras in the question screen */
+const REX6=renderEx;
+renderEx=function(){REX6();const ex=R&&R.cur,E=$("ex");if(!ex||!E)return;
+  if(ex.sub){const s=E.querySelector(".src,.ask");if(s)s.insertAdjacentHTML("afterend",`<p class="en bsub">${esc(ex.sub)}</p>`)}
+  if(ex.hearq){const h=E.querySelector("h3");h.insertAdjacentHTML("afterend",canSpeak()?listenBtns(ex.hearq):`<p class="en" lang="nl">${esc(ex.hearq)}</p>`);E.querySelectorAll(".ospk").forEach(b=>b.remove());if(canSpeak())say(ex.hearq)}
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-b]");
+  if(!b){if(bOpen!=null&&track()==="big"&&S&&S.view==="learn"&&!R&&!(e.target.closest&&e.target.closest(".pp,#modal"))){bOpen=null;render()}return}
+  const a=b.dataset.b,u=+b.dataset.u;
+  if(a==="track"){closeModal();S.track=b.dataset.v;bView=null;bOpen=null;save();render();scrollTo(0,0);setTimeout(()=>scrollTo(0,0),60)}
+  else if(a==="stop"){const j=+b.dataset.j;bOpen=bOpen===j?null:j;render()}
+  else if(a==="start"){bOpen=null;bStart(u,+b.dataset.l)}
+  else if(a==="go"){closeModal();const g=bGo;bGo=null;if(g)g()}
+  else if(a==="open"){const l=+b.dataset.l;if(!$("lesson").hidden)closeLesson();S.track="big";bView=null;bgS().at=u;bStart(u,l)}
+  else if(a==="units")unitsSheet();
+  else if(a==="tip")tipSheet(u);
+  else if(a==="unit"){closeModal();bView=u;if(bN(u)<10)bgS().at=u;bOpen=null;save();render();scrollTo(0,0)}
+});
+/* dialogue lines on their own rows */
+const REX7=renderEx;
+renderEx=function(){REX7();const ex=R&&R.cur,E=$("ex");if(!ex||!E||ex.k!=="read"||!/^big/.test(ex.p))return;const p=E.querySelector('.passage > div[lang="nl"]'),d=BG[+ex.p.slice(3)].d;if(p)p.innerHTML=d.map(x=>`<span class="snt dl">${esc(x[0])}</span>`).join("")};
+/* one welcome to the new course */
+const RENDER7=render;
+render=function(){RENDER7();if(C&&BG.length&&S&&S.view==="learn"&&!S.bigSeen)setTimeout(()=>{if(S.bigSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.bigSeen=1;save();
+  modal(`<div class="epi"><div class="ept" style="height:170px"><div class="wpan" style="--c:var(--teal);position:absolute;inset:0;margin:0;height:auto">${pano(6)}</div><div class="epl" style="width:104px">${ME}</div></div><h3>1,000 new lessons<span class="bi" lang="nl">1000 nieuwe lessen</span></h3><p class="etx" style="text-align:left">The Big course takes you from A1 to B2 in 100 units. Your life journey stays as it is, and you can switch at the top of Learn.</p><div class="acts"><button class="btn ghost" data-act="mclose">Later · Straks</button><button class="btn" data-b="track" data-v="big">Open it · Openen</button></div></div>`)},1500)};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
