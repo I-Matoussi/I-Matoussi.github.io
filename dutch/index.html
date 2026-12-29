@@ -1058,6 +1058,21 @@ button.stat{border:0;background:none;padding:6px 2px;margin:-6px -2px;color:inhe
 .sci{list-style:none;padding:0;margin:0;display:grid;gap:14px}.sci b,.sci span{display:block}.sci span{color:var(--ink)}.sci a{font-size:14px}
 @media(max-width:899px){.epi .ept{margin:-18px -18px 14px}}
 #view>.reg{margin-top:18px}
+/* town */
+#town{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;overscroll-behavior:contain}
+.twh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg)}.twh>div{flex:1}.twh h1{font:800 24px/1.1 "Baloo 2",Nunito,sans-serif;margin:0}.twh h1 span,.twk b span{font-size:15px;color:var(--mute);margin-left:8px;font-weight:700}.twh .ib{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:30px;line-height:1;display:grid;place-items:center}.twh .ib svg{width:24px;height:24px}.twc{display:flex;gap:6px;align-items:center;color:var(--ink);font-weight:800}
+.tws{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:light-dark(#ffe3cf,#1a2244)}:root[data-theme=dark] .tws{background:#1a2244}
+.twr{position:relative;display:flex;min-width:100%;width:max-content;padding:30px 20px 92px}.twsky{position:absolute;left:0;top:0;width:100%}.twq{position:absolute;left:0;right:0;bottom:80px;height:14px;background:var(--teal);border-bottom:6px solid #fff3dc}.twa{position:absolute;left:0;right:0;bottom:0;height:80px;background:var(--water);overflow:hidden}
+.twa .bt{position:absolute;width:104px;bottom:12px;left:-120px;animation:twsail 26s linear infinite}.twa .bt svg{width:100%;display:block}@keyframes twsail{to{left:100%}}
+.plot{position:relative;z-index:1;width:142px;height:150px;border:0;background:none;padding:0;display:flex;align-items:flex-end;flex:none}.plot svg{width:100%;height:auto;display:block;overflow:visible}.plot.empty span{margin:0 auto 8px;width:104px;height:64px;display:grid;place-items:center;border:3px dashed light-dark(#b8440a,#8fa0d8);border-radius:14px;font-weight:800;font-size:28px;color:light-dark(#b8440a,#c3cdf2)}.plot.empty.sel span{border-style:solid;font-size:15px;background:var(--card)}
+.plot.neu .bld{animation:rise .9s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 0}@keyframes rise{from{transform:scaleY(0)}}
+.twb{max-width:760px;margin:0 auto;padding:18px 16px 60px}.twk b{font:800 26px/1.1 "Baloo 2",Nunito,sans-serif}.twk>span{display:block;color:var(--mute);font-weight:600;margin:4px 0 8px}.twk .meter,.ngo .meter{display:block;height:12px;border-radius:8px;background:var(--lock);overflow:hidden}.twk .meter i,.ngo .meter i{display:block;height:100%;background:var(--or);border-radius:8px}.twb .h2l span{font-size:15px;color:var(--mute)}
+.twg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.twi{border:2px solid var(--edge);border-radius:18px;padding:10px;text-align:center;background:var(--card);display:flex;flex-direction:column}.twi.wish{border-color:var(--or)}.twi>svg{width:100%;height:112px}.twi:not(.can)>svg{opacity:.75}.twi b{font-size:16px}.twi>small{color:var(--mute);margin-bottom:8px;font-size:14px}.twi .btn{margin-top:auto;width:100%}.twi .btn small{display:block;font-size:13px;opacity:.85}
+.twp{height:170px;margin-bottom:8px}.twp svg{height:100%;max-width:100%}
+.ngo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:18px;padding:10px 14px;margin:14px 0}.ngo>svg{width:74px;height:72px;flex:none}.ngo>span{flex:1;min-width:0}.ngo b,.ngo small{display:block}.ngo small{color:var(--mute);margin-bottom:6px;font-size:14px}.ngo.can{border-color:var(--or)}
+.twcard{margin:18px 0 12px}.twcard>svg{width:92px;height:90px;flex:none}.dprow{margin-bottom:4px}
+.duel{text-align:center}.duel .btn{margin-top:12px}.dvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.dvs div{border:2px solid var(--edge);border-radius:14px;padding:10px}.dvs .w{border-color:var(--or)}.dvs b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif}.dvs span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.twa .bt{animation:none;left:30%}.plot.neu .bld{animation:none}}
 </style>
 </head>
 <body>
@@ -4209,7 +4224,7 @@ renderNav=function(){
 };
 renderStats=function(){
   const st=streakNow();
-  $("stats").innerHTML=`<span class="stat" title="Level">${I.medal.replace('fill="currentColor"','fill="var(--violet)"')}${esc(C.levels[curLv()].id)}</span><button class="stat ${st?"":"dim"}" data-h="today" aria-label="Day streak: ${st}. Open today">${st?I.flame:I.flameoff}${st}</button><button class="stat" data-h="today" aria-label="${dayXP()} of ${GOAL} XP today. Open today" style="color:var(--or)">${I.bolt}${dayXP()}/${GOAL}</button><span class="stat" title="Dubbeltjes" style="color:#b87400">${I.coin}${S.coins}</span>${isStandalone()?"":`<button class="getapp" data-act="install" aria-label="Install the app on this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Install</button>`}`;
+  $("stats").innerHTML=`<span class="stat" title="Level">${I.medal.replace('fill="currentColor"','fill="var(--violet)"')}${esc(C.levels[curLv()].id)}</span><button class="stat ${st?"":"dim"}" data-h="today" aria-label="Day streak: ${st}. Open today">${st?I.flame:I.flameoff}${st}</button><button class="stat" data-h="today" aria-label="${dayXP()} of ${GOAL} XP today. Open today" style="color:var(--or)">${I.bolt}${dayXP()}/${GOAL}</button><button class="stat" data-t="town" aria-label="${S.coins} dubbeltjes. Open my town" title="Dubbeltjes" style="color:#b87400">${I.coin}${S.coins}</button>${isStandalone()?"":`<button class="getapp" data-act="install" aria-label="Install the app on this device"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>Install</button>`}`;
 };
 renderRail=function(){
   const q=quests();
@@ -4782,7 +4797,7 @@ render=function(){
   if(S.view==="puzzles"){const h=[...$("view").querySelectorAll(".h2l")].find(x=>x.textContent==="Today"),g=regatta();if(h&&g)h.insertAdjacentHTML("beforebegin",g)}
   if(S.view==="profile"){const L=[...$("view").querySelectorAll(".lst")].pop();if(L){const d=document.createElement("div");d.innerHTML=SCI;L.appendChild(foldRow("sci","blue",picSvg("brain"),"Why this app works","The research behind it",[d.firstChild]))}}
 };
-const SCI=`<div class="card"><h3>Why</h3><ul class="sci">${[["Free choice, skill and connection","Games hold people when they feel free and capable. So you set the goal and the time.","Ryan, Rigby & Przybylski, 2006","https://doi.org/10.1007/s11031-006-9051-8"],["A story","Learning games work better on behaviour with a story in them. Hence the Golden Tulip.","Sailer & Homner, 2020","https://doi.org/10.1007/s10648-019-09498-w"],["Rest days","Goals with a small reserve kept people going after a failure.","Sharif & Shu, 2021","https://econpapers.repec.org/RePEc:eee:jobhdp:v:163:y:2021:i:c:p:17-29"],["Recovering a streak","Seeing a broken streak puts people off. So yours can be won back.","Silverman & Barasch, 2023","https://doi.org/10.1093/jcr/ucac029"],["A plan","Deciding when and where makes it likelier that you do it.","Gollwitzer & Sheeran, 2006","https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f"],["The right difficulty","In computer models, learning was fastest at about 85% right. The app adjusts as you go.","Wilson et al., 2019","https://doi.org/10.1038/s41467-019-12552-4"]].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a></li>`).join("")}</ul></div>`;
+const SCI=`<div class="card"><h3>Why</h3><ul class="sci">${[["Free choice, skill and connection","Games hold people when they feel free and capable. So you set the goal and the time.","Ryan, Rigby & Przybylski, 2006","https://doi.org/10.1007/s11031-006-9051-8"],["A story","Learning games work better on behaviour with a story in them. Hence the Golden Tulip.","Sailer & Homner, 2020","https://doi.org/10.1007/s10648-019-09498-w"],["Rest days","Goals with a small reserve kept people going after a failure.","Sharif & Shu, 2021","https://econpapers.repec.org/RePEc:eee:jobhdp:v:163:y:2021:i:c:p:17-29"],["Recovering a streak","Seeing a broken streak puts people off. So yours can be won back.","Silverman & Barasch, 2023","https://doi.org/10.1093/jcr/ucac029"],["A plan","Deciding when and where makes it likelier that you do it.","Gollwitzer & Sheeran, 2006","https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f"],["Your own town","People value things more when they built them themselves (the IKEA effect).","Norton, Mochon & Ariely, 2012","https://doi.org/10.1016/j.jcps.2011.08.002"],["The next goal","People try harder as a reward gets closer, so you always see how near it is.","Kivetz, Urminsky & Zheng, 2006","https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal"],["The right difficulty","In computer models, learning was fastest at about 85% right. The app adjusts as you go.","Wilson et al., 2019","https://doi.org/10.1038/s41467-019-12552-4"]].map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span><a href="${x[3]}" target="_blank" rel="noopener">${x[2]}</a></li>`).join("")}</ul></div>`;
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-h]");if(!b||!S)return;const h=b.dataset.h,i=+b.dataset.i;
   if(h==="today")todaySheet();else if(h==="ep")episode(i);else if(h==="eps")episodes();else if(h==="plan")planSheet();
@@ -4793,6 +4808,130 @@ document.addEventListener("click",e=>{
   else if(h==="cue"){S.plan={c:i,t:CUES[i][2]};save();planSheet()}
   else if(h==="goal"){S.goal=+b.dataset.v;save();setGoal();render();planSheet()}
 });
+/* ===== My town, friend duel, next goal (Dec 2026) ===== */
+const em=(k,s)=>`<g transform="translate(${-16*s} ${-31*s}) scale(${s})">${PIC[k].replace(/(id="|url\(#|href="#)/g,`$1t${k}-`)}</g>`;
+const church=()=>`<rect x="-14" y="-50" width="68" height="50" fill="${Q.ord}"/><path d="M-18 -50L-4 -74H46L58 -50z" fill="${Q.blued}"/><rect x="-46" y="-92" width="32" height="92" fill="${Q.or}"/><path d="M-50 -92L-30 -134L-10 -92z" fill="${Q.teald}"/><circle cx="-30" cy="-78" r="8" fill="#fff" stroke="${Q.ink}" stroke-width="2"/><path d="M-30 -78v-5M-30 -78h4" stroke="${Q.ink}" stroke-width="2"/><path d="M-38 0v-20a8 8 0 0116 0V0z" fill="${Q.ink}"/>${[0,18,36].map(x=>`<path d="M${x} -14v-18a5 5 0 0110 0v18z" fill="${Q.glass}" stroke="#fff" stroke-width="2"/>`).join("")}`;
+const station=()=>`<rect x="-68" y="-44" width="136" height="44" fill="${Q.or}"/><path d="M-68 -44a68 40 0 01136 0z" fill="${Q.bluel}"/><path d="M-68 -44a68 40 0 01136 0M-40 -44v-31M0 -44v-40M40 -44v-31" fill="none" stroke="${Q.blued}" stroke-width="4"/>${[-58,-34,20,44].map(x=>`<rect x="${x}" y="-32" width="14" height="18" fill="${Q.glass}" stroke="#fff" stroke-width="2"/>`).join("")}<path d="M-11 0v-26h22V0z" fill="${Q.ink}"/><rect x="-24" y="-60" width="48" height="13" rx="3" fill="${Q.blued}"/><circle cy="-53.500" r="4" fill="${Q.gold}"/>`;
+const shop=(a,b,p)=>`<rect x="-48" y="-62" width="96" height="62" fill="${a}"/><path d="M-54 -62h108l-8 -14h-92z" fill="${b}"/><path d="M-52 -40h104l5 13h-114z" fill="#fff"/>${[-52,-18,16].map(x=>`<path d="M${x} -40h17l1 13h-19z" fill="${b}"/>`).join("")}<rect x="-40" y="-24" width="46" height="24" fill="${Q.glass}"/><path d="M16 0v-22h20V0z" fill="${Q.ink}"/><g transform="translate(-17 -1)">${em(p,.7)}</g>`;
+const bridge=()=>`<path d="M-70 0Q0 -62 70 0h-22Q0 -34 -48 0z" fill="${Q.ord}"/><path d="M-70 -16Q0 -78 70 -16M-46 -8v-22M-22 -24v-22M0 -30v-20M22 -24v-22M46 -8v-22" fill="none" stroke="${Q.ink}" stroke-width="3.500"/>${[-46,46].map(x=>`<path d="M${x} -30v-34" stroke="${Q.ink}" stroke-width="3"/><circle cx="${x}" cy="-68" r="7" fill="${Q.gold}"/>`).join("")}`;
+const TW=[
+["cottage","het huisje","the cottage",0,"Mijn huisje staat aan het water.","My cottage stands by the water.",()=>cottage()],
+["tree","de boom","the tree",20,"De vogels zitten in de boom.","The birds are sitting in the tree.",()=>tree(Q.teal,112)],
+["bike","de fiets","the bicycle",30,"Zonder fiets kom je nergens.","Without a bicycle you get nowhere.",()=>em("bicycle",2.3)],
+["ducks","de eenden","the ducks",40,"De eenden zwemmen in de gracht.","The ducks are swimming in the canal.",()=>at(-26,0,1,em("duck",1.7))+at(28,0,1,em("duck",1.2))],
+["baker","de bakkerij","the bakery",60,"Bij de bakkerij ruikt het naar vers brood.","At the bakery it smells of fresh bread.",()=>shop(Q.cream,Q.or,"bread")],
+["field","het tulpenveld","the tulip field",70,"In april bloeit het tulpenveld.","In April the tulip field is in bloom.",()=>field(130)],
+["row","de grachtenhuizen","the canal houses",90,"De grachtenhuizen zijn smal en hoog.","The canal houses are narrow and tall.",()=>row([Q.or,Q.blue,Q.tul],1)],
+["cafe","het café","the café",100,"We drinken koffie bij het café.","We drink coffee at the café.",()=>cafe()],
+["cow","de koe","the cow",50,"De koe geeft elke dag melk.","The cow gives milk every day.",()=>em("cow",2.6)],
+["cheese","de kaaswinkel","the cheese shop",110,"In de kaaswinkel mag je proeven.","In the cheese shop you may taste.",()=>shop(Q.gold,Q.blue,"cheese-wedge")],
+["bridge","de brug","the bridge",120,"De brug gaat open voor de boten.","The bridge opens for the boats.",()=>bridge()],
+["school","de school","the school",130,"De school begint om half negen.","School starts at half past eight.",()=>schoolh()],
+["flowers","de bloemenkraam","the flower stall",80,"Bij de bloemenkraam koop ik tulpen.","I buy tulips at the flower stall.",()=>shop(Q.teall,Q.tul,"tulip")],
+["mill","de molen","the windmill",160,"De molen draait in de wind.","The windmill turns in the wind.",()=>mill()],
+["huts","de strandhuisjes","the beach huts",130,"De strandhuisjes staan vlak bij zee.","The beach huts stand close to the sea.",()=>huts()],
+["books","de boekwinkel","the bookshop",140,"In de boekwinkel vergeet ik de tijd.","In the bookshop I forget the time.",()=>shop(Q.vio,Q.orl,"books")],
+["church","de kerk","the church",180,"De klok van de kerk slaat twaalf uur.","The church clock strikes twelve.",()=>church()],
+["light","de vuurtoren","the lighthouse",170,"De vuurtoren helpt de schepen.","The lighthouse helps the ships.",()=>lighth()],
+["turb","de windmolens","the wind turbines",150,"De windmolens maken groene stroom.","The wind turbines make green electricity.",()=>at(-26,0,1,turb(108))+at(28,0,.8,turb(108))],
+["station","het station","the station",220,"De trein vertrekt van het station.","The train leaves from the station.",()=>station()],
+["museum","het museum","the museum",250,"In het museum hangt een beroemd schilderij.","A famous painting hangs in the museum.",()=>museum()],
+["row2","de Gouden Bocht","the Golden Bend",240,"Rijke kooplieden woonden in de Gouden Bocht.","Rich merchants lived in the Golden Bend.",()=>row([Q.teal,Q.orl,Q.blued],3)],
+["uni","de universiteit","the university",300,"Zij studeert aan de universiteit.","She studies at the university.",()=>uni()],
+["castle","het kasteel","the castle",400,"Rond het kasteel ligt een gracht.","Around the castle there is a moat.",()=>em("castle",3.6)]
+].map(x=>({k:x[0],nl:x[1],en:x[2],c:x[3],s:x[4],t:x[5],d:x[6]}));
+const TWK=k=>TW.find(x=>x.k===k),twSvg=k=>`<svg viewBox="-75 -140 150 146" aria-hidden="true"><ellipse cy="1" rx="62" ry="4.500" fill="${Q.ink}" opacity=".12"/><g class="bld">${TWK(k).d()}</g></svg>`;
+const TRANKS=[[0,"Hamlet","Gehucht"],[4,"Village","Dorp"],[9,"Small town","Stadje"],[15,"City","Stad"],[21,"Capital","Hoofdstad"],[24,"Complete","Compleet"]];
+const twn=()=>S.town||(S.town={p:{0:"cottage"},wish:null}); /* the first house is a gift */
+const twOwn=()=>Object.values(twn().p),twN=()=>twOwn().length,tRankOf=n=>TRANKS.filter(r=>n>=r[0]).pop();
+const twPlots=()=>Math.min(TW.length,Math.max(6,twN()+3));
+const twNext=()=>{const o=twOwn(),w=twn().wish;if(w&&!o.includes(w))return TWK(w);return TW.filter(x=>!o.includes(x.k)).sort((a,b)=>a.c-b.c)[0]};
+let TSEL=null;
+function townHTML(neu){
+  const t=twn(),n=twN(),r=tRankOf(n),nx=TRANKS.find(x=>x[0]>n),o=twOwn(),w=twNext();
+  let pl="";for(let i=0;i<twPlots();i++){const k=t.p[i];pl+=k?`<button class="plot ${neu===i?"neu":""}" data-t="see" data-i="${i}" aria-label="${esc(TWK(k).en)}">${twSvg(k)}</button>`:`<button class="plot empty ${TSEL===i?"sel":""}" data-t="plot" data-i="${i}" aria-label="Empty plot ${i+1}"><span>${TSEL===i?"Here · Hier":"+"}</span></button>`}
+  return `<div class="twh"><button class="ib" data-t="close" aria-label="Close">${I.x||"×"}</button><div><h1>${esc((S.cname||"").trim()?(S.cname.trim().split(" ")[0]+"'s town"):"My town")}<span lang="nl">Mijn stad</span></h1></div><b class="twc">${COIN()}${S.coins}</b></div>
+  <div class="tws" id="tws"><div class="twr"><svg class="twsky" aria-hidden="true" width="100%" height="120"><circle cx="86%" cy="42" r="22" fill="${Q.gold}"/><svg x="12%" y="22" overflow="visible">${at(40,26,.8,cloud())}</svg><svg x="58%" y="10" overflow="visible">${at(40,26,.6,cloud())}</svg></svg>${pl}<div class="twq"></div><div class="twa"><i class="bt">${HULL}</i></div></div></div>
+  <div class="twb"><div class="twk"><b>${r[1]}<span lang="nl">${r[2]}</span></b><span>${nx?`${nx[0]-n} more to become a ${nx[1].toLowerCase()==="complete"?"finished town":nx[1].toLowerCase()}`:"You built it all"}</span><div class="meter"><i style="width:${nx?Math.round((n-r[0])/(nx[0]-r[0])*100):100}%"></i></div></div>
+  ${n<TW.length?`<h2 class="h2l">Build<span lang="nl"> Bouwen</span></h2>`:`<p>Every building stands. Tap one to hear its sentence.</p>`}<div class="twg">${TW.filter(x=>!o.includes(x.k)).sort((a,b)=>a.c-b.c).map(x=>{const can=S.coins>=x.c;return `<div class="twi ${can?"can":""} ${w&&w.k===x.k?"wish":""}">${twSvg(x.k)}<b lang="nl">${esc(x.nl)}</b><small>${esc(x.en)}</small>${can?`<button class="btn sm" data-t="buy" data-k="${x.k}">Build ${x.c}</button>`:`<button class="btn ghost sm" data-t="wish" data-k="${x.k}">${w&&w.k===x.k?"Saving for this":"Save for this"}<small>${x.c-S.coins} to go</small></button>`}</div>`}).join("")}</div></div>`;
+}
+const COIN=()=>`<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b87a00"/><circle cx="12" cy="11" r="9.500" fill="${Q.gold}"/><path d="M9 7.500l3 -1.500v10" fill="none" stroke="#8a5a00" stroke-width="2.400" stroke-linecap="round"/></svg>`;
+function openTown(neu){
+  closeModal();let d=$("town"),y=0,x=null;if(d){y=d.scrollTop;const s=$("tws");x=s&&s.scrollLeft}else{d=document.createElement("div");d.id="town";d.setAttribute("role","dialog");d.setAttribute("aria-label","My town");document.body.appendChild(d);document.body.style.overflow="hidden"}
+  d.innerHTML=townHTML(neu);d.scrollTop=neu!=null?0:y;const s=$("tws");
+  if(neu!=null||x==null){const el=s.querySelector(neu!=null?".neu":".plot.empty");if(el)s.scrollLeft=Math.max(0,el.offsetLeft-s.clientWidth/2+70)}else s.scrollLeft=x;save();
+}
+function closeTown(){const d=$("town");if(d)d.remove();document.body.style.overflow="";TSEL=null;render()}
+function buySheet(k){
+  const x=TWK(k),ds=shuffle(TW.filter(z=>z.k!==k)).slice(0,2),op=shuffle([x,...ds]);
+  modal(`<div class="epi twx"><div class="twp">${twSvg(k)}</div><h3>What is “${esc(x.en)}” in Dutch?</h3><div class="eop">${op.map(o=>`<button class="opt" data-t="ans" data-k="${k}" data-v="${o.k}" lang="nl">${esc(o.nl)}</button>`).join("")}</div><p class="note">Answer right and it is yours for ${x.c} dubbeltjes.</p><div class="acts"><button class="btn ghost" data-act="mclose">Not now · Nog niet</button></div></div>`);
+}
+function build(k){
+  const x=TWK(k),t=twn();if(S.coins<x.c||twOwn().includes(k))return;
+  let i=TSEL!=null&&!t.p[TSEL]?TSEL:0;while(t.p[i])i++;
+  const r0=tRankOf(twN())[1];S.coins-=x.c;t.p[i]=k;if(t.wish===k)t.wish=null;TSEL=null;save();openTown(i);
+  const r1=tRankOf(twN());if(r1[1]!==r0){cheerNow(true);toast(`Your town is now a ${r1[1].toLowerCase()} · ${r1[2]}!`)}else{cheerNow(false);toast(`${x.nl[0].toUpperCase()+x.nl.slice(1)} staat er!`)}
+  if(canSpeak())setTimeout(()=>say(x.s),1500);
+}
+function seeSheet(i){const x=TWK(twn().p[i]);modal(`<div class="epi twx"><div class="twp">${twSvg(x.k)}</div><h3 lang="nl">${esc(x.nl)}<span class="bi">${esc(x.en)}</span></h3><p class="etx" lang="nl" style="text-align:center">${esc(x.s)}</p><p class="een" style="text-align:center">${esc(x.t)}</p><div class="acts"><button class="btn ghost" data-act="say" data-t="${esc(x.s)}">${I.spk} Listen</button><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`)}
+/* the nearest goal, on the finish screen and on Learn */
+function nextGoal(){const x=twNext();if(!x)return "";const can=S.coins>=x.c,p=Math.min(100,Math.round(S.coins/x.c*100));
+  return `<button class="ngo ${can?"can":""}" data-t="town">${twSvg(x.k)}<span><b>${can?`You can build ${esc(x.en)}`:`${x.c-S.coins} dubbeltjes to ${esc(x.en)}`}</b><small lang="nl">${esc(x.nl)}</small><span class="meter"><i style="width:${p}%"></i></span></span></button>`}
+/* duel by link: no account, no server; the link carries the words and the score */
+const flatW=()=>PW.flat();
+const DT=["pick","name","sent","art","hear","name","sent","pick"];
+function duelItems(ix){const F=flatW(),ws=ix.map(i=>F[i]);return ws.map((w,i)=>pq(DT[i],w,ws))}
+function startDuel(vs){const F=flatW(),cap=PW.slice(0,Math.max(1,Math.min(curStage()+1,7))).flat().length;
+  const ix=vs?vs.w:shuffle(F.map((_,i)=>i).slice(0,cap)).slice(0,8);const d=$("town");if(d)closeTown();closeModal();startRun("drill",duelItems(ix),{title:vs?`Duel with ${vs.n}`:"Duel"});if(R)R.duel={w:ix,vs,t:Date.now(),first:new Map()}}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+function dec(s){try{const a=JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))))),n=flatW().length;if(!Array.isArray(a)||!Array.isArray(a[3])||a[3].length!==8||!a[3].every(i=>Number.isInteger(i)&&i>=0&&i<n))return null;const ok=Math.floor(+a[1]),s2=Math.floor(+a[2]);if(!(ok>=0&&ok<=8&&s2>=0&&s2<36000))return null;return {n:String(a[0]||"A friend").slice(0,24),ok,s:s2,w:a[3]}}catch(e){return null}}
+let LASTD=null;const dName=()=>(S.dname!=null?S.dname:(S.cname||"").trim().split(" ")[0]||"").slice(0,24);
+const duelUrl=()=>APP_URL+"#d="+enc([dName().trim()||"A friend",LASTD.ok,LASTD.s,LASTD.w]);
+const duelMsg=()=>`I got ${LASTD.ok} out of 8 Dutch words in ${LASTD.s} seconds. Can you beat me? `;
+function duelCard(){const v=LASTD.vs,win=v&&(LASTD.ok>v.ok||(LASTD.ok===v.ok&&LASTD.s<v.s)),tie=v&&LASTD.ok===v.ok&&LASTD.s===v.s;
+  return `<div class="card duel">${v?`<h3>${tie?"A draw!":win?"You win!":esc(v.n)+" wins this one"}<span class="bi" lang="nl">${tie?"Gelijkspel!":win?"Jij wint!":"Volgende keer beter"}</span></h3><div class="dvs"><div class="${win?"w":""}"><b>${LASTD.ok}/8</b><span>You, ${LASTD.s} s</span></div><div class="${!win&&!tie?"w":""}"><b>${v.ok}/8</b><span>${esc(v.n)}, ${v.s} s</span></div></div>`:`<h3>${LASTD.ok} out of 8 in ${LASTD.s} seconds</h3><p class="note">Send these same 8 words to a friend.</p>`}<label class="cname"><span>Your name · Je naam</span><input id="dname" maxlength="24" value="${esc(dName())}" placeholder="Type your name"></label><button class="btn wide" data-t="share">${v?"Send your score back":"Challenge a friend"}</button></div>`}
+async function shareDuel(){const u=duelUrl(),t=duelMsg();if(navigator.share){try{await navigator.share({title:"Dutch duel",text:t,url:u});return}catch(e){if(e&&e.name==="AbortError")return}}
+  modal(`<div class="epi"><h3>Send your duel<span class="bi" lang="nl">Stuur je duel</span></h3><div class="acts" style="flex-direction:column"><a class="btn wide" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t+u)}">Send on WhatsApp</a><button class="btn ghost wide" data-t="copy">Copy the link</button><button class="btn ghost wide" data-act="mclose">Close · Sluiten</button></div></div>`)}
+function duelIn(){const m=/^#d=([\w-]+)/.exec(location.hash);if(!m)return;const d=dec(m[1]);try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(!d){toast("This duel link is not complete");return}DIN=d;modal(`<div class="epi"><div class="ept">${picSvg("trophy")}<div class="epl">${ME}</div></div><h3>${esc(d.n)} challenges you<span class="bi" lang="nl">${esc(d.n)} daagt je uit</span></h3><p class="etx" style="text-align:center">${d.ok} out of 8 in ${d.s} seconds. Same 8 words. Ready?</p><div class="acts"><button class="btn ghost" data-act="mclose">Not now</button><button class="btn" data-t="accept">Play · Spelen</button></div></div>`)}
+let DIN=null,DBOOT=false;addEventListener("hashchange",()=>{if(C&&S&&!R)duelIn()});
+const SFB2=showFeedback;
+showFeedback=function(res){if(R&&R.duel&&R.raw&&!R.duel.first.has(R.raw))R.duel.first.set(R.raw,!!res.ok);SFB2(res)};
+const FIN3=finish;
+finish=function(){
+  const d=R&&R.duel,sx=R&&R.sx;if(d)LASTD={ok:[...d.first.values()].filter(Boolean).length,s:Math.round((Date.now()-d.t)/1000),w:d.w,vs:d.vs};
+  FIN3();const dn=$("exw").querySelector(".done");if(!dn||sx!=null)return;const g=dn.querySelector(".strip")||dn.querySelector(".grid2")||dn.lastElementChild;
+  if(d){const h=dn.querySelector("h2");if(h)h.innerHTML=`Duel done!<span class="bi" lang="nl">Duel klaar!</span>`;g.insertAdjacentHTML("afterend",duelCard())}else g.insertAdjacentHTML("afterend",nextGoal());
+};
+/* the right-answer sound climbs with your run, and the phone gives a small tick */
+let RUNUP=0;const BEEP0=beep;
+beep=function(ok){
+  if(!ok){RUNUP=0;BEEP0(ok);return}if(S.sfx===false)return;RUNUP++;
+  try{if(navigator.vibrate&&!calm())navigator.vibrate(RUNUP%5?12:[14,50,14])}catch(e){}
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,sc=[0,2,4,7,9,12,14,16],b=523*Math.pow(2,sc[Math.min(RUNUP-1,7)]/12),N=RUNUP%5?[[b,0],[b*1.5,.09]]:[[b,0],[b*1.25,.08],[b*1.5,.16],[b*2,.24]];
+    N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.15,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.26);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.28)})}catch(e){}
+};
+const RENDER5=render;
+render=function(){
+  RENDER5();if(!C)return;
+  if(S.view==="puzzles"){const h=[...$("view").querySelectorAll(".h2l")].find(x=>x.textContent==="Today");if(h){const r=tRankOf(twN());$("view").querySelector("h1").insertAdjacentHTML("afterend",`<button class="scard twcard" data-t="town">${twSvg(twOwn()[twN()-1])}<span><small>My town, ${twN()} of ${TW.length} built</small><b>${r[1]}</b><em>${nextLine()}</em></span></button><button class="prow dprow" data-t="duel"><span>${picSvg("trophy")}</span><span><b>Duel a friend</b><small>8 words, one link, who is faster?</small></span>${PI.chev}</button>`)}}
+  if(!DBOOT){DBOOT=true;setTimeout(duelIn,60)}
+};
+const nextLine=()=>{const x=twNext();return !x?"Everything is built":S.coins>=x.c?`You can build ${esc(x.en)}`:`${x.c-S.coins} dubbeltjes to ${esc(x.en)}`};
+document.addEventListener("input",e=>{if(e.target.id==="dname"){S.dname=e.target.value.slice(0,24);save()}});
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-t]");if(!b||!S||b.dataset.act)return;const a=b.dataset.t,k=b.dataset.k,i=+b.dataset.i;
+  if(a==="town"){if(!$("lesson").hidden)closeLesson();const c=$("cer");if(c)return;openTown()}
+  else if(a==="close")closeTown();
+  else if(a==="plot"){TSEL=TSEL===i?null:i;openTown()}
+  else if(a==="see")seeSheet(i);
+  else if(a==="wish"){twn().wish=k;openTown()}
+  else if(a==="buy")buySheet(k);
+  else if(a==="ans"){if(b.dataset.v!==k){b.classList.add("wrong");b.disabled=true;beep(false);return}beep(true);b.classList.add("right");setTimeout(()=>build(k),450)}
+  else if(a==="duel")startDuel();else if(a==="accept")startDuel(DIN);else if(a==="share")shareDuel();
+  else if(a==="copy")navigator.clipboard.writeText(duelMsg()+duelUrl()).then(()=>toast("Copied · Gekopieerd"),()=>toast("Copying didn't work here"));
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("town")&&$("modal").hidden)closeTown()});
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
