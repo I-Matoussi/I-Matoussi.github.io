@@ -5151,6 +5151,41 @@ renderEx=function(){REX7();const ex=R&&R.cur,E=$("ex");if(!ex||!E||ex.k!=="read"
 const RENDER7=render;
 render=function(){RENDER7();if(C&&BG.length&&S&&S.view==="learn"&&!S.bigSeen)setTimeout(()=>{if(S.bigSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.bigSeen=1;save();
   modal(`<div class="epi"><div class="ept" style="height:170px"><div class="wpan" style="--c:var(--teal);position:absolute;inset:0;margin:0;height:auto">${pano(6)}</div><div class="epl" style="width:104px">${ME}</div></div><h3>1,000 new lessons<span class="bi" lang="nl">1000 nieuwe lessen</span></h3><p class="etx" style="text-align:left">The Big course takes you from A1 to B2 in 100 units. Your life journey stays as it is, and you can switch at the top of Learn.</p><div class="acts"><button class="btn ghost" data-act="mclose">Later · Straks</button><button class="btn" data-b="track" data-v="big">Open it · Openen</button></div></div>`)},1500)};
+/* ===== 50 sentences a unit: every lesson gets its own (Dec 2026) ===== */
+const clean=t=>t.replace(/[.!?;:,“”‘]/g,"").replace(/(^| )'(?=\w{2,})|(\w)'(?= |$)/g,"$1$2").replace(/\s+/g," ").trim(),tk=t=>clean(t).split(" ");
+/* order: first version of every pattern, then the second, then the third; any ten in a row are ten different patterns */
+const M_=u=>{const g=BG[u];if(!g.mo){const by={};g.m.forEach((x,i)=>(by[x[2]]=by[x[2]]||[]).push(i));const ks=Object.keys(by);g.by=by;g.mo=[];for(let r=0;r<6;r++)ks.forEach(k=>{if(by[k][r]!=null)g.mo.push(by[k][r])})}return g};
+const ms=(u,i)=>{const g=M_(u),x=g.m[i];return {u,i,nl:x[0],en:x[1],sib:g.by[x[2]].filter(j=>j!==i).map(j=>({nl:g.m[j][0],en:g.m[j][1]}))}};
+function mTake(u,l,a,n){const g=M_(u);if(!bDone(u,l))return g.mo.slice(a,a+n).map(i=>ms(u,i));const seen=new Set(),r=[];for(const i of shuffle(g.mo)){const k=g.m[i][2];if(seen.has(k))continue;seen.add(k);r.push(ms(u,i));if(r.length===n)break}return r}
+const others=(s,key)=>{const g=M_(s.u),r=[];const add=x=>{if(x!==s[key]&&!r.includes(x))r.push(x)};if(Math.random()<.65)shuffle(s.sib).forEach(x=>add(x[key]));shuffle(g.m).forEach(x=>{if(r.length<2)add(key==="nl"?x[0]:x[1])});return r.slice(0,2)};
+const mSent=s=>({k:"mc",q:"What does this mean?",say:s.nl,o:[s.en,...others(s,"en")],a:0,full:s.nl});
+const mSay=s=>({k:"mc",q:`How do you say this? “${s.en}”`,o:[s.nl,...others(s,"nl")],a:0,nlo:true,tr:s.en});
+const mHear=s=>{const r=[];shuffle(s.sib).forEach(x=>{if(x.nl!==s.nl)r.push(x.nl)});shuffle(M_(s.u).m).forEach(x=>{if(r.length<2&&x[0]!==s.nl&&!r.includes(x[0]))r.push(x[0])});return {k:"mc",q:"Which sentence do you hear?",hearq:s.nl,o:[s.nl,...r.slice(0,2)],a:0,tr:s.en,nlo:true}};
+function slot(s){const A=[s.nl,...s.sib.map(x=>x.nl)].slice(0,3).map(t=>t.split(" "));if(A.length<3)return null;let p=0;while(A.every(a=>a[p]!=null&&a[p]===A[0][p]))p++;let q=0;while(A.every(a=>a.length-q-1>p&&a[a.length-1-q]===A[0][A[0].length-1-q]))q++;
+  const cut=a=>a.slice(p,a.length-q).join(" "),end=/[.!?,;:]$/.test(cut(A[0]))?cut(A[0]).slice(-1):"",o=A.map(cut).map(x=>x.replace(/[.!?,;:]$/,""));
+  if(new Set(o).size<3||o.some(x=>!x||x.split(" ").length>4)||A.some(a=>a.length-q-p<1))return null;if(!p&&!q)return null;
+  return {q:[A[0].slice(0,p).join(" "),"___"+end,A[0].slice(A[0].length-q).join(" ")].filter(Boolean).join(" ").replace(/(___[.!?]?) $/,"$1"),o}}
+const mGap=s=>{const x=slot(s);return x&&!/\(/.test(s.en)?{k:"mc",q:`${x.q} (${s.en})`,o:x.o,a:0,blank:true,tr:s.en,full:s.nl}:mSay(s)};
+const xtra=(s,n)=>{const own=tk(s.nl).map(x=>x.toLowerCase()),r=[];shuffle(s.sib.flatMap(x=>tk(x.nl))).forEach(w=>{if(!own.includes(w.toLowerCase())&&!r.includes(w)&&w.length>1)r.push(w)});return r.slice(0,n)};
+const mBuild=(s,n)=>tk(s.nl).length>10?mGap(s):({k:"build",src:s.en,a:clean(s.nl),extra:xtra(s,n),full:s.nl});
+const mListen=s=>tk(s.nl).length>10?mHear(s):({k:"listen",a:clean(s.nl),en:s.en,extra:xtra(s,2),full:s.nl});
+const mDict=s=>tk(s.nl).length>9?mListen(s):({k:"dict",a:s.nl,en:s.en});
+const mSpeak=s=>({k:"speak",a:s.nl,en:s.en});
+/* type a unit word inside a new sentence */
+function mWord(s,n){const ws=BG[s.u].w.map(w=>w[0].replace(/^(de|het) /,"")).filter(w=>/^[a-zà-ÿ]{4,}$/.test(w)),hit=s.nl.split(" ").map(x=>x.replace(/[.,!?;:]/g,"")).find(x=>ws.includes(x));
+  return hit?{k:"type",h:"Write the missing word",src:s.nl.replace(new RegExp("(^| )"+hit+"(?=[ .,!?;:]|$)"),"$1____"),sub:s.en,a:[hit],strict:true,full:s.nl,tr:s.en}:mBuild(s,n||1)}
+const oldLesson=bLesson;
+bLesson=function(u,l){
+  const all=[0,1,2,3,4,5,6,7,8,9],rw=()=>bw(u,shuffle(all)[0]),S1=()=>bs(u,shuffle(all)[0]);if(!BG[u].m)return oldLesson(u,l);
+  if(l===2){const m=mTake(u,l,0,10);return [mSent(m[0]),mSent(m[1]),mGap(m[2]),mSent(m[3]),mBuild(m[4],0),mSent(m[5]),mGap(m[6]),xType(rw()),mSay(m[7]),mBuild(m[8],1),mSent(m[9]),xPairs(shuffle(all).slice(0,5).map(i=>bw(u,i)))]}
+  if(l===4){const m=mTake(u,l,10,10);return [mBuild(m[0],0),mWord(m[1]),mBuild(m[2],1),mBuild(m[3],1),mGap(m[4]),mBuild(m[5],2),mWord(m[6]),mBuild(m[7],2),xGapT(S1()),mBuild(m[8],2),mWord(m[9],2),xType(rw())]}
+  if(l===5){const m=mTake(u,l,20,10);return [mHear(m[0]),mListen(m[1]),mHear(m[2]),mListen(m[3]),mDict(m[4]),mHear(m[5]),mListen(m[6]),xDict(bw2(u,1)),mDict(m[7]),mListen(m[8]),mHear(m[9]),xDict(bw2(u,2))]}
+  if(l===6){const m=mTake(u,l,30,8),d=BG[u].d.map(x=>({nl:x[0],en:x[1]}));return [...m.slice(0,3).map(mSpeak),mSay(m[3]),mSpeak(m[3]),mSpeak(m[4]),mGap(m[5]),mSpeak(m[5]),mSpeak(m[6]),mSpeak(m[7]),mSpeak(d[0]),mSpeak(d[1])]}
+  if(l===7){const m=mTake(u,l,38,3),L=oldLesson(u,l);return [...L.slice(0,8),mSay(m[0]),xSpeak({nl:BG[u].d[2][0],en:BG[u].d[2][1]}),mBuild(m[1],1),mListen(m[2])]}
+  if(l===8){let us=older(u);if(!us.length)us=[u];const mix=[];us.forEach(x=>{const p=shuffle(M_(x).mo).slice(0,5).map(i=>ms(x,i));mix.push(mGap(p[0]),mBuild(p[1],1),mListen(p[2]),mSent(p[3]),mWord(p[4]),xType(bw(x,shuffle(all)[0])),xGap(bs(x,shuffle(all)[0])))});const own=shuffle(M_(u).mo).slice(0,5).map(i=>ms(u,i)),need=us.length>1?9:7;return shuffle([...pickN(mix,need),mBuild(own[0],1),mWord(own[1]),mHear(own[2]),...(us.length>1?[]:[mDict(own[3]),mGap(own[4])])])}
+  if(l===9){const m=mTake(u,l,41,9),g=shuffle(all);return [xGap(bs(u,g[0])),mBuild(m[0],2),xType(rw()),mListen(m[1]),mWord(m[2],2),mBuild(m[3],2),xGapT(bs(u,g[1])),mDict(m[4]),mGap(m[5]),mHear(m[6]),mBuild(m[7],2),mWord(m[8],2)]}
+  return oldLesson(u,l);
+};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
