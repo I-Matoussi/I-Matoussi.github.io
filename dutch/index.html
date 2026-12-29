@@ -1073,6 +1073,14 @@ button.stat{border:0;background:none;padding:6px 2px;margin:-6px -2px;color:inhe
 .twcard{margin:18px 0 12px}.twcard>svg{width:92px;height:90px;flex:none}.dprow{margin-bottom:4px}
 .duel{text-align:center}.duel .btn{margin-top:12px}.dvs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.dvs div{border:2px solid var(--edge);border-radius:14px;padding:10px}.dvs .w{border-color:var(--or)}.dvs b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif}.dvs span{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.twa .bt{animation:none;left:30%}.plot.neu .bld{animation:none}}
+/* sound on answers */
+.sic{display:inline-grid;place-items:center;width:20px;height:20px;color:var(--blue);margin-left:8px;flex:none}.sic svg{width:18px;height:18px}.pcard .sic{position:absolute;right:10px;top:10px;margin:0}.pcard{position:relative}
+.qsp{display:inline-grid!important;place-items:center;vertical-align:middle;margin-left:4px}
+.ex.locked .ospk,.ex.locked .pcard{pointer-events:auto}
+.fsp{display:flex;gap:8px;margin-left:auto;flex:none}.fsp .spk{width:46px;height:46px;flex:none}
+.snt{cursor:pointer;border-radius:6px}.snt:active{background:color-mix(in srgb,var(--blue) 18%,transparent)}
+#foot [lang=nl],#ex .bubble{cursor:pointer}
+.novo{display:block;width:100%;margin-top:18px;border:2px dashed var(--edge);border-radius:14px;background:none;color:var(--ink);font:700 15px/1.4 Nunito,sans-serif;padding:12px}
 </style>
 </head>
 <body>
@@ -4932,6 +4940,73 @@ document.addEventListener("click",e=>{
   else if(a==="copy")navigator.clipboard.writeText(duelMsg()+duelUrl()).then(()=>toast("Copied · Gekopieerd"),()=>toast("Copying didn't work here"));
 });
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("town")&&$("modal").hidden)closeTown()});
+/* ===== Dutch sound on every answer (Dec 2026) ===== */
+const asnd=()=>S.asnd==null?2:S.asnd; /* 0 only the speaker buttons, 1 when tapped, 2 when tapped and after checking */
+const NLW=new Set("de het een en van ik je jij hij zij ze wij jullie u zijn heeft hebben heb niet geen dat die dit deze met voor op aan bij naar uit om te er maar ook wel nog al dan als omdat want wat wie waar mijn jouw onze ons hun haar gaat ga ben bent wordt worden werd waren kan kun moet mag wil zal zou beste geachte hoi gij hooggeleerde heren doei dag uur half kwart over".split(" "));
+const ENW=new Set("the a an and to are were it i'm it's now we're out call shall he she they we you i that this those with for on at from by not no my your his their our be been has have had do does did will would can could should as or but which who what when where if about more than".split(" "));
+function isNlList(o){let n=0,e=0;o.forEach(t=>String(t).toLowerCase().split(/[^a-zà-ÿ']+/).forEach(w=>{if(NLW.has(w))n++;if(ENW.has(w))e++}));return n>e?1:e>n?-1:0}
+const optNl=ex=>ex.k==="mc"||ex.k==="read"?!ex.trn&&!!(ex.blank||(ex.tro&&isNlList(ex.o)>=0)||["name","pick","hear"].includes(ex.pic)||(!ex.pic&&!/ · (handeling|toestand)$/.test(ex.o[0])&&isNlList(ex.o)>0)):false;
+const fillQ=(ex,t)=>String(ex.q).replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,t);
+const optSay=(ex,i)=>ex.blank||/___/.test(ex.q)?fillQ(ex,ex.o[i]):ex.o[i];
+const quoteNl=ex=>{const m=(String(ex.q).match(/“[^”]+”/g)||[]).map(x=>x.slice(1,-1).replace(/…$/,"")).filter(x=>x!=="Unreal City"&&!isEn(x));return m.sort((a,b)=>b.length-a.length)[0]||""};
+const isEn=t=>{const w=t.toLowerCase().split(/[^a-z']+/);return w.filter(x=>ENW.has(x)&&!NLW.has(x)&&!["we","in","is","was","of","had"].includes(x)).length>0};
+function ansNl(ex){
+  if(ex.pic&&ex.pic!=="art")return ex.pic==="sent"?ex.w[3]:ex.pic==="pairs"?"":ex.w[1];
+  if(ex.k==="mc"||ex.k==="read")return ex.trn&&ex.trn[ex.a]?ex.trn[ex.a]:optNl(ex)?optSay(ex,ex.a):ex.say&&isNlList([ex.say])>=0?ex.say:quoteNl(ex);
+  return ["type","build","listen","dict","gender","speak"].includes(ex.k)?answerText(ex):"";
+}
+const talking=()=>{try{return speechSynthesis.speaking}catch(e){return false}};
+const sents=t=>String(t).match(/[^.!?…]+[.!?…]+[”’"']?|\S[^.!?…]*$/g)||[String(t)];
+const wrapSents=el=>{if(!el||el.querySelector(".snt"))return;const t=el.textContent;el.innerHTML=sents(t).map(x=>`<span class="snt">${esc(x.trim())}</span>`).join(" ")};
+const REX5=renderEx;
+renderEx=function(){
+  REX5();const ex=R&&R.cur,E=$("ex");if(!ex||!E||$("lesson").hidden)return;
+  if(!canSpeak()){if(!R.nv&&["mc","build","type","gender","match","listen","dict","read"].includes(ex.k)){R.nv=1;setTimeout(()=>{if(!canSpeak()&&$("ex")===E)E.insertAdjacentHTML("beforeend",`<button class="novo" data-q="help">No Dutch voice found, so there is no sound. How to add one</button>`)},1500)}return}
+  const nl=optNl(ex);if(!nl&&!ex.trn&&!ex.pic)E.querySelectorAll(".optw .ospk").forEach(b=>b.remove());
+  if(nl&&!ex.pic)E.querySelectorAll(".optw").forEach((w,i)=>{if(!w.querySelector(".ospk"))w.insertAdjacentHTML("beforeend",`<button class="ospk" data-act="say" data-t="${esc(optSay(ex,i))}" aria-label="Hear this answer">${I.spk}</button>`)});
+  if(asnd()&&(ex.pic==="name"||ex.pic==="pick"||ex.k==="gender"))E.querySelectorAll(".opt").forEach(b=>b.insertAdjacentHTML("beforeend",`<i class="sic" aria-hidden="true">${I.spk}</i>`));
+  if((ex.k==="mc"||ex.k==="read")&&!nl&&!ex.pic&&!ex.say){const q=quoteNl(ex),h=E.querySelector("h3");if(q&&h)h.insertAdjacentHTML("beforeend",` <button class="mini qsp" data-act="say" data-t="${esc(q)}" aria-label="Hear the Dutch words">${I.spk}</button>`)}
+  if(ex.k==="gender"){const g=E.querySelector(".gword");if(g)g.insertAdjacentHTML("beforeend",` <button class="mini qsp" data-act="say" data-t="${esc(ex.w)}" aria-label="Hear the word">${I.spk}</button>`)}
+  const p=E.querySelector('.passage > div[lang="nl"]');if(p)wrapSents(p);
+};
+/* after checking, the voice says the right Dutch answer; the lion's cheer is then shown, not spoken */
+let HUSH=false;const COACH9=coach;
+coach=function(l,o){COACH9(l,HUSH?Object.assign({},o,{silent:true}):o)};
+const SFB3=showFeedback;
+showFeedback=function(res){
+  const ex=R&&R.cur,t=ex&&canSpeak()?ansNl(ex):"",au=t&&asnd()===2&&ex.k!=="speak";
+  HUSH=!!au;try{SFB3(res)}finally{HUSH=false}
+  if(!t)return;const f=$("foot").querySelector(".fmsg");if(!f)return;
+  const b=f.querySelector(":scope > .spk");if(b)b.remove();
+  f.insertAdjacentHTML("beforeend",`<span class="fsp"><button class="spk" data-act="say" data-t="${esc(t)}" aria-label="Hear the Dutch">${I.spk}</button><button class="spk slow" data-act="say" data-slow="1" data-t="${esc(t)}" aria-label="Hear it slowly">${I.turtle}</button></span>`);
+  if(au){const r=R;setTimeout(()=>{if(R===r&&R.cur===ex&&R.checked)say(t,false,true)},420)}
+};
+const NEXT1=next;next=function(){try{speechSynthesis.cancel()}catch(e){}NEXT1()};
+document.addEventListener("click",e=>{
+  const T=e.target;if(!T.closest||!S||!C||!canSpeak())return;const q=t=>say(t,false,true);
+  const b=T.closest("button,a,textarea,input,label");
+  if(b){
+    if(!asnd())return;
+    if(b.matches('.eop .opt[lang="nl"]')){q(b.textContent.trim());return}
+    if(!R||!R.cur||!b.closest("#ex"))return;const ex=R.cur;
+    if(b.matches(".pcard")){if(R.checked)q(ex.o[+b.dataset.v]);return} /* before checking, "pick" already speaks and "hear" must not */
+    if(R.checked)return;
+    if(b.matches(".opt")){if(ex.k==="gender")q(b.dataset.v);else if(optNl(ex))q(optSay(ex,+b.dataset.v))}
+    else if(b.matches(".chip")&&!(ex.k==="listen"&&talking()))q(b.textContent.trim());
+    return;
+  }
+  const s=T.closest(".snt");if(s){q(s.textContent);return}
+  const el=T.closest('[lang="nl"]');if(!el||!el.closest("#foot,#ex,#modal .epi")||el.closest(".rwl,.line,.bank,.heard")||el.querySelector(".gap,.blank,.snt"))return;
+  const c=el.cloneNode(true);c.querySelectorAll(".bi,svg,button").forEach(x=>x.remove());const t=c.textContent.trim().replace(/^· /,"");if(t)q(t);
+},true);
+new MutationObserver(()=>document.querySelectorAll("#mbox .etx[lang=nl]").forEach(wrapSents)).observe($("mbox"),{childList:true});
+function voiceHelp(){modal(`<div class="epi"><h3>Add a Dutch voice<span class="bi">Een Nederlandse stem toevoegen</span></h3><ul class="sci" style="text-align:left"><li><b>Android</b><span>In Settings, search for “text-to-speech”. Open the Google engine's settings, choose Install voice data, then Dutch.</span></li><li><b>iPhone or iPad</b><span>In Settings, open Accessibility and find the spoken content voices. Choose Dutch and download a voice.</span></li><li><b>Windows PC</b><span>Use Chrome or Edge while online: they bring their own Dutch voice. Or open Settings, Time and language, Speech, and add Dutch.</span></li></ul><p class="note">Then close the app and open it again.</p><div class="acts"><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-q]");if(!b||!S)return;if(b.dataset.q==="help")voiceHelp();else if(b.dataset.q==="asnd"){S.asnd=+b.dataset.v;save();b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));if(S.asnd)say("Zo klinkt het.",false,false)}});
+const RENDER6=render;
+render=function(){
+  RENDER6();if(!C||S.view!=="profile")return;const h=[...$("view").querySelectorAll("h3")].find(x=>/^Voice and speaking/.test(x.textContent));if(!h)return;
+  h.insertAdjacentHTML("afterend",`<p style="margin-bottom:6px">Dutch sound on answers · Geluid bij antwoorden</p><div class="seg">${[[2,"Tap and check"],[1,"Tap only"],[0,"Off"]].map(([v,l])=>`<button class="${asnd()===v?"on":""}" data-q="asnd" data-v="${v}">${l}</button>`).join("")}</div><p class="note" style="margin:6px 0 12px">Tap and check: you hear each answer you tap, then the right answer after checking. The speaker buttons always work.</p>`);
+};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
