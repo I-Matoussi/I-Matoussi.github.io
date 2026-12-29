@@ -1,4 +1,4 @@
-const CACHE = "vdm-v41";
+const CACHE = "vdm-v42";
 const FILES = ["./", "index.html", "course.json", "manifest.json", "lion-192.png", "lion-512.png", "thumb.png", "nunito.woff2", "baloo2.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"}))))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== "vdm-photos").map(k => caches.delete(k))))); self.clients.claim(); });

@@ -912,6 +912,45 @@ body{background:var(--bg)}body::before,#bgscene{display:none!important}
 .fmsg:has(.cheer) h3 [lang]{display:none}
 .getapp{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:11px;background:var(--or);color:#fff;font-weight:800;font-size:15px;min-height:40px;padding:0 11px;box-shadow:0 3px 0 var(--or-d)}.getapp svg{width:17px;height:17px}
 @media(max-width:420px){.stats{padding-inline:0;gap:4px}.stat{font-size:15px;gap:3px}.stat svg{width:20px;height:20px}.getapp{font-size:14px;padding:0 9px}}
+/* academy, ceremony, treasures */
+.sec .spb{display:block;height:8px;border-radius:8px;background:rgba(0,0,0,.24);margin-top:8px;overflow:hidden}.sec .spb i{display:block;height:100%;border-radius:8px;background:#fff}
+.dn.chest{background:none!important;box-shadow:none!important;width:88px;height:80px;border-radius:16px}.dn.chest::after{display:none}.dn.chest svg{width:88px;height:80px}
+.dn.chest.off svg{filter:grayscale(1);opacity:.45}.dn.chest.ready svg{animation:chw 1.5s ease-in-out infinite}.dn.chest.got svg{opacity:.38}
+.dn.chest .tk{position:absolute;right:2px;bottom:0;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}.dn.chest .tk svg{width:18px;height:18px;opacity:1}
+@keyframes chw{0%,60%,100%{transform:none}70%{transform:rotate(-7deg) scale(1.06)}80%{transform:rotate(7deg) scale(1.06)}90%{transform:rotate(-4deg)}}
+.scn{position:absolute;top:6px;font-size:44px;line-height:1;pointer-events:none}.scn.l{left:max(8px,calc(50% - 170px))}.scn.r{right:max(8px,calc(50% - 170px))}.scn.off{filter:grayscale(1);opacity:.3}
+.strip{max-width:440px;margin:18px auto 0;text-align:left}.str{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:8px}.str span{color:var(--mute);font-weight:700;font-size:14px;text-align:right}
+.stb{position:relative;height:18px;border-radius:12px;background:var(--line);margin-right:20px}.stb i{display:block;height:100%;border-radius:12px;background:var(--c);transition:width .9s cubic-bezier(.3,1.4,.5,1);box-shadow:inset 0 5px 0 rgba(255,255,255,.28)}
+.stb em{position:absolute;right:-22px;top:-12px;width:42px;height:42px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;border:4px solid var(--bg)}.stb em svg{width:22px;height:22px}
+#cer{position:fixed;inset:0;z-index:90;overflow:auto;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#cer.s0{background:var(--c);color:#fff;padding-bottom:0;grid-template-rows:1fr auto;overflow-x:hidden}
+#cer .cerin{position:relative;z-index:1;width:min(100%,480px);text-align:center;margin:auto}#cer h2{font-size:28px;margin:6px 0 14px}#cer .btn{min-height:54px;font-size:17px;width:100%}
+#cer .rays{position:absolute;left:50%;top:32%;width:1800px;height:1800px;margin:-900px;background:repeating-conic-gradient(rgba(255,255,255,.1) 0 9deg,transparent 9deg 18deg);border-radius:50%;animation:rot 60s linear infinite}@keyframes rot{to{transform:rotate(1turn)}}
+#cer .star{width:min(46vw,190px,25vh);margin:0 auto;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both}#cer .star svg{width:100%;height:auto;display:block;overflow:visible}@keyframes pop{from{transform:scale(.2) rotate(-14deg);opacity:0}}
+#cer .ct{font:800 clamp(34px,9.500vw,46px)/1.05 "Baloo 2",Nunito,sans-serif;margin:8px 0 0}#cer .cs{font-size:19px;font-weight:700;margin:4px 0 12px}
+#cer .cw{margin:0 0 16px;font-weight:700}#cer .cw b{display:block;font:800 28px/1.15 "Baloo 2",Nunito,sans-serif;color:#ffe08a}#cer .cw span{display:block;font-size:15px}
+#cer .loot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}#cer .loot div{background:var(--cd);border-radius:16px;padding:10px 4px;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both .5s}#cer .loot div:nth-child(2){animation-delay:.7s}#cer .loot div:nth-child(3){animation-delay:.9s}
+#cer .loot svg{width:30px;height:30px;color:#ffc93c}#cer .loot b{display:block;font-size:20px;line-height:1.2}#cer .loot span{font-size:13px;font-weight:700}
+#cer.s0 .btn{--b:#fff;--bd:rgba(0,0,0,.28);color:var(--cd)}
+.crowd{position:relative;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:2px;width:100%;max-width:620px;margin-top:44px}.crowd>div{position:relative;flex:1;max-width:84px;animation:jmp .62s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.17s)}.crowd svg{width:100%;height:auto;display:block}
+@keyframes jmp{to{transform:translateY(-14px)}}.crowd em{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#fff;color:#17203a;font-style:normal;font-weight:800;font-size:13px;border-radius:10px;padding:4px 9px;white-space:nowrap}
+.cname{display:block;text-align:left;margin:0 0 12px}.cname span{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:4px}.cname input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 14px;font:700 17px Nunito,sans-serif;background:var(--card);color:var(--ink)}
+.paper{border-radius:6px;overflow:hidden;box-shadow:0 10px 28px rgba(23,32,58,.22);margin:0 auto 16px;width:min(100%,calc(60vh*.75));min-width:min(100%,270px);animation:unr .9s cubic-bezier(.3,1.2,.5,1) both}.paper.still{animation:none}.paper .certsvg{display:block;width:100%;height:auto}@keyframes unr{from{transform:perspective(900px) rotateX(-70deg) scale(.7);opacity:0}}
+.cbt{display:grid;gap:12px}
+#cer .nxs{background:var(--c);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 0 var(--cd);margin:0 0 14px}.nxs small{display:block;font-weight:700;font-size:14px}.nxs b{display:block;font:800 22px/1.15 "Baloo 2",Nunito,sans-serif;margin:2px 0}#cer .gnl{color:var(--mute);margin:4px 0 18px}#cer .wl{margin:0}
+.mark{display:inline-block;border:5px solid var(--blue);color:var(--blue);border-radius:18px;padding:4px 22px 10px;margin:4px 0 12px;animation:stmp .5s cubic-bezier(.4,1.6,.6,1) both .25s;rotate:-5deg}.mark b{display:block;font:800 58px/1 "Baloo 2",Nunito,sans-serif}.mark span{font-weight:800}.mark.la{border-color:#b87400;color:#b87400}.mark.no{border-color:var(--mute);color:var(--mute)}@keyframes stmp{from{transform:scale(2.4);opacity:0}}
+.treas{text-align:center}.tbox{width:140px;margin:0 auto;animation:tsh .5s ease-in-out 1}.tbox svg{width:100%;height:auto;display:block}@keyframes tsh{25%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}75%{transform:rotate(-5deg) scale(1.1)}}.tin{animation:pop .5s cubic-bezier(.3,1.5,.5,1) both .4s}
+.tcard{border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px auto;max-width:360px;text-align:center}.tcard .te{display:block;font-size:64px;line-height:1.1}.tcard b{display:block;font-size:22px}.tcard i{font-style:normal;color:var(--mute);font-weight:700}.tcard p{margin:8px 0 0;font-weight:700}.tcard p.note{font-weight:600;margin:2px 0 12px}.tcard .btn svg{width:18px;height:18px}
+.agr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:14px 8px}.agr button{border:0;background:none;padding:4px;text-align:center;color:var(--ink)}.agr b{display:block;font-size:14px;line-height:1.2;margin-top:8px}.agr button>span:last-child{font-size:13px;color:var(--mute);font-weight:600}
+.amd{display:grid;place-items:center;width:66px;height:66px;margin:0 auto;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 72%,#000)}.amd svg{width:34px;height:34px}.amd.la{background:#ffc93c;color:#5c3b00;box-shadow:0 5px 0 #d99a12}.agr .no .amd{background:var(--lock);color:var(--mute);box-shadow:0 5px 0 var(--lock-d)}
+.tsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:8px}.tsh>*{aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:none;display:grid;place-items:center;font-size:27px}.tsh span{color:var(--mute);font-size:18px;font-weight:800;border-style:dashed}
+.confw{z-index:99!important}
+@media(prefers-reduced-motion:reduce){#cer *,.dn.chest svg,.paper,.mark,.tbox,.tin{animation:none!important}}
+@media(max-height:700px){#cer .star{width:110px}.crowd{margin-top:36px}.crowd>div{max-width:60px}}
+.tsv svg{width:1em;height:1em;display:inline-block;color:var(--sea);vertical-align:-.1em}
+.lesson.calm .done .rbar,.lesson.calm .done .rbar+.note{display:none}.done .strip{margin:16px auto 10px}
+.stop.pop:last-child{margin-bottom:170px}#cer .gstage{margin:0 auto 6px}
+@media(max-height:700px){.crowd em{display:none}}
 </style>
 </head>
 <body>
@@ -2202,7 +2241,7 @@ document.addEventListener("click",e=>{
   else if(a==="scclose"){scStop();closeModal()}
   else if(a==="scpractise"){scStop();closeModal();const sc=scById(b.dataset.id);startRun("drill",sc.ex.map(e=>Object.assign({},e)),{title:sc.t,scene:sc.id})}
   else if(a==="growok"){scStop();closeModal()}
-  else if(a==="welcome"){closeModal();setTimeout(checkGrow,7000);coach(welcomeLine(),{voice:1})}
+  else if(a==="welcome"){closeModal();setTimeout(()=>checkGrow(),2500);coach(welcomeLine(),{voice:1})}
   else if(a==="mute"){const on=S.coach===false;S.coach=on;S.sfx=on;save();renderStats();if(!on){try{speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}}else coach(["Hallo! Ik praat weer.","Hello! I'm talking again."],{ms:2500})}
   else if(a==="coachset"){S[b.dataset.k]=b.dataset.v==="on";save();render()}
   else if(a==="node"){const i=+b.dataset.i;if(i>S.progress&&!C.levels[LES[i].lv].open)toast("Finish the lessons before this one, or take the level test");else startRun("lesson",LES[i].ex,{li:i})}
@@ -4077,6 +4116,7 @@ function stageStops(k){
     if(i===LVSTART[l.lv]+C.levels[l.lv].lessons.length-1&&!C.levels[l.lv].open)a.push({p:(i-st.from+.99)/n,t:"test",l:l.lv})}
   const sc=st.scenes.map(s=>({t:"scene",s})),ex=[sc[0],DISC[k]&&{t:"disc"},sc[1],DESC[k]&&DISC[k]&&{t:"desc"},sc[2],(st.more||[]).length&&{t:"more"}].concat(sc.slice(3)).filter(Boolean);
   ex.forEach((x,j)=>{x.p=(j+.6)/ex.length;a.push(x)});
+  for(let i=st.from;i<=st.to;i++)if(isChest(k,i))a.push({p:(i-st.from+.97)/n,t:"chest",i});a.push({p:2,t:"exam"});
   return a.sort((x,y)=>x.p-y.p);
 }
 function stopInfo(x,k){
@@ -4087,6 +4127,8 @@ function stopInfo(x,k){
   if(x.t==="disc")return {done:(S.disc||{})[k]!=null,can:open,ic:PI.pic,name:"Wat is dit?",sub:"What is it? Name 8 things around you.",act:`data-act="disc" data-k="${k}"`,go:"Play · Spelen"};
   if(x.t==="desc")return {done:(S.desc||{})[k]!=null,can:open,ic:PI.tiles,name:"Beschrijf de scène",sub:"Describe the picture, word by word.",act:`data-act="desc" data-k="${k}"`,go:"Play · Spelen"};
   if(x.t==="more"){const m=C.journey.stages[k].more,d=m.filter(z=>sd(z.id)).length;return {done:d===m.length,can:open,ic:PI.books,name:"Stories and themes",sub:`${d} of ${m.length} done · Verhalen en thema's`,act:`data-p="more" data-k="${k}"`,go:"Choose one · Kies"}}
+  if(x.t==="chest"){const got=(S.chests||[]).includes(x.i),can=isDone(LES[x.i]);return {done:got,can,ch:1,ic:CHEST_SVG,name:got?"Treasure found":"Treasure chest",sub:"You already opened this one. Your treasures are under Me.",act:'data-act="view" data-v="profile"',go:"See my treasures · Bekijk",no:"Finish the lesson above to open this chest."}}
+  if(x.t==="exam"){const g=grads()[k],full=stFull(k);return {done:!!(g&&g.ex),gold:!!(g&&g.ex>=9),can:full,ic:PI.cap,name:`Examen fase ${k+1}`,sub:g&&g.ex?`Your mark: ${nlMark(g.ex)}. Try for a higher one.`:"10 questions, with a Dutch school mark on your certificate.",act:`data-g="exam" data-k="${k}"`,go:g&&g.ex?"Take it again · Opnieuw":"Start the exam · Begin",no:"Finish every lesson of this stage first."}}
   const lv=C.levels[x.l],pass=!!S.cert[lv.id],can=pass||LVSTART[x.l]<=S.progress||x.l===curLv()+1;
   return {done:pass,gold:pass,can,ic:PI.cup,name:`${lv.id} test`,sub:pass?"Passed · Gehaald":"12 questions. 80% to pass.",act:`data-act="test" data-l="${x.l}"`,go:pass?"Take it again · Opnieuw":"Start the test · Begin",no:"Reach this level first."};
 }
@@ -4095,13 +4137,13 @@ function pathView(){
   const lvNow=k===cs?curLv():LES[st.from].lv;
   let h="";
   if(!S.placed&&S.progress===0)h+=`<div class="card hero"><div class="mw">${tulip()}</div><div><h3>Already know some Dutch?</h3><p>15 questions find your starting level.</p><button class="btn blue sm" data-act="placement">Find my level</button></div></div>`;
-  h+=`<section style="--c:var(--${st.c});--cd:var(--${st.c}-d)"><div class="sec"><button class="sl" data-p="stages" aria-label="All stages"><small>☰ Stage ${k+1} · ${esc(L[lvNow].id)}</small><b>${esc(shortT(st.en))}</b></button><button class="sr2" data-act="guide" data-l="${lvNow}" aria-label="Grammar guide ${esc(L[lvNow].id)}">${I.book}</button></div><div class="road">`;
+  h+=`<section style="--c:var(--${st.c});--cd:var(--${st.c}-d)"><div class="sec"><button class="sl" data-p="stages" aria-label="All stages"><small>☰ Stage ${k+1} · ${esc(L[lvNow].id)} · ${stDone(k)}/${stLes(k).length}</small><b>${esc(shortT(st.en))}</b><span class="spb" role="img" aria-label="${stDone(k)} of ${stLes(k).length} lessons done"><i style="width:${stDone(k)/stLes(k).length*100}%"></i></span></button><button class="sr2" data-act="guide" data-l="${lvNow}" aria-label="Grammar guide ${esc(L[lvNow].id)}">${I.book}</button></div><div class="road">`;
   let seen=k<cs,lastLv=null;const ci=stops.findIndex(x=>x.t==="les"&&x.i===S.progress);
   stops.forEach((x,j)=>{
     if(x.t==="les"){if(lastLv!=null&&x.l.lv!==lastLv)h+=`<div class="lvl">${esc(L[x.l.lv].t)}</div>`;lastLv=x.l.lv}
-    const f=stopInfo(x,k),id=k+"-"+j,o=PX[j%8],bright=f.done||f.cur||(x.t==="les"?f.can:f.can&&(k<cs||ci<0||j<ci));
-    const m=j%8===2?"l":j%8===6?"r":"",up=pOpen===id;
-    h+=`<div class="stop ${j?"":"first"} ${f.cur&&j?"here":""} ${up?"pop":""}" style="--x:${o}" ${f.cur?'id="pcur"':""}>${m?`<div class="pal ${m} ${bright?"":"off"}" aria-hidden="true">${j%16<8?kidSvg(st.kid):tulip()}</div>`:""}${f.cur&&!up?`<div class="go"><span>START</span></div>`:""}<button class="dn ${bright?"":"off"} ${f.gold?"gold":""} ${f.cur?"cur":""}" data-p="stop" data-id="${id}" aria-expanded="${up}" aria-label="${esc(f.name)}, ${f.done?"completed":f.cur?"start here":f.can?"open":"locked"}">${f.cur?'<span class="halo"></span>':""}${f.done&&x.t==="les"?I.check:f.ic}</button>${up?`<div class="pp ${f.can?"":"off"}" role="dialog" aria-label="${esc(f.name)}"><b lang="nl">${esc(f.name)}</b><p>${esc(f.can?f.sub:f.no||"Reach this stage first · Bereik eerst deze fase")}</p>${f.can?`<button class="btn" ${f.act}>${f.go}</button>`:""}</div>`:""}</div>`;
+    const f=stopInfo(x,k),id=k+"-"+j,o=PX[j%8],bright=f.done||f.cur||(x.t==="les"||x.t==="chest"||x.t==="exam"?f.can:f.can&&(k<cs||ci<0||j<ci));
+    const m=j%8===2?"l":j%8===6?"r":"",up=pOpen===id,sm=j%8===0&&j?"r":j%8===4?"l":"";
+    h+=`<div class="stop ${j?"":"first"} ${f.cur&&j?"here":""} ${up?"pop":""}" style="--x:${o}" ${f.cur?'id="pcur"':""}>${m?`<div class="pal ${m} ${bright?"":"off"}" aria-hidden="true">${j%16<8?kidSvg(st.kid):tulip()}</div>`:""}${sm?`<span class="scn ${sm} ${bright?"":"off"}" aria-hidden="true">${SCENERY[k][(j>>2)%3]}</span>`:""}${f.cur&&!up?`<div class="go"><span>START</span></div>`:""}<button class="dn ${bright?"":"off"} ${f.gold?"gold":""} ${f.cur?"cur":""} ${f.ch?"chest "+(f.done?"got":f.can?"ready":""):""}" ${f.ch&&f.can&&!f.done?`data-g="chest" data-i="${x.i}"`:'data-p="stop"'} data-id="${id}" aria-expanded="${up}" aria-label="${esc(f.name)}, ${f.done?"completed":f.cur?"start here":f.can?"open":"locked"}">${f.cur?'<span class="halo"></span>':""}${f.done&&x.t==="les"?I.check:f.ic}${f.ch&&f.done?`<span class="tk">${I.check}</span>`:""}</button>${up?`<div class="pp ${f.can?"":"off"}" role="dialog" aria-label="${esc(f.name)}"><b lang="nl">${esc(f.name)}</b><p>${esc(f.can?f.sub:f.no||"Reach this stage first · Bereik eerst deze fase")}</p>${f.can?`<button class="btn" ${f.act}>${f.go}</button>`:""}</div>`:""}</div>`;
   });
   h+=`</div>`;
   const nx=C.journey.stages[k+1];
@@ -4113,7 +4155,7 @@ function pathView(){
 function stagesView(){
   const cs=curStage();
   return `<div class="sechead"><button class="bk" data-p="now" aria-label="Back">${PI.back}</button><h1>Your life journey<span class="bi" lang="nl">Jouw levensreis</span></h1></div>`+C.journey.stages.map((s,k)=>{let d=0;for(let i=s.from;i<=s.to;i++)if(isDone(LES[i]))d++;const n=s.to-s.from+1;
-    return `<div class="card stg ${k>cs?"off":""}" style="--c:var(--${s.c});--b:var(--${s.c});--bd:var(--${s.c}-d)"><div class="kd">${kidSvg(s.kid)}</div><div><h3>${esc(shortT(s.en))}</h3><p><span lang="nl">${esc(shortT(s.nl))}</span> · ${esc(s.age)}</p><div class="meter" role="img" aria-label="${d} of ${n} lessons"><i style="width:${d/n*100}%"></i></div></div><button class="btn sm ${k===cs?"":"ghost"}" data-p="stage" data-k="${k}">${k===cs?"Continue · Verder":k<cs?"Revisit · Herhalen":"Look ahead · Kijk vooruit"}</button></div>`}).join("");
+    return `<div class="card stg ${k>cs?"off":""}" style="--c:var(--${s.c});--b:var(--${s.c});--bd:var(--${s.c}-d)"><div class="kd">${kidSvg(s.kid)}</div><div><h3>${esc(shortT(s.en))}</h3><p><span lang="nl">${esc(shortT(s.nl))}</span> · ${esc(s.age)}</p><div class="meter" role="img" aria-label="${d} of ${n} lessons"><i style="width:${d/n*100}%"></i></div></div><button class="btn sm ${k===cs?"":"ghost"}" data-p="stage" data-k="${k}">${k===cs?"Continue · Verder":k<cs?"Revisit · Herhalen":"Look ahead · Kijk vooruit"}</button>${grads()[k]?`<button class="btn ghost sm" data-g="cert" data-k="${k}">Certificate · Getuigschrift</button>`:""}</div>`}).join("");
 }
 /* ---- practice ---- */
 const pRow=(attr,c,ic,t,d)=>`<button ${attr} style="--c:var(--${c})"><span class="li">${ic}</span><span class="lt"><b>${t}</b><span>${d}</span></span>${PI.chev}</button>`;
@@ -4154,12 +4196,12 @@ function shapeQuests(v){
 function shapeProfile(v){
   const cards=[...v.children].filter(e=>e.classList.contains("card")),by=t=>cards.find(e=>{const h=e.querySelector("h3");return h&&h.textContent.trim().startsWith(t)});
   const h1=v.querySelector("h1"),sub=h1&&h1.nextElementSibling,grid=v.querySelector(".grid2"),end=[...v.children].filter(e=>e.classList.contains("fbtns"));
-  const who=document.createElement("div");who.className="who";who.innerHTML=`<div class="fc">${ME}</div><div><h1>Your Dutch</h1><p>${esc(C.levels[curLv()].t)} · ${esc(RANKS[rankOf(S.score||0)][1])}</p></div>`;
+  const who=document.createElement("div");who.className="who";who.innerHTML=`<div class="fc">${ME}</div><div><h1>Your Dutch</h1><p>${esc(C.levels[curLv()].t)} · ${esc((ks=>ks.length?TITLES[Math.max(...ks)][0]:RANKS[rankOf(S.score||0)][1])(Object.keys(S.grad||{}).map(Number)))}</p></div>`;
   const L=document.createElement("div");L.className="lst";
   [["tut","My tutor","blue",I.pen,"Report for your teacher","Progress report to share"],["weak","Weak points","tulip",I.bolt,"Weak points","Rules to practise again"],["voice","Voice","or",I.spk,"Voice, sound and app","Coach, music, Dutch variety, install"],["real","Real Dutch","teal",I.book,"Real Dutch","Links for listening and reading"],["back","Back up","sea",I.rev,"Back up my progress","Move it to another device"],["acc","Account","violet",I.user,"Account","Sync and AI feedback"]].forEach(([k,t,c,ic,n,d])=>{const e=by(t);if(e)L.appendChild(foldRow(k,c,ic,n,d,[e]))});
   L.appendChild(foldRow("rst","mute",PI.gear,"Start again","Placement test or reset",end));
   const keep=["This week","Levels","Badges"].map(by),g=by("Daily goal");
-  [h1,sub,g].forEach(e=>e&&e.remove());v.prepend(who);if(grid)who.after(grid);
+  [h1,sub,g].forEach(e=>e&&e.remove());v.prepend(who);if(grid)who.after(grid);(grid||who).insertAdjacentHTML("afterend",academyHTML());
   keep.forEach(e=>e&&v.appendChild(e));
   const bg=keep[2]&&keep[2].querySelector(".pzgrid");
   if(bg&&bg.children.length>4&&!pFold.bg){[...bg.children].sort((a,b)=>(+b.style.opacity)-(+a.style.opacity)).forEach((e,i)=>{bg.appendChild(e);e.hidden=i>3});const b=document.createElement("button");b.className="btn ghost sm wide";b.style.marginTop="14px";b.textContent=`Show all ${bg.children.length} badges`;b.onclick=()=>{pFold.bg=1;render()};bg.after(b)}
@@ -4174,6 +4216,7 @@ render=function(){
     else if(S.view==="profile")shapeProfile(v);
     else if(PSUB[S.view]&&S.view!=="practice"&&!(S.view==="talk"&&typeof DX!=="undefined"&&DX))v.insertAdjacentHTML("afterbegin",pBack);
     if(S.view==="learn"&&(pScroll||pLast!==S.progress)){pScroll=false;pLast=S.progress;toCur()}
+    if(S.view==="learn")setTimeout(checkGrow,500);
   }catch(e){console.error("shell",e)}
 };
 function toCur(){setTimeout(()=>{const e=$("pcur");if(!e||S.view!=="learn")return;const y=e.getBoundingClientRect().top+scrollY;scrollTo(0,Math.max(0,y-innerHeight*.42))},60)}
@@ -4214,6 +4257,181 @@ renderEx=function(){
     if(q&&!q.closest(".ask")&&!q.closest(".passage")){const w=document.createElement("div");w.className="ask";const k=R.pos%3;w.innerHTML=`<div class="ch2" aria-hidden="true">${k===0?ME:k===1?tulip():kidSvg(C.journey.stages[curStage()].kid)}</div><div class="bb"></div>`;q.before(w);w.lastChild.appendChild(q)}
   }catch(e){console.error("ex",e)}
 };
+
+/* ===== Academy, ceremonies and treasures (Dec 2026) ===== */
+const TITLES=[["Kleine Spreker","Little Speaker"],["Klassenster","Class Star"],["Amsterdam-kenner","Amsterdam Expert"],["Stadsgids","City Guide"],["Jonge Academicus","Young Academic"],["Familieverteller","Family Storyteller"],["Meester in het Nederlands","Master of Dutch"]];
+const SCENERY=[["🧸","🍼","🦆"],["🎒","✏️","🏫"],["🦁","⚽","🖼️"],["🚋","🌉","🛍️"],["📚","🎭","☕"],["💍","🎂","🏡"],["🌳","💧","🚲"]];
+const TREAS=[["🧇","de stroopwafel","syrup waffle","De stroopwafel komt uit Gouda.","The syrup waffle comes from Gouda."],
+["🚲","de fiets","bicycle","In Nederland zijn er meer fietsen dan mensen.","There are more bicycles than people in the Netherlands."],
+["🧀","de kaas","cheese","In Alkmaar kun je een oude kaasmarkt bezoeken.","In Alkmaar you can visit an old cheese market."],
+["🌷","de tulp","tulip","De tulp kwam in de zestiende eeuw uit het Ottomaanse Rijk.","The tulip came from the Ottoman Empire in the sixteenth century."],
+["🐟","de haring","herring","Veel Nederlanders eten haring met uitjes.","Many Dutch people eat herring with onions."],
+["⛸️","de schaats","ice skate","De Elfstedentocht is een schaatstocht van bijna tweehonderd kilometer.","The Eleven Cities Tour is a skating tour of almost two hundred kilometres."],
+["🍟","de friet","chips","In Vlaanderen zegt men friet, in Nederland vaak ook patat.","In Flanders people say 'friet', in the Netherlands often also 'patat'."],
+["🖼️","het schilderij","painting","De Nachtwacht van Rembrandt hangt in het Rijksmuseum.","Rembrandt's Night Watch hangs in the Rijksmuseum."],
+["🌻","de zonnebloem","sunflower","Van Gogh schilderde zijn zonnebloemen in Frankrijk.","Van Gogh painted his sunflowers in France."],
+["💧","het water","water","Ongeveer een kwart van Nederland ligt onder de zeespiegel.","About a quarter of the Netherlands lies below sea level."],
+["🌉","de brug","bridge","Amsterdam heeft meer dan duizend bruggen.","Amsterdam has more than a thousand bridges."],
+["🍫","de hagelslag","chocolate sprinkles","Nederlanders eten hagelslag op brood met boter.","Dutch people eat chocolate sprinkles on buttered bread."],
+["👑","Koningsdag","King's Day","Op Koningsdag draagt bijna iedereen oranje.","On King's Day almost everyone wears orange."],
+["☕","de koffie","coffee","Bij de koffie krijg je vaak een koekje.","You often get a biscuit with your coffee."],
+["🐦","de grutto","black-tailed godwit","De grutto is de nationale vogel van Nederland.","The black-tailed godwit is the national bird of the Netherlands."],
+[`<span class="tsv">${PHI.mill}</span>`,"de molen","windmill","Bij Kinderdijk staan negentien oude molens.","There are nineteen old windmills at Kinderdijk."],
+["🔬","de microscoop","microscope","Antoni van Leeuwenhoek uit Delft bekeek bacteriën met zijn eigen microscoop.","Antoni van Leeuwenhoek of Delft looked at bacteria through his own microscope."],
+["📖","het boek","book","Erasmus schreef Lof der Zotheid in het Latijn.","Erasmus wrote In Praise of Folly in Latin."],
+["🍩","de oliebol","Dutch doughnut","Op oudejaarsavond eten we oliebollen.","On New Year's Eve we eat 'oliebollen'."],
+["🏺","het Delfts blauw","Delftware","Delfts blauw is geïnspireerd door Chinees porselein.","Delftware was inspired by Chinese porcelain."],
+["⚖️","het Vredespaleis","Peace Palace","Het Vredespaleis staat in Den Haag.","The Peace Palace is in The Hague."],
+["🥣","de erwtensoep","pea soup","In de winter eten veel mensen erwtensoep.","In winter many people eat pea soup."],
+["🦁","de leeuw","lion","Op het wapen van Nederland staat een leeuw.","There is a lion on the Dutch coat of arms."],
+["👞","de klomp","clog","Klompen zijn vaak van populierenhout of wilgenhout.","Clogs are often made of poplar or willow wood."],
+["🏰","het kasteel","castle","Het Muiderslot is een middeleeuws kasteel bij Amsterdam.","Muiderslot is a medieval castle near Amsterdam."]];
+const grads=()=>S.grad||(S.grad={});
+const stOf=k=>C.journey.stages[k];
+const stLes=k=>LES.slice(stOf(k).from,stOf(k).to+1);
+const stDone=k=>stLes(k).filter(isDone).length;
+const stFull=k=>stDone(k)===stLes(k).length;
+const stWords=k=>stLes(k).reduce((n,l)=>n+l.vocab.filter((v,i)=>S.srs["v:"+l.id+":"+i]).length,0);
+/* a certificate needs real work: at least half of the lessons studied here, or a passed stage exam */
+const stStudied=k=>stLes(k).filter(l=>S.srs["v:"+l.id+":0"]).length>=stLes(k).length/2;
+const nlDate=d=>{try{return new Date(d+"T12:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}};
+const nlMark=g=>g>=10?"10":g.toFixed(1).replace(".",",");
+const calm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}};
+const capArt='<g class="cap"><path d="M66 40v16c14 12 54 12 68 0V40z" fill="#17203a"/><path d="M100 8L46 32l54 24 54-24z" fill="#24325c"/><path d="M100 32l42 6v22" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="64" r="6" fill="#ffc93c"/></g>';
+const CAPME=ME.replace('viewBox="12 24 176 196"','viewBox="12 2 176 218"').replace('</g></svg>',capArt+'</g></svg>');
+PI.cap='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 8.500l11 5.500 8-4v6h2V9z"/><path d="M5 12.500V17c3 3 11 3 14 0v-4.500l-7 3.500z"/></svg>';
+/* ---- the certificate, drawn as one SVG so it can be saved as a picture ---- */
+function certSvg(k){
+  const g=grads()[k]||{},st=stOf(k),T=TITLES[k],cs=getComputedStyle(document.documentElement);
+  const HEX={or:"#d9480f",blue:"#2d4fb3",teal:"#0f7c7a",sea:"#1f6f9f",violet:"#5f3dc4",tulip:"#c2255c"},c=HEX[st.c]||"#2d4fb3";
+  const name=(S.cname||"").trim()||"…",fs=Math.min(84,Math.floor(1240/Math.max(8,name.length)));
+  const lv=C.levels[LES[st.to].lv].id,laude=g.ex>=9,sc=[...st.scenes,...(st.more||[])].filter(x=>(S.scenes||[]).includes(x.id)).length;
+  let tiles="";const t=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="50" height="50" fill="#fff" stroke="#2d4fb3" stroke-width="2"/><path d="M25 7l18 18-18 18L7 25z" fill="none" stroke="#2d4fb3" stroke-width="4"/><circle cx="25" cy="25" r="6" fill="#2d4fb3"/><path d="M0 0h12L0 12zM50 0v12L38 0zM50 50H38l12-12zM0 50V38l12 12z" fill="#2d4fb3"/></g>`;
+  for(let i=0;i<18;i++)tiles+=t(i*50,0)+t(i*50,1150);for(let i=1;i<23;i++)tiles+=t(0,i*50)+t(850,i*50);
+  const x=(y,s,w,f,txt,fam)=>`<text x="450" y="${y}" text-anchor="middle" font-family="'${fam||"Nunito"}', Nunito, sans-serif" font-size="${s}" font-weight="${w}" fill="${f}">${esc(txt)}</text>`,B="Baloo 2";
+  const stats=[`${stLes(k).length} lessen`,].concat(stWords(k)?[`${stWords(k)} woorden`]:[]).concat(sc?[`${sc} ${sc===1?"scène":"scènes"}`]:[]).join("  ·  ");
+  const ray=Array.from({length:16},(_,i)=>`<path transform="rotate(${i*22.5})" d="M-17 -60L0 -96 17 -60z" fill="${laude?"#e0a100":c}"/>`).join("");
+  return `<svg class="certsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Certificate: ${esc(T[1])}, stage ${k+1}, for ${esc(name)}"><rect width="900" height="1200" fill="#fffdf7"/>${tiles}
+  ${CAPME.replace('<svg class="me"','<svg x="365" y="72" width="170" height="210"')}
+  ${x(326,40,800,"#2d4fb3","Van der Matoussi Academie",B)}${x(408,82,800,"#17203a","Getuigschrift",B)}${x(454,29,600,"#5b6380","Certificate")}
+  ${x(508,31,600,"#5b6380","uitgereikt aan · awarded to")}${x(592,fs,800,c,name,B)}<path d="M150 616H750" stroke="#d8d2c2" stroke-width="3"/>
+  ${x(670,31,600,"#5b6380",`voor fase ${k+1} · for completing stage ${k+1}`)}${x(724,42,800,"#17203a",shortT(st.nl),B)}
+  ${x(806,56,800,c,T[0],B)}${x(846,31,700,"#5b6380",T[1])}${x(906,32,700,"#17203a",stats)}
+  <g transform="translate(236 1010)">${ray}<circle r="72" fill="${laude?"#ffc93c":c}"/><circle r="60" fill="none" stroke="#fff" stroke-width="3"/><text text-anchor="middle" y="${g.ex?4:16}" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="46" fill="${laude?"#5c3b00":"#fff"}">${esc(lv)}</text>${g.ex?`<text text-anchor="middle" y="36" font-family="Nunito, sans-serif" font-weight="800" font-size="23" fill="${laude?"#5c3b00":"#fff"}">cijfer ${nlMark(g.ex)}</text>`:""}</g>
+  <g fill="#c25a12" transform="translate(618 968)"><ellipse cx="0" cy="8" rx="24" ry="19"/><circle cx="-30" cy="-14" r="10"/><circle cx="-11" cy="-28" r="11"/><circle cx="11" cy="-28" r="11"/><circle cx="30" cy="-14" r="10"/></g><path d="M480 1006H756" stroke="#17203a" stroke-width="2.500"/>
+  <text x="618" y="1038" text-anchor="middle" font-family="Nunito, sans-serif" font-size="27" font-weight="700" fill="#17203a">Leeuw van der Matoussi</text><text x="618" y="1070" text-anchor="middle" font-family="Nunito, sans-serif" font-size="27" font-weight="600" fill="#5b6380">${esc(nlDate(g.d||today()))}</text>
+  ${laude?`<g transform="translate(236 902)"><rect x="-112" y="-26" width="224" height="40" rx="20" fill="#5c3b00"/><text text-anchor="middle" y="3" font-family="Nunito, sans-serif" font-weight="800" font-size="27" fill="#ffc93c">cum laude</text></g>`:""}
+  ${x(1130,21,600,"#5b6380","Oefencertificaat van een leerapp, geen officieel diploma · practice certificate only")}</svg>`;
+}
+async function saveCert(k){
+  let css="";
+  try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.type===5){const u=/url\("?([^")]+)"?\)/.exec(r.style.getPropertyValue("src")||"");const f=r.style.getPropertyValue("font-family");if(!u||!/Nunito|Baloo/.test(f))continue;const b=await(await fetch(new URL(u[1],document.baseURI))).blob();const d=await new Promise(ok=>{const q=new FileReader();q.onload=()=>ok(q.result);q.readAsDataURL(b)});css+=`@font-face{font-family:${f};src:url(${d});font-weight:200 1000}`}}}catch(e){}
+  const svg=certSvg(k).replace('viewBox="0 0 900 1200"','width="1350" height="1800" viewBox="0 0 900 1200"').replace('<rect width="900"',`<style>${css}</style><rect width="900"`);
+  try{
+    const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});await new Promise(r=>setTimeout(r,250));
+    const cv=document.createElement("canvas");cv.width=1350;cv.height=1800;cv.getContext("2d").drawImage(im,0,0,1350,1800);
+    const bl=await new Promise(r=>cv.toBlob(r,"image/png")),fn=`certificate-stage-${k+1}.png`,file=typeof File==="function"?new File([bl],fn,{type:"image/png"}):null;
+    if(file&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Van der Matoussi Academie"});return}catch(e){if(e&&e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Certificate saved · Certificaat opgeslagen");
+  }catch(e){console.error("cert",e);toast("The picture couldn't be saved. Take a screenshot instead.")}
+}
+const nameBox=k=>`<label class="cname"><span>Name on the certificate · Naam</span><input id="cname" maxlength="40" autocomplete="name" value="${esc(S.cname||"")}" placeholder="Type your name" data-k="${k}"></label>`;
+document.addEventListener("input",e=>{if(e.target.id!=="cname")return;S.cname=e.target.value;save();const b=e.target.closest(".cwrap").querySelector(".paper");if(b){b.classList.add("still");b.innerHTML=certSvg(+e.target.dataset.k)}});
+function showCert(k){const g=grads()[k];if(!g)return;modal(`<div class="cwrap">${nameBox(k)}<div class="paper still">${certSvg(k)}</div><div class="acts"><button class="btn ghost" data-act="mclose">Close · Sluiten</button><button class="btn" data-g="save" data-k="${k}">Save picture · Bewaren</button></div>${g.ex?"":`<button class="btn ghost wide" style="margin-top:10px" data-g="exam" data-k="${k}">Take the stage exam for a mark · Examen</button>`}</div>`)}
+/* ---- the ceremony ---- */
+let CER=null;
+const CHEERS=["Hoera!","Goed gedaan!","Knap hoor!","Gefeliciteerd!","Super!","Bravo!"];
+function crowd(){const ks=C.journey.stages.map(s=>s.kid),f=[tulip(),kidSvg(ks[2]),tulip(),kidSvg(ks[4]),tulip(),kidSvg(ks[1]),tulip()];return `<div class="crowd" aria-hidden="true">${f.map((x,i)=>`<div style="--i:${i}">${i%2?`<em lang="nl">${CHEERS[(i>>1)+((CER&&CER.k)||0)%3]}</em>`:""}${x}</div>`).join("")}</div>`}
+function cheerNow(big){if(S.sfx!==false){growSound();setTimeout(()=>vxCheer(big),420)}if(!calm()){confetti(big?90:46);if(big){setTimeout(()=>confetti(70),900);setTimeout(()=>confetti(70),1900)}}}
+function ceremony(k,o){CER=Object.assign({k,step:0,prev:Math.max(0,k)},o||{});drawCer()}
+function drawCer(){
+  let e=$("cer");if(!CER){if(e)e.remove();document.body.style.overflow=$("lesson").hidden?"":"hidden";return}
+  if(!e){e=document.createElement("div");e.id="cer";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");document.body.appendChild(e)}
+  const {k,step}=CER,st=stOf(k),T=TITLES[k],nx=C.journey.stages[k+1];document.body.style.overflow="hidden";
+  e.style.setProperty("--c",`var(--${st.c})`);e.style.setProperty("--cd",`var(--${st.c}-d)`);e.className="s"+step;e.scrollTop=0;
+  if(step===0){
+    e.innerHTML=`<div class="rays" aria-hidden="true"></div><div class="cerin"><div class="star">${CAPME}</div><p class="ct">Stage ${k+1} complete!</p><p class="cs" lang="nl">Fase ${k+1} voltooid!</p><p class="cw">You are now <b lang="nl">${esc(T[0])}</b><span>${esc(T[1])}</span></p>${CER.re?"":`<div class="loot"><div>${I.coin}<b>+150</b><span>dubbeltjes</span></div><div>${I.bolt}<b>×2</b><span>points, 10 min</span></div><div>${PI.cap}<b>1</b><span>certificate</span></div></div>`}<button class="btn" data-g="step">My certificate · Getuigschrift</button></div>${crowd()}`;
+    cheerNow(true);const w=["één","twee","drie","vier","vijf","zes","zeven"][k];setTimeout(()=>{if(CER&&CER.step===0&&S.coach!==false)sayPair(`Hip hip hooray! You have finished stage ${k+1}.`,`Hiep hiep hoera! Je hebt fase ${w} gehaald. Je bent nu ${T[0]}!`)},2300);
+  }else if(step===1){
+    e.innerHTML=`<div class="cerin cwrap"><h2>Your certificate<span class="bi" lang="nl">Jouw getuigschrift</span></h2>${nameBox(k)}<div class="paper">${certSvg(k)}</div><div class="cbt"><button class="btn ghost" data-g="save" data-k="${k}">Save picture · Bewaren</button><button class="btn" data-g="step">Continue · Doorgaan</button></div></div>`;
+    setTimeout(()=>{if(CER&&CER.step===1)snapSound()},calm()?0:900);
+  }else{
+    e.innerHTML=nx?`<div class="cerin"><div class="gstage"><div class="gold">${kidSvg(st.kid)}</div><div class="gnew">${kidSvg(nx.kid)}</div>${[0,1,2,3,4,5,6,7].map(i=>`<i class="sp" style="--a:${i*45}deg"></i>`).join("")}</div><h2>You've grown up!<span class="bi" lang="nl">Je bent groot geworden!</span></h2><div class="nxs" style="--c:var(--${nx.c});--cd:var(--${nx.c}-d)"><small>New stage unlocked · Nieuwe fase</small><b>${k+2}. ${esc(shortT(nx.en))}</b><span lang="nl">${esc(shortT(nx.nl))} · ${esc(nx.ageNl)}</span></div><p class="wl">${esc(nx.intro[1])}</p><p class="gnl" lang="nl">${esc(nx.intro[0])}</p><button class="btn" data-g="step">Start stage ${k+2} · Op weg!</button></div>`:
+      `<div class="cerin"><div class="star">${CAPME}</div><h2>You finished the whole journey!<span class="bi" lang="nl">Je hebt de hele reis voltooid!</span></h2><p>All ${C.journey.stages.length} stages are behind you. Your certificates are waiting under Me.</p><button class="btn" data-g="step">Back to the path · Terug</button></div>`;
+    growSound();if(!nx)cheerNow(true);else setTimeout(()=>{if(CER&&CER.step===2&&S.coach!==false){const n=e.querySelector(".gnl");sayPair(nx.intro[1],nx.intro[0],()=>n&&n.classList.add("speaking"),()=>n&&n.classList.remove("speaking"))}},1300);
+  }
+  const f=e.querySelector(".btn:not(.ghost)");f&&f.focus({preventScroll:true});
+}
+function grant(k,ex){const g=grads();if(!g[k]){g[k]={d:today()};S.coins+=150;S.boostUntil=Math.max(Date.now(),S.boostUntil||0)+10*60000}if(ex)g[k].ex=Math.max(ex,g[k].ex||0)}
+/* runs when the path is on screen and nothing else is open */
+checkGrow=function(){
+  if(!C||!C.journey||S.view!=="learn"||R||CER||pOpen!=null||!$("lesson").hidden||!$("modal").hidden)return;
+  const n=C.journey.stages.length,cs=curStage(),full=[];for(let k=0;k<n;k++)if(stFull(k))full.push(k);
+  if(!S.gradSeen){ /* first visit after this update: hand out what was already earned */
+    const g=grads(),got=full.filter(k=>stStudied(k)&&!g[k]);got.forEach(k=>g[k]={d:today()});S.gradSeen=full;S.stageSeen=cs;save();
+    if(got.length){modal(`<div class="welcome"><div class="big">${CAPME}</div><h3>The Academy is open!<span class="bi" lang="nl">De Academie is open!</span></h3><p>You already earned ${got.length} ${got.length>1?"certificates":"certificate"}. Finish each stage to graduate, and open the treasure chests on your path.</p><div class="acts"><button class="btn ghost" data-act="mclose">Later · Straks</button><button class="btn" data-g="cert" data-k="${got[got.length-1]}">See my certificate · Bekijk</button></div></div>`);cheerNow(false)}
+    return}
+  const fresh1=full.filter(k=>!S.gradSeen.includes(k));if(!fresh1.length){S.stageSeen=cs;return}
+  S.gradSeen=S.gradSeen.concat(fresh1);const p=S.stageSeen==null?0:S.stageSeen;S.stageSeen=cs;
+  const won=fresh1.filter(k=>stStudied(k)&&!grads()[k]);won.forEach(k=>grant(k));save();
+  if(won.length){renderStats();ceremony(won[won.length-1])}else if(cs>p)showGrow(p,cs);
+};
+/* ---- stage exam, marked the Dutch way: 1 to 10, 5,5 is a pass ---- */
+function examAsk(k){modal(`<div class="welcome"><div class="big">${CAPME}</div><h3>Stage ${k+1} exam<span class="bi" lang="nl">Examen fase ${k+1}</span></h3><p>10 questions from this stage. You get a Dutch school mark from 1 to 10: 5,5 is a pass, and 9 or more is <b>cum laude</b> with a gold seal.</p><div class="acts"><button class="btn ghost" data-act="mclose">Not now</button><button class="btn" data-g="doexam" data-k="${k}">Start · Beginnen</button></div></div>`)}
+function startExam(k){closeModal();const it=stLes(k).flatMap(l=>l.ex).filter(x=>TESTK.has(x.k));startRun("test",shuffle(it).slice(0,10),{lv:LES[stOf(k).to].lv,title:`Stage ${k+1} exam`});if(R)R.sx=k}
+function examDone(r){
+  const k=r.sx,m=Math.max(1,r.solved/r.total*10),ok=m>=5.5,la=m>=9,had=!!grads()[k],old=(grads()[k]||{}).ex||0;let tr=null;
+  if(ok){grant(k,m);S.xp+=20;S.coins+=50;bumpDay(20);if(la&&old<9)tr=newTreasure()}
+  checkBadges();save();$("pbar").style.width="100%";
+  $("exw").innerHTML=`<div class="done"><div class="mw">${ok?CAPME:tulip("sad")}</div><div class="mark ${la?"la":ok?"":"no"}"><b>${nlMark(m)}</b><span lang="nl">${la?"cum laude":ok?"geslaagd":"nog niet"}</span></div><h2>${la?"Passed with honours!":ok?"You passed!":"Not yet"}<span class="bi" lang="nl">${la?"Met lof geslaagd!":ok?"Je bent geslaagd!":"Nog niet geslaagd"}</span></h2><p class="note" style="font-size:16px">${r.solved} of ${r.total} right. ${ok?(had?"Your mark is now on your certificate.":"You earned the certificate for this stage."):"You need a 5,5. Practise a few lessons and try again."}</p>${tr?treasCard(tr):""}</div>`;
+  $("foot").className="foot";$("foot").innerHTML=`<div class="fin"><span></span>${ok?`<button class="btn" id="nxt" data-g="aftercert" data-k="${k}">See my certificate · Bekijk</button>`:`<button class="btn" id="nxt" data-act="close">Continue · Doorgaan</button>`}</div>`;
+  R=null;speakSink=null;hud();if(ok)cheerNow(la);else beep(false);
+  coach(ok?["Gefeliciteerd, je bent geslaagd!","Congratulations, you passed!"]:["Niet opgeven! Volgende keer lukt het.","Don't give up! Next time you'll make it."]);
+}
+/* ---- treasures ---- */
+function newTreasure(){S.treas=S.treas||[];const left=TREAS.map((_,i)=>i).filter(i=>!S.treas.includes(i));if(!left.length)return null;const i=left[Math.floor(Math.random()*left.length)];S.treas.push(i);return TREAS[i]}
+const treasCard=t=>`<div class="tcard"><span class="te" aria-hidden="true">${t[0]}</span><b lang="nl">${esc(t[1])}</b><i>${esc(t[2])}</i><p lang="nl">${esc(t[3])}</p><p class="note">${esc(t[4])}</p><button class="btn ghost sm" data-act="say" data-t="${esc(t[1]+". "+t[3])}">${I.spk} Listen · Luister</button></div>`;
+function openChest(i){
+  if((S.chests||[]).includes(i)||!isDone(LES[i]))return;S.chests=(S.chests||[]).concat(i);S.coins+=20;const t=newTreasure();if(!t)S.coins+=40;save();
+  modal(`<div class="treas"><div class="tbox">${CHEST_SVG}</div><div class="tin"><h3>${t?"A Dutch treasure!":"Bonus coins!"}<span class="bi" lang="nl">${t?"Een Nederlandse schat!":"Extra dubbeltjes!"}</span></h3>${t?treasCard(t):""}<p class="note">+${t?20:60} dubbeltjes${t?` · ${S.treas.length} of ${TREAS.length} treasures found`:""}</p></div><div class="acts"><button class="btn" data-act="mclose">Collect · Pakken</button></div></div>`);
+  snapSound();if(S.sfx!==false)setTimeout(()=>vxCheer(false),380);if(!calm())setTimeout(()=>confetti(50),420);render();
+  if(t&&S.coach!==false)setTimeout(()=>{if(!$("modal").hidden)sayPair(t[4],t[3])},1500);
+}
+/* ---- every lesson ends with a visible step towards the certificate ---- */
+const FIN0=finish;
+finish=function(){
+  if(R&&R.sx!=null)return examDone(R);
+  const li=R&&R.mode==="lesson"?R.li:null,was=li!=null&&isDone(LES[li]);FIN0();
+  if(li==null)return;const k=stageOf(li),n=stLes(k).length,d=stDone(k),left=n-d,b0=was?d:d-1,dn=$("exw").querySelector(".done");if(!dn)return;
+  const half=!was&&d===Math.ceil(n/2)&&n>3,over=!was&&left===0&&!grads()[k],T=TITLES[k];
+  const chest=!was&&(S.chests||[]).indexOf(li)<0&&isChest(k,li);
+  (dn.querySelector(".grid2")||dn.lastElementChild).insertAdjacentHTML("afterend",`<div class="strip" style="--c:var(--${stOf(k).c})"><div class="str"><b>${over?"Stage complete!":half?"Halfway there! · Halverwege!":left?`${left} ${left>1?"lessons":"lesson"} to your certificate`:"Stage complete"}</b><span lang="nl">${esc(T[0])}</span></div><div class="stb"><i style="width:${b0/n*100}%" data-w="${d/n*100}"></i><em>${PI.cap}</em></div>${chest?`<p class="note">A treasure chest just opened on your path.</p>`:""}</div>`);
+  setTimeout(()=>{const i=dn.querySelector(".stb i");if(i)i.style.width=i.dataset.w+"%"},500);
+  if(half&&!over)setTimeout(()=>cheerNow(false),700);
+  if(over)$("foot").innerHTML=`<div class="fin"><span></span><button class="btn" id="nxt" data-g="grad">My graduation · Uitreiking</button></div>`;
+};
+const isChest=(k,i)=>{const o=i-stOf(k).from;return o%3===2};
+/* ---- academy and treasure shelf on the Me page ---- */
+function academyHTML(){
+  const g=grads(),tr=S.treas||[];
+  return `<div class="card acad"><h3>Van der Matoussi Academie</h3><p class="note" style="margin:0 0 12px">One certificate for each stage. Practice certificates, not official diplomas.</p><div class="agr">${C.journey.stages.map((s,k)=>`<button data-g="${g[k]?"cert":"lockc"}" data-k="${k}" class="${g[k]?"":"no"}" style="--c:var(--${s.c})"><span class="amd ${g[k]&&g[k].ex>=9?"la":""}">${g[k]?PI.cap:I.lock}</span><b lang="nl">${esc(TITLES[k][0])}</b><span>${g[k]?(g[k].ex?`Mark ${nlMark(g[k].ex)}`:"Earned"):`${stDone(k)} of ${stLes(k).length}`}</span></button>`).join("")}</div></div>
+  <div class="card"><h3>Dutch treasures</h3><p class="note" style="margin:0 0 12px">${tr.length} of ${TREAS.length} found. Open the chests on your path.</p><div class="tsh">${TREAS.map((t,i)=>tr.includes(i)?`<button data-g="treas" data-i="${i}" aria-label="${esc(t[2])}">${t[0]}</button>`:`<span aria-label="Not found yet">?</span>`).join("")}</div></div>`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-g]");if(!b||!S)return;const g=b.dataset.g,k=+b.dataset.k;
+  if(g==="step"){if(!CER)return;const last=CER.step===2;try{speechSynthesis.cancel()}catch(x){}if(last){CER=null;drawCer();pView=null;pScroll=true;S.view="learn";render()}else{CER.step++;drawCer()}}
+  else if(g==="grad"){S.view="learn";pView=null;closeLesson();checkGrow()}
+  else if(g==="aftercert"){closeLesson();showCert(k)}
+  else if(g==="cert")showCert(k);
+  else if(g==="replay"){closeModal();ceremony(k,{re:1})}
+  else if(g==="save")saveCert(k);
+  else if(g==="exam"){pOpen=null;examAsk(k)}
+  else if(g==="doexam")startExam(k);
+  else if(g==="chest")openChest(+b.dataset.i);
+  else if(g==="treas")modal(`<div class="treas">${treasCard(TREAS[+b.dataset.i])}<div class="acts"><button class="btn" data-act="mclose">Close · Sluiten</button></div></div>`);
+  else if(g==="lockc")toast(stFull(k)?"Take the stage exam on the path to earn this one.":`Finish stage ${k+1} to earn this certificate.`);
+});
+
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
 
