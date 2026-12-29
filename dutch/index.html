@@ -785,6 +785,7 @@ button.dx-m:hover{filter:brightness(.95)}
 }
 @media (max-width:640px),(hover:none){.dx-keys{display:none}}
 @media (prefers-reduced-motion:reduce){.dx-micb.live .dx-waves i,.dx-dots i{animation:none}.dx-card,.dx-role,.dx-cont,.dx-pop,.dx-g,.dx-coach,.dx-turn,.dx-result,.dx-sum{transition:none;animation:none}}
+.vnw{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--teal);color:#fff;font-size:12px;line-height:1.5;vertical-align:middle}
 /* ===== Path skin v4 (Dec 2026): flat, one task per screen. Same colour tokens as before. ===== */
 @font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -4916,7 +4917,7 @@ function duelIn(){const m=/^#d=([\w-]+)/.exec(location.hash);if(!m)return;const 
   if(!d){toast("This duel link is not complete");return}DIN=d;modal(`<div class="epi"><div class="ept">${picSvg("trophy")}<div class="epl">${ME}</div></div><h3>${esc(d.n)} challenges you<span class="bi" lang="nl">${esc(d.n)} daagt je uit</span></h3><p class="etx" style="text-align:center">${d.ok} out of 8 in ${d.s} seconds. Same 8 words. Ready?</p><div class="acts"><button class="btn ghost" data-act="mclose">Not now</button><button class="btn" data-t="accept">Play · Spelen</button></div></div>`)}
 let DIN=null,DBOOT=false;addEventListener("hashchange",()=>{if(C&&S&&!R)duelIn()});
 const SFB2=showFeedback;
-showFeedback=function(res){if(R&&R.duel&&R.raw&&!R.duel.first.has(R.raw))R.duel.first.set(R.raw,!!res.ok);SFB2(res)};
+showFeedback=function(res){if(R&&R.duel&&R.raw&&!R.raw.again&&!R.duel.first.has(R.raw))R.duel.first.set(R.raw,!!res.ok);SFB2(res)};
 const FIN3=finish;
 finish=function(){
   const d=R&&R.duel,sx=R&&R.sx;if(d)LASTD={ok:[...d.first.values()].filter(Boolean).length,s:Math.round((Date.now()-d.t)/1000),w:d.w,vs:d.vs};
@@ -5076,12 +5077,12 @@ const xDl=(u,i)=>{const d=BG[u].d;return {k:"mc",q:"What does this mean?",say:d[
 const xBuild2=s=>({k:"build",src:s.en,a:s.nl.replace(/[.!?,]/g,"").trim(),extra:[],full:s.nl}),xListen2=s=>({k:"listen",a:s.nl.replace(/[.!?,]/g,"").trim(),en:s.en,extra:[]});
 /* ---- running and finishing a lesson ---- */
 function bStart(u,l){
-  closeModal();const go=()=>{startRun("drill",bLesson(u,l),{title:`${u+1}.${l+1}`});if(R)R.big={u,l,first:new Map()}};
+  closeModal();const go=()=>{startRun("drill",bLesson(u,l),{title:`${u+1}.${l+1}`,big:{u,l}});if(R)R.big={u,l,first:new Map()}};
   const g=BG[u];if(l===3)modal(`<div class="epi btip"><small>${esc(g.l)}, unit ${u+1}</small><h3>${esc(g.g)}</h3><p class="etx" style="text-align:left">${esc(g.x)}</p><div class="bex">${g.s.slice(0,3).map((s,i)=>`<p lang="nl">${esc(s[0])}<b>${esc(s[1][0])}</b>${esc(s[2])}</p><small>${esc(s[3])}</small>`).join("")}</div><div class="acts"><button class="btn" data-b="go" data-u="${u}">Practise it · Oefenen</button></div></div>`),bGo=go;else go();
 }
 let bGo=null,BLAST=null;
 const SFB4=showFeedback;
-showFeedback=function(res){if(R&&R.big&&R.raw&&!R.big.first.has(R.raw))R.big.first.set(R.raw,!!res.ok);SFB4(res)};
+showFeedback=function(res){if(R&&R.big&&R.raw&&!R.raw.again&&!R.big.first.has(R.raw))R.big.first.set(R.raw,!!res.ok);SFB4(res)};
 const FIN4=finish;
 finish=function(){
   const b=R&&R.big,perf=R&&R.mist===0;if(!b){FIN4();return}
@@ -5185,6 +5186,166 @@ bLesson=function(u,l){
   if(l===8){let us=older(u);if(!us.length)us=[u];const mix=[];us.forEach(x=>{const p=shuffle(M_(x).mo).slice(0,5).map(i=>ms(x,i));mix.push(mGap(p[0]),mBuild(p[1],1),mListen(p[2]),mSent(p[3]),mWord(p[4]),xType(bw(x,shuffle(all)[0])),xGap(bs(x,shuffle(all)[0])))});const own=shuffle(M_(u).mo).slice(0,5).map(i=>ms(u,i)),need=us.length>1?9:7;return shuffle([...pickN(mix,need),mBuild(own[0],1),mWord(own[1]),mHear(own[2]),...(us.length>1?[]:[mDict(own[3]),mGap(own[4])])])}
   if(l===9){const m=mTake(u,l,41,9),g=shuffle(all);return [xGap(bs(u,g[0])),mBuild(m[0],2),xType(rw()),mListen(m[1]),mWord(m[2],2),mBuild(m[3],2),xGapT(bs(u,g[1])),mDict(m[4]),mGap(m[5]),mHear(m[6]),mBuild(m[7],2),mWord(m[8],2)]}
   return oldLesson(u,l);
+};
+/* ===== Variation (Dec 2026): a replay keeps the word or the rule, but changes the sentence or the task ===== */
+const hk=t=>{let h=5381;const s=norm(t);for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+const seenN=t=>(S.sn||{})[hk(t)]||0,missd=t=>!!(S.ms||{})[hk(t)];
+const same=(a,b)=>norm(a)===norm(b);
+/* what a question is about: the Dutch, the English, and whether it is a single word */
+function aim(it){
+  const W=(nl,en)=>({nl,en,w:1}),Z=(nl,en)=>nl&&en&&!/_{2,}/.test(nl)?{nl,en}:null,wd=t=>!/[.?!]$/.test(t)&&t.split(" ").length<=3;
+  if(!it||it.pic||it.fn)return null;
+  if(it.k==="vocab")return W(it.nl,it.en);
+  if(it.k==="gender")return W(it.a+" "+it.w,it.en);
+  if(it.k==="build")return Z(it.full||it.a,it.src);
+  if(it.k==="listen"||it.k==="dict"||it.k==="speak"){const nl=it.full||it.a;return it.pw?W(nl,it.en):Z(nl,it.en||it.tip)}
+  if(it.k==="type"){if(it.sub)return Z(it.full,it.sub);if(it.vocab)return W(it.a[0],it.src);if(it.h||/_{2,}/.test(it.src))return null;return wd(it.a[0])&&it.a[0].split(" ").length<3?W(it.a[0],it.src):Z(it.a[0],it.src)}
+  if(it.k==="mc"){
+    if(it.hearq&&!/word do you/.test(it.q))return Z(it.hearq,it.tr);
+    if(/_{2,}/.test(it.q)){const m=it.q.match(/_{2,}/g);if(it.full)return Z(it.full,it.tr);if(m.length!==1||!it.tr||/[“"]/.test(it.q))return null;return Z(it.q.replace(/\s*\([^)]*\)\s*$/,"").replace(/_{2,}/,it.o[it.a]),it.tr)}
+    if(/^Which sentence (says|means) the same/.test(it.q)&&it.tr)return Z(it.o[it.a],it.tr);
+    if(it.q==="Which word do you hear?")return W(it.hearq,it.tr);
+    if(it.w1)return W(it.say,it.tr);
+    if(it.q==="What does this mean?"&&it.say)return wd(it.say)?W(it.say,it.o[it.a]):Z(it.say,it.o[it.a]);
+    if(/^How do you say this/.test(it.q))return Z(it.o[it.a],it.tr);
+    const m=/^How do you say “(.*)”\?$/.exec(it.q);if(m)return W(it.o[it.a],m[1]);
+  }
+  return null;
+}
+/* the sentence bank: every sentence of the big course, found by the words in it */
+let BNK=null;
+function bank(){
+  if(BNK)return BNK;const all=[],ix={};
+  BG.forEach((g,u)=>{(g.m||[]).forEach((x,i)=>all.push({nl:x[0],en:x[1],u,i,m:1}));g.s.forEach((x,i)=>all.push({nl:g.full[i],en:x[3],u,i}))});
+  all.forEach((b,n)=>new Set(norm(b.nl).split(" ")).forEach(w=>(ix[w]=ix[w]||[]).push(n)));return BNK={all,ix};
+}
+const VCAP=[[0,25],[0,55],[15,79],[40,100],[55,100],[55,100]];
+const VRULE={conj:[0,2,4],jijinv:[1,2,4],time:[10],v2:[9,29,56],sep:[14,52],perf:[25,26],kofschip:[25,27],part:[72,98],vl:[95],sub:[29,34,35,57],er:[12,46],dt:[2,25],formal:[45,94],pas:[59,81],idiom:[77],reg:[45,94],disc:[80,82],acad:[79,86,91],cite:[84],pres:[67,85],prom:[85,94],poss:[3],neg:[15,53],comp:[28],prep:[50,65],rel:[48,61],conn:[29,57,66],zou:[31,43,60],refl:[33,92],indir:[35,63],adj:[13],lit:[84]};
+const freshest=(a,used)=>{const b=a.filter(x=>!used.has(norm(x.nl)));if(!b.length)return null;const lo=Math.min(...b.map(x=>seenN(x.nl))),c=b.filter(x=>seenN(x.nl)===lo);return c[Math.floor(Math.random()*Math.min(c.length,6))]};
+function fromBank(t,r,V){
+  const {all,ix}=bank(),[a,z]=V.cap;
+  if(V.unit!=null&&!t.w)return freshest(shuffle(all.filter(b=>b.u===V.unit&&b.m)),V.used);
+  if(r&&VRULE[r]&&!t.w){const us=VRULE[r].filter(u=>u<z);if(us.length){const x=freshest(shuffle(all.filter(b=>b.m&&us.includes(b.u))),V.used);if(x)return x}}
+  const sc={};norm(t.nl).split(" ").forEach(w=>{const l=ix[w];if(w.length<4||!l||l.length>260)return;l.forEach(n=>{const b=all[n];if(b.u>=a&&b.u<z)sc[n]=(sc[n]||0)+1/Math.sqrt(l.length)})});
+  const top=Object.keys(sc).sort((p,q)=>sc[q]-sc[p]).slice(0,8).map(n=>all[n]);return freshest(top,V.used);
+}
+/* a sentence that contains exactly this word */
+function withWord(nl,V){const w=norm(nl.replace(/^(de|het) /i,""));if(/ /.test(w)||w.length<3)return null;const {all,ix}=bank(),l=ix[w];if(!l)return null;const a=l.map(n=>all[n]).filter(b=>b.u<V.cap[1]&&(V.unit==null||b.u===V.unit));return freshest(shuffle(a),V.used)}
+/* ---- new shapes for a sentence ---- */
+function wrong(t,key,V){const r=[],ok=x=>x&&x[key]&&!same(x[key],t[key])&&!same(x.en,t.en)&&!same(x.nl,t.nl)&&!r.some(y=>same(y,x[key]));
+  shuffle(V.pool.filter(x=>!!x.w===!!t.w)).forEach(x=>{if(r.length<2&&ok(x))r.push(x[key])});
+  for(let i=0;r.length<2&&i<200;i++){const b=bank().all,x=b[Math.floor(Math.random()*b.length)];if(!t.w&&x.u<V.cap[1]&&Math.abs(x.nl.length-t.nl.length)<16&&ok(x))r.push(x[key])}return r}
+function gapWord(t){const a=t.nl.split(" "),c=a.map((x,i)=>[x.replace(/[.,!?;:“”"]/g,""),i]).filter(([x,i])=>i&&/^[a-zà-ÿ]{4,}$/.test(x)&&a.filter(y=>norm(y)===norm(x)).length===1);if(!c.length)return null;const [w,i]=c[Math.floor(Math.random()*c.length)];return {w,src:a.map((x,j)=>j===i?x.replace(w,"____"):x).join(" ")}}
+const dot=a=>a.map(x=>x.replace(/\.$/,""));
+const SHAPE={
+  mean:(t,V)=>{const o=wrong(t,"en",V);return o.length===2&&{k:"mc",q:"What does this mean?",say:t.nl,o:dot([t.en,...o]),a:0,full:t.nl}},
+  say:(t,V)=>{const o=wrong(t,"nl",V);return o.length===2&&{k:"mc",q:`How do you say this? “${t.en}”`,o:dot([t.nl,...o]),a:0,nlo:true,tr:t.en}},
+  hear:(t,V)=>{const o=wrong(t,"nl",V);return canSpeak()&&o.length===2&&{k:"mc",q:"Which sentence do you hear?",hearq:t.nl,o:dot([t.nl,...o]),a:0,tr:t.en,nlo:true}},
+  build:(t,V)=>{const n=tk(t.nl).length;return n>2&&n<11&&{k:"build",src:t.en,a:clean(t.nl),extra:bits(t,V,2),full:t.nl}},
+  listen:(t,V)=>{const n=tk(t.nl).length;return n>2&&n<11&&{k:"listen",a:clean(t.nl),en:t.en,extra:bits(t,V,2),full:t.nl}},
+  dict:t=>tk(t.nl).length<9&&{k:"dict",a:t.nl,en:t.en},
+  gap:t=>{const g=gapWord(t);return g&&{k:"type",h:"Write the missing word",src:g.src,sub:t.en,a:[g.w],strict:true,full:t.nl,tr:t.en}},
+  ear:t=>{const g=gapWord(t);return g&&canSpeak()&&{k:"type",h:"Listen and write the missing word",src:g.src,hearq:t.nl,sub:t.en,a:[g.w],strict:true,full:t.nl,tr:t.en}},
+  true:(t,V)=>{const o=wrong(t,"en",V),y=Math.random()<.5||!o.length;return {k:"mc",q:`Does this mean “${y?t.en:o[0]}”?`,say:t.nl,o:["Yes, that's right","No, it means something else"],a:y?0:1,tr:t.en,yn:1}},
+  speak:t=>({k:"speak",a:t.nl,en:t.en})
+};
+const bits=(t,V,n)=>{const own=tk(t.nl).map(norm),r=[];shuffle(V.pool.filter(x=>!x.w)).slice(0,5).forEach(x=>tk(x.nl).forEach(w=>{if(w.length>1&&/^[a-zà-ÿ]/.test(w)&&!own.includes(norm(w))&&!r.includes(w))r.push(w)}));return shuffle(r).slice(0,n)};
+const SHC="mean say hear build listen dict gap ear true speak blank write gender hword same".split(" "),lastSh=t=>SHC[(S.ls||{})[hk(t)]],mark=(it)=>{const t=aim(it);if(!t)return;const h=hk(t.nl),i=SHC.indexOf(shapeOf(it));S.sn=S.sn||{};S.sn[h]=(S.sn[h]||0)+1;if(i>=0)(S.ls||(S.ls={}))[h]=i};
+const shapeOf=it=>it.shape||(it.k==="mc"?it.yn?"true":/^Which word/.test(it.q)?"hword":/^Which sentence (says|means) the same/.test(it.q)?"same":it.hearq?"hear":/_{2,}/.test(it.q)?"blank":/^What does/.test(it.q)?"mean":"say":it.k==="type"?it.hearq?"ear":it.sub?"gap":"write":it.k);
+function sentence(t,not,V,only){for(const k of shuffle(only||["mean","say","hear","build","build","listen","dict","gap","gap","ear","true",...(V.quiet?[]:["speak"])])){if(k===not||V.last===k||k===lastSh(t.nl)||(V.did[norm(t.nl)]||[]).includes(k))continue;const x=SHAPE[k](t,V);if(x){x.shape=k;V.last=k;(V.did[norm(t.nl)]=V.did[norm(t.nl)]||[]).push(k);return x}}return null}
+/* ---- new shapes for a word ---- */
+function word(t,not,V){
+  const L=[],noun=/^(de|het) \S+$/.test(t.nl),easy=!/[\/…(]/.test(t.nl)&&t.nl.split(" ").length<=2;
+  const sb=Math.random()<(V.unit!=null?.6:.5)&&withWord(t.nl,V);
+  if(sb){const w=norm(t.nl.replace(/^(de|het) /i,"")),a=sb.nl.split(" "),i=a.findIndex(x=>norm(x)===w);if(i>0){V.used.add(norm(sb.nl));const hit=a[i].replace(/[.,!?;:“”"]/g,"");const x=Math.random()<.6?{k:"type",h:"Write the missing word",src:a.map((y,j)=>j===i?y.replace(hit,"____"):y).join(" "),sub:sb.en,a:[hit],strict:true,full:sb.nl,tr:sb.en}:sentence(sb,"",V,["mean","say","build","listen"]);if(x){x.nw=1;return x}}}
+  const o=k=>{const r=wrong(t,k,V);if(r.length<2){shuffle(Object.values(VOC)).some(v=>{if(!same(v.en,t.en)&&!same(v.nl,t.nl)&&!r.includes(v[k])&&v.lesson.lv<=V.lv)r.push(v[k]);return r.length===2})}return r};
+  const D=V.did[norm(t.nl)]=V.did[norm(t.nl)]||[],ls=lastSh(t.nl),put=(k,f)=>{if(k!==not&&k!==ls&&!D.includes(k))L.push(()=>{D.push(k);return f()})};
+  put("mean",()=>({k:"mc",q:"What does this mean?",say:t.nl,o:[t.en,...o("en")],a:0}));
+  put("say",()=>({k:"mc",q:`How do you say “${t.en}”?`,o:[t.nl,...o("nl")],a:0,nlo:true}));
+  if(easy)put("write",()=>({k:"type",h:"Write it in Dutch",src:t.en,a:[t.nl],vocab:true}));
+  if(canSpeak())put("hword",()=>({k:"mc",q:"Which word do you hear?",hearq:t.nl,o:[t.nl,...o("nl")],a:0,nlo:true,tr:t.en}));
+  put("true",()=>{const y=Math.random()<.5,z=o("en")[0];return {k:"mc",q:`Does this mean “${y||!z?t.en:z}”?`,say:t.nl,o:["Yes, that's right","No, it means something else"],a:y||!z?0:1,tr:t.en,yn:1,w1:1}});
+  if(noun)put("gender",()=>({k:"gender",w:t.nl.replace(/^\S+ /,""),en:t.en,a:t.nl.split(" ")[0],r:"dehet"}));
+  if(!L.length)L.push(()=>({k:"mc",q:"What does this mean?",say:t.nl,o:[t.en,...o("en")],a:0}));
+  return L[Math.floor(Math.random()*L.length)]();
+}
+const tagged=(x,it,keep)=>{if(!x)return null;if(keep&&it.id){x.id=it.id;if(it.gen)x.gen=it.gen}else x.gen=1;if(it.r&&!x.r)x.r=it.r;return x};
+/* one question, varied. fresh = the sentence may change too */
+function turn(it,V,fresh){
+  if(it.k==="match"&&!it.q&&!it.icons){const own=it.pairs.map(p=>({nl:p[0],en:p[1]})),bt=x=>norm(x.replace(/^(de|het|the) /i,"")),ex=shuffle(V.words).filter((w,i,q)=>!own.concat(q.slice(0,i)).some(o=>bt(o.nl)===bt(w.nl)||bt(o.en)===bt(w.en))),n=Math.min(2,ex.length),ps=[...shuffle(own).slice(0,own.length-n),...ex.slice(0,n)];if(new Set(ps.map(p=>norm(p.en))).size<ps.length)return it;return tagged({k:"match",pairs:ps.map(p=>[p.nl,p.en]),nw:n?1:0},it)}
+  if(it.pic)return pq(shuffle(["pick","hear","name","sent","art","type"].filter(k=>k!==it.pic))[0],it.w,it.pool);
+  const t=aim(it);if(!t)return it;const sh=shapeOf(it);
+  if(t.w)return tagged(word(t,sh==="gender"?"gender":sh,V),it,true)||it;
+  if(fresh&&!missd(t.nl)&&Math.random()<.65){
+    const ln=V.lines.length&&Math.random()<.6?freshest(V.lines,V.used):null,b=ln||fromBank(t,it.r,V);
+    if(b&&(!same(b.nl,t.nl))){V.used.add(norm(b.nl));let x=null;
+      if(sh==="blank"&&b.m){x=mGap(ms(b.u,b.i))}
+      if(!x)x=sentence(b,"",V);if(x){x.nw=1;return tagged(x,it)}}
+  }
+  return tagged(sentence(t,sh,V),it,true)||it;
+}
+/* ---- a whole replay ---- */
+function vOpts(items,o){
+  const li=o.li,sc=o.scene&&scById(o.scene),lv=li!=null?LES[li].lv:o.big?BLI[BG[o.big.u].l]:sc?LES[C.journey.stages[Math.min(6,sc.stage||0)].from].lv:curLv();
+  const pool=items.map(aim).filter(Boolean),V={lv,cap:VCAP[Math.min(5,lv)],unit:o.big?o.big.u:null,pool,used:new Set(pool.map(p=>norm(p.nl))),lines:[],did:{},quiet:o.quiet};
+  if(sc&&sc.lines)V.lines=sc.lines.filter(l=>l&&l[1]&&l[2]&&l[1].split(" ").length>2&&l[1].length<90&&!/…/.test(l[1])).map(l=>({nl:l[1],en:l[2]}));
+  V.words=li!=null?LES.slice(Math.max(0,li-3),li+1).flatMap(l=>l.vocab.map(v=>({nl:v.nl||v[0],en:v.en||v[1]}))):o.big?BG[o.big.u].w.map(w=>({nl:w[0],en:w[1]})):sc&&sc.vocab?sc.vocab.map(v=>({nl:v[0],en:v[1]})):[];
+  if(li==null){const vs=Object.values(VOC).filter(v=>v.lesson.lv===lv&&!/[\/…(]/.test(v.nl));for(let i=0;i<5&&vs.length;i++){const v=vs[Math.floor(Math.random()*vs.length)];V.words.push({nl:v.nl,en:v.en})}}
+  return V;
+}
+/* reading first, long tasks last, and never the same kind twice in a row if it can be helped */
+function deal(a){const A=a.filter(x=>x.k==="read"),Z=a.filter(x=>x.k==="write"||x.k==="real"),m=shuffle(a.filter(x=>!A.includes(x)&&!Z.includes(x))),r=[];while(m.length){const p=r[r.length-1],i=m.findIndex(x=>!p||x.k!==p.k||(x.k==="mc"&&shapeOf(x)!==shapeOf(p)));r.push(m.splice(Math.max(0,i),1)[0])}return [...shuffle(A),...r,...Z]}
+function replay(items,o){
+  const V=vOpts(items,o);
+  let a=items.map(it=>{
+    if(it.k==="real"||it.k==="write"){const alt=LES.flatMap((l,i)=>l.lv===V.lv&&i<=Math.max(o.li||0,S.progress)?l.ex.filter(x=>x.k===it.k&&x.id!==it.id):[]);const lo=alt.filter(x=>!seenN(x.id||""));return lo.length?shuffle(lo)[0]:it}
+    return turn(it,V,true)});
+  /* comprehension questions stay the same facts, so lines from the text or story come in beside them */
+  const facts=a.filter((x,i)=>x===items[i]&&!x.pic&&!x.fn&&(x.k==="read"||x.k==="mc"));
+  if(facts.length>2){const cut=new Set(shuffle(facts).slice(0,Math.floor(facts.length/2))),src=V.lines.length?V.lines:null;
+    a=a.map((x,i)=>{if(!cut.has(x))return x;const t=src?freshest(src,V.used):x.k==="read"?null:fromBank({nl:x.o[x.a]},x.r,V);if(t){V.used.add(norm(t.nl));const y=sentence(t,"",V);if(y){y.gen=1;y.nw=1;return y}}
+      if(x.k==="read"&&canSpeak()){const y=fromText(x.p,V);if(y)return y}return x})}
+  a=deal(a);
+  if(o.li!=null&&!a.some(x=>x.pic)){const ws=lessonWords(o.li),old=shuffle(PW.slice(0,stageOf(o.li)+1).flat()),mix=shuffle([...new Set([...shuffle(ws).slice(0,3),...old.slice(0,5)])]),ts=shuffle(["pick","hear","name","sent","art","type","pairs"]).slice(0,4);ts.forEach((t,i)=>a.splice(Math.round(a.length*(i+.5)/4),0,pq(t,mix[i%mix.length],mix)))}
+  return a;
+}
+/* listening to one line of a reading text */
+function fromText(p,V){const P=C.passages[p];if(!P)return null;const ss=P.text.split(/(?<=[.?!])\s+/).filter(s=>s.split(" ").length>3&&s.split(" ").length<24);if(ss.length<3)return null;const s=shuffle(ss.filter(x=>!V.used.has(norm(x))));if(!s.length)return null;V.used.add(norm(s[0]));return {k:"mc",q:"Which sentence from the text do you hear?",hearq:s[0],o:[s[0],...shuffle(ss.filter(x=>x!==s[0])).slice(0,2)],a:0,nlo:true,gen:1,nw:1}}
+const runKey=o=>o.big?`b${o.big.u}-${o.big.l}`:o.li!=null?"l"+o.li:o.scene?"s"+o.scene:null;
+/* sentences for a big-course lesson: missed ones first, then the least seen, own lesson before the others */
+mTake=function(u,l,a,n){
+  const g=M_(u),own=new Set(g.mo.slice(a,a+n)),again=(S.rn||{})[`b${u}-${l}`],ord=g.mo.map((i,p)=>({i,s:seenN(g.m[i][0]),o:own.has(i)?0:1,p:again?Math.random():p})).sort((x,y)=>x.s-y.s||x.o-y.o||x.p-y.p).map(x=>x.i),r=[],pat=new Set();
+  if(again)shuffle([...own].filter(i=>missd(g.m[i][0]))).slice(0,2).forEach(i=>{r.push(i);pat.add(g.m[i][2])});
+  for(const i of ord){if(r.length>=n)break;if(r.includes(i)||pat.has(g.m[i][2]))continue;pat.add(g.m[i][2]);r.push(i)}
+  for(const i of ord){if(r.length>=n)break;if(!r.includes(i))r.push(i)}
+  return (again?shuffle(r):r).map(i=>ms(u,i));
+};
+const RUNV=startRun;
+startRun=function(mode,items,o){
+  o=o||{};let k=null;
+  if((mode==="lesson"||mode==="drill")&&items&&items.length){k=runKey(o);const n=k&&(S.rn||{})[k];
+    if(n)try{const l=o.big&&o.big.l;items=o.big&&[2,4,5,6,8,9].includes(l)?deal(((V)=>items.map(it=>{const t=aim(it);return t&&lastSh(t.nl)===shapeOf(it)?turn(it,V,true):it}))(vOpts(items,{big:o.big,quiet:l===9}))):replay(items,o)}catch(e){console.error("variation",e)}}
+  else if((mode==="practice"||mode==="test"&&!o.sx)&&items&&items.length){try{const V=vOpts(items,{quiet:mode==="test"});items=items.map(it=>{const t=aim(it);return t&&(seenN(t.nl)||(it.id&&S.srs[it.id]))&&Math.random()<.75?turn(it,V,false):it})}catch(e){console.error("variation",e)}}
+  RUNV(mode,items,o);if(R)R.rk=k;
+};
+/* remember what was shown, and bring a missed question back in another shape */
+const REXV=renderEx;
+renderEx=function(){
+  REXV();if(!R||!R.raw||$("lesson").hidden)return;const x=R.raw;R.shown=R.shown||new Set();
+  if(!R.shown.has(x)){R.shown.add(x);mark(x);if((x.k==="real"||x.k==="write")&&x.id){S.sn=S.sn||{};S.sn[hk(x.id)]=(S.sn[hk(x.id)]||0)+1}}
+  const k=$("ex")&&$("ex").querySelector(".kind");if(k&&(x.again||x.nw)&&!x.adapt)k.insertAdjacentHTML("beforeend",` <b class="vnw">${x.again?"Another way · Anders":"New · Nieuw"}</b>`);
+};
+const SFBV=showFeedback;
+showFeedback=function(res){
+  if(R&&R.rk&&!R.counted){R.counted=1;S.rn=S.rn||{};S.rn[R.rk]=(S.rn[R.rk]||0)+1}
+  const t=R&&R.raw&&aim(R.raw);if(t&&!res.self){S.ms=S.ms||{};if(res.ok)delete S.ms[hk(t.nl)];else S.ms[hk(t.nl)]=1}
+  SFBV(res);
+};
+const NEXTV=next;
+next=function(){
+  const i=R?R.pos+1:0,x=R&&R.q[i];
+  if(x&&requeue()&&R.shown&&R.shown.has(x))try{const V=vOpts(R.q,{li:R.li,big:R.big,scene:R.scene,quiet:x.k!=="speak"});const y=turn(x,V,false);if(y!==x){y.again=1;R.q[i]=y}}catch(e){console.error("variation",e)}
+  NEXTV();
 };
 /* ===== Reward sounds (Dec 2026): every sound is made here, so it works offline ===== */
 const FXB=new WeakMap();
