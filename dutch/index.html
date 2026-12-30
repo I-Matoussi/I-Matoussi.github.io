@@ -1246,6 +1246,21 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 #view[data-v=puzzles] .h2l+.lst>details{border:0!important;min-width:0}#view[data-v=puzzles] .h2l+.lst>details[open]{grid-column:1/-1}#view[data-v=puzzles] .h2l+.lst summary{height:100%;list-style:none}#view[data-v=puzzles] .h2l+.lst>details[open]>summary{height:auto;min-height:104px;margin-bottom:12px}#view[data-v=puzzles] .h2l+.lst>details[open]>summary .li.pi{position:absolute;right:18px;top:50%;margin:-29px 0 0}
 .rankcard{background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:24px;box-shadow:none!important}.rankcard *{color:inherit}.rankcard .note{color:var(--mute)}.rankcard .bi{color:var(--mute)}.rankcard .ring b{background:var(--violet);color:#fff}
 .tile b,.card h3{color:var(--ink)}.xpnote{color:var(--mute)}
+/* a way home from every window */
+.hmb{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:15px;border:1.5px solid var(--edge);border-bottom-width:3px;background:var(--card);color:var(--ink);font:700 15px/1 Figtree,sans-serif;white-space:nowrap;cursor:pointer}
+.hmb svg{width:20px;height:20px;color:#e4550d;flex:none}.hmb:active,.hmx:active{transform:translateY(2px);border-bottom-width:1.5px}
+.hmb:focus-visible,.hmx:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.hmx{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;border:1.5px solid var(--edge);border-bottom-width:3px;background:var(--card);color:var(--mute);cursor:pointer;padding:0}.hmx svg{width:20px;height:20px}
+.modal:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.exb{display:flex;justify-content:space-between;width:100%;max-width:620px;flex:none;pointer-events:none}.exb button{pointer-events:auto}.noexb .exb{display:none}
+.mbox{flex:0 1 auto;min-height:0;max-height:calc(100dvh - 104px)}
+.hmb.pg{float:right;margin:2px 0 0 10px}
+.hmb.fix{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6}
+.lesson .ltop .x{flex:none}
+@media(max-width:899px){.modal:not([hidden]){justify-content:flex-end}.exb{padding:0 14px}.mbox{max-height:calc(100dvh - 76px)}.hmb.inl{width:44px;padding:0;justify-content:center;flex:none}.hmb.inl span{display:none}}
+@media(max-width:380px){.hmb.pg{width:44px;padding:0;justify-content:center}.hmb.pg span{display:none}}
+#view{position:relative}#view[data-v=profile]>.hmb.pg{position:absolute;right:8px;top:8px;margin:0;z-index:2;float:none}
+#cer.s1{padding-top:calc(70px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
@@ -6077,6 +6092,32 @@ const FINX=finish;finish=function(){const q=R&&R.axq;FINX();if(!q)return;const d
   const an=dn.querySelector(".radar animate");if(an)setTimeout(()=>{try{an.beginElement()}catch(e){}},500)};
 const REXX=renderEx;renderEx=function(){REXX();const x=R&&R.raw;if(!x||!x.axk||$("lesson").hidden)return;const k=$("ex")&&$("ex").querySelector(".kind");if(k&&!k.querySelector(".vax"))k.insertAdjacentHTML("beforeend",` <b class="vnw vax" style="--c:var(--${AXI[x.axk].c})">${axIc(x.axk)}${AXI[x.axk].t} · ${AXI[x.axk].n}</b>`)};
 const RENX=render;render=function(){RENX();if(!C||!S)return;$("view").dataset.v=S.view;if(S.view==="practice"&&C.ax&&!$("view").querySelector(".axc")){const h=$("view").querySelector("h1");if(h)h.insertAdjacentHTML("afterend",axCard())}};
+
+/* ---------- a way home from every window ---------- */
+const EXH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.200L12 4l8.500 7.200V19a1.500 1.500 0 0 1-1.500 1.500h-4.200v-5.700H9.200v5.700H5A1.500 1.500 0 0 1 3.500 19z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg>';
+const EXX='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const exBtn=c=>`<button type="button" class="hmb ${c||""}" data-exit="home" aria-label="Main menu · Hoofdmenu" title="Main menu · Hoofdmenu">${EXH}<span>Main menu</span></button>`;
+function goHome(){
+  try{scStop()}catch(e){}try{vxStop()}catch(e){}
+  PSG=null;DS=null;DG=null;bGo=null;bView=null;bOpen=null;pView=null;pOpen=null;pScroll=true;
+  if(CER){CER=null;drawCer()}
+  closeModal();const d=$("town");if(d){d.remove();TSEL=null}
+  $("ava").hidden=true;S.view="learn";saveLocal();closeLesson();if(!$("pcur"))scrollTo(0,0);
+}
+function askHome(){
+  if(!(R&&!$("lesson").hidden)){goHome();return}
+  modal(`<h3>Go to the main menu?<span class="bi" lang="nl">Naar het hoofdmenu?</span></h3><p>This lesson is not finished. Its progress will be lost.</p><div class="acts"><button class="btn blue" data-act="mclose">Keep going · Verder</button><button class="btn ghost" data-exit="go">Main menu · Hoofdmenu</button></div>`);
+}
+/* the window's own close button knows what to stop; use it where there is one */
+function exClose(){const b=$("mbox").querySelector('[data-act="mclose"],[data-act="psclose"],[data-act="dsclose"],[data-act="dclose"],[data-act="scclose"],[data-act="growok"],[data-act="welcome"]');if(b)b.click();else{try{scStop()}catch(e){}closeModal()}}
+$("modal").insertAdjacentHTML("afterbegin",`<div class="exb">${exBtn()}<button type="button" class="hmx" data-exit="close" aria-label="Close · Sluiten" title="Close · Sluiten">${EXX}</button></div>`);
+document.querySelector("#lesson .ltop .x").insertAdjacentHTML("afterend",exBtn("inl"));
+new MutationObserver(()=>{const m=$("mbox"),l=!!m.querySelector('[data-act="doquit"],[data-exit="go"]');$("modal").classList.toggle("noexb",l)}).observe($("mbox"),{childList:true});
+const DCEX=drawCer;drawCer=function(){DCEX();const e=$("cer");if(e&&!e.querySelector(".hmb"))e.insertAdjacentHTML("afterbegin",exBtn("fix"))};
+const OTEX=openTown;openTown=function(n){OTEX(n);const e=$("town");const x=e&&e.querySelector(".twh .ib");if(x&&!e.querySelector(".hmb"))x.insertAdjacentHTML("afterend",exBtn("inl"))};
+const RENE=render;render=function(){RENE();if(!C||!S||S.view==="learn")return;const v=$("view");if(v.firstElementChild&&!v.querySelector(".hmb"))v.insertAdjacentHTML("afterbegin",exBtn("pg"))};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-exit]");if(!b||!S)return;const a=b.dataset.exit;if(a==="home")askHome();else if(a==="go")goHome();else exClose()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden){e.preventDefault();exClose()}});
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
