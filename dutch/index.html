@@ -786,6 +786,21 @@ button.dx-m:hover{filter:brightness(.95)}
 @media (max-width:640px),(hover:none){.dx-keys{display:none}}
 @media (prefers-reduced-motion:reduce){.dx-micb.live .dx-waves i,.dx-dots i{animation:none}.dx-card,.dx-role,.dx-cont,.dx-pop,.dx-g,.dx-coach,.dx-turn,.dx-result,.dx-sum{transition:none;animation:none}}
 .vnw{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:var(--teal);color:#fff;font-size:12px;line-height:1.5;vertical-align:middle}
+.wrs{margin:-22px -22px 14px;padding:14px 0 0;background:#fff var(--tile) 50% 0/56px 56px;display:grid;place-items:end center;border-radius:inherit;overflow:hidden}
+.wrl{width:170px;height:200px}.wrl svg{width:100%;height:100%;display:block}.wrl.pop,.done .mw.lnew{animation:pop .7s cubic-bezier(.3,1.7,.5,1) both}
+.wrd h4{margin:18px 0 8px;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif}.wrd h4 .bi{display:inline;margin-left:8px;font-size:14px}
+.wrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wri{border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;background:var(--card);color:var(--ink);padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;cursor:pointer;font:inherit}
+.wri b{font-size:14px;line-height:1.2}.wri small{font-size:12px;line-height:1.25;color:var(--mute)}
+.wri.on{border-color:var(--blue);background:var(--okbg)}.wri:active{transform:translateY(2px)}
+.wrt{position:relative;display:block;width:76px;height:88px;flex:none}.wrt svg{width:100%;height:100%;display:block}.wrt *{animation:none!important}
+.wri.lk .wrt>svg{filter:grayscale(1);opacity:.38}
+.wrt i{position:absolute;right:-6px;bottom:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;border:2px solid var(--card)}.wrt i svg{width:14px;height:14px}.wrt i.no{background:var(--mute)}
+.lwc{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border:2px solid var(--line);border-bottom-width:4px;border-radius:18px;background:var(--card);color:var(--ink);padding:10px 14px;margin:14px 0;cursor:pointer;font:inherit}
+.lwc .wrt{width:60px;height:70px}.lwc .lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}.lwc b{font-size:17px;line-height:1.25}.lwc small{font-size:14px;color:var(--mute)}.lwc.new{border-color:var(--or)}
+.who .fc[data-lw]{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.wrl.pop,.done .mw.lnew{animation:none}}
+.mbox{overflow-x:hidden}
 /* ===== Path skin v4 (Dec 2026): flat, one task per screen. Same colour tokens as before. ===== */
 @font-face{font-family:"Nunito";src:url(nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
 @font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
@@ -1157,7 +1172,7 @@ medal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h4l1.5 5H8.5zM1
 puz:'<svg viewBox="0 0 24 24"><path fill="#f59f00" d="M4 4h6v2a2 2 0 104 0V4h6v6h-2a2 2 0 100 4h2v6h-6v-2a2 2 0 10-4 0v2H4v-6h2a2 2 0 100-4H4z"/></svg>',
 xmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 const tulip=(mood)=>`<svg viewBox="0 0 120 145" aria-hidden="true"><ellipse cx="60" cy="140" rx="26" ry="4" fill="currentColor" opacity=".12"/><path d="M60 78C60 100 58 118 60 138" stroke="#2f9e44" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M60 122C40 118 27 102 25 88c17 4 31 16 35 34z" fill="#40c057"/><path d="M60 112c18-6 30-18 34-30-16 4-30 16-34 30z" fill="#2f9e44"/><path d="M30 40c0-20 15-32 30-36 15 4 30 16 30 36 0 26-12 42-30 42S30 66 30 40z" fill="#d9480f"/><path d="M24 28c16 4 28 20 32 54-17 0-32-14-32-34z" fill="#ff7a1a"/><path d="M96 28c-16 4-28 20-32 54 17 0 32-14 32-34z" fill="#ff7a1a"/><path d="M60 12c13 16 17 40 11 70H49c-6-30-2-54 11-70z" fill="#ff9442"/><path d="M57 20c-5 8-7 18-7 28" stroke="#fff" stroke-width="3" opacity=".5" fill="none" stroke-linecap="round"/><circle cx="51" cy="50" r="6.5" fill="#fff"/><circle cx="69" cy="50" r="6.5" fill="#fff"/><circle cx="52" cy="${mood=="sad"?52:51}" r="3.4" fill="#1b1b2f"/><circle cx="70" cy="${mood=="sad"?52:51}" r="3.4" fill="#1b1b2f"/><circle cx="53.2" cy="49.6" r="1.1" fill="#fff"/><circle cx="71.2" cy="49.6" r="1.1" fill="#fff"/>${mood=="sad"?'<path d="M53 69q7-6 14 0" stroke="#1b1b2f" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'<path d="M52 63q8 8 16 0" stroke="#1b1b2f" stroke-width="2.6" fill="#a61e4d" stroke-linecap="round"/>'}<circle cx="44" cy="60" r="3.5" fill="#ff8787" opacity=".7"/><circle cx="76" cy="60" r="3.5" fill="#ff8787" opacity=".7"/></svg>`;
-const ME=(()=>{const pet=(n,r,w,off,f)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${off+i*360/n} 100 106)" d="M100 ${106-r}c${w*.55} ${r*.16} ${w} ${r*.34} ${w} ${r*.58} 0 ${r*.3}-${w*.5} ${r*.42}-${w} ${r*.42}s-${w}-${r*.12}-${w}-${r*.42}c0-${r*.24} ${w*.45}-${r*.42} ${w}-${r*.58}z" fill="${f}"/>`).join("");
+let ME=(()=>{const pet=(n,r,w,off,f)=>Array.from({length:n},(_,i)=>`<path transform="rotate(${off+i*360/n} 100 106)" d="M100 ${106-r}c${w*.55} ${r*.16} ${w} ${r*.34} ${w} ${r*.58} 0 ${r*.3}-${w*.5} ${r*.42}-${w} ${r*.42}s-${w}-${r*.12}-${w}-${r*.42}c0-${r*.24} ${w*.45}-${r*.42} ${w}-${r*.58}z" fill="${f}"/>`).join("");
 const eye=x=>`<circle cx="${x}" cy="102" r="7.4" fill="#17203a"/><circle cx="${x+2.2}" cy="99.600" r="2.200" fill="#fff"/>`;
 return `<svg class="me" viewBox="12 24 176 196" aria-hidden="true">
 <g class="av-body"><path d="M38 224c2-34 22-54 62-54s60 20 62 54z" fill="#f08a24"/><path d="M76 224c0-20 8-32 24-32s24 12 24 32z" fill="#ffe3b8"/>
@@ -4444,7 +4459,7 @@ const nlDate=d=>{try{return new Date(d+"T12:00").toLocaleDateString("nl-NL",{day
 const nlMark=g=>g>=10?"10":g.toFixed(1).replace(".",",");
 const calm=()=>{try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}};
 const capArt='<g class="cap"><path d="M66 40v16c14 12 54 12 68 0V40z" fill="#17203a"/><path d="M100 8L46 32l54 24 54-24z" fill="#24325c"/><path d="M100 32l42 6v22" fill="none" stroke="#ffc93c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy="64" r="6" fill="#ffc93c"/></g>';
-const CAPME=ME.replace('viewBox="12 24 176 196"','viewBox="12 2 176 218"').replace('</g></svg>',capArt+'</g></svg>');
+let CAPME=ME.replace('viewBox="12 24 176 196"','viewBox="12 2 176 218"').replace('</g></svg>',capArt+'</g></svg>');
 PI.cap='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 8.500l11 5.500 8-4v6h2V9z"/><path d="M5 12.500V17c3 3 11 3 14 0v-4.500l-7 3.500z"/></svg>';
 /* ---- the certificate, drawn as one SVG so it can be saved as a picture ---- */
 function certSvg(k){
@@ -5378,6 +5393,8 @@ function fxKit(c,T,k,G=1){
     organ(f,at,d,v){X.n(f,at,d,v,{w:"square",a:.012,lp:f*5});X.n(f*2,at,d,v*.5,{a:.012,vib:[6,.006]});X.h(at,.03,v*.5,f*4)},
     coin(at,v=.12,p){const f=1480+Math.random()*320;X.n(f,at,.09,v,{w:"triangle",a:.002,raw:1,p});X.n(f*1.34,at+.055,.42,v,{w:"triangle",a:.002,raw:1,p});X.n(f*3.1,at+.055,.12,v*.35,{a:.001,raw:1,p})},
     thump(at,v=.4,f=130){X.n(f,at,.2,v,{to:46,a:.003,raw:1});X.h(at,.05,v*.35,900,{w:"lowpass"})},
+    /* a finger snap: a tiny slide, then one dry crack with a hollow ring */
+    snap(at,v=.6,f=1500,p){X.h(at,.03,v*.12,5200,{a:.024,p});X.h(at+.03,.022,v,2700,{q:.8,a:.001,p});X.h(at+.032,.06,v*.5,f,{q:4,a:.001,p});X.n(f,at+.03,.045,v*.4,{to:f*.55,a:.001,raw:1,p})},
     knock(at,v=.3){X.n(330,at,.07,v,{to:210,a:.002,raw:1});X.h(at,.03,v*.6,1700,{q:2})},
     snare(at,v){X.h(at,.09,v,2100,{q:.6});X.n(185,at,.05,v*.5,{raw:1})},
     cym(at,d,v){X.h(at,d,v,7200,{w:"highpass",a:.004})},
@@ -5397,6 +5414,10 @@ function fxKit(c,T,k,G=1){
 const MAJ=[0,4,7,12,16,19,24];
 /* sound sets. Each set is played through completely, in random order, before one comes back */
 const FXS={
+ /* a gift is delivered: always a snap, never quite the same one */
+ snap:[X=>X.snap(0),X=>{X.snap(0,.6,1500,-.4);X.snap(.17,.65,1750,.4)},X=>{X.snap(0,.6,1300);X.glit(.07,6,.05)},X=>{X.snap(0,.45,1900,-.5);X.snap(.11,.45,1700,.5);X.snap(.22,.7,1450)},X=>{X.snap(0,.6);X.box(1568,.1,.13)},X=>{X.h(0,.012,.6,3400,{q:2,a:.001});X.h(.06,.02,.6,1900,{q:3,a:.001});X.thump(.065,.16,240)}],
+ /* the lion gets something new to wear */
+ dress:[X=>{X.whoosh(0,.3,.15,900,4800);X.run([7,12,16,19],.24,.08,X.harp,.18);X.glit(.5,8,.05)},X=>{for(let i=0;i<9;i++)X.h(i*.022,.018,.2,2200+i*330,{q:3,a:.002});X.run([12,16,24],.26,.1,X.bell,.12)},X=>{X.run([0,4,7],0,.09,X.mallet,.24);X.brass(1046,.3,.45,.15);X.glit(.35,7,.05)}],
  /* a gift is waiting */
  arrive:[X=>{X.knock(0);X.knock(.16);X.box(1046,.42,.14);X.box(1318,.56,.14)},X=>{X.paper(0,5,.1);X.run([12,16,19],.25,.1,X.box,.13)},X=>{X.bell(1174,0,.11);X.bell(1568,.17,.1)},X=>{X.whoosh(0,.35,.13,500,2600);X.glit(.28,7)},X=>{X.run([7,12,7,16],0,.11,X.mallet,.22)}],
  arriveBig:[X=>{X.thump(0,.45);X.thump(.3,.5);X.thump(.6,.55);X.brass(392,.85,.5,.16);X.brass(523,.85,.6,.16)},X=>{X.tower(392,0,.17);X.tower(523,.45,.17)},X=>{X.whoosh(0,.9,.2,200,1800);X.glit(.6,12);X.bell(784,.85,.13)}],
@@ -5459,7 +5480,7 @@ const FXTR=["eat","bike","cheese","tulip","fish","skate","fry","museum","field",
 /* play */
 const fxOn=()=>S.sfx!==false;
 /* measured levels, so no surprise is a whisper or a shout */
-const FXG=/*GAINS*/{"arrive0":1.5,"arrive1":1.47,"arrive2":1.82,"arrive3":6.94,"arrive4":1.32,"arriveBig0":1.03,"arriveBig1":0.85,"arriveBig2":1.54,"open0":1.06,"open1":1.75,"open2":1.2,"open3":1.49,"open4":1.04,"open5":1.17,"open6":1.13,"open7":2.95,"open8":1.32,"open9":1.55,"openBig0":1.14,"openBig1":0.97,"openBig2":2.57,"openBig3":1.34,"openBig4":1.06,"coins0":2.9,"coins1":3.14,"coins2":2.64,"coins3":2.09,"jackpot0":1.79,"jackpot1":3.05,"xp0":2.54,"xp1":1.46,"xp2":3.51,"boost0":1.5,"boost1":0.83,"piece0":1.47,"piece1":1.23,"piece2":1.31,"puzzle0":2.65,"puzzle1":1.43,"chestIn0":1.6,"chestIn1":2.77,"chestIn2":2.2,"chest0":0.91,"chest1":3.7,"chest2":0.9,"lucky0":2.14,"lucky1":2.09,"lucky2":1.39,"lucky3":1.94,"quest0":1.53,"quest1":0.95,"quest2":3.21,"badge0":1.06,"badge1":2.73,"story0":2.29,"story1":1.33,"story2":1.08,"story3":1.65,"day0":1.06,"day1":1.15,"day2":1.17,"cheer0":1.8,"cheer1":2.78,"cheer2":4.85,"cheer3":0.98,"cheer4":1.16,"cottage":5.91,"tree":4.44,"bike":2.79,"ducks":2.68,"baker":1.94,"field":1.64,"row":1.61,"cafe":1.91,"cow":1.76,"cheese":1.47,"bridge":2.19,"school":2.93,"flowers":1.36,"mill":9.0,"huts":4.43,"books":1.65,"church":0.78,"light":1.54,"turb":3.04,"station":1.3,"museum":1.65,"row2":1.2,"uni":3.11,"castle":1.15,"eat":1.33,"tulip":1.32,"fish":2.69,"skate":2.68,"fry":2.62,"water":2.73,"king":2.62,"bird":4.6,"lens":4.22,"china":2.12,"peace":1.41,"clog":1.21,"soup":2.38,"lion":1.59}/*END*/;
+const FXG=/*GAINS*/{"snap0":3.4,"snap1":3.9,"snap2":3.7,"snap3":2.48,"snap4":2.06,"snap5":3.64,"dress0":1.03,"dress1":1.19,"dress2":1.24,"arrive0":1.51,"arrive1":1.45,"arrive2":1.78,"arrive3":6.33,"arrive4":1.34,"arriveBig0":1.04,"arriveBig1":0.86,"arriveBig2":1.55,"open0":1.07,"open1":1.76,"open2":1.19,"open3":1.5,"open4":1.04,"open5":1.17,"open6":1.13,"open7":2.93,"open8":1.32,"open9":1.62,"openBig0":1.16,"openBig1":0.96,"openBig2":2.56,"openBig3":1.37,"openBig4":1.07,"coins0":3.0,"coins1":3.26,"coins2":2.66,"coins3":2.04,"jackpot0":1.44,"jackpot1":3.06,"xp0":2.53,"xp1":1.5,"xp2":3.48,"boost0":1.5,"boost1":0.83,"piece0":1.47,"piece1":1.25,"piece2":1.33,"puzzle0":2.68,"puzzle1":1.42,"chestIn0":1.59,"chestIn1":2.79,"chestIn2":2.19,"chest0":0.92,"chest1":4.38,"chest2":0.9,"lucky0":2.12,"lucky1":2.25,"lucky2":1.41,"lucky3":1.97,"quest0":1.55,"quest1":0.96,"quest2":3.24,"badge0":1.08,"badge1":2.69,"story0":2.29,"story1":1.34,"story2":1.07,"story3":1.66,"day0":1.06,"day1":1.12,"day2":1.14,"cheer0":1.76,"cheer1":2.81,"cheer2":4.86,"cheer3":0.97,"cheer4":1.16,"cottage":5.77,"tree":4.5,"bike":2.79,"ducks":2.66,"baker":1.98,"field":1.64,"row":1.58,"cafe":1.92,"cow":1.73,"cheese":1.48,"bridge":2.2,"school":2.9,"flowers":1.36,"mill":9.0,"huts":4.63,"books":1.63,"church":0.79,"light":1.53,"turb":2.99,"station":1.29,"museum":1.65,"row2":1.2,"uni":3.18,"castle":1.16,"eat":1.34,"tulip":1.29,"fish":2.66,"skate":2.65,"fry":2.55,"water":2.48,"king":2.61,"bird":4.6,"lens":4.22,"china":2.14,"peace":1.44,"clog":1.22,"soup":2.42,"lion":1.6}/*END*/;
 function fxRun(f,at=0,g=1){if(!fxOn()||!vxAC())return;try{f(fxKit(AC,AC.currentTime+.02+at,Math.pow(2,[0,0,2,-2,3,5][Math.floor(Math.random()*6)]/12),g))}catch(e){}}
 function fxPick(set){const n=FXS[set].length,B=S.fxb||(S.fxb={});let q=(B[set]||[]).filter(i=>i<n);if(!q.length){q=shuffle(FXS[set].map((_,i)=>i));if(n>1&&q[0]===(B.l||{})[set])q.push(q.shift())}const i=q.shift();B[set]=q;(B.l||(B.l={}))[set]=i;return [FXS[set][i],FXG[set+i]||1]}
 const fx=(set,at)=>{if(!fxOn())return;const p=fxPick(set);fxRun(p[0],at,p[1]);save()};
@@ -5467,10 +5488,10 @@ const fxT=(k,at)=>{if(FXT[k])fxRun(FXT[k],at,FXG[k]||1)};
 const fxBuzz=p=>{try{if(navigator.vibrate&&fxOn()&&!calm())navigator.vibrate(p)}catch(e){}};
 /* gifts */
 const SG0=showGift;
-showGift=function(){const g=(S.gifts||[])[0];SG0();if(g)fx(g.big?"arriveBig":"arrive",.1)};
-function fxOpen(big){fx(big?"openBig":"open");fxBuzz(big?[30,40,30,40,90]:[18,30,40])}
+showGift=function(){const g=(S.gifts||[])[0];SG0();if(g){fx("snap");fx(g.big?"arriveBig":"arrive",.3)}};
+function fxOpen(big){fx("snap");fx(big?"openBig":"open",.07);fxBuzz(big?[30,40,30,40,90]:[18,30,40])}
 function fxPrize(g,pieces,done,b){
-  const at=g.big?.75:.3;if(done){fx("puzzle",at);fxBuzz([40,50,40,50,120]);return}
+  const at=g.big?.82:.37;if(done){fx("puzzle",at);fxBuzz([40,50,40,50,120]);return}
   if(pieces)fx("piece",at);fx(b[1]==="XP"?"xp":g.big?"jackpot":"coins",at+(pieces?.42:0));
 }
 /* combo chest and lucky wheel */
@@ -5490,6 +5511,93 @@ render=function(){
 };
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fx=try]");if(!b||!S)return;const ks=[...Object.keys(FXS).filter(k=>!/^arrive/.test(k)).map(k=>[k]),...Object.keys(FXT).map(k=>[0,k])],p=ks[Math.floor(Math.random()*ks.length)];if(AC)fxMute();p[0]?fx(p[0]):fxT(p[1])});
 function fxMute(){const r=FXB.get(AC);if(r){r.m.gain.setTargetAtTime(0,AC.currentTime,.02);FXB.delete(AC)}}
+/* ===== The lion's wardrobe (Dec 2026): he dresses better as you learn. Flat shapes, no ids, so many copies can share a page ===== */
+const ME0=ME,INKL="#17203a",GLD="#f2b01e",GLDD="#b87a00";
+const starP=(x,y,r,q=.46)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,k=i%2?r*q:r;return (x+k*Math.cos(a)).toFixed(1)+" "+(y+k*Math.sin(a)).toFixed(1)}).join("L");
+const coatP="M38 224c2-34 22-54 62-54s60 20 62 54z";
+const LSCARF=/<path d="M58 164c12 12[\s\S]*?<\/g><\/g>\s*(?=<g class="av-head">)/,LGLASS=/<g fill="none" stroke="#1d3687" stroke-width="4\.500">[\s\S]*?<\/g>/;
+const coat=(c,lap,extra="")=>`<path d="${coatP}" fill="${c}"/><path d="M78 176l22 40 22-40z" fill="#fff"/><path d="M74 176l26 48h-12L62 190zM126 176l-26 48h12l26-34z" fill="${lap}"/>${extra}`;
+/* slot, name, what earns it (n lessons, s streak days, c certificates), art */
+const LW=[
+ {id:"tulip",s:"pin",en:"Tulip pin",nl:"Tulpenspeld",n:1,a:'<path d="M66 214v-12" stroke="#2f9e5b" stroke-width="3" stroke-linecap="round"/><path d="M57 191c0 9 3 13 9 13s9-4 9-13l-5 4-4-6-4 6z" fill="#e23b57" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>'},
+ {id:"flag",s:"neck",en:"Dutch flag scarf",nl:"Vlaggensjaal",n:3,a:'<path d="M58 164c12 12 72 12 84 0 8 4 11 12 8 19-20 16-80 16-100 0-3-7 0-15 8-19z" fill="#21468b"/><path d="M52 171c18 13 78 13 96 0l2 9c-20 14-80 14-100 0z" fill="#fff"/><path d="M58 164c12 12 72 12 84 0l7 9c-18 13-80 13-98 0z" fill="#c8102e"/><path d="M118 186l22-6 3 12-22 6z" fill="#c8102e"/><path d="M121 198l22-6 3 12-22 6z" fill="#fff"/><path d="M124 210l22-6 4 15-21 5z" fill="#21468b"/>'},
+ {id:"gold",s:"eyes",en:"Gold glasses",nl:"Gouden bril",n:6,a:`<g fill="none" stroke="${GLD}" stroke-width="5"><circle cx="79" cy="102" r="16" fill="#fff" fill-opacity=".6"/><circle cx="121" cy="102" r="16" fill="#fff" fill-opacity=".6"/><path d="M95 100c3-3 7-3 10 0" stroke-linecap="round"/></g>`},
+ {id:"flat",s:"head",en:"Tweed cap",nl:"Tweedpet",n:10,a:'<path d="M56 58C48 30 74 14 104 16c28 2 46 18 42 42-26-9-62-9-90 0z" fill="#5a7a78"/><path d="M80 20c-8 10-11 21-11 33M103 16c0 12 0 23 0 35M126 21c5 10 7 20 7 32" stroke="#476462" stroke-width="3" fill="none"/><path d="M50 60c22-12 78-12 100 0 4 8-3 13-10 11-26-7-54-7-80 0-7 2-14-3-10-11z" fill="#3d5856"/><circle cx="104" cy="16" r="5" fill="#3d5856"/>'},
+ {id:"bow",s:"neck",en:"Bow tie",nl:"Vlinderdas",n:15,top:1,a:'<path d="M100 189L70 175c-5-2-8 1-8 6v16c0 5 3 8 8 6zM100 189l30-14c5-2 8 1 8 6v16c0 5-3 8-8 6z" fill="#c2255c"/><g fill="#ffd9e4"><circle cx="72" cy="184" r="2.600"/><circle cx="72" cy="195" r="2.600"/><circle cx="82" cy="189" r="2.600"/><circle cx="128" cy="184" r="2.600"/><circle cx="128" cy="195" r="2.600"/><circle cx="118" cy="189" r="2.600"/></g><rect x="92" y="180" width="16" height="18" rx="5" fill="#8f1a44"/>'},
+ {id:"ring",s:"ear",en:"Gold earring",nl:"Gouden oorbel",n:20,a:`<circle cx="54" cy="87" r="6.500" fill="none" stroke="${GLD}" stroke-width="4"/>`},
+ {id:"shades",s:"eyes",en:"Sunglasses",nl:"Zonnebril",n:27,a:`<path d="M57 90h42l2 5h-2l2-5h42l-3 14c-2 11-8 16-17 16-10 0-16-6-18-18h-10c-2 12-8 18-18 18-9 0-15-5-17-16z" fill="${INKL}"/><path d="M66 96l-4 10M75 96l-6 16M112 96l-3 10M121 96l-6 16" stroke="#7f92c8" stroke-width="3" stroke-linecap="round"/>`},
+ {id:"stripe",s:"body",en:"Sailor shirt",nl:"Matrozentrui",n:35,a:`<path d="${coatP}" fill="#fff"/><path d="M48 196c18 9 86 9 104 0M42 207c22 9 94 9 116 0M38 218c24 8 100 8 124 0" stroke="#1d3687" stroke-width="5" fill="none"/>`},
+ {id:"captain",s:"head",en:"Captain's hat",nl:"Kapiteinspet",n:45,a:`<path d="M60 44C46 24 66 9 100 9s54 15 40 35z" fill="#fff" stroke="#cfd8e6" stroke-width="2"/><path d="M60 42c24-7 56-7 80 0v17c-24-7-56-7-80 0z" fill="#1d3687"/><path d="M58 59c24-8 60-8 84 0 4 9-4 14-11 12-20-6-42-6-62 0-7 2-15-3-11-12z" fill="${INKL}"/><path d="M61 57c24-7 54-7 78 0" stroke="${GLD}" stroke-width="4" fill="none"/><circle cx="100" cy="38" r="11" fill="${GLD}"/><path d="M100 31v14M95 35h10M93 40c1 4 4 6 7 6s6-2 7-6" stroke="#1d3687" stroke-width="2.500" fill="none" stroke-linecap="round"/>`},
+ {id:"delft",s:"body",en:"Delft blue jacket",nl:"Delfts blauw jasje",n:60,a:coat("#2d4fb3","#1d3687",'<g fill="#fff"><path d="M54 203l4 5-4 5-4-5zM146 203l4 5-4 5-4-5zM70 212l3 4-3 4-3-4zM130 212l3 4-3 4-3-4z"/></g>')},
+ {id:"stars",s:"eyes",en:"Star glasses",nl:"Sterrenbril",n:80,a:`<path d="M${starP(78,102,24,.6)}zM${starP(122,102,24,.6)}z" fill="#fff" fill-opacity=".75" stroke="#e23b57" stroke-width="5" stroke-linejoin="round"/><path d="M96 98h8" stroke="#e23b57" stroke-width="5"/>`},
+ {id:"phones",s:"head",en:"Headphones",nl:"Koptelefoon",n:100,a:'<path d="M44 98C40 34 72 20 100 20s60 14 56 78" fill="none" stroke="#0f7c7a" stroke-width="10" stroke-linecap="round"/><path d="M62 38c10-8 24-11 38-11s28 3 38 11" fill="none" stroke="#5cc4bf" stroke-width="4" stroke-linecap="round"/><rect x="31" y="84" width="23" height="40" rx="11" fill="#0a5a58"/><rect x="146" y="84" width="23" height="40" rx="11" fill="#0a5a58"/><rect x="47" y="88" width="10" height="32" rx="5" fill="#5cc4bf"/><rect x="143" y="88" width="10" height="32" rx="5" fill="#5cc4bf"/>'},
+ {id:"velvet",s:"body",en:"Velvet jacket",nl:"Fluwelen jasje",n:130,a:coat("#8f1a44","#5e0f2c",`<circle cx="100" cy="219" r="3" fill="${GLD}"/><path d="M128 206l12-3 1 5-12 3z" fill="#fff"/>`)},
+ {id:"medal",s:"pin",en:"Gold medal",nl:"Gouden medaille",n:170,a:`<path d="M58 182l8 16 8-16z" fill="#2d4fb3" stroke="#fff" stroke-width="2"/><circle cx="66" cy="206" r="11" fill="${GLD}" stroke="${GLDD}" stroke-width="2.500"/><path d="M${starP(66,206.5,6.5)}z" fill="#fff"/>`},
+ {id:"tophat",s:"head",en:"Top hat",nl:"Hoge hoed",n:220,a:`<path d="M68 4h64l-5 50H73z" fill="${INKL}"/><path d="M70.500 34h59l-2 18h-55z" fill="#e8590c"/><path d="M46 54c0-6 24-10 54-10s54 4 54 10-24 10-54 10-54-4-54-10z" fill="#24325c"/><path d="M72.500 48h55l-.6 6H73z" fill="#e8590c"/><path d="M80 10l2 20" stroke="#4a5b8f" stroke-width="5" stroke-linecap="round"/>`},
+ {id:"mantle",s:"body",en:"Royal mantle",nl:"Koningsmantel",n:300,neck:1,a:`<path d="${coatP}" fill="#b01733"/><path d="M92 190h16v34H92z" fill="#ffe3b8"/>`,front:`<path d="M44 180c20 20 92 20 112 0 6 8 7 15 5 22-26 20-96 20-122 0-2-7-1-14 5-22z" fill="#fff" stroke="#dfe5ee" stroke-width="2"/><g fill="${INKL}"><path d="M58 194l3 8h-6zM76 201l3 8h-6zM124 201l3 8h-6zM142 194l3 8h-6z"/></g><circle cx="100" cy="207" r="8" fill="${GLD}" stroke="${GLDD}" stroke-width="2"/><circle cx="100" cy="207" r="3.500" fill="#e23b57"/>`},
+ {id:"crown",s:"head",en:"Golden crown",nl:"Gouden kroon",n:400,a:`<path d="M62 60L52 20l24 17L100 5l24 32 24-17-10 40c-22-7-54-7-76 0z" fill="${GLD}" stroke="${GLDD}" stroke-width="3" stroke-linejoin="round"/><path d="M61 56c24-7 54-7 78 0v9c-24-7-54-7-78 0z" fill="#ffd970"/><circle cx="100" cy="42" r="6" fill="#e23b57"/><circle cx="78" cy="47" r="4" fill="#2d4fb3"/><circle cx="122" cy="47" r="4" fill="#2d4fb3"/><g fill="#fff"><circle cx="52" cy="19" r="5"/><circle cx="100" cy="7" r="5"/><circle cx="148" cy="19" r="5"/></g>`},
+ {id:"flame",s:"pin",en:"Flame pin",nl:"Vlammenspeld",st:7,a:'<path d="M66 186c2 7 11 10 11 20 0 7-5 11-11 11s-11-4-11-11c0-6 4-8 5-13 2 1 3 3 3 5 3-3 4-7 3-12z" fill="#e8590c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M66 201c2 3 5 4 5 8s-2 6-5 6-5-2-5-6 4-4 5-8z" fill="#ffd24a"/>'},
+ {id:"mane",s:"mane",en:"Golden mane",nl:"Gouden manen",st:21},
+ {id:"laurel",s:"head",en:"Laurel wreath",nl:"Lauwerkrans",ct:1,a:[1,-1].map(m=>Array.from({length:7},(_,i)=>{const a=(12+i*13)*Math.PI/180,x=100+m*Math.sin(a)*58,y=104-Math.cos(a)*56;return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="13" ry="6" transform="rotate(${(m*(12+i*13)+(i%2?28:-28)*m).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%2?"#4d9a4f":"#7fbf5a"}"/>`}).join("")).join("")+`<circle cx="100" cy="47" r="7" fill="${GLD}" stroke="${GLDD}" stroke-width="2"/>`},
+ {id:"sun",s:"glow",en:"Royal glow",nl:"Koninklijke gloed",n:600,a:Array.from({length:14},(_,i)=>`<path d="M100 112L91 -10h18z" transform="rotate(${(i*360/14).toFixed(1)} 100 112)" fill="${i%2?"#ffd24a":"#ffe79c"}"/>`).join("")}
+];
+const LSL=[["head","Head","Hoofd"],["eyes","Glasses","Bril"],["neck","Neck","Hals"],["body","Clothes","Kleding"],["pin","Pin","Speld"],["ear","Ear","Oor"],["mane","Mane","Manen"],["glow","Glow","Gloed"]],lwBy=id=>LW.find(x=>x.id===id);
+/* build a lion from a set of ids, one per slot */
+function lionSvg(w,cap){
+  const g=s=>w[s]&&lwBy(w[s]);let h=ME0,b=g("body"),n=g("neck"),e=g("eyes"),hd=cap?null:g("head"),pn=g("pin"),er=g("ear"),gl=g("glow");
+  if(e)h=h.replace(LGLASS,()=>e.a);
+  if(b)h=h.replace('<path d="M76 224c0-20 8-32 24-32s24 12 24 32z" fill="#ffe3b8"/>',()=>b.a);
+  if(n||b&&b.neck)h=h.replace(LSCARF,m=>(n&&!n.top&&!(b&&b.neck)?n.a:"")+"</g>");
+  if(g("mane"))h=h.replaceAll("#ff9a3c","#ffd24a").replaceAll("#e8590c","#f2a01e").replaceAll("#c2255c","#d97a00");
+  if(gl)h=h.replace('<g class="av-body">',()=>`<g class="lglow">${gl.a}</g><g class="av-body">`);
+  const front=(b&&b.front||"")+(n&&n.top&&!(b&&b.neck)?n.a:"")+(pn?`<g ${b&&b.front?'transform="translate(-8 12)"':""}>${pn.a}</g>`:""),top=(er?er.a:"")+(cap?capArt:hd?hd.a:"");
+  if(cap||hd||gl)h=h.replace('viewBox="12 24 176 196"','viewBox="12 0 176 220"');
+  return h.replace(/<\/g>\s*<\/svg>\s*$/,()=>top+"</g>"+(front?`<g class="lfront">${front}</g>`:"")+"</svg>");
+}
+const lwLes=()=>LES.filter(isDone).length+bTot()+(S.scenes||[]).length,lwCert=()=>Object.keys(S.grad||{}).length;
+const lwHas=x=>x.n?lwLes()>=x.n:x.st?Math.max(S.best||0,streakNow())>=x.st:lwCert()>=x.ct;
+const lwS=()=>S.lion||(S.lion={got:[],w:{}}),lwLeft=x=>x.n?x.n-lwLes():x.st?x.st-streakNow():x.ct-lwCert();
+const lwNeed=x=>x.n?`${lwLeft(x)} more lesson${lwLeft(x)>1?"s":""}`:x.st?`${x.st}-day streak`:"Your first certificate";
+const lwNext=()=>LW.filter(x=>x.n&&!lwHas(x))[0];
+/* put his clothes on everywhere he appears */
+let LKEY="";
+function suit(){if(!S||!C)return;const w=lwS().w,k=JSON.stringify(w);if(k===LKEY)return;LKEY=k;ME=lionSvg(w);CAPME=lionSvg(w,1);document.querySelectorAll(".ava-face,.brand svg.me,.who .fc").forEach(e=>{if(e.matches("svg"))e.outerHTML=ME;else e.innerHTML=ME})}
+/* what is newly earned goes straight on */
+function lwCheck(){const l=lwS(),nw=LW.filter(x=>!l.got.includes(x.id)&&lwHas(x));nw.forEach(x=>{l.got.push(x.id);l.w[x.s]=x.id});if(nw.length){suit();save()}return nw}
+const lowN=x=>/^(Dutch|Delft)/.test(x.en)?x.en:x.en.toLowerCase();
+const lwThumb=x=>lionSvg({[x.s]:x.id});
+function wardrobe(nw){
+  const l=lwS(),n=l.got.length,nx=lwNext();
+  modal(`<div class="wrd"><div class="wrs"><div class="wrl ${nw?"pop":""}">${ME}</div></div>
+  <h3>${nw?nw.length>1?`${nw.length} new things to wear`:`New: ${esc(nw[0].en)}`:"The lion's wardrobe"}<span class="bi" lang="nl">${nw?nw.length>1?nw.map(x=>esc(x.nl)).join(", "):esc(nw[0].nl):"De kleerkast van de leeuw"}</span></h3>
+  <p class="note">${n} of ${LW.length} collected.${nx?` Next, in ${lwNeed(nx).replace(" more","")}: ${esc(lowN(nx))}.`:""} Tap a piece to put it on or take it off.</p>
+  ${LSL.map(([s,en,nl])=>`<h4>${en}<span class="bi" lang="nl">${nl}</span></h4><div class="wrg">${LW.filter(x=>x.s===s).map(x=>{const g=l.got.includes(x.id),on=l.w[s]===x.id;return `<button class="wri ${g?"":"lk"} ${on?"on":""}" data-lw="${x.id}" ${g?`aria-pressed="${on}"`:'aria-disabled="true"'} aria-label="${esc(x.en)}${g?on?", wearing it":"":", locked, "+lwNeed(x)}"><span class="wrt">${lwThumb(x)}${g?on?`<i>${I.check}</i>`:"":`<i class="no">${I.lock}</i>`}</span><b>${esc(x.en)}</b><small ${g?'lang="nl"':""}>${g?esc(x.nl):lwNeed(x)}</small></button>`}).join("")}</div>`).join("")}
+  <div class="acts"><button class="btn" data-act="mclose">Done · Klaar</button></div></div>`);
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lw]");if(!b||!S)return;const id=b.dataset.lw;
+  if(id==="open"){wardrobe();return}
+  const x=lwBy(id),l=lwS();if(!l.got.includes(id)){toast(`${x.en}: ${lwNeed(x).toLowerCase()} to go`.replace("streak to go","streak needed").replace("certificate to go","certificate needed"));return}
+  if(l.w[x.s]===id)delete l.w[x.s];else l.w[x.s]=id;fx("snap");suit();save();const y=$("mbox").scrollTop;wardrobe();$("mbox").scrollTop=y;const f=$("mbox").querySelector(`[data-lw="${id}"]`);if(f)f.focus({preventScroll:true})});
+/* after a lesson: the new piece, or how close the next one is */
+const FINL=finish;
+finish=function(){
+  FINL();const d=$("exw")&&$("exw").querySelector(".done");if(!d)return;const nw=lwCheck(),nx=lwNext(),at=d.querySelector(".ngo")||d.querySelector(".grid2");
+  if(nw.length){const mw=d.querySelector(".mw");if(mw&&mw.querySelector("svg.me")){mw.innerHTML=d.querySelector(".mark")?CAPME:ME;mw.classList.add("lnew")}setTimeout(()=>{fx("snap");fx("dress",.18)},900)}
+  if(!at||!(nw.length||nx))return;const x=nw[nw.length-1]||nx,pv=nw.length?0:LW.filter(y=>y.n&&y.n<x.n).reduce((a,y)=>Math.max(a,y.n),0);
+  const g2=d.querySelector(".grid2");(nw.length&&g2||at).insertAdjacentHTML(nw.length&&g2?"beforebegin":"afterend",`<button class="lwc ${nw.length?"new":""}" data-lw="open"><span class="wrt">${lwThumb(x)}</span><span class="lt"><b>${nw.length?`New for your lion: ${esc(lowN(x))}`:`Next for your lion: ${esc(lowN(x))}`}</b>${nw.length?`<small>He's wearing it. Tap to change his outfit.</small>`:`<span class="meter"><i style="width:${Math.max(4,(lwLes()-pv)/(x.n-pv)*100)}%"></i></span><small>${lwNeed(x)}</small>`}</span></button>`);
+};
+/* on the Me page, and for pieces earned outside a lesson */
+const RENDL=render;
+render=function(){
+  if(C&&S)suit();RENDL();if(!C||!S)return;
+  if(S.view==="profile"){const f=$("view").querySelector(".who .fc");if(f&&!f.dataset.lw){f.dataset.lw="open";f.setAttribute("role","button");f.setAttribute("tabindex","0");f.setAttribute("aria-label","Open the lion's wardrobe");
+    const who=f.closest(".who"),g=who.nextElementSibling&&who.nextElementSibling.classList.contains("grid2")?who.nextElementSibling:who;g.insertAdjacentHTML("afterend",`<button class="lwc" data-lw="open"><span class="wrt">${ME}</span><span class="lt"><b>The lion's wardrobe</b><small>${lwS().got.length} of ${LW.length} collected. Dress him your way.</small></span></button>`)}}
+  if(S.view==="learn")setTimeout(()=>{if(R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;const nw=lwCheck();if(nw.length){render();wardrobe(nw);fx("snap");fx("dress",.18);if(!calm())confetti(40)}},1100);
+};
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches('.fc[data-lw]')){e.preventDefault();wardrobe()}});
+/* gifts are delivered with a snap */
+const AG0=addGift;let agT=0;
+addGift=function(big,why){AG0(big,why);clearTimeout(agT);agT=setTimeout(()=>{fx("snap");fxBuzz([12])},350)};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
