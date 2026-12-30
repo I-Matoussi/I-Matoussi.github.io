@@ -1318,6 +1318,17 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 .anx .src{font:700 23px/1.35 Figtree,sans-serif;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.anx .ansub{margin:2px 0 12px!important;text-align:left!important;color:var(--mute)}#anmsg{margin:10px 2px 0;font-weight:700;color:var(--link)}
 .anr{display:flex;align-items:center;gap:14px;border:1.5px solid var(--edge);border-radius:18px;background:var(--card);padding:13px 18px;margin:14px 0;text-align:left}.anr b{font:800 23px/1 "Gabarito",Figtree,sans-serif;color:light-dark(#5f3dc4,#c0adff);white-space:nowrap}.anr small{display:block;font-size:14px;color:var(--mute)}
 #nav .udot:has(.dot)::after{display:none}
+/* the lion's mood */
+.mdr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}.mdr div{text-align:center;padding:8px 2px 6px;border-radius:14px}.mdr .on{background:light-dark(#e3ebfb,#1b2a55)}.mdr i{display:block}.mdr svg{width:100%;height:auto;max-width:76px}.mdr small{display:block;font-size:14px;line-height:1.2;color:var(--mute)}
+.mdm{font-weight:700;border:1.5px solid var(--link);border-radius:14px;padding:11px 14px}.mdc{display:flex;gap:10px;align-items:end;margin-top:16px;border-top:1.5px solid var(--line);padding-top:14px}.mdc label{flex:1;font-size:15px;font-weight:700}.mdc input{display:block;width:100%;box-sizing:border-box;min-height:48px;margin-top:6px;padding:8px 12px;border-radius:13px;border:2px solid var(--edge);background:var(--card);color:var(--ink);font:600 17px Figtree,sans-serif}.mdc .btn{width:auto}
+.mds{margin:-18px -18px 16px;height:210px;display:grid;place-items:end center;overflow:hidden;background:#dfe7ff}.l3 .mds{background:#aebbdc}.l4 .mds{background:#d9cdbf}.l5 .mds{background:#2b4187}.mds svg{width:210px;height:auto;margin-bottom:-22px}.mdw h3{font-size:23px;line-height:1.25}
+.mdb,.mdf{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;text-align:left;border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:20px;background:var(--card);color:var(--ink);padding:12px 16px;margin:16px 0;font:inherit}.mdb{cursor:pointer}.mdb i,.mdf i{flex:none;width:62px}.mdb svg,.mdf svg{width:100%;height:auto;display:block}.mdb b,.mdf b{display:block;font:800 18px/1.25 "Gabarito",Figtree,sans-serif}.mdb small,.mdf small{display:block;font-size:15px;line-height:1.35;color:var(--mute)}
+.mdf{position:relative;padding-left:104px;min-height:96px}.mdf i{position:absolute;left:14px;top:8px;width:78px}.mdf .a{animation:mda 2.2s .5s forwards}.mdf .b{opacity:0;animation:mdb 1.3s 1.2s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes mda{to{opacity:0;transform:scale(.8)}}@keyframes mdb{0%{opacity:0;transform:scale(.5) rotate(-25deg)}100%{opacity:1;transform:none}}
+.mtear{animation:mtear 3.2s ease-in infinite}@keyframes mtear{0%,55%{transform:none;opacity:1}85%{transform:translateY(16px);opacity:0}86%{transform:none;opacity:0}100%{opacity:1}}
+@media(min-width:900px){.mds{margin:-22px -22px 16px}}
+@media(max-width:420px){.mdr{grid-template-columns:repeat(3,1fr)}.mdr svg{max-width:84px}}
+@media(prefers-reduced-motion:reduce){.mtear{animation:none}.mdf .a{animation:none;opacity:0}.mdf .b{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -6509,6 +6520,90 @@ function anDrill(){
   const own=anOwn(new Map(),[],shuffle(es));if(own)q.push(own);startRun("drill",q,{title:"Another way",own:1,noan:1});
 }
 const RENA=render;render=function(){RENA();if(!C||!S||!C.an||S.view!=="practice"||document.querySelector("[data-ando]"))return;const L=[...document.querySelectorAll("#view .lst")].pop();if(!L)return;const n=anL().length,d=anL().filter(e=>(anS()[anId(e)]||0)>=3).length;L.insertAdjacentHTML("beforeend",pRow('data-ando="1"',"violet",picSvg("speech-balloon"),"Say it another way",d?`${d} of ${n} without help`:"Twelve sentences, no word list"))};
+
+/* ---------- The lion's mood: his tulip mane wilts while you are away, and blooms when you come back ---------- */
+/* 0 blooming, 1 hopeful, 2 sad, 3 rain, 4 wilted, 5 winter sleep */
+function moodSvg(svg,lv,ico){
+  if(!lv)return svg;let i=0;const K=[0,.06,.2,.36,.5,.4][lv],SZ=[1,1,.97,.92,.86,.86][lv],GONE={3:[0],4:[0,7,10,16],5:[2,6,12]}[lv]||[];
+  let h=svg.replace(/<path transform="rotate\(([\d.]+) 100 106\)" d="/g,(m,a)=>{a=+a;const n=i++;if(GONE.includes(n))return '<path display="none" d="';const r=(a%360)*Math.PI/180,b=a+K*Math.sin(r)*46;return `<path transform="rotate(${b.toFixed(1)} 100 106) translate(100 106) scale(${(SZ+(n%3)*.02).toFixed(2)} ${SZ}) translate(-100 -106)" d="`});
+  const C1={3:{"#e8590c":"#cf6a35","#ff9a3c":"#e39a5c","#c2255c":"#a33a5f"},4:{"#e8590c":"#a86a4a","#ff9a3c":"#c09570","#c2255c":"#7f4458","#ffc062":"#f0c78c","#f7a63b":"#d9a566","#f08a24":"#cf8f58"},5:{"#e8590c":"#8d8fae","#ff9a3c":"#b0b4cf","#c2255c":"#6f7299","#ffc062":"#dfe3f2","#f7a63b":"#bcc1da","#f08a24":"#aab0cc","#ffe3b8":"#eef1fa","#fff3dc":"#f6f8fd","#f58a5c":"#c9b3cc"}}[lv];
+  if(C1)Object.entries(C1).forEach(([a,b])=>{h=h.replaceAll(a,b)});
+  const brow={1:"M68 84c5-6 12-8 18-6M132 84c-5-6-12-8-18-6",2:"M66 87c5-1 13-6 18-12M134 87c-5-1-13-6-18-12",3:"M66 89c5-1 13-7 18-14M134 89c-5-1-13-7-18-14",4:"M66 90c5-1 13-7 18-14M134 90c-5-1-13-7-18-14",5:"M68 86c5-2 12-4 18-6M132 86c-5-2-12-4-18-6"}[lv];
+  if(lv===3)h=h.replace(/viewBox="12 (?:24 176 196|0 176 220)"/,'viewBox="12 0 176 220"');
+  h=h.replace("M68 82c5-4 12-5 18-2M132 82c-5-4-12-5-18-2",brow);
+  const mouth={1:"M100 129v4M89 137c6 5 16 5 22 0",2:"M100 129v5M88 144c6-7 18-7 24 0",3:"M100 129v5M86 147c7-10 21-10 28 0",4:"M100 129v5M87 146c4-6 7-1 11-4s8-1 14 4",5:"M100 129v5M93 140h14"}[lv];
+  h=h.replace(/<g class="av-mouth">[\s\S]*?<\/g>/,`<g class="av-mouth"><path d="${mouth}" stroke="#17203a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+  const skin=lv===5?"#dfe3f2":lv===4?"#f0c78c":"#ffc062",lid=(x,y)=>`<path d="M${x-12} ${y}a12 12 0 0 1 24 0z" fill="${skin}"/><path d="M${x-10} ${y}h20" stroke="#17203a" stroke-width="2.600" stroke-linecap="round"/>`;
+  if(lv===5)h=h.replace(/<g class="av-eyes">[\s\S]*?<\/g>/,'<g class="av-eyes"><path d="M70 103c4 6 14 6 18 0M112 103c4 6 14 6 18 0" stroke="#17203a" stroke-width="3.600" fill="none" stroke-linecap="round"/></g>');
+  else if(lv>=3)h=h.replace(/(<g class="av-eyes">[\s\S]*?)<\/g>/,`$1${lid(79,lv===4?100:97)}${lid(121,lv===4?100:97)}</g>`);
+  const drop=(x,y,s)=>`<path class="mtear" d="M${x} ${y}c${3*s} ${5*s} ${5*s} ${8*s} ${5*s} ${11*s}a${5*s} ${5*s} 0 0 1 ${-10*s} 0c0-${3*s} ${2*s}-${6*s} ${5*s}-${11*s}z" fill="#5aa9f2" stroke="#fff" stroke-width="1.500"/>`;
+  const leaf=(x,y,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(.5)" d="M0-30c12 9 20 22 20 34 0 18-10 26-20 26s-20-8-20-26c0-12 8-25 20-34z" fill="${c}"/>`;
+  let top="";
+  if(lv===2)top=drop(128,112,.9);
+  if(lv===3)top=drop(130,110,1.1)+drop(68,114,.9)+`<g class="mcloud"><path d="M66 50c-13 0-17-19-3-23 1-15 22-18 28-6 11-9 27-1 25 11 13 0 14 18 1 18z" fill="#7c8cb8"/><g stroke="#5aa9f2" stroke-width="4.500" stroke-linecap="round"><path d="M72 58l-3 9M92 58l-3 9M112 58l-3 9"/></g></g>`+leaf(42,206,70,"#cf6a35");
+  if(lv===4)top=drop(131,112,1.200)+leaf(40,204,64,"#a86a4a")+leaf(160,208,-50,"#7f4458")+leaf(58,214,110,"#c09570");
+  if(lv===5)top=`<g fill="#fff"><path d="M62 60c6-16 20-23 38-23s32 7 38 23c-5 6-10 0-14 4-5 5-9-3-14 1-5 5-10 5-15-1-4-3-9 5-14 1-5-5-14 1-19-5z"/><path d="M22 92c5-8 13-9 17-2-4 6-12 6-17 2zM178 92c-5-8-13-9-17-2 4 6 12 6 17 2zM34 142c4-5 11-5 14 1-4 5-10 4-14-1z"/><circle cx="34" cy="60" r="4"/><circle cx="168" cy="50" r="5"/><circle cx="26" cy="112" r="3.500"/><circle cx="174" cy="104" r="4"/><circle cx="150" cy="30" r="3"/></g><g fill="none" stroke="${ico?"#fff":"#2d4fb3"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M142 70h12l-12 14h12"/><path d="M160 42h9l-9 11h9"/></g>`;
+  return h.replace(/<\/g>(\s*(?:<g class="lfront">[\s\S]*<\/g>)?\s*<\/svg>\s*)$/,(m,e)=>`${top}</g>${e}`);
+}
+
+/* how he feels: days since the last session */
+const MDL={"1":[["Nog één lesje vandaag?","One more little lesson today?"],["Ik heb de thee al gezet.","I have already made the tea."],["Vijf minuten, en dan mag je gaan.","Five minutes, and then you may go."]],"2":[["Ik miste je gisteren.","I missed you yesterday."],["Waar was je gisteren?","Where were you yesterday?"],["Er is net een blaadje gevallen.","A petal has just fallen."]],"3":[["Het regent hier, en ik heb geen paraplu.","It is raining here, and I have no umbrella."],["Mijn manen hangen een beetje.","My mane is drooping a little."],["Ik heb je woorden voor je bewaard.","I have kept your words safe for you."]],"4":[["Mijn manen verwelken. Kom je me water geven?","My mane is wilting. Will you come and water me?"],["Ik praat nu maar met de tulp.","I am just talking to the tulip now."],["Eén les, en ik bloei weer.","One lesson, and I will bloom again."]],"5":[["Ik slaap. Maak me wakker als je terug bent.","I am asleep. Wake me when you are back."],["Het is winter in mijn hoofd. Eén les, en het dooit.","It is winter in my head. One lesson, and it thaws."],["De sneeuw ligt op mijn bril.","The snow is lying on my glasses."]]},mdGap=()=>S&&S.last?Math.max(0,dayGap(S.last,today())):0,mdOf=g=>g<=0?0:g===1?1:g===2?2:g===3?3:g<7?4:5;
+const mdLv=()=>mdOf(mdGap()),mdShow=()=>R?Math.min(1,mdLv()):mdLv(),mdLine=lv=>MDL[lv][mdGap()%MDL[lv].length];
+suit=function(){if(!S||!C)return;const w=lwS().w,lv=mdShow(),k=JSON.stringify(w)+lv;if(k===LKEY)return;LKEY=k;ME=moodSvg(lionSvg(w),lv);CAPME=lionSvg(w,1);document.querySelectorAll(".ava-face,.brand svg.me,.who .fc").forEach(e=>{if(e.matches("svg"))e.outerHTML=ME;else e.innerHTML=ME})};
+const mdNew=()=>lionSvg(lwS().w);
+/* tell the part of the app that runs while it is closed */
+let MDK="";
+async function mdSync(){
+  if(!S)return;const lv=mdLv(),k=(S.last||"")+!!S.call+lv;if(k===MDK)return;MDK=k;
+  try{const ic=document.querySelector('link[rel="icon"]');if(ic&&location.protocol!=="file:")ic.href=lv>1?`lion-m${lv}.png`:"lion-192.png"}catch(e){}
+  try{const g=mdGap();if(navigator.setAppBadge)g>1?navigator.setAppBadge(Math.min(99,g-1)).catch(()=>{}):navigator.clearAppBadge().catch(()=>{})}catch(e){}
+  try{if("caches" in window&&location.protocol==="https:"){const c=await caches.open("vdm-state");await c.put("state",new Response(JSON.stringify({last:S.last||"",call:!!S.call})))}}catch(e){}
+  try{if(!lv&&"serviceWorker" in navigator){const r=await navigator.serviceWorker.getRegistration();if(r)(await r.getNotifications({tag:"lion"})).forEach(n=>n.close())}}catch(e){}
+}
+/* he can call you: a message from the app itself, or a line in your own calendar */
+async function mdCall(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(typeof Notification==="undefined"||!("serviceWorker" in navigator)||location.protocol!=="https:")return "no";
+  let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();if(p!=="granted")return "blocked";
+  const r=await navigator.serviceWorker.ready;S.call=true;save();MDK="";await mdSync();
+  if(!("periodicSync" in r))return "partial";
+  try{await r.periodicSync.register("lion",{minInterval:6*36e5});return "ok"}catch(e){return "partial"}
+}
+async function mdTest(){try{const r=await navigator.serviceWorker.ready,lv=3,l=MDL[lv][0];await r.showNotification(l[0],{body:l[1],icon:`lion-m${lv}.png`,badge:"lion-mark.png",tag:"lion"})}catch(e){toast("This browser would not show it.")}}
+function mdIcs(t){
+  const [h,m]=t.split(":").map(Number),d=new Date(),z=n=>String(n).padStart(2,"0"),day=`${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}`,e=new Date(2000,0,1,h,m+15);
+  const s=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Van der Matoussi//NL","BEGIN:VEVENT",`UID:lion-${Date.now()}@vandermatoussi`,`DTSTAMP:${day}T000000Z`,`DTSTART:${day}T${z(h)}${z(m)}00`,`DTEND:${day}T${z(e.getHours())}${z(e.getMinutes())}00`,"RRULE:FREQ=DAILY","SUMMARY:De leeuw wacht op je: één les","DESCRIPTION:https://i-matoussi.github.io/dutch/","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:De leeuw wacht op je","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/calendar"}));a.download="dutch-lion.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function mdSheet(msg){
+  const L=[["Today",0],["1 day",1],["2 days",2],["3 days",3],["4 to 6",4],["A week",5]];
+  modal(`<h3>Your lion's mood<span class="bi" lang="nl">Het humeur van je leeuw</span></h3><p>His mane is made of tulips. Every day without Dutch it wilts a little. One lesson, and it blooms again.</p>
+  <div class="mdr">${L.map(x=>`<div class="${x[1]===mdLv()?"on":""}"><i>${moodSvg(mdNew(),x[1])}</i><small>${x[0]}</small></div>`).join("")}</div>
+  ${msg?`<p class="mdm" role="status">${msg}</p>`:""}
+  <div class="acts"><button class="btn" data-md="call">${S.call?"He may call you · Hij mag je roepen":"Let him call you · Laat hem je roepen"}</button>${S.call?'<button class="btn ghost" data-md="test">Show me one now · Laat er een zien</button><button class="btn ghost" data-md="off">Stop calling me · Niet meer roepen</button>':""}</div>
+  <div class="mdc"><label>Or a daily line in your calendar <input type="time" id="mdt" value="19:30"></label><button class="btn ghost" data-md="ics">Add · Zet erin</button></div>`);
+}
+function mdWake(){
+  const lv=mdLv(),l=mdLine(lv),g=mdGap()-1;
+  modal(`<div class="mdw l${lv}"><div class="mds">${moodSvg(mdNew(),lv)}</div><h3 lang="nl">“${esc(l[0])}”<span class="bi" lang="en">${esc(l[1])}</span></h3><p>${g===1?"One day":g+" days"} without Dutch. ${lv===5?"One lesson wakes him.":"One lesson, and his mane blooms again."}</p><div class="acts"><button class="btn" data-md="go">${lv===5?"Wake him up · Maak hem wakker":"Water him · Geef hem water"}</button><button class="btn ghost" data-act="mclose">Later · Straks</button></div></div>`);
+  if(canSpeak())setTimeout(()=>say(l[0]),500);
+}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-md]");if(!b||!S)return;const a=b.dataset.md;
+  if(a==="sheet")mdSheet();
+  else if(a==="go"){closeModal();if(smartIds(8).length)startReview();else{S.view="learn";pScroll=true;render();const c=$("pcur"),t=c&&(c.matches("button,[data-act]")?c:c.querySelector("button,[data-act]"));if(t)setTimeout(()=>t.click(),350)}}
+  else if(a==="test")mdTest();
+  else if(a==="off"){S.call=false;save();MDK="";mdSync();try{const r=await navigator.serviceWorker.ready;await r.periodicSync.unregister("lion")}catch(x){}mdSheet("He will not call you any more.")}
+  else if(a==="ics"){mdIcs($("mdt").value||"19:30");toast("Open the file to add it to your calendar")}
+  else if(a==="call"){const r=await mdCall();mdSheet({ok:"Done. If you stay away, he sends you a line in Dutch. The browser picks the moment.",partial:isStandalone()?"Allowed. This phone or browser does not let him call while the app is closed, so add the calendar line too.":"Allowed. Install the app first (the Install button at the top): only an installed app may call you while it is closed.",blocked:"Messages are blocked for this app. Allow them in the browser's settings, or use the calendar.",no:"This version cannot send messages. Use the calendar line below."}[r])}
+});
+const RENMD=render;render=function(){if(C&&S)suit();RENMD();if(!C||!S)return;mdSync();
+  if(S.view==="profile"&&!$("view").querySelector("[data-md]")){const h=$("view").querySelector("#musw,[data-mus]");const w=h&&h.closest(".card,.set,label,p,div");const x=`<button class="mdb" data-md="sheet"><i>${ME}</i><span><b>Your lion's mood</b><small>${mdLv()?mdGap()-1?`${mdGap()-1} ${mdGap()===2?"day":"days"} without Dutch`:"Waiting for today's lesson":"In full bloom"}. Let him call you when you stay away.</small></span></button>`;$("view").insertAdjacentHTML("beforeend",x)}
+  if(S.view==="learn"&&mdLv()>=2&&S.mdD!==today()&&!R)setTimeout(()=>{if(S.mdD===today()||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town")||$("uc")||mdLv()<2)return;S.mdD=today();save();mdWake()},700)};
+const RUNMD=startRun;startRun=function(m,i,o){const lv=mdLv();RUNMD(m,i,o);if(R&&R.md0==null)R.md0=lv;suit()};
+const FINMD=finish;finish=function(){const lv=R&&R.md0||0;FINMD();mdSync();LKEY="";suit();const dn=document.querySelector("#exw .done");if(!dn)return;const g=dn.querySelector(".grid2")||dn.lastElementChild;
+  if(lv>=2&&!mdLv())g.insertAdjacentHTML("afterend",`<div class="mdf"><i class="a">${moodSvg(mdNew(),lv)}</i><i class="b">${mdNew()}</i><span><b lang="nl">Ik bloei weer!</b><small>I am blooming again! He waited ${mdGap0(lv)} for you.</small></span></div>`);
+  else if(!S.call&&!S.mdAsk&&(S.streak||0)>=1){S.mdAsk=1;save();g.insertAdjacentHTML("afterend",`<button class="mdb" data-md="sheet"><i>${moodSvg(mdNew(),2)}</i><span><b>May he call you if you forget?</b><small lang="nl">Mag hij je roepen als je het vergeet?</small></span></button>`)}};
+const mdGap0=lv=>["","","a day","two days","all those days","a whole winter"][lv];
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
