@@ -1123,6 +1123,12 @@ button.stat{border:0;background:none;padding:6px 2px;margin:-6px -2px;color:inhe
 .hubc .hp{padding:7px;border-radius:18px;background:color-mix(in srgb,var(--c) 22%,#fff)}
 .topw span{background:color-mix(in srgb,var(--c) 22%,#fff)}
 @media(min-width:700px){.gsd[open]::details-content{display:contents}}@media(max-width:359px){.gsd summary span{display:none}}
+.lifel{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:color-mix(in srgb,var(--blue) 9%,var(--card));color:var(--ink);border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:20px;padding:14px 16px;margin:0 0 14px}.lifel>svg{width:28px;height:28px;flex:none;color:var(--link)}.lifel b{display:block;font:800 18px/1.15 "Gabarito",Figtree,sans-serif}.lifel span span:last-child{font-size:15px;line-height:1.35}
+.lin{width:100%;min-height:54px;border:1.5px solid var(--edge);border-radius:16px;background:var(--card);color:var(--ink);font:700 19px Figtree,sans-serif;padding:0 16px;margin:4px 0 14px;text-align:center}
+.lifeq{display:grid;grid-template-columns:132px minmax(0,1fr);width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:22px;overflow:hidden;padding:0;margin:14px 0 6px;--c:var(--blue)}.lifeq .la svg{display:block;width:100%;height:100%;min-height:124px}.lifeq .lt{padding:14px 16px}.lifeq .lt>b{display:block;font:800 20px/1.1 "Gabarito",Figtree,sans-serif;margin-bottom:6px}.lifeq .lt>span{font-size:15px;line-height:1.4}
+.vme{background:color-mix(in srgb,var(--blue) 14%,var(--card))!important;color:var(--link)!important}
+@media(max-width:699px){.hubc:last-child{grid-column:auto}.hubc:last-child .ha{height:118px}.hubc:last-child>b{font-size:21px}}
+@media(min-width:700px){.hubc:first-child{grid-column:1/-1}.hubc:first-child .ha{height:290px}.hubc:first-child>b{font-size:28px}.lifeq{grid-template-columns:220px minmax(0,1fr)}}
 /* ===== Pro finish (Dec 2026): quiet controls, sharper type, one layered world ===== */
 :root{--edge:light-dark(#ded7c8,#303b63);--line:light-dark(#ebe5d9,#27315a);--press:light-dark(#d3cab8,#222b4c)}
 body{font-feature-settings:"ss01","tnum" 0;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
@@ -2574,7 +2580,7 @@ document.addEventListener("keydown",e=>{
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>S);
 async function boot(hot){
-  try{const r=await fetch("course.json");C=await r.json()}catch(e){$("view").innerHTML=`<p class="loading">The course couldn't load. Reload the page to try again.</p>`;return}
+  try{const r=await fetch("course.json");C=await r.json();await lifeLoad()}catch(e){$("view").innerHTML=`<p class="loading">The course couldn't load. Reload the page to try again.</p>`;return}
   index();
   let loc=null;try{loc=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   S=hot&&hot.v===2?hot:loc&&loc.v===2?loc:location.hash==="#demo"?example():fresh();
@@ -5160,6 +5166,7 @@ render=function(){
 /* ===== The Big Course: 100 units x 10 lessons (Dec 2026) ===== */
 let BG=[],BPIC={};
 const NB=100,SEC=[
+  {k:"mijn",t:"My life",n:"Mijn leven",p:"house",c:"blue",d:"Sousse, Eliot, Amsterdam, code and stories"},
   {k:"nederland",t:"Dutch life",n:"Nederlandse gewoontes",p:"tulip",c:"or",d:"Birthdays, bikes and Sinterklaas"},
   {k:"sport",t:"Sports",n:"Sport",p:"soccer-ball",c:"teal",d:"From the gym to the Eleven Cities Tour"},
   {k:"relaties",t:"Relationships",n:"Relaties",p:"red-heart",c:"tulip",d:"Family, friends, love and quarrels"},
@@ -5172,7 +5179,7 @@ const secDone=t=>{const [a,z]=rng(t);let n=0;for(let u=a;u<z;u++)n+=bN(u);return
 const BLV=[["A1",0,25],["A2",25,55],["B1",55,79],["B2",79,100]],BLI={A1:0,A2:1,B1:2,B2:3};
 const INDEX0=index;
 index=function(){
-  INDEX0();BG=(C.big||[]).concat(C.top||[]);SEC.forEach(t=>{t.a=BG.findIndex((g,i)=>i>=NB&&g.k===t.k);t.z=t.a+BG.filter((g,i)=>i>=NB&&g.k===t.k).length});
+  INDEX0();BG=(C.big||[]).concat(C.top||[]);SEC.forEach(t=>{t.a=BG.findIndex((g,i)=>i>=NB&&g.k===t.k);t.z=t.a+BG.filter((g,i)=>i>=NB&&g.k===t.k&&!g.lock).length});
   BG.forEach((u,ui)=>{u.full=u.s.map(x=>x[0]+x[1][0]+x[2]);const L={id:"b"+ui,t:u.n,lv:BLI[u.l],vocab:u.w};u.w.forEach((w,i)=>{const id=`v:b${ui}:${i}`;VOC[id]={id,k:"vocab",nl:w[0],en:w[1],lesson:L}});
     C.passages["big"+ui]={t:u.n,text:u.d.map(x=>"– "+x[0]).join(" "),en:u.d.map(x=>"– "+x[1]).join(" ")}});
 };
@@ -5251,21 +5258,21 @@ function bAfter(u,l){if(!bDone(u,l))return [u,l];const n=bNextL(u);if(n>=0)retur
 /* ---- the path ---- */
 let bView=null,bOpen=null;
 const track=()=>S.track||"journey",curBU=()=>bView==null?bCur():bView;
-const segT=()=>`<div class="btr" role="tablist" aria-label="Course">${[["journey","Life journey","75 lessons"],["big","Big course","1,000 lessons"],["top","Topics","1,000 lessons"]].map(([v,t,m])=>`<button role="tab" aria-selected="${track()===v}" class="${track()===v?"on":""}" data-b="track" data-v="${v}"><b>${t}</b><small>${m}</small></button>`).join("")}</div>`;
+const segT=()=>`<div class="btr" role="tablist" aria-label="Course">${[["journey","Life journey","75 lessons"],["big","Big course","1,000 lessons"],["top","Topics",(LIFE?"1,130":"1,080")+" lessons"]].map(([v,t,m])=>`<button role="tab" aria-selected="${track()===v}" class="${track()===v?"on":""}" data-b="track" data-v="${v}"><b>${t}</b><small>${m}</small></button>`).join("")}</div>`;
 /* grammar and syntax, always under the work */
 const gsBox=(a,nl,t,x)=>`<div class="gsb ${a==="Syntax"?"sy":""}"><small>${a}<span lang="nl"> · ${nl}</span></small><b>${esc(t)}</b><p>${esc(x)}</p></div>`;
 const pointsHTML=(u,all)=>{const g=BG[u];if(!g.y)return all?"":"";return all?`<div class="gsa">${gsBox("Grammar","Grammatica",g.g,g.x)}${gsBox("Syntax","Zinsbouw",g.y,g.z)}</div>`:`<details class="gsd" ${S.gsOff?"":"open"}><summary>Grammar and syntax<span lang="nl"> · Grammatica en zinsbouw</span></summary>${gsBox("Grammar","Grammatica",g.g,g.x)}${gsBox("Syntax","Zinsbouw",g.y,g.z)}</details>`};
 /* the six topics */
 function hubPath(){
-  let h=segT()+`<section class="hub"><h2>Pick a topic<span class="bi" lang="nl">Kies een onderwerp</span></h2><p class="note">Every unit is open. Each lesson gives you a grammar point and a syntax point.</p><div class="hubg">`;
-  SEC.forEach(t=>{const n=secDone(t),m=(t.z-t.a)*10,ls=[...new Set(BG.slice(t.a,t.z).map(g=>g.l))];h+=`<button class="hubc" style="--c:var(--${t.c});--cd:var(--${t.c}-d)" data-b="topic" data-k="${t.k}"><span class="ha">${scene(t.k)}</span><b>${t.t}</b><i lang="nl">${t.n}</i><span class="hd">${t.d}</span><span class="spb"><i style="width:${Math.max(n?4:0,n/m*100)}%"></i></span><small>${n?`${n} of ${m}`:`${m} lessons`}, ${ls[0]} to ${ls[ls.length-1]}</small></button>`});
+  let h=segT()+`<section class="hub"><h2>Pick a topic<span class="bi" lang="nl">Kies een onderwerp</span></h2><p class="note">Every unit is open. Each lesson gives you a grammar point and a syntax point.</p>${lifeCard()}<div class="hubg">`;
+  SEC.forEach(t=>{const n=secDone(t),m=(t.z-t.a)*10,ls=[...new Set(BG.slice(t.a,t.z).map(g=>g.l))];h+=`<button class="hubc" style="--c:var(--${t.c});--cd:var(--${t.c}-d)" data-b="topic" data-k="${t.k}"><span class="ha">${scene(t.k)}</span><b>${t.t}</b><i lang="nl">${t.n}</i><span class="hd">${t.d}</span><span class="spb"><i style="width:${Math.max(n?4:0,n/m*100)}%"></i></span><small>${n?`${n} of ${m}`:`${m} lessons`}, ${ls.sort()[0]} to ${ls[ls.length-1]}</small></button>`});
   return h+`</div></section>`;
 }
 const BCOL=["or","blue","teal","tulip","sea","violet","teal"];
 function bigPath(){
   const T=curSec();if(track()==="top"&&!T)return hubPath();
   const [A0,Z0]=rng(T),u=curBU(),g=BG[u],n=bN(u),cur=bCur(),nl=bNextL(u),k=u%7,c=C.journey.stages[k].c,ic=BIC();
-  let h=segT()+(T?`<button class="hbk" data-b="hub">${picSvg(T.p)}<b>${T.t}<span class="bi" lang="nl">${T.n}</span></b><span>All topics</span></button>`:"")+`<section class="land" style="--c:var(--${c});--cd:var(--${c}-d)"><div class="top">${pano(k)}</div><div class="sec"><button class="sl" data-b="units" aria-label="All units"><small>${PI.chev} Unit ${uNo(u)} of ${Z0-A0}, level ${g.l}<em>${n} of 10</em></small><b>${esc(g.t)}</b><span class="spb"><i style="width:${n*10}%"></i></span></button><button class="sr2" data-b="tip" data-u="${u}" aria-label="Grammar of this unit">${I.book}</button></div><p class="bcan">${esc(g.c)}</p><div class="road">`;
+  let h=segT()+(T?`<button class="hbk" data-b="hub">${picSvg(T.p)}<b>${T.t}<span class="bi" lang="nl">${T.n}</span></b><span>All topics</span></button>${T.k==="mijn"?lifeCard():""}`:"")+`<section class="land" style="--c:var(--${c});--cd:var(--${c}-d)"><div class="top">${pano(k)}</div><div class="sec"><button class="sl" data-b="units" aria-label="All units"><small>${PI.chev} Unit ${uNo(u)} of ${Z0-A0}, level ${g.l}<em>${n} of 10</em></small><b>${esc(g.t)}</b><span class="spb"><i style="width:${n*10}%"></i></span></button><button class="sr2" data-b="tip" data-u="${u}" aria-label="Grammar of this unit">${I.book}</button></div><p class="bcan">${esc(g.c)}</p><div class="road">`;
   BL.forEach((b,j)=>{const d=bDone(u,j),can=d||j===0||bDone(u,j-1),cr=j===nl,up=bOpen===j,o=PX[j%8],m=j%8===2?"l":j%8===6?"r":"",sm=j===4?"l":j===8?"r":"";
     h+=`<div class="stop ${j?"":"first"} ${cr&&j?"here":""} ${up?"pop":""}" style="--x:${o}" ${cr?'id="pcur"':""}>${m?`<div class="bigp ${m}" aria-hidden="true">${bigProp(k,(j>>2)+u)}</div>`:""}${sm?`<span class="scn ${sm} ${d?"":"off"}" aria-hidden="true">${picSvg(SMALL[k][(j>>2)%3])}</span>`:""}<button class="dn ${d||cr?"":"off"} ${d&&j===9?"gold":""} ${cr?"cur":""}" data-b="stop" data-j="${j}" aria-expanded="${up}" aria-label="${esc(b[0])}, ${d?"completed":cr?"start here":can?"open":"locked"}">${cr?'<span class="halo"></span>':""}${d&&j<9?I.check:!can?I.lock:ic[j]||I.star}</button>${up?`<div class="pp ${can?"":"off"}" role="dialog"><b>${esc(b[0])}</b><p>${esc(can?b[2]:"Finish the lesson above to open this one.")}</p>${can?`<button class="btn" data-b="start" data-u="${u}" data-l="${j}">${d?"Practise again · Nog een keer":"Start · Beginnen"}</button>`:""}</div>`:""}</div>`});
   if(nl>=0)h+=boatHTML();
@@ -5486,13 +5493,13 @@ mTake=function(u,l,a,n){
   for(const i of ord){if(r.length>=n)break;if(!r.includes(i))r.push(i)}
   return (again?shuffle(r):r).map(i=>ms(u,i));
 };
-const RUNV=startRun;
+let mine=i=>i;const RUNV=startRun;
 startRun=function(mode,items,o){
   o=o||{};let k=null;
   if((mode==="lesson"||mode==="drill")&&items&&items.length){k=runKey(o);const n=k&&(S.rn||{})[k];
     if(n)try{const l=o.big&&o.big.l;items=o.big&&[2,4,5,6,8,9].includes(l)?deal(((V)=>items.map(it=>{const t=aim(it);return t&&lastSh(t.nl)===shapeOf(it)?turn(it,V,true):it}))(vOpts(items,{big:o.big,quiet:l===9}))):replay(items,o)}catch(e){console.error("variation",e)}}
   else if((mode==="practice"||mode==="test"&&!o.sx)&&items&&items.length){try{const V=vOpts(items,{quiet:mode==="test"});items=items.map(it=>{const t=aim(it);return t&&(seenN(t.nl)||(it.id&&S.srs[it.id]))&&Math.random()<.75?turn(it,V,false):it})}catch(e){console.error("variation",e)}}
-  RUNV(mode,items,o);if(R)R.rk=k;
+  RUNV(mode,mine(items,mode,o),o);if(R)R.rk=k;
 };
 /* remember what was shown, and bring a missed question back in another shape */
 const REXV=renderEx;
@@ -5825,7 +5832,10 @@ const pcs=(k,x,y,w)=>nest(picSvg(k),x,y,w),kid=(n,x,y,w)=>nest(kidSvg(C.journey.
 const goalN=`<path d="M-40 0v-46h80V0" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M-26 0v-44M-13 0v-44M0 0v-44M13 0v-44M26 0v-44M-38 -34h76M-38 -22h76M-38 -10h76" stroke="#fff" stroke-width="1.300" opacity=".75"/>`;
 const flagN=`<path d="M0 0v-34" stroke="${Q.ink}" stroke-width="2.500"/><path d="M1 -34h24v5H1z" fill="${Q.tul}"/><path d="M1 -29h24v5H1z" fill="#fff"/><path d="M1 -24h24v5H1z" fill="${Q.blue}"/>`;
 const hall=`<rect x="-72" y="-34" width="144" height="34" fill="${Q.ord}"/><path d="M-76 -34L-64 -48H64L76 -34z" fill="${Q.blued}"/>${[-60,-44,36,52].map(x=>`<path d="M${x} -8v-12a4 4 0 018 0v12z" fill="${Q.gold}"/>`).join("")}<path d="M-24 0V-58L0 -84L24 -58V0z" fill="${Q.or}"/><path d="M-24 -58L0 -84L24 -58" fill="none" stroke="#fff" stroke-width="3"/><circle cy="-50" r="8" fill="${Q.glass}" stroke="#fff" stroke-width="2"/><path d="M-7 0v-24q7 -10 14 0V0z" fill="${Q.ink}"/>${[-30,30].map(x=>`<rect x="${x-6}" y="-68" width="12" height="68" fill="${Q.ord}"/><path d="M${x-8} -68L${x} -98L${x+8} -68z" fill="${Q.blued}"/>`).join("")}`;
+const ribat=`<path d="M-50 0v-44h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8v-6h8v6h8V0z" fill="${Q.cream}"/><path d="M-50 0v-44h8v44z" fill="${Q.ord}" opacity=".18"/><path d="M8 -44v-34a10 10 0 0120 0v34z" fill="${Q.cream}"/><path d="M8 -78h20M5 -72h26" stroke="${Q.orl}" stroke-width="4"/><circle cx="18" cy="-92" r="4" fill="${Q.gold}"/><path d="M-14 0v-18a8 8 0 0116 0V0z" fill="${Q.blued}"/><path d="M-32 -26v-7M-22 -26v-7M18 -56v-8" stroke="${Q.blued}" stroke-width="4" stroke-linecap="round"/>`;
+const palm=`<path d="M0 0q-5 -26 2 -50" fill="none" stroke="${Q.ord}" stroke-width="6" stroke-linecap="round"/><path d="M2 -50q-22 -12 -28 6M2 -50q-14 -22 -28 -14M2 -50q4 -22 20 -20M2 -50q22 -10 28 8M2 -50q12 4 14 18" fill="none" stroke="${Q.teal}" stroke-width="7" stroke-linecap="round"/>`;
 const TSC={
+  mijn:()=>at(62,92,.86,ribat)+at(14,96,.8,palm)+at(190,92,.72,row([Q.tul,Q.blue,Q.or],1))+`<rect y="92" width="240" height="28" class="wat"/><path d="M0 92h118M146 92h94" stroke="${Q.cream}" stroke-width="6"/><path d="M104 34Q132 6 164 30" fill="none" stroke="${Q.blued}" stroke-width="2.500" stroke-dasharray="1 6" stroke-linecap="round"/>${at(132,17,.8,`<path d="M-12 3l26 -7q4 2 0 4l-10 3 -9 9h-4l5 -8 -7 2 -3 3h-3l2 -5z" fill="${Q.blued}"/>`)}<path d="M20 106h28M84 112h40M176 104h30M206 113h22" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>`+at(112,106,.8,`<path d="M-16 0h32l-6 9h-20z" fill="${Q.or}"/><path d="M0 -2v-24l14 20z" fill="#fff"/><path d="M-2 -4v-18l-10 16z" fill="${Q.cream}"/>`),
   nederland:()=>at(50,104,.9,mill())+at(182,107,.9,field(132))+at(230,104,.5,tree(Q.teall,104))+pcs("bicycle",84,77,32),
   sport:()=>at(46,82,.62,row([Q.blue,Q.orl,Q.teal],1))+at(202,82,.62,row([Q.tul,Q.blue,Q.or],2))+`<rect y="82" width="240" height="38" fill="${Q.teall}"/><path d="M0 82h40l-22 38H0zM80 82h40v38H66zM160 82h40l24 38h-56z" fill="${Q.teal}" opacity=".45"/>`+at(122,99,1,goalN)+pcs("soccer-ball",164,86,24),
   relaties:()=>at(186,104,.95,cafe())+at(24,104,.7,tree(Q.teal,104))+kid(2,48,46,52)+kid(3,92,46,52)+`<rect x="50" y="90" width="92" height="6" rx="3" fill="${Q.cream}"/><path d="M96 96v12" stroke="${Q.ord}" stroke-width="5"/>`+pcs("hot-beverage",86,72,20)+pcs("red-heart",86,18,20),
@@ -5837,6 +5847,61 @@ function scene(k){return `<svg class="pano scn6" viewBox="0 0 240 120" preserveA
 const RENPRO=render;
 render=function(){RENPRO();if(!C||!S)return;const h=document.querySelector("#view .hb");if(h&&!h.querySelector(".hbf"))h.insertAdjacentHTML("afterbegin",`<svg class="hbf" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="318" cy="46" r="60" fill="#fff" opacity=".07"/><circle cx="318" cy="46" r="38" fill="#fff" opacity=".07"/><path d="M0 92Q100 70 200 86T400 76V120H0z" fill="${Q.blued}" opacity=".55"/><path d="M0 106Q120 92 240 104T400 98V120H0z" fill="${Q.blued}"/></svg>`);if(S.view==="learn")depth()};
 document.documentElement.style.setProperty("--tile",`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56"><rect width="56" height="56" fill="#fff"/><path d="M.5 .5h55v55H.5z" fill="none" stroke="#cfd9ee"/><g fill="none" stroke="#2d4fb3" stroke-width="2" stroke-linecap="round"><path d="M4 13Q13 13 13 4M43 4q0 9 9 9M52 43q-9 0 -9 9M13 52q0 -9 -9 -9"/><path d="M28 41V25M28 35q-7 0 -8 -7M28 35q7 0 8 -7"/></g><path d="M22 16q0 10 6 10t6 -10l-3 3l-3 -5l-3 5z" fill="#2d4fb3"/><g fill="#7d9be8"><circle cx="6.500" cy="6.500" r="2.200"/><circle cx="49.500" cy="6.500" r="2.200"/><circle cx="6.500" cy="49.500" r="2.200"/><circle cx="49.500" cy="49.500" r="2.200"/></g></svg>')}")`);
+/* ===== My life (Dec 2026): his own world as a topic, a quiz, and sentences inside every other lesson and game.
+   The lessons about other people travel encrypted in my.json and open only with his private code. ===== */
+const LIFEK="vdm-life",b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let LIFE=null;
+const lifeFile=async()=>(await fetch("my.json")).json();
+async function lifeKey(code,f){const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(code.toLowerCase().trim().replace(/[\s_-]+/g,"-")),"PBKDF2",false,["deriveBits"]);return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(f.salt),iterations:f.n},m,256))}
+async function lifeOpen(raw,f){const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(f.iv)},k,b64(f.data))))}
+const lifePut=p=>{LIFE=p;let i=0;C.top.forEach((g,n)=>{if(g.lock&&p.units[i])C.top[n]=p.units[i++]});C.rid=(C.rid||[]).concat(p.rid)};
+async function lifeUnlock(code){try{const f=await lifeFile(),raw=await lifeKey(code,f);await lifeOpen(raw,f);localStorage.setItem(LIFEK,btoa(String.fromCharCode(...raw)));return true}catch(e){return false}}
+async function lifeLoad(){
+  if(C.life){lifePut(C.life);return}
+  try{const h=/^#life=([\w%-]+)/.exec(location.hash);if(h){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(await lifeUnlock(decodeURIComponent(h[1])))LFRESH=true}
+    const k=localStorage.getItem(LIFEK);if(k)lifePut(await lifeOpen(b64(k),await lifeFile()))}catch(e){}
+}
+let LFRESH=false;
+const lifeLocked=()=>!LIFE&&(C.top||[]).some(g=>g.lock);
+const lifeCard=()=>lifeLocked()?`<button class="lifel" data-l="code">${I.lock}<span><b>50 private lessons<span class="bi" lang="nl">50 privélessen</span></b><span>About the people in your life. Open them with your code.</span></span></button>`:"";
+function lifeAsk(bad){modal(`<div class="epi"><h3>Your private code<span class="bi" lang="nl">Jouw privécode</span></h3><p class="etx" style="text-align:left">${bad?"That code didn't open the lessons. Check the four words and try again.":"Type the four words. You do this once on each device."}</p><input id="lcode" class="lin" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Private code" placeholder="word-word-word-word"><div class="acts"><button class="btn ghost" data-act="mclose">Close · Sluiten</button><button class="btn" data-l="open">Open · Openen</button></div></div>`);setTimeout(()=>$("lcode")&&$("lcode").focus(),60)}
+/* riddles: who, where or what is it? */
+const RQ={p:"Who is this?",l:"Which place is this?",t:"What is this?"};
+function ridItem(r){const own=C.rid.filter(x=>x[2]===r[2]&&x[3]!==r[3]),o=[];for(const x of shuffle(own)){if(!o.includes(x[3]))o.push(x[3]);if(o.length===2)break}return {k:"mc",q:RQ[r[2]],say:r[0],o:[r[3],...o],a:0,nlo:true,tr:r[1],gen:1,mine:1,rid:1}}
+const lifeUnits=lv=>{const t=SEC.find(x=>x.k==="mijn");return Array.from({length:t.z-t.a},(_,i)=>t.a+i).filter(u=>BLI[BG[u].l]<=lv)};
+function lifeSent(lv,V,only){
+  const us=shuffle(lifeUnits(lv));if(!us.length)return null;const priv=us.filter(u=>BG[u].me),pick=(priv.length&&Math.random()<.5?priv:us).slice(0,3);
+  const all=pick.flatMap(u=>BG[u].m.map((x,i)=>({nl:x[0],en:x[1],u,i})).filter(x=>x.nl.length<78)),b=freshest(shuffle(all),V.used);if(!b)return null;V.used.add(norm(b.nl));
+  const x=sentence(b,"",V,only);if(x){x.gen=1;x.mine=1}return x;
+}
+function lifeQuiz(){
+  const lv=Math.max(1,curLv()),V=vOpts([],{quiet:false});V.lv=lv;V.cap=[0,55];const r=shuffle(C.rid).sort((a,b)=>(seenN(a[0])-seenN(b[0]))).slice(0,7).map(ridItem),s=[];for(let i=0;i<5;i++){const x=lifeSent(lv,V);if(x)s.push(x)}
+  startRun("drill",deal([...r,...s]),{title:"My life quiz",own:1});
+}
+/* two lines from his own life in every other lesson and game */
+mine=function(items,mode,o){
+  if(S.noLife||!C.top||!items||items.length<6||o.own||o.scene&&mode!=="drill"||!["lesson","drill","practice","blitz","wager"].includes(mode)||items.every(x=>x.pic)||/Duel|minutes/.test(o.title||""))return items;
+  if(o.big&&(o.big.l===9||BG[o.big.u].k==="mijn"))return items;
+  try{
+    const V=vOpts(items,o),g=mode==="blitz"||mode==="wager",a=items.slice(),n=items.length>=10?2:1;V.quiet=true;
+    for(let j=0;j<n;j++){let x=null;if(j===1&&V.lv>0&&Math.random()<.45){const r=shuffle(C.rid).sort((p,q)=>seenN(p[0])-seenN(q[0]))[0];x=ridItem(r)}
+      if(!x)x=lifeSent(V.lv,V,g?["mean","say","gap","build"]:undefined);if(!x)continue;
+      const p=Math.round(a.length*(j+1)/(n+1.4));if(g)a[Math.min(a.length-1,p)]=x;else a.splice(p,0,x)}
+    return a;
+  }catch(e){console.error("life",e);return items}
+};
+const REXL=renderEx;
+renderEx=function(){REXL();const x=R&&(R.raw||R.cur);if(!x||!x.mine||$("lesson").hidden)return;if(x.rid&&(!R.lsn||!R.lsn.has(x))){(R.lsn=R.lsn||new Set()).add(x);S.sn=S.sn||{};S.sn[hk(x.say)]=(S.sn[hk(x.say)]||0)+1}const k=$("ex")&&$("ex").querySelector(".kind");if(k&&!k.querySelector(".vme"))k.insertAdjacentHTML("beforeend",` <b class="vnw vme">Your life · Jouw leven</b>`)};
+const RENL=render;
+render=function(){
+  RENL();if(!C||!S)return;
+  if(S.view==="practice"){const h=$("view").querySelector(".h2l");if(h&&!$("view").querySelector("[data-l=quiz]"))h.insertAdjacentHTML("beforebegin",`<button class="lifeq" data-l="quiz"><span class="la">${scene("mijn")}</span><span class="lt"><b>My life quiz<span class="bi" lang="nl">Quiz over mijn leven</span></b><span>Who is it? Where is it? What is it? Twelve questions from your own world.</span></span></button>`)}
+  if(LFRESH&&S.view==="learn"){LFRESH=false;setTimeout(()=>{if($("modal").hidden)toast("Your private lessons are open · Je privélessen zijn open")},600)}
+};
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-l]");if(!b||!["code","open","quiz","topic"].includes(b.dataset.l))return;const a=b.dataset.l;
+  if(a==="code")lifeAsk();else if(a==="quiz")lifeQuiz();
+  else if(a==="open"){const v=$("lcode").value;if(!v.trim())return;b.disabled=true;if(await lifeUnlock(v)){topS().k="mijn";S.track="top";S.view="learn";save();setTimeout(()=>location.reload(),250)}else lifeAsk(true)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lcode"){e.preventDefault();e.stopPropagation();document.querySelector("[data-l=open]").click()}},true);
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
