@@ -1313,6 +1313,11 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 @media(min-width:700px){.nyc{grid-template-columns:260px 1fr;align-items:start}}
 @media(min-width:900px){.nygs{margin:-22px -22px 14px;height:236px}.nygs .ucs{height:auto;border-radius:0!important}}
 @media(prefers-reduced-motion:reduce){.nys .fw{animation:none}}
+/* Say it another way */
+.kind .van{display:inline-block;margin-left:8px;padding:4px 11px;border-radius:10px;background:var(--violet);color:#fff;font:700 14px/1.3 Figtree,sans-serif}
+.anx .src{font:700 23px/1.35 Figtree,sans-serif;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.anx .ansub{margin:2px 0 12px!important;text-align:left!important;color:var(--mute)}#anmsg{margin:10px 2px 0;font-weight:700;color:var(--link)}
+.anr{display:flex;align-items:center;gap:14px;border:1.5px solid var(--edge);border-radius:18px;background:var(--card);padding:13px 18px;margin:14px 0;text-align:left}.anr b{font:800 23px/1 "Gabarito",Figtree,sans-serif;color:light-dark(#5f3dc4,#c0adff);white-space:nowrap}.anr small{display:block;font-size:14px;color:var(--mute)}
+#nav .udot:has(.dot)::after{display:none}
 </style>
 </head>
 <body>
@@ -6395,6 +6400,115 @@ function nyGreet(ph){
   if(canSpeak())setTimeout(()=>say(W[0]),500);if(ph==="new"&&!calm())confetti(60);
 }
 const AXN=axOne;axOne=function(lv,game){if(C.ny&&nyNow()&&Math.random()<.5){const y=nyItem(pick1(nyAll()),Math.floor(Math.random()*4));if(y&&(!game||["mc","gender","type"].includes(y.k)))return y}return AXN(lv,game)};
+
+/* ---------- Say it another way: every session ends without the word list ---------- */
+const anL=()=>C.an||[],anS=()=>S.an||(S.an={}),anW=s=>norm(s).replace(/^(de|het|zich|een) /,"");
+const anId=e=>hk(e.o);
+/* the words of a session, from whatever it holds */
+function anWords(items,o){
+  const W=new Map(),put=(n,e,u)=>{const k=anW(n);if(k&&!W.has(k))W.set(k,{nl:n,en:e||"",u})};
+  if(o.big&&BG[o.big.u])BG[o.big.u].w.forEach(w=>put(w[0],w[1],1));
+  if(o.li!=null&&LES[o.li])LES[o.li].vocab.forEach(w=>put(w[0],w[1],1));
+  items.forEach(it=>{if(it.k==="vocab")put(it.nl,it.en);if(it.k==="match"&&it.pairs)it.pairs.forEach(p=>put(p[0],p[1]));if(it.w&&it.en&&it.k==="gender")put((it.a||"de")+" "+it.w,it.en);if(it.say&&it.o&&/^What does this (mean|expression)/.test(it.q||""))put(it.say,it.o[it.a])});
+  return W;
+}
+const anText=items=>" "+items.map(it=>[it.say,it.nl,it.full,it.hearq,it.w,typeof it.a==="string"?it.a:Array.isArray(it.a)?it.a[0]:"",it.o&&it.nlo?it.o[it.a]:""].filter(x=>typeof x==="string").join(" ")).map(norm).join(" ")+" ";
+/* choose sentences that belong to these words, at the learner's level, least practised first */
+function anPick(n,W,text,lv,skip){
+  const A=anS();return anL().map(e=>{let s=0;e.k.forEach(k=>{const w=anW(k);if(W.has(w))s+=5;else if(w.length>3&&text.includes(" "+w+" "))s+=3;else if(w.length>4&&text.includes(" "+w.replace(/en$/,"")))s+=1});
+    return {e,s:s*(e.l<=lv+1?1:.3)-Math.abs(e.l-lv)*1.4-Math.min(4,(A[anId(e)]||0))*1.1-(skip&&skip.has(e.o)?50:0)+Math.random()*1.2}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.e);
+}
+const anAlts=e=>shuffle(e.a),anTip=(e,no)=>`${e.h} Also: ${e.a.filter(x=>x!==no).slice(0,3).join(" · ")}`;
+function anSame(e){const a=anAlts(e)[0],o2=anL().filter(q=>q!==e&&q.l<=e.l+1).map(q=>({t:pick1([q.x,...q.a]),s:norm(q.o).split(" ").filter(w=>w.length>2&&norm(e.o).includes(w)).length+Math.random()})).sort((x,y)=>y.s-x.s)[0].t;return {k:"mc",q:"Which sentence means the same?",say:e.o,o:[a,e.x,o2],a:0,nlo:true,tip:anTip(e,a),tr:e.e,an:"same",ae:anId(e),gen:1}}
+function anBuild(e){const a=anAlts(e).filter(x=>{const n=x.split(" ").length;return n>2&&n<12})[0];if(!a)return null;const c=x=>x.replace(/[.!?]$/,""),have=new Set(norm(a).split(" ")),ex=shuffle([...new Set(c(e.x).split(" ").concat(c(e.o).split(" ")).map(w=>w.replace(/[,;:]/g,"").toLowerCase()))].filter(w=>w&&!have.has(norm(w)))).slice(0,2);return {k:"build",src:e.o,a:c(a),alts:e.a.map(c),extra:ex,tip:anTip(e,a),tr:e.e,an:"build",ae:anId(e),gen:1}}
+/* the start of one alternative that the original does not share */
+function anStart(e,a){const w=a.split(" "),o=e.o.split(" ");let i=0;while(i<w.length&&norm(w[i])===norm(o[i]||""))i++;return i+1<w.length-1?w.slice(0,i+1).join(" "):w.length>3?w[0]:""}
+function anType(e,free){const a=anAlts(e)[0],st=free?"":anStart(e,a);return {k:"type",src:e.o,a:[a,...e.a.filter(x=>x!==a)],st,tip:anTip(e,a),tr:e.e,an:free?"free":"type",ae:anId(e),gen:1}}
+/* turn a lesson sentence around: time first, or a question */
+const TWT="vandaag|morgen|gisteren|vanavond|vanmorgen|vanmiddag|elke (?:dag|ochtend|avond|week|maand|zomer|winter|zaterdag|zondag)|in het weekend|in de (?:zomer|winter|lente|herfst|ochtend|avond)|op (?:maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)|om (?:een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf) uur|volgende (?:week|maand)|vorige (?:week|maand)|'s (?:avonds|morgens|ochtends|nachts)";
+function anTwist(nl,en,want){
+  const t=String(nl||"").trim(),m=/^(Ik|Hij|Zij|Ze|We|Wij|Jullie|U) (\S+) (.+)\.$/.exec(t);
+  if(!m||/[,;:"“”?!]| (en|maar|want|dus|of|omdat|dat|die|als|toen|terwijl|om te|wat|wie|waar) /.test(t)||t.split(" ").length>11||/^(ook|zelf|allemaal|beide|beiden|samen|alleen|en|nooit)$/.test(m[2]))return null;
+  const x=want==="q"?null:new RegExp("^(.*?)(?:^| )("+TWT+")(?= |$)(.*)$").exec(m[3]);
+  if(x&&!/(^| )(vanaf|tot|van|voor|sinds|na|pas|ook|niet|al|nog|alleen|en|of|zelfs|bijna|precies|rond)$/.test(x[1])&&!/^ (van|en|of|nog|al|pas|'s|tot|niet meer|vroeg|laat)( |$)/.test(x[3])&&!new RegExp("("+TWT+")").test(x[3])){
+    const r=(x[1].trim()+" "+x[3].trim()).trim(),c=/^'s/.test(x[2])?"'s "+x[2][3].toUpperCase()+x[2].slice(4):x[2][0].toUpperCase()+x[2].slice(1),p=m[1].toLowerCase();
+    return {k:"type",src:t,sub2:"Put the time first",a:[`${c} ${m[2]} ${p}${r?" "+r:""}.`],st:c,strict:false,tr:en,tip:"With the time in front, the verb stays second and the person moves behind it.",an:"twist",gen:1};
+  }
+  if(m[1]==="Ik"||want==="t"||/ (niet|geen|nooit|toch|gelukkig|helaas|misschien|natuurlijk) /.test(t+" "))return null;
+  return {k:"type",src:t,sub2:"Turn it into a question",a:[`${m[2][0].toUpperCase()+m[2].slice(1)} ${m[1].toLowerCase()} ${m[3]}?`],st:"",tr:en,tip:"In a yes or no question the verb comes first and the person second.",an:"twist",gen:1};
+}
+function anPool(items,o){const P=[];if(o.big&&BG[o.big.u]){const g=BG[o.big.u];g.s.forEach(s=>P.push([s[0]+s[1][0]+s[2],s[3]]));g.m.forEach(x=>P.push([x[0],x[1]]))}
+  items.forEach(it=>{const t=aim(it);if(t&&t.nl&&t.en)P.push([t.nl,t.en])});return P.filter(p=>/[.?!]$/.test(p[0])&&p[0].split(" ").length>2)}
+/* your own sentence: checked for the word and for being new, then compared with a model */
+const anForms=w=>{const s=anW(w),r=new Set([s]);if(/en$/.test(s)&&s.length>4){const b=s.slice(0,-2);r.add(b);r.add(b.replace(/([^aeiou])\1$/,"$1"));r.add(b.replace(/([^aeiou])([aeou])([^aeiou])$/,"$1$2$2$3"));r.add(b.replace(/v$/,"f").replace(/z$/,"s"));r.add(b.replace(/([aeou])v$/,"$1$1f").replace(/([aeou])z$/,"$1$1s"))}return [...r].filter(x=>x.length>1)};
+function anOwn(W,P,es){
+  const bad=/^(ik|jij|hij|zij|ja|nee|en|de|het|een|hallo|dag|welkom|uit|op|in|zijn|hebben|gaan|zien|doen|kunnen|moeten|willen|mogen|komen|worden|weten|voor|half|over|naar|al|nog|pas|dan)$/;
+  let c=shuffle([...W.values()].filter(w=>w.nl.replace(/^(de|het) /,"").split(" ").length===1&&!bad.test(anW(w.nl))));
+  const L=c.map(w=>({w,m:P.filter(p=>(" "+norm(p[0])+" ").includes(" "+anW(w.nl)))})).sort((a,b)=>(b.w.u?2:0)+(b.m.length>0)-(a.w.u?2:0)-(a.m.length>0));
+  let w=L[0]&&L[0].w,m=L[0]?L[0].m:[];
+  if(!w){const e=es[0],k=e.k.find(k=>!k.includes(" ")&&!bad.test(k));if(!k)return null;w={nl:k,en:""};m=[[e.o,e.e]]}
+  m=shuffle(m).slice(0,2);const key=w.nl.replace(/^(de|het) /,"");
+  return {k:"type",src:key,own:1,ow:anForms(w.nl),a:[m[0]?m[0][0]:key],md:m,sub2:w.en?`${w.nl}: ${w.en}`:"",an:"own",gen:1};
+}
+/* the round: harder each time a sentence comes back */
+function anRound(items,o,n){
+  const W=anWords(items,o),text=anText(items),lv=o.big&&BG[o.big.u]?Math.max(0,["A1","A2","B1","B2"].indexOf(BG[o.big.u].l)):Math.max(0,Math.min(3,o.li!=null&&LES[o.li]?LES[o.li].lv:curLv())),es=anPick(3,W,text,lv,anRecent),A=anS(),P=anPool(items,o),r=[];
+  es.forEach(e=>anRecent.add(e.o));if(anRecent.size>24)[...anRecent].slice(0,9).forEach(x=>anRecent.delete(x));
+  es.forEach((e,i)=>{const s=Math.max(i,Math.min(3,A[anId(e)]||0));r.push(s===0?anSame(e):s===1?anBuild(e)||anType(e):s===2?anType(e):anType(e,1))});
+  let tw=null;for(const p of shuffle(P)){tw=anTwist(p[0],p[1]);if(tw)break}
+  const own=anOwn(W,P,es);if(n>=5&&tw)r.push(tw);if(own)r.push(own);return r.slice(0,own?undefined:n);
+}
+const anRecent=new Set(),AIMA=aim;aim=function(it){return it&&it.an?null:AIMA(it)};
+const RUNA=startRun;startRun=function(mode,items,o){
+  o=o||{};const had=R;RUNA(mode,items,o);if(!R||R===had||!C.an||o.noan||!items||!items.length)return;
+  try{
+    if(mode==="blitz"||mode==="wager"||mode==="boss"){if(R.q.length>8){const es=anPick(2,anWords(R.q,o),anText(R.q),Math.max(0,Math.min(3,curLv())),anRecent);es.forEach((e,i)=>{R.q[3+i*4]=anSame(e)})}return}
+    if(!["lesson","practice","drill"].includes(mode)||o.big&&o.big.l===9||/^Duel/.test(o.title||"")||o.scene||R.q.some(x=>x.an))return;
+    const add=anRound(R.q.filter(Boolean),o,R.q.length<9?4:5);let at=R.q.length;while(at>1&&/^(real|write)$/.test(R.q[at-1].k))at--;
+    R.q.splice(at,0,...add);R.total=R.q.length;R.anN=add.length;setBar();
+  }catch(e){console.error("another way",e)}
+};
+const REXA=renderEx;renderEx=function(){
+  REXA();const x=R&&R.cur,E=$("ex");if(!x||!E||!x.an)return;const h=E.querySelector("h3"),src=E.querySelector(".src"),k=E.querySelector(".kind");
+  if(k)k.insertAdjacentHTML("beforeend",' <b class="van">On your own · Zelfstandig</b>');E.classList.add("anx");
+  if(x.an==="same")return;
+  if(h)h.innerHTML=x.own?"Write your own sentence with this word":x.an==="twist"?esc(x.sub2):x.an==="build"?"Say it another way":x.st?"Say it another way":"Say it another way, without help";
+  if(src){src.lang="nl";src.innerHTML=`${esc(x.src)}${canSpeak()?` <button type="button" class="ucv" data-act="say" data-t="${esc(x.src)}" aria-label="Listen">${I.spk}</button>`:""}`;
+    src.insertAdjacentHTML("afterend",`<p class="en ansub">${esc(x.own?(x.sub2||"At least four words, and not a sentence from the lesson."):x.tr||"")}</p>`)}
+  const t=$("ty");if(t&&x.st){t.value=x.st+" ";R.ans=x.st;setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},70)}
+  if(t)t.placeholder=x.own?"Schrijf je eigen zin":"Zeg het anders";
+};
+const anSay=t=>{let b=$("anmsg");if(!b){b=document.createElement("p");b.id="anmsg";b.setAttribute("role","status");const t0=$("ty")||$("bank");t0.insertAdjacentElement("afterend",b)}b.textContent=t};
+const CHKA=check;check=async function(){
+  const x=R&&R.cur;if(!x||!x.an||R.checked||R.ans==null)return CHKA();const v=norm(R.ans);
+  if(x.k==="type"&&!x.own){if(v===norm(x.src)&&!x.a.some(a=>norm(a)===v))return anSay("That is the same sentence. Say it another way.");if(x.st&&v===norm(x.st))return anSay("Finish the sentence.")}
+  if(x.own){const w=v.split(" "),has=w.some(t=>x.ow.some(f=>t===f||f.length>2&&t.startsWith(f)));
+    if(w.length<4)return anSay("A little longer: at least four words.");
+    if(x.md.some(m=>norm(m[0])===v)&&!R.anx)return anSay("That one is in the lesson. Change something: the person, the time or the place.");
+    if(!has&&R.anw!==v){R.anw=v;return anSay(`I don't see “${x.src}”. If you used another form of it, press Check again.`)}}
+  return CHKA();
+};
+const EVAA=evaluate;evaluate=function(x){if(x&&x.own)return {ok:true,self:true};return EVAA(x)};
+const APRA=applyResult;applyResult=function(res){const x=R&&R.raw;if(x&&x.an&&!x.again0){R.anT=R.anT||{n:0,ok:0};if(!R.anSeen)R.anSeen=new Set();if(!R.anSeen.has(x)){R.anSeen.add(x);R.anT.n++;if(res.ok)R.anT.ok++}if(x.ae){const A=anS();A[x.ae]=res.ok?Math.min(4,(A[x.ae]||0)+1):Math.max(0,(A[x.ae]||0)-1)}}APRA(res)};
+const SFBA=showFeedback;showFeedback=function(res){
+  SFBA(res);const x=R&&R.cur;if(!x||!x.an)return;const f=$("foot").querySelector(".fmsg>div");if(!f)return;
+  if(x.own){f.innerHTML=`<h3>Your own sentence <span style="font-size:.7em" lang="nl">· Je eigen zin</span></h3><p lang="nl"><b>${esc(R.ans||"")}</b></p><p>I can check the word, not the whole sentence. Compare yours: is the verb second? Does it match the person?</p>${x.md.map(m=>`<p lang="nl">${esc(m[0])}</p><p class="tren">${esc(m[1])}</p>`).join("")}`;return}
+  if(!res.ok&&(x.k==="type"||x.k==="build")&&x.an!=="twist"&&R.ans)f.insertAdjacentHTML("beforeend",`<button class="lk" data-anok="1">My sentence means the same: count it</button>`);
+};
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-anok],[data-ando]");if(!b||!S)return;
+  if(b.dataset.ando){closeModal();return anDrill()}
+  if(!R||!R.res||R.res.ok)return;R.mist=Math.max(0,R.mist-1);R.solved++;const x=R.raw;if(R.q[R.q.length-1]===x&&R.q.length>R.pos+1)R.q.pop();if(R.anT)R.anT.ok++;if(x.ae)anS()[x.ae]=(anS()[x.ae]||0)+1;save();setBar();R.res={ok:true,self:true};showFeedback({ok:true,self:true,note:"Counted. Compare it once more with the other versions."});
+});
+const FINA=finish;finish=function(){const t=R&&R.anT;FINA();if(!t||!t.n)return;const dn=document.querySelector("#exw .done"),g=dn&&(dn.querySelector(".grid2")||dn.lastElementChild);if(g)g.insertAdjacentHTML("afterend",`<div class="anr"><b>${t.ok} of ${t.n}</b><span>said in your own way<small lang="nl">zelfstandig gezegd</small></span></div>`)};
+/* a whole session of nothing else */
+function anDrill(){
+  const lv=Math.max(0,Math.min(3,curLv())),es=anPick(9,new Map(),"",lv,anRecent),A=anS(),q=[];es.forEach(e=>anRecent.add(e.o));
+  es.forEach((e,i)=>{const s=Math.max(i<2?0:i<4?1:i<7?2:3,Math.min(3,A[anId(e)]||0));q.push(s===0?anSame(e):s===1?anBuild(e)||anType(e):s===2?anType(e):anType(e,1))});
+  const P=[];BG.filter(g=>["A1","A2","B1","B2"].indexOf(g.l)<=lv&&!g.lock).forEach(g=>g.m.forEach(m=>P.push(m)));let t=0;for(const p of shuffle(P)){const y=anTwist(p[0],p[1],t?"q":"t");if(y){q.splice(4+t*3,0,y);if(++t===2)break}}
+  const own=anOwn(new Map(),[],shuffle(es));if(own)q.push(own);startRun("drill",q,{title:"Another way",own:1,noan:1});
+}
+const RENA=render;render=function(){RENA();if(!C||!S||!C.an||S.view!=="practice"||document.querySelector("[data-ando]"))return;const L=[...document.querySelectorAll("#view .lst")].pop();if(!L)return;const n=anL().length,d=anL().filter(e=>(anS()[anId(e)]||0)>=3).length;L.insertAdjacentHTML("beforeend",pRow('data-ando="1"',"violet",picSvg("speech-balloon"),"Say it another way",d?`${d} of ${n} without help`:"Twelve sentences, no word list"))};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
