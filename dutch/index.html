@@ -1322,8 +1322,45 @@ const dueIds=()=>{const t=today();return Object.keys(S.srs).filter(id=>S.srs[id]
 let SM=null,TT=null,DI=null,DB=null,USR=null,ttsState="idle";
 const use=n=>{try{return window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
 const hasSS="speechSynthesis" in window;
+/* ===== One controller for every spoken sentence (Dec 2026): never "stop" and "speak" in the same instant, and restart a jammed voice ===== */
+const SP=(()=>{
+  const N=window.speechSynthesis,q=[];let cur=null,last=-1e9,tm=0,gen=0;const bad=new Map();
+  const busy=()=>{try{return !!(N.speaking||N.pending)}catch(e){return false}},stop=()=>{try{N.cancel()}catch(e){}last=performance.now()},wake=()=>{try{N.resume&&N.resume()}catch(e){}};
+  const isBad=v=>v&&(bad.get(v.voiceURI||v.name)||0)>Date.now();
+  const spare=(v,no)=>{if(!v)return v;const l=(v.lang||"").slice(0,2).toLowerCase(),a=N.getVoices().filter(x=>(x.lang||"").toLowerCase().startsWith(l)&&(x.voiceURI||x.name)!==(no&&(no.voiceURI||no.name))&&!isBad(x));return a.find(x=>x.localService)||a[0]||null};
+  const done=(j,k,e)=>{if(j.over)return;j.over=1;clearTimeout(j.w);if(cur===j)cur=null;const f=j.on[k]||j.on.onend;if(f)try{f.call(j.u,e||{})}catch(x){}pump()};
+  function fire(j){
+    const u=new SpeechSynthesisUtterance(j.t);u.lang=j.lang;u.rate=j.rate;u.voice=isBad(j.v)?spare(j.v,j.v)||j.v:j.v;j.live=u;const mine=f=>e=>{if(j.live===u&&!j.over)f(e)};
+    u.onstart=mine(e=>{clearTimeout(j.w);if(!j.started){j.started=1;if(j.on.onstart)try{j.on.onstart.call(j.u,e)}catch(x){}}j.w=setTimeout(mine(()=>{stop();done(j,"onend")}),4000+j.t.length*170/j.rate)});
+    u.onboundary=mine(e=>{if(j.on.onboundary)j.on.onboundary.call(j.u,e)});
+    u.onend=mine(e=>{done(j,"onend",e)});
+    u.onerror=mine(e=>{const c=e&&e.error;if(c==="not-allowed")done(j,"onerror",e);else if(j.started&&(c==="interrupted"||c==="canceled"))done(j,"onerror",e);else again(j,u)});
+    j.w=setTimeout(mine(()=>again(j,u)),j.n?2600:3200);wake();try{N.speak(u)}catch(e){again(j,u)}
+  }
+  /* no sound came: clear the engine, wait a moment, try again; the third time with another Dutch voice */
+  function again(j,u){
+    clearTimeout(j.w);j.live=null;stop();if(++j.n>3){done(j,"onerror");return}
+    if(j.n>=2&&u.voice&&spare(j.v,u.voice))bad.set(u.voice.voiceURI||u.voice.name,Date.now()+12e4);
+    const g=gen;setTimeout(()=>{if(g===gen&&!j.over){wake();fire(j)}},250*j.n);
+  }
+  function pump(){
+    clearTimeout(tm);if(cur||!q.length)return;const since=performance.now()-last;
+    if(since<90||(busy()&&since<700)){tm=setTimeout(pump,40);return}
+    if(busy()){stop();tm=setTimeout(pump,120);return}
+    cur=q.shift();fire(cur);
+  }
+  return {
+    speak(u){q.push({u,t:u.text,lang:u.lang,rate:u.rate||1,v:u.voice,on:{onstart:u.onstart,onend:u.onend,onerror:u.onerror,onboundary:u.onboundary},n:0});pump()},
+    cancel(){gen++;clearTimeout(tm);const old=q.splice(0);if(cur){old.unshift(cur);cur=null}if(old.length||busy())stop();old.forEach(j=>{if(j.over)return;j.over=1;clearTimeout(j.w);j.live=null;const f=j.on.onerror;if(f)setTimeout(()=>f.call(j.u,{error:"canceled"}),0)})},
+    get speaking(){return !!cur||q.length>0},
+    back(){if(!cur&&!q.length&&busy())stop();wake()}
+  };
+})();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)SP.back()});
+document.addEventListener("pointerdown",()=>{try{if(AC&&AC.state!=="running")AC.resume()}catch(e){}},{passive:true,capture:true});
+
 const canSpeak=()=>!!TT||!!pickVoice();
-function ssSay(t,slow,quiet){const v=pickVoice();if(!v){if(!quiet)toast("No Dutch voice on this device. Tap 🌐 Google voice, or see Profile › Voice and speaking.");return false}try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.65:.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}return true}
+function ssSay(t,slow,quiet){const v=pickVoice();if(!v){if(!quiet)toast("No Dutch voice on this device. Tap 🌐 Google voice, or see Profile › Voice and speaking.");return false}try{const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?.65:.95;SP.cancel();SP.speak(u)}catch(e){}return true}
 function say(t,slow,quiet){if(!t)return;musDuck(1200+String(t).length*75);const dev=pickVoice();if(TT&&!(S.voice==="device"&&dev)){TT.speak(String(t),{language:S.region==="BE"?"nl-BE":"nl-NL",rate:slow?.7:1}).catch(e=>{if(e&&e.code==="not_granted"){TT=null}if(!(e&&e.code==="viewer_stopped"))ssSay(t,slow,quiet)})}else ssSay(t,slow,quiet)}
 function pickEn(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const male=/daniel|george|arthur|david|male|man\b/i;return vs.find(v=>/en.GB/i.test(v.lang)&&male.test(v.name))||vs.find(v=>/en.GB/i.test(v.lang))||vs.find(v=>male.test(v.name))||vs[0]||null}catch(e){return null}}
 let pairId=0;
@@ -1332,9 +1369,9 @@ function sayPair(en,nl,onNl,onEnd){musDuck(1500+((en||"")+(nl||"")).length*70);c
   if(TT&&!(S.voice==="device"&&dev)){const p=en?TT.speak(String(en),{language:"en-GB"}):Promise.resolve();
     p.catch(()=>{}).then(()=>{if(id!==pairId)return;onNl&&onNl();return TT.speak(String(nl),{language:nlLang})}).then(fin).catch(e=>{if(e&&e.code==="not_granted")TT=null;fin()});return}
   if(!hasSS){onNl&&onNl();fin();return}
-  try{speechSynthesis.cancel();const ev=pickEn();
-    if(en&&ev){const u=new SpeechSynthesisUtterance(en);u.voice=ev;u.lang=ev.lang;u.rate=1;speechSynthesis.speak(u)}
-    if(dev){const u=new SpeechSynthesisUtterance(nl);u.voice=dev;u.lang=dev.lang;u.rate=.92;u.onstart=()=>{if(id===pairId&&onNl)onNl()};u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}
+  try{SP.cancel();const ev=pickEn();
+    if(en&&ev){const u=new SpeechSynthesisUtterance(en);u.voice=ev;u.lang=ev.lang;u.rate=1;SP.speak(u)}
+    if(dev){const u=new SpeechSynthesisUtterance(nl);u.voice=dev;u.lang=dev.lang;u.rate=.92;u.onstart=()=>{if(id===pairId&&onNl)onNl()};u.onend=fin;u.onerror=fin;SP.speak(u)}
     else{onNl&&onNl();fin()}}catch(e){fin()}}
 function parseJSON(t){const m=String(t||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("no json");return JSON.parse(m[0])}
 async function askJSON(prompt,tier){
@@ -1963,9 +2000,9 @@ function speakHL(text,spans,slow){musDuck(1000+spans.length*(slow?700:480));retu
   const end=()=>{if(done)return;done=true;clearInterval(timer);spans.forEach(s=>{s.classList.remove("on");s.classList.add("past")});setTimeout(res,300)};
   const dev=pickVoice(),nlLang=S.region==="BE"?"nl-BE":"nl-NL";
   if(TT&&!(S.voice==="device"&&dev)){startTimer();TT.speak(text,{language:nlLang,rate:slow?.7:1}).then(end,end);setTimeout(end,spans.length*per*1.6+5000)}
-  else if(dev){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=dev;u.lang=dev.lang;u.rate=slow?.65:.92;
+  else if(dev){try{SP.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=dev;u.lang=dev.lang;u.rate=slow?.65:.92;
     u.onboundary=e=>{if(e.name&&e.name!=="word")return;boundary=true;let i=0;while(i+1<starts.length&&starts[i+1]<=e.charIndex)i++;hl(i)};
-    u.onstart=startTimer;u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(startTimer,700);setTimeout(end,spans.length*per*2+6000)}catch(e){end()}}
+    u.onstart=startTimer;u.onend=end;u.onerror=end;SP.speak(u);setTimeout(startTimer,700);setTimeout(end,spans.length*per*2+6000)}catch(e){end()}}
   else{startTimer();setTimeout(end,spans.length*per+400)}})}
 function sceneHTML(sc){return `<div class="scene">${sc.kind==="story"?`<div class="sart">${stageBg(sc.stage||0)}<div class="sk1">${kidSvg(C.journey.stages[sc.stage||0].kid)}</div></div>`:""}<span class="note">${sc.kind==="func"?"Language coach · Taalcoach: listen to the phrases, then the dialogue":sc.who?"Literature corner · Literatuurhoek":sc.kind==="les"?"Theme lesson · Themales: listen to the words and sentences first":sc.kind==="story"?"Story · Verhaal":"Spoken scene · Gesproken scène"}</span><h3>${esc(sc.ten)}<span class="bi" lang="nl">${esc(sc.t)}</span></h3>
   ${sc.who?`<p class="note"><b>${esc(sc.who)}</b> · ${esc(sc.years)} · ${esc(sc.lv)}</p><p class="litabout">${esc(sc.about)}</p>`:""}${sc.coach?`<div class="fncoach"><div class="fnface">${ME}</div><div><b>Coach tip · Tip van de coach</b><p>${esc(sc.coach)}</p><button class="lk" data-act="fntip" data-id="${esc(sc.id)}">Hear the tip · Luister</button></div></div>`:""}<p class="note">Listen and read along: each Dutch word lights up as it is spoken. The English is under every line. · Luister en lees mee.</p>
@@ -1976,7 +2013,7 @@ let SCUR=null;
 function openScene(id){const sc=scById(id);if(!sc)return;SCUR=sc;scTok++;modal(sceneHTML(sc));setTimeout(()=>scPlay(false),400)}
 async function scLine(i,slow){const row=document.querySelector(`.scl[data-i="${i}"]`);if(!row||!SCUR)return;document.querySelectorAll(".scl").forEach(r=>r.classList.toggle("act",r===row));row.scrollIntoView({block:"nearest",behavior:"smooth"});await speakHL(SCUR.lines[i][1],[...row.querySelectorAll(".w")],slow)}
 async function scPlay(slow){const tok=++scTok;document.querySelectorAll(".scnl .w").forEach(s=>s.classList.remove("past","on"));for(let i=0;i<SCUR.lines.length;i++){if(tok!==scTok||$("modal").hidden)return;await scLine(i,slow)}document.querySelectorAll(".scl").forEach(r=>r.classList.remove("act"))}
-function scStop(){scTok++;pairId++;try{speechSynthesis.cancel()}catch(e){}}
+function scStop(){scTok++;pairId++;try{SP.cancel()}catch(e){}}
 function growSound(){if(S.sfx===false)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;[[523,0],[659,.12],[784,.24],[1047,.38],[1319,.52],[1568,.62]].forEach(([f,d],i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=i>3?"sine":"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(i>3?.08:.18,t+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+(i>3?.6:.45));o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.7)})}catch(e){}}
 function showGrow(prev,k){const st=C.journey.stages[k],ps=C.journey.stages[prev];
   modal(`<div class="grow"><div class="gstage"><div class="gold">${kidSvg(ps.kid)}</div><div class="gnew">${kidSvg(st.kid)}</div>${[0,1,2,3,4,5,6,7].map(i=>`<i class="sp" style="--a:${i*45}deg"></i>`).join("")}</div><h3>You've grown up! <span class="bi" lang="nl">Je bent groot geworden!</span></h3><p class="note">Stage ${k+1} · Fase ${k+1} · ${esc(st.age)} · ${esc(st.ageNl)}</p><p><b>${esc(st.en)}</b><br><span lang="nl">${esc(st.nl)}</span></p><div class="card"><p class="wl">${esc(st.intro[1])}</p><p lang="nl" class="gnl">${esc(st.intro[0])}</p></div><div class="acts"><button class="btn" data-act="growok">Let's go · Op weg!</button></div></div>`);
@@ -2484,7 +2521,7 @@ document.addEventListener("click",e=>{
   else if(a==="scpractise"){scStop();closeModal();const sc=scById(b.dataset.id);startRun("drill",sc.ex.map(e=>Object.assign({},e)),{title:sc.t,scene:sc.id})}
   else if(a==="growok"){scStop();closeModal()}
   else if(a==="welcome"){closeModal();setTimeout(()=>checkGrow(),2500);coach(welcomeLine(),{voice:1})}
-  else if(a==="mute"){const on=S.coach===false;S.coach=on;S.sfx=on;save();renderStats();if(!on){try{speechSynthesis.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}}else coach(["Hallo! Ik praat weer.","Hello! I'm talking again."],{ms:2500})}
+  else if(a==="mute"){const on=S.coach===false;S.coach=on;S.sfx=on;save();renderStats();if(!on){try{SP.cancel()}catch(e){}try{TT&&TT.stop()}catch(e){}}else coach(["Hallo! Ik praat weer.","Hello! I'm talking again."],{ms:2500})}
   else if(a==="coachset"){S[b.dataset.k]=b.dataset.v==="on";save();render()}
   else if(a==="node"){const i=+b.dataset.i;if(i>S.progress&&!C.levels[LES[i].lv].open)toast("Finish the lessons before this one, or take the level test");else startRun("lesson",LES[i].ex,{li:i})}
   else if(a==="guide")guide(+b.dataset.l,null);
@@ -2633,7 +2670,7 @@ document.head.appendChild(css);
 let VM={on:true,t:0,n:0};
 const vxAC=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
 function vxNote(f,at,d,v,type){const c=AC,o=c.createOscillator(),g=c.createGain();o.type=type||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(v,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+d);o.connect(g);g.connect(c.destination);o.start(at);o.stop(at+d+.05)}
-function vxMusic(){if(!VM.on||VM.t||!vxAC())return;VM.t=setInterval(()=>{if($("modal").hidden||!$("mbox").querySelector(".vxplay")){vxStop();return}musDuck(600);if(window.speechSynthesis&&speechSynthesis.speaking)return;if(Date.now()<(VM.hold||0))return;const m=[440,0,523,440,659,0,587,523,392,0,466,392,587,523,466,415],i=VM.n++%16,t=AC.currentTime,tv=!!$("mbox").querySelector(".tv");if(m[i])vxNote(m[i],t,.18,.03,tv?"square":"triangle");if(i%2===0)vxNote([110,110,131,98,98,98,117,104][i/2],t,.22,.07,"sawtooth");if(tv)vxNote(i%4===2?1800:6000,t,.03,.012,"square")},260)}
+function vxMusic(){if(!VM.on||VM.t||!vxAC())return;VM.t=setInterval(()=>{if($("modal").hidden||!$("mbox").querySelector(".vxplay")){vxStop();return}musDuck(600);if(window.speechSynthesis&&SP.speaking)return;if(Date.now()<(VM.hold||0))return;const m=[440,0,523,440,659,0,587,523,392,0,466,392,587,523,466,415],i=VM.n++%16,t=AC.currentTime,tv=!!$("mbox").querySelector(".tv");if(m[i])vxNote(m[i],t,.18,.03,tv?"square":"triangle");if(i%2===0)vxNote([110,110,131,98,98,98,117,104][i/2],t,.22,.07,"sawtooth");if(tv)vxNote(i%4===2?1800:6000,t,.03,.012,"square")},260)}
 function vxStop(){clearInterval(VM.t);VM.t=0}
 function vxCheer(big){if(S.sfx===false||!vxAC())return;const c=AC,t=c.currentTime,n=Math.floor(c.sampleRate*(big?2.6:1.5)),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let e=0;for(let i=0;i<n;i++){if(Math.random()<(big?.004:.0025))e=1;e*=.995;d[i]=(Math.random()*2-1)*(e*.8+.12)*Math.min(1,i/3000)*(1-i/n)}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="bandpass";f.frequency.value=1500;f.Q.value=.6;g.gain.value=.35;s.connect(f);f.connect(g);g.connect(c.destination);s.start(t);[523,659,784,1047].forEach((q,i)=>vxNote(q,t+i*.1,.35,.12));[0,.25].forEach(w=>{const o=c.createOscillator(),h=c.createGain();o.type="sine";o.frequency.setValueAtTime(700,t+w);o.frequency.exponentialRampToValueAtTime(1500,t+w+.3);h.gain.setValueAtTime(.05,t+w);h.gain.exponentialRampToValueAtTime(.0001,t+w+.35);o.connect(h);h.connect(c.destination);o.start(t+w);o.stop(t+w+.4)})}
 function vxParty(word,big){let l=$("vxfx");if(l)l.remove();l=document.createElement("div");l.id="vxfx";const ic=["🎈","🌷","⭐","🎉","🧀","🚲","🎊"];let h=`<b>${word}</b>`;for(let i=0;i<(big?34:16);i++)h+=`<span style="left:${Math.random()*92}%;animation-delay:${Math.random()*.6}s">${ic[i%ic.length]}</span>`;l.innerHTML=h;document.body.appendChild(l);setTimeout(()=>l.remove(),2900);confetti(big?70:36);vxCheer(big)}
@@ -4037,12 +4074,12 @@ function dxSpeak(t,slow,el){
         const offs=[];{let p=0;for(const w of words){p=String(t).indexOf(w,p);offs.push(p);p+=w.length}}
         u.onstart=()=>startTimer(u.rate);
         u.onboundary=e=>{if(e.name&&e.name!=="word")return;bound=true;let k=0;while(k<offs.length-1&&offs[k+1]<=e.charIndex)k++;dxKara(el,k)};
-        u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,est+4000)}catch(e){setTimeout(fin,est)}return}
+        u.onend=fin;u.onerror=fin;SP.speak(u);setTimeout(fin,est+4000)}catch(e){setTimeout(fin,est)}return}
     if(!DX||!DX.noVoiceWarned){toast("No Dutch voice on this device. Read the line, or pick a voice under Profile.");if(DX)DX.noVoiceWarned=1}
     startTimer(1);setTimeout(fin,est);
   });
 }
-function dxHush(){DXtok++;try{if(hasSS)speechSynthesis.cancel()}catch(e){}document.querySelectorAll(".dx-nl.speaking").forEach(e=>{e.classList.remove("speaking");dxKara(e,-1)});if(DX){DX.playing=false}dxMicOff()}
+function dxHush(){DXtok++;try{if(hasSS)SP.cancel()}catch(e){}document.querySelectorAll(".dx-nl.speaking").forEach(e=>{e.classList.remove("speaking");dxKara(e,-1)});if(DX){DX.playing=false}dxMicOff()}
 
 /* ---- pronunciation scoring ---- */
 const DXNUM=["nul","een","twee","drie","vier","vijf","zes","zeven","acht","negen","tien","elf","twaalf","dertien","veertien","vijftien","zestien","zeventien","achttien","negentien"];
@@ -4240,7 +4277,7 @@ async function dxRpRun(){
 function dxScrollTurn(){setTimeout(()=>{const t=$("dxturn")||document.querySelector(".dx-sum")||document.querySelector(".dx-wait");if(t)t.scrollIntoView({block:"center",behavior:dxRM()?"auto":"smooth"})},60)}
 function dxRpMic(){
   const R=DX.rp,L=DX.d.lines[R.i],b=$("dxmicb"),st=$("dxmicst"),h=$("dxheard");
-  try{if(hasSS)speechSynthesis.cancel()}catch(e){}
+  try{if(hasSS)SP.cancel()}catch(e){}
   dxListen(t=>{if(h)h.textContent="“"+t+"”"},(heard,err)=>{
     if(err){toast(err==="denied"?"Microphone blocked. Allow it in the browser, or use self-check.":"The microphone did not start. Try again.");if(b)b.classList.remove("live");return}
     if(!heard){if(st)st.textContent="Nothing heard. Tap and try again.";if(b)b.classList.remove("live");return}
@@ -4254,7 +4291,7 @@ function dxCoach(li){
 }
 function dxCoachMic(li){
   const L=DX.d.lines[li],b=$("dxcm"+li),st=$("dxcs"+li),h=$("dxch"+li);
-  try{if(hasSS)speechSynthesis.cancel()}catch(e){}
+  try{if(hasSS)SP.cancel()}catch(e){}
   dxListen(t=>{if(h)h.textContent="“"+t+"”"},(heard,err)=>{
     if(err||!heard){if(b)b.classList.remove("live");if(st)st.textContent=err==="denied"?"Microphone blocked in this browser":"Nothing heard. Tap and try again.";return}
     const r=dxScore(L.nl,heard);r.heard=heard;DX.coach=DX.coach||{};DX.coach[li]=r;S.xp+=1;bumpDay(1);save();dxCoach(li);
@@ -4664,7 +4701,7 @@ function academyHTML(){
 }
 document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-g]");if(!b||!S)return;const g=b.dataset.g,k=+b.dataset.k;
-  if(g==="step"){if(!CER)return;const last=CER.step===2;try{speechSynthesis.cancel()}catch(x){}if(last){CER=null;drawCer();pView=null;pScroll=true;S.view="learn";render()}else{CER.step++;drawCer()}}
+  if(g==="step"){if(!CER)return;const last=CER.step===2;try{SP.cancel()}catch(x){}if(last){CER=null;drawCer();pView=null;pScroll=true;S.view="learn";render()}else{CER.step++;drawCer()}}
   else if(g==="grad"){S.view="learn";pView=null;closeLesson();checkGrow()}
   else if(g==="aftercert"){closeLesson();showCert(k)}
   else if(g==="cert")showCert(k);
@@ -5068,7 +5105,7 @@ function ansNl(ex){
   if(ex.k==="mc"||ex.k==="read")return ex.trn&&ex.trn[ex.a]?ex.trn[ex.a]:optNl(ex)?optSay(ex,ex.a):ex.say||quoteNl(ex);
   return ["type","build","listen","dict","gender","speak"].includes(ex.k)?answerText(ex):"";
 }
-const talking=()=>{try{return speechSynthesis.speaking}catch(e){return false}};
+const talking=()=>{try{return SP.speaking}catch(e){return false}};
 const sents=t=>String(t).match(/[^.!?…]+[.!?…]+[”’"']?|\S[^.!?…]*$/g)||[String(t)];
 const wrapSents=el=>{if(!el||el.querySelector(".snt"))return;const t=el.textContent;el.innerHTML=sents(t).map(x=>`<span class="snt">${esc(x.trim())}</span>`).join(" ")};
 const REX5=renderEx;
@@ -5094,7 +5131,7 @@ showFeedback=function(res){
   f.insertAdjacentHTML("beforeend",`<span class="fsp"><button class="spk" data-act="say" data-t="${esc(t)}" aria-label="Hear the Dutch">${I.spk}</button><button class="spk slow" data-act="say" data-slow="1" data-t="${esc(t)}" aria-label="Hear it slowly">${I.turtle}</button></span>`);
   if(au){const r=R;setTimeout(()=>{if(R===r&&R.cur===ex&&R.checked)say(t,false,true)},420)}
 };
-const NEXT1=next;next=function(){try{speechSynthesis.cancel()}catch(e){}NEXT1()};
+const NEXT1=next;next=function(){try{SP.cancel()}catch(e){}NEXT1()};
 document.addEventListener("click",e=>{
   const T=e.target;if(!T.closest||!S||!C||!canSpeak())return;const q=t=>say(t,false,true);
   const b=T.closest("button,a,textarea,input,label");
