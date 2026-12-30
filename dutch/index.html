@@ -1129,6 +1129,8 @@ button.stat{border:0;background:none;padding:6px 2px;margin:-6px -2px;color:inhe
 .vme{background:color-mix(in srgb,var(--blue) 14%,var(--card))!important;color:var(--link)!important}
 @media(max-width:699px){.hubc:last-child{grid-column:auto}.hubc:last-child .ha{height:118px}.hubc:last-child>b{font-size:21px}}
 @media(min-width:700px){.hubc:first-child{grid-column:1/-1}.hubc:first-child .ha{height:290px}.hubc:first-child>b{font-size:28px}.lifeq{grid-template-columns:220px minmax(0,1fr)}}
+.musb{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 3px 0 var(--press);width:46px;height:46px;border-radius:50%;border:1.5px solid var(--edge);background:var(--card);color:var(--link);display:grid;place-items:center;padding:0}.musb svg{width:24px;height:24px}.musb[aria-pressed=false]{color:var(--mute)}
+@media(min-width:900px){.musb{right:auto;left:24px;bottom:24px}}
 /* ===== Pro finish (Dec 2026): quiet controls, sharper type, one layered world ===== */
 :root{--edge:light-dark(#ded7c8,#303b63);--line:light-dark(#ebe5d9,#27315a);--press:light-dark(#d3cab8,#222b4c)}
 body{font-feature-settings:"ss01","tnum" 0;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
@@ -5902,6 +5904,79 @@ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.c
   if(a==="code")lifeAsk();else if(a==="quiz")lifeQuiz();
   else if(a==="open"){const v=$("lcode").value;if(!v.trim())return;b.disabled=true;if(await lifeUnlock(v)){topS().k="mijn";S.track="top";S.view="learn";save();setTimeout(()=>location.reload(),250)}else lifeAsk(true)}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="lcode"){e.preventDefault();e.stopPropagation();document.querySelector("[data-l=open]").click()}},true);
+/* ===== Light Dutch music (Dec 2026): street organ, accordion and carillon. Silent whenever an answer is expected.
+   Two old Dutch children's tunes (long in the public domain) and six written for this app. All made in the browser, so it works offline. ===== */
+const TUNES=[
+ {n:"Grachtenwals",b:3,bpm:138,v:"organ",k:0,c:"C C G G G G C C F F C C G G C C",m:"E5 2 G5 1|E5 2 C5 1|D5 1 E5 1 F5 1|D5 3|D5 2 F5 1|D5 2 B4 1|C5 1 D5 1 E5 1|C5 3|A5 2 F5 1|A5 1 G5 1 F5 1|G5 2 E5 1|C5 3|D5 1 E5 1 F5 1|G5 1 F5 1 D5 1|C5 2 E5 1|C5 3"},
+ {n:"Fietspolka",b:2,bpm:112,v:"accordion",k:2,c:"C C G G C F G C C F C G C F G C",m:"G4 .5 C5 .5 E5 .5 C5 .5|G5 1 E5 1|F5 .5 D5 .5 B4 .5 D5 .5|G4 2|G4 .5 C5 .5 E5 .5 C5 .5|A5 1 F5 1|D5 .5 F5 .5 E5 .5 D5 .5|C5 2|G5 .5 G5 .5 E5 1|A5 .5 A5 .5 F5 1|G5 .5 E5 .5 C5 .5 E5 .5|D5 2|G5 .5 E5 .5 C5 1|A5 .5 F5 .5 C5 1|B4 .5 D5 .5 G5 .5 F5 .5|C5 2"},
+ {n:"Altijd is Kortjakje ziek",b:4,bpm:116,v:"organ",k:-2,c:"C F/C F/C G/C C/F C/G C/F C/G C F/C F/C G/C",m:"C5 1 C5 1 G5 1 G5 1|A5 1 A5 1 G5 2|F5 1 F5 1 E5 1 E5 1|D5 1 D5 1 C5 2|G5 1 G5 1 F5 1 F5 1|E5 1 E5 1 D5 2|G5 1 G5 1 F5 1 F5 1|E5 1 E5 1 D5 2|C5 1 C5 1 G5 1 G5 1|A5 1 A5 1 G5 2|F5 1 F5 1 E5 1 E5 1|D5 1 D5 1 C5 2"},
+ {n:"Molenwals",b:3,bpm:126,v:"accordion",k:0,c:"Am Am Dm Am E E Am Am F C G C Dm Am E Am",m:"A4 1 C5 1 E5 1|E5 2 C5 1|D5 1 F5 1 D5 1|C5 3|B4 1 C5 1 D5 1|B4 2 G#4 1|A4 3|A4 3|A5 2 F5 1|G5 2 E5 1|D5 1 E5 1 D5 1|E5 3|F5 1 E5 1 D5 1|E5 1 C5 1 A4 1|B4 2 G#4 1|A4 3"},
+ {n:"Torenklokken",b:4,bpm:92,v:"bell",k:0,c:"C G Am F C G C C F C G C F C G C",m:"G5 1 E5 1 C5 1 E5 1|D5 2 G5 2|C5 1 E5 1 A5 2|A5 1 G5 1 F5 2|E5 1 G5 1 C6 2|B5 1 A5 1 G5 2|E5 1 D5 1 C5 2|C5 4|A5 2 F5 2|G5 2 E5 2|D5 1 F5 1 B4 2|C5 4|A5 1 B5 1 C6 2|G5 1 E5 1 C5 2|D5 1 E5 1 D5 2|C5 4"},
+ {n:"Schaatsenrijders",b:6,bpm:292,v:"organ",k:-2,c:"C F C G C F G C G C G C F C G C",m:"E5 2 G5 1 G5 2 E5 1|F5 2 A5 1 A5 3|G5 2 E5 1 C5 2 E5 1|D5 3 G4 3|E5 2 G5 1 G5 2 E5 1|F5 2 A5 1 A5 2 F5 1|D5 1 E5 1 F5 1 D5 2 B4 1|C5 6|B4 2 D5 1 G5 3|E5 2 C5 1 G5 3|F5 1 E5 1 D5 1 B4 3|C5 3 E5 3|A5 2 A5 1 F5 2 A5 1|G5 3 E5 3|D5 2 E5 1 D5 2 B4 1|C5 6"},
+ {n:"Tulpenwals",b:3,bpm:120,v:"accordion",k:-3,c:"C Am F G C Am G C Am Em F C F C G C",m:"G4 1 C5 1 D5 1|E5 2 C5 1|F5 1 A5 1 F5 1|G5 3|E5 1 F5 1 G5 1|A5 2 E5 1|D5 1 C5 1 B4 1|C5 3|C5 1 E5 1 A5 1|G5 2 B4 1|A4 1 C5 1 F5 1|E5 3|A5 1 F5 1 C5 1|G5 1 E5 1 C5 1|D5 2 B4 1|C5 3"},
+ {n:"Alle eendjes",b:4,bpm:120,v:"bell",k:0,c:"C C F C F C F C G C",m:"C5 1 D5 1 E5 1 F5 1|G5 2 G5 2|A5 1 A5 1 A5 1 A5 1|G5 4|A5 1 A5 1 A5 1 A5 1|G5 4|F5 1 F5 1 F5 1 F5 1|E5 2 E5 2|D5 1 D5 1 D5 1 D5 1|C5 4"}];
+const TCH={C:[48,52,55],G:[43,50,55],F:[41,48,53],Am:[45,52,57],Dm:[50,53,57],Em:[40,47,52],E:[40,47,56]};
+const pitchN=s=>{const m=/^([A-G])(#?)(\d)$/.exec(s);return 12*(+m[3]+1)+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0)};
+TUNES.forEach(t=>{t.bars=t.m.split("|").map(b=>{const x=b.split(" "),o=[];let p=0;for(let i=0;i<x.length;i+=2){o.push([pitchN(x[i]),p,+x[i+1]]);p+=+x[i+1]}return o});t.ch=t.c.split(" ").map(c=>c.split("/"))});
+const MLOUD=.17;let MWAVE={},MPL={i:-1,bar:0,pass:0,rest:0,place:null};
+const mwave=(n,h)=>MWAVE[n]||(MWAVE[n]=AC.createPeriodicWave(new Float32Array(h.length+1),new Float32Array([0,...h])));
+/* a sounding pipe or reed: it holds, then lets go */
+function hold(m,t,d,v,wave,det,rel){const o=AC.createOscillator(),g=AC.createGain();o.setPeriodicWave(wave);o.frequency.value=mf(m);if(det)o.detune.value=det;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.022);g.gain.setValueAtTime(v*.86,t+Math.max(.03,d-.03));g.gain.linearRampToValueAtTime(0,t+d+(rel||.06));o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+d+(rel||.06)+.02)}
+function bell(m,t,v){[[1,1,2.1],[2,.42,1.3],[2.4,.2,.9],[3,.16,.7],[.5,.22,2.4]].forEach(([r,a,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=mf(m)*r;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MUS.bus);o.start(t);o.stop(t+d+.05)})}
+function lead(T,m,t,d,v){
+  if(T.v==="bell")bell(m,t,v*.9);
+  else if(T.v==="organ"){const w=mwave("organ",[1,.5,.28,.2,.06,.08]);hold(m,t,d*.93,v*.62,w);hold(m+12,t,d*.93,v*.2,w,5)}
+  else{const w=mwave("reed",[1,.62,.5,.3,.22,.14,.1,.06]);hold(m,t,d*.95,v*.4,w,-7,.09);hold(m,t,d*.95,v*.4,w,8,.09)}
+}
+const under=(m,c)=>{for(let d=3;d<=9;d++)if(TCH[c].some(x=>(m-d-x)%12===0))return m-d;return null};
+function playBar(T,i,t,pass){
+  const q=60/T.bpm,k=T.k,ch=T.ch[i],w=mwave("flute",[1,.18,.06]);
+  T.bars[i].forEach(([m,p,d],n)=>{const at=t+p*q+(n%2?.006:0);lead(T,m+k,at,d*q,p===0?.5:.43);if(pass%2){const u=under(m,ch[ch.length>1&&p>=T.b/2?1:0]);if(u)lead(T,u+k,at+.004,d*q,.17)}});
+  const strong=T.b===6?[0,3]:T.b===4?[0,2]:[0],weak=T.b===3?[1,2]:T.b===6?[2,5]:T.b===4?[1,3]:[.5,1,1.5];
+  strong.forEach((p,n)=>{const c=TCH[ch[ch.length>1&&p>=T.b/2?1:0]];hold((n?c[1]:c[0])+k,t+p*q,q*.8,.3,w)});
+  weak.forEach(p=>{const c=TCH[ch[ch.length>1&&p>=T.b/2?1:0]];c.forEach(x=>hold(x+k+12,t+p*q,Math.min(.16,q*.4),.055,w))});
+  return T.b*q;
+}
+musTick=function(){
+  if(!MUS.master)return;const now=AC.currentTime,on=!!MUS.want&&S.music!==false&&!document.hidden;
+  if(!on){if(MUS.mood){MUS.master.gain.cancelScheduledValues(now);MUS.master.gain.setTargetAtTime(0,now,.09);MUS.mood=null;MUS.offAt=now}return}
+  if(AC.state!=="running")return;
+  if(!MUS.mood){if(now<(MUS.offAt||0)+.9)return;MUS.mood="home";MUS.next=Math.max(MUS.next,now+.15)}
+  const duck=Date.now()<MUS.duckUntil||talking();MUS.master.gain.setTargetAtTime(MLOUD*(duck?.16:1),now,duck?.1:.7);
+  if(MUS.next<now)MUS.next=now+.1;
+  while(MUS.next<now+.25){
+    if(MPL.i<0){MPL.i=placeTune();MPL.bar=0;MPL.pass=0}
+    const T=TUNES[MPL.i];MUS.next+=playBar(T,MPL.bar,MUS.next,MPL.pass);
+    if(++MPL.bar>=T.bars.length){MPL.bar=0;if(++MPL.pass>=2){MPL.pass=0;MPL.i=(MPL.i+1)%TUNES.length;MUS.next+=1.6}}
+  }
+};
+/* each stage of the journey, unit and page opens with its own tune */
+function musPlace(){if(!S||!C)return "0";if(S.view!=="learn")return S.view;return track()==="journey"?"j"+(S.stageSeen||0):track()+curBU()}
+function placeTune(){const p=musPlace(),h=p==="practice"?1:p==="puzzles"?5:p==="profile"?4:+(p.match(/\d+/)||[0])[0];return h%TUNES.length}
+/* is an answer expected anywhere on the screen? */
+const ASKS=".opt,.eop,.chip,.mt,.scene,.scnl,.disc,.vxplay,.ditem,input,textarea,[data-vx=check]";
+function answering(){
+  const vis=e=>e&&!e.hidden&&e.offsetParent!==null||e&&!e.hidden&&getComputedStyle(e).position==="fixed"&&getComputedStyle(e).display!=="none";
+  const M=$("modal"),open=M&&!M.hidden;if(open){if(M.querySelector(ASKS))return true;if(M.querySelector(".btip"))return false}
+  for(const id of["cer","town"]){const e=$(id);if(e&&vis(e)&&[...e.querySelectorAll(".opt,.eop,.chip,textarea")].some(vis))return true}
+  if(!$("lesson").hidden)return !document.querySelector("#lesson .done");
+  return false;
+}
+musAuto=function(){
+  const q=answering();MUS.want=q?null:"home";
+  if(!q){const p=musPlace();if(MPL.place!==null&&p!==MPL.place&&MUS.mood){MPL.i=-1}else if(MPL.place!==null&&p!==MPL.place)MPL.i=-1;MPL.place=p}
+  if(MUS.master)musTick();
+};
+function musWake(){if(!S||!C||S.music===false)return;if(musInit()){if(AC.state!=="running")try{AC.resume().then(()=>musAuto()).catch(()=>{})}catch(e){}musAuto()}}
+["click","keydown","touchend"].forEach(n=>document.addEventListener(n,musWake,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!MUS.master)return;if(document.hidden){MUS.master.gain.setTargetAtTime(0,AC.currentTime,.03);MUS.mood=null;MUS.offAt=AC.currentTime}else musWake()});
+const REXM=renderEx;renderEx=function(){REXM();if(MUS.master)musAuto()};
+const musBtn=()=>`<button class="musb" data-act="music" aria-pressed="${S.music!==false}" aria-label="Music · Muziek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/>${S.music===false?`<path d="M3 3l18 18"/>`:""}</svg></button>`;
+let MTRY=false;const RENM=render;
+render=function(){RENM();if(!C||!S)return;if(S.view==="learn"&&!document.querySelector("#view .musb"))$("view").insertAdjacentHTML("beforeend",musBtn());
+  if(!MTRY){MTRY=true;/* where the browser allows it, play from the very start; otherwise the first tap starts it */setTimeout(()=>{if(S.music!==false&&!MUS.master&&(navigator.getAutoplayPolicy?navigator.getAutoplayPolicy("audiocontext")==="allowed":matchMedia("(display-mode: standalone)").matches))musWake()},300)}
+  if(MUS.master)musAuto()};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-act=music],[data-k=music]"))setTimeout(()=>{document.querySelectorAll(".musb").forEach(b=>b.outerHTML=musBtn());musWake();if(MUS.master)musAuto()},0)});
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
