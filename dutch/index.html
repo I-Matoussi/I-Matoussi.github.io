@@ -1301,6 +1301,18 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 @media(prefers-reduced-motion:reduce){.fog ellipse{animation:none}}
 #uc .h2l span{color:var(--mute);font:600 15px Figtree,sans-serif;margin-left:4px}
 .nav .udot,#nav .udot{position:relative}#nav .udot::after{content:"";position:absolute;top:7px;left:calc(50% + 12px);width:11px;height:11px;border-radius:50%;background:#e4550d;border:2px solid var(--bg)}@media(min-width:900px){#nav .udot::after{left:auto;right:14px;top:calc(50% - 7px)}}
+/* New Year */
+.nys .fw{animation:nyfw 3.4s ease-out infinite}.nys .fw:nth-of-type(2n){animation-delay:1.1s}.nys .fw:nth-of-type(3n){animation-delay:2s}
+@keyframes nyfw{0%{transform:scale(.15);opacity:0}22%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+.ny>.btn+.btn{margin-top:4px}.nyl{border:1.5px solid var(--edge);border-radius:20px;overflow:hidden;background:var(--card)}
+.nyl button{display:block;width:100%;min-height:54px;padding:13px 18px;text-align:left;background:none;border:0;border-top:1.5px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}.nyl button:first-child{border-top:0}.nyl b{display:block;font-size:18px;line-height:1.35;font-weight:700}.nyl b.t{font-weight:500;font-size:17px}.nyl em{display:block;font:800 17px/1.3 "Gabarito",Figtree,sans-serif;margin-bottom:2px}
+.nyl span{display:block;font-size:16px;line-height:1.45;margin-top:5px}.nyl span[hidden]{display:none}.nyl small{display:block;font-size:15px;color:var(--mute)}.nyl .on{background:light-dark(#eaf1fd,#101a3a)}.nyl button:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.nyc{display:grid;gap:18px}.nyp{border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(20,32,62,.18);max-width:360px;margin:0 auto;width:100%}.nyp svg{display:block;width:100%;height:auto}.nyp .fw{animation:none}
+.nyf label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}.nyf .btn{width:100%;margin-top:8px}.nyf select{appearance:auto;text-overflow:ellipsis}.nyf .note2{margin:-2px 4px 10px}
+.nygs{position:relative;margin:-18px -18px 14px;height:190px;overflow:hidden;background:#2b4187}.nygs .ucs{height:190px}.nyli{position:absolute;left:50%;bottom:-8px;width:118px;transform:translateX(-50%)}.nyli svg{width:100%;height:auto;display:block}.nyg h3{margin-bottom:6px}
+@media(min-width:700px){.nyc{grid-template-columns:260px 1fr;align-items:start}}
+@media(min-width:900px){.nygs{margin:-22px -22px 14px;height:236px}.nygs .ucs{height:auto;border-radius:0!important}}
+@media(prefers-reduced-motion:reduce){.nys .fw{animation:none}}
 </style>
 </head>
 <body>
@@ -6298,6 +6310,91 @@ const FINU=finish;finish=function(){FINU();if(!C||!C.uc||!S)return;const u=uS();
 /* going home closes the notebook, and it is quiet while a puzzle is open */
 const GOHU=goHome;goHome=function(){const d=$("uc");if(d){d.remove();UV=null}GOHU()};
 const ANSU=answering;answering=function(){return ANSU()||!!document.querySelector("#uc .ucq")};
+
+/* ---------- New Year: wishes, a quiz and a card to send ---------- */
+const nyNow=()=>{const d=new Date(),m=d.getMonth(),q=d.getDate();return m===11&&q>=20?(q===31?"eve":"pre"):m===0&&q<=15?"new":""};
+const nyYear=()=>{const d=new Date();return d.getFullYear()+(d.getMonth()>=9?1:0)};
+const nyAll=()=>C.ny.g.flatMap((g,k)=>g.l.map(x=>({x,k})));
+const nyBurst=(x,y,r,c,n)=>{let h="";for(let i=0;i<n;i++){const a=i/n*Math.PI*2,p=(q)=>`${(x+Math.cos(a)*r*q).toFixed(1)} ${(y+Math.sin(a)*r*q).toFixed(1)}`;h+=`<path d="M${p(.32)}L${p(i%2?.82:1)}"/>`;}return `<g class="fw" stroke="${c}" stroke-width="${(r/13).toFixed(1)}" stroke-linecap="round" style="transform-origin:${x}px ${y}px">${h}</g>`};
+const nyFire=()=>nyBurst(96,48,36,"#ff8a3d",12)+nyBurst(214,34,25,"#ffd35c",10)+nyBurst(420,40,32,"#ff86ad",12)+nyBurst(586,74,27,"#8fd6ff",10);
+const nyScene=()=>uScene(0).replace('<circle cx="505" cy="46" r="24" fill="#f3d9a4"/>',nyFire()).replace("M22 66v-10M22 66h-9","M22 66V55M22 66v-8").replace('class="ucs"','class="ucs nys"');
+/* the card */
+const NYC=()=>S.nyc||(S.nyc={to:"",a:0,b:0,by:(S.cname||"").trim()});
+const NYA=()=>[["Gelukkig nieuwjaar!","friend"],["De beste wensen!","anyone"],[`Een gezond en gelukkig ${nyYear()}!`,"anyone"]];
+const nyB=()=>[...C.ny.g[2].l,...C.ny.g[3].l].map(x=>[x[0],x[1]]);
+const nyWrap=(t,n)=>{const o=[];let l="";t.split(" ").forEach(w=>{if((l+" "+w).trim().length>n){o.push(l);l=w}else l=(l+" "+w).trim()});if(l)o.push(l);return o};
+function nyText(){const c=NYC(),n=c.to.trim(),f=C.ny.g[3].l.some(x=>x[0]===nyB()[c.b][0]);return `${n?"Beste "+n+",\n\n":""}${NYA()[c.a][0]}\n${nyB()[c.b][0]}${c.by?`\n\n${f?"Met vriendelijke groet":"Groetjes"},\n${c.by}`:""}`}
+function nySvg(){
+  const c=NYC(),f=C.ny.g[3].l.some(x=>x[0]===nyB()[c.b][0]),L=nyWrap(nyB()[c.b][0],30),n=c.to.trim();
+  const sc=nyScene().replace(/<svg [^>]*>/,'<svg x="0" y="150" width="900" height="450" viewBox="0 0 640 250" preserveAspectRatio="xMidYMax slice">').replace(/<g class="fog"[\s\S]*?<\/g>/,"");
+  let y=n?700:716;const T=(t,s,w,col,fam)=>`<text x="450" y="${y}" text-anchor="middle" font-family="${fam||"Figtree"},sans-serif" font-weight="${w}" font-size="${s}" fill="${col}">${esc(t)}</text>`;
+  let h="";if(n){h+=T(`Beste ${n},`,38,500,"#46527a");y+=84}else y+=20;
+  const big=NYA()[c.a][0];h+=T(big,big.length>24?54:66,800,"#14203e","Gabarito");y+=82;
+  L.forEach(l=>{h+=T(l,40,500,"#14203e");y+=54});
+  if(c.by){y=1130;h+=T(c.by,42,700,"#c94406","Gabarito")}
+  return `<svg viewBox="0 0 900 1200" role="img" aria-label="${esc(nyText())}"><rect width="900" height="1200" fill="#fdfdfb"/><rect width="900" height="170" fill="#2b4187"/>${sc}<text x="450" y="165" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="150" letter-spacing="-4" fill="#fff" stroke="#2b4187" stroke-width="16" paint-order="stroke">${nyYear()}</text>${h}<path d="M0 1186h900" stroke="#e4550d" stroke-width="28"/></svg>`;
+}
+async function nySave(){
+  let css="";try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs)if(r.type===5){const u=/url\("?([^")]+)"?\)/.exec(r.style.getPropertyValue("src")||"");const f=r.style.getPropertyValue("font-family");if(!u||!/Figtree|Gabarito/.test(f))continue;const b=await(await fetch(new URL(u[1],document.baseURI))).blob();const d=await new Promise(ok=>{const q=new FileReader();q.onload=()=>ok(q.result);q.readAsDataURL(b)});css+=`@font-face{font-family:${f};src:url(${d});font-weight:300 900}`}}}catch(e){}
+  const svg=nySvg().replace('viewBox="0 0 900 1200"','xmlns="http://www.w3.org/2000/svg" width="1350" height="1800" viewBox="0 0 900 1200"').replace('<rect width="900"',`<style>${css}</style><rect width="900"`);
+  try{
+    const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});await new Promise(r=>setTimeout(r,250));
+    const cv=document.createElement("canvas");cv.width=1350;cv.height=1800;cv.getContext("2d").drawImage(im,0,0,1350,1800);
+    const bl=await new Promise(r=>cv.toBlob(r,"image/png")),fn=`nieuwjaar-${nyYear()}.png`,file=typeof File==="function"?new File([bl],fn,{type:"image/png"}):null;
+    if(file&&matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e&&e.name==="AbortError")return}}
+    const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Card saved · Kaart bewaard");
+  }catch(e){toast("The picture could not be made. Copy the text instead.")}
+}
+function nyOpen(){
+  closeModal();UV=null;const c=NYC();
+  uShell(`${nyScene()}<div class="ucb ny"><h1>Happy New Year<span lang="nl">Gelukkig nieuwjaar</span></h1>
+  <p>${nyAll().length} Dutch wishes: what to say, to whom, and what to answer. Tap a line for the English and the sound.</p>
+  <button class="btn" data-ny="quiz">Practise the wishes · Oefen de wensen</button><button class="btn ghost" data-ny="tocard">Make a card to send · Maak een kaart</button>
+  ${C.ny.g.map(g=>`<h2 class="h2l">${esc(g.e)}<span lang="nl"> ${esc(g.n)}</span></h2><div class="nyl">${g.l.map(x=>`<button type="button" data-ny="ln" data-t="${esc(x[0])}"><b lang="nl">${esc(x[0])}</b><span hidden>${esc(x[1])}<small>${esc(x[2])}</small></span></button>`).join("")}</div>`).join("")}
+  <h2 class="h2l">How the Dutch celebrate<span lang="nl"> Oud en nieuw</span></h2><div class="nyl">${C.ny.t.map(x=>`<button type="button" data-ny="ln" data-t="${esc(x[1])}"><em lang="nl">${esc(x[0])}</em><b class="t" lang="nl">${esc(x[1])}</b><span hidden>${esc(x[2])}</span></button>`).join("")}</div>
+  <h2 class="h2l" id="nyh">Your card<span lang="nl"> Jouw kaart</span></h2>
+  <div class="nyc"><div class="nyp" id="nyp">${nySvg()}</div><div class="nyf">
+   <label>For <input class="ucin" id="nyto" maxlength="24" autocomplete="off" value="${esc(c.to)}" placeholder="Name (optional)"></label>
+   <label>Greeting <select class="ucin" id="nya" lang="nl">${NYA().map((x,i)=>`<option value="${i}" ${i===c.a?"selected":""}>${esc(x[0])}</option>`).join("")}</select></label>
+   <label>Wish <select class="ucin" id="nyb" lang="nl">${nyB().map((x,i)=>`<option value="${i}" ${i===c.b?"selected":""}>${esc(x[0])}</option>`).join("")}</select></label>
+   <p class="note2" id="nye">${esc(nyB()[c.b][1])}</p>
+   <label>From <input class="ucin" id="nyby" maxlength="24" autocomplete="off" value="${esc(c.by)}" placeholder="Your name"></label>
+   <button class="btn" data-ny="save">Save or share the card · Bewaar</button><button class="btn ghost" data-ny="copy">Copy the text · Kopieer</button></div></div></div>`);
+  const d=$("uc");d.setAttribute("aria-label","New Year wishes");d.querySelector(".ucf").textContent="Oud en nieuw";
+  const up=()=>{c.to=$("nyto").value;c.by=$("nyby").value.trim();c.a=+$("nya").value;c.b=+$("nyb").value;$("nyp").innerHTML=nySvg();$("nye").textContent=nyB()[c.b][1];save()};
+  ["nyto","nyby"].forEach(i=>$(i).addEventListener("input",up));["nya","nyb"].forEach(i=>$(i).addEventListener("change",up));
+}
+/* questions: gap, meaning, building, listening, and which wish fits */
+function nyItem(w,n){
+  const x=w.x,V=vOpts([],{});V.quiet=true;V.lv=Math.max(0,curLv());V.pool=nyAll().filter(q=>q.k!==w.k&&q.x[0].split(" ").length>3).map(q=>({nl:q.x[0],en:q.x[1]}));
+  const g=x[3][0],i=x[0].search(new RegExp("(^|[^\\wéë])"+g+"(?![\\wéë])")),at=x[0].indexOf(g,Math.max(0,i)),oth=f=>shuffle(nyAll().filter(q=>q.k!==w.k)).slice(0,2).map(q=>q.x[f]),sen=o=>{const y=sentence({nl:x[0],en:x[1]},"",V,o);if(y)y.tip=x[2];return y};
+  const F=[()=>axGap([x[0].slice(0,at),g,x[3][1],x[3][2],x[0].slice(at+g.length)],x[1],x[2]),()=>({k:"mc",q:"What does this wish mean?",say:x[0],o:[x[1],...oth(1)],a:0,tip:x[2]}),()=>x[0].split(" ").length>4?sen(["build","listen"]):null,()=>({k:"mc",q:`How do you say “${x[1]}”?`,o:[x[0],...oth(0)],a:0,nlo:true,tip:x[2]})];
+  for(let j=0;j<4;j++){const y=F[(n+j)%4]();if(y){y.gen=1;y.ny=1;return y}}
+}
+const NYS=[["You leave the office on 30 December. What do you say?","Fijne jaarwisseling!","Gelukkig nieuwjaar!","Dank u wel, insgelijks!","Gelukkig nieuwjaar only starts at midnight on 31 December."],["Your professor writes “De beste wensen!” What do you answer?","Dank u wel, insgelijks!","Tot volgend jaar!","Vanaf januari ga ik meer bewegen.","Insgelijks means the same to you, and u keeps it polite."],["It is one minute past midnight. What do you shout?","Gelukkig nieuwjaar!","Fijne jaarwisseling!","Tot volgend jaar!","The old year is over, so the wishes for before midnight no longer fit."],["You close a formal email in January. Which line fits?","Ik wens u een gezond en voorspoedig nieuwjaar.","Proost, op het nieuwe jaar!","Van hetzelfde!","Ik wens u and voorspoedig belong to formal letters."]];
+function nyQuiz(){
+  const d=$("uc");if(d)d.remove();UV=null;scStop();const its=shuffle(nyAll()).slice(0,10).map((w,i)=>nyItem(w,i)).filter(Boolean),s=shuffle(NYS).slice(0,2).map(q=>({k:"mc",q:q[0],o:[q[1],q[2],q[3]],a:0,nlo:true,tip:q[4],gen:1,ny:1}));
+  its.splice(3,0,s[0]);its.splice(8,0,s[1]);startRun("drill",its.slice(0,12),{title:"New Year",own:1});
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ny]");if(!b||!S)return;const a=b.dataset.ny;
+  if(a==="open")nyOpen();else if(a==="quiz"){closeModal();nyQuiz()}
+  else if(a==="ln"){const m=b.querySelector("span");m.hidden=!m.hidden;b.classList.toggle("on",!m.hidden);if(!m.hidden){scStop();say(b.dataset.t)}}
+  else if(a==="card"){nyOpen();$("nyh").scrollIntoView()}
+  else if(a==="tocard")$("nyh").scrollIntoView({behavior:calm()?"auto":"smooth"});
+  else if(a==="save")nySave();
+  else if(a==="copy"){const t=nyText(),ok=()=>toast("Text copied · Tekst gekopieerd");const old=()=>{const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");ok()}catch(e){}x.remove()};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(ok,old):old()}
+});
+/* season: a card on Quests and Practice, one wish in some lessons, and a greeting from the lion */
+const nyCard=()=>`<button class="ucx nyx" data-ny="open">${nyScene()}<span><b>${nyNow()==="new"?"Gelukkig nieuwjaar!":"New Year wishes"}</b><small>${nyAll().length} Dutch wishes, a quiz and a card to send</small></span></button>`;
+const RENN=render;render=function(){RENN();if(!C||!S||!C.ny)return;const v=$("view");
+  if((S.view==="practice"||S.view==="puzzles"&&nyNow())&&!v.querySelector(".nyx")){const h=nyNow()?v.querySelector(".ucx"):null;if(h)h.insertAdjacentHTML(S.view==="puzzles"?"beforebegin":"afterend",nyCard());else if(S.view==="practice")v.insertAdjacentHTML("beforeend",nyCard())}
+  const ph=nyNow(),key=ph+nyYear();if(S.view==="learn"&&ph&&(S.nyg||"")!==key)setTimeout(()=>{if((S.nyg||"")===key||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town")||$("uc")||S.progress<1)return;S.nyg=key;save();nyGreet(ph)},1500)};
+function nyGreet(ph){
+  const W={pre:["Fijne jaarwisseling!","Have a good New Year's Eve!","New Year is almost here. Learn what the Dutch say before and after midnight."],eve:["Een goed uiteinde en een goed begin!","A good end and a good beginning!","Tonight at twelve you can switch to: Gelukkig nieuwjaar!"],new:["Gelukkig nieuwjaar!","Happy New Year!",`May ${nyYear()} bring you health, joy and a lot of Dutch.`]}[ph];
+  modal(`<div class="nyg"><div class="nygs">${nyScene()}<div class="nyli">${ME}</div></div><h3 lang="nl">${W[0]}<span class="bi" lang="en">${W[1]}</span></h3><p>${W[2]}</p><div class="acts"><button class="btn" data-ny="open">See the wishes · Bekijk de wensen</button><button class="btn ghost" data-act="mclose">Later · Straks</button></div></div>`);
+  if(canSpeak())setTimeout(()=>say(W[0]),500);if(ph==="new"&&!calm())confetti(60);
+}
+const AXN=axOne;axOne=function(lv,game){if(C.ny&&nyNow()&&Math.random()<.5){const y=nyItem(pick1(nyAll()),Math.floor(Math.random()*4));if(y&&(!game||["mc","gender","type"].includes(y.k)))return y}return AXN(lv,game)};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
