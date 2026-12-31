@@ -1329,6 +1329,18 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 @media(min-width:900px){.mds{margin:-22px -22px 16px}}
 @media(max-width:420px){.mdr{grid-template-columns:repeat(3,1fr)}.mdr svg{max-width:84px}}
 @media(prefers-reduced-motion:reduce){.mtear{animation:none}.mdf .a{animation:none;opacity:0}.mdf .b{animation:none;opacity:1}}
+.egb{margin:8px 0 2px;display:grid;gap:7px}
+.egr{margin:0;padding-left:11px;border-left:3px solid color-mix(in srgb,currentColor 26%,transparent);line-height:1.35}
+.egr>i{display:block;font-weight:500;font-style:normal;font-size:.76rem;opacity:.78;margin-bottom:1px}
+.egr>b{display:block;font-weight:700;cursor:pointer}
+.egr>span{display:block;font-weight:500;font-size:.93rem;opacity:.92}
+.egr.mn{border-left-color:currentColor}.egr.mn>b{font-size:1.06rem}
+.opt .oen{display:block;font-size:.84rem;font-weight:500;opacity:.8;margin-top:3px;line-height:1.3}
+.cun{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent);font-size:.9rem;font-weight:500;line-height:1.4}
+.cun b{display:block;font-size:.95rem}
+.egd{margin-top:8px;font-size:.92rem}.egd summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.egd p{margin:4px 0;line-height:1.45}
+.foot .fmsg{max-height:calc(100dvh - 180px);overflow-y:auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -5230,7 +5242,7 @@ const asnd=()=>S.asnd==null?2:S.asnd; /* 0 only the speaker buttons, 1 when tapp
 const NLW=new Set("de het een en van ik je jij hij zij ze wij jullie u zijn heeft hebben heb niet geen dat die dit deze met voor op aan bij naar uit om te er maar ook wel nog al dan als omdat want wat wie waar mijn jouw onze ons hun haar gaat ga ben bent wordt worden werd waren kan kun moet mag wil zal zou beste geachte hoi gij hooggeleerde heren doei dag uur half kwart over".split(" "));
 const ENW=new Set("the a an and to are were it i'm it's now we're out call shall he she they we you i that this those with for on at from by not no my your his their our be been has have had do does did will would can could should as or but which who what when where if about more than".split(" "));
 function isNlList(o){let n=0,e=0;o.forEach(t=>String(t).toLowerCase().split(/[^a-zà-ÿ']+/).forEach(w=>{if(NLW.has(w))n++;if(ENW.has(w))e++}));return n>e?1:e>n?-1:0}
-const optNl=ex=>ex.k==="mc"||ex.k==="read"?!ex.trn&&!!(ex.nlo||ex.blank||(ex.tro&&isNlList(ex.o)>=0)||["name","pick","hear"].includes(ex.pic)||(!ex.pic&&!/ · (handeling|toestand)$/.test(ex.o[0])&&isNlList(ex.o)>0)):false;
+const optNl=ex=>(ex.k==="mc"||ex.k==="read")&&!(ex.say&&/^What does th(is|e)\b.* mean/.test(ex.q||""))?!ex.trn&&!!(ex.nlo||ex.blank||(ex.tro&&isNlList(ex.o)>=0)||["name","pick","hear"].includes(ex.pic)||(!ex.pic&&!/ · (handeling|toestand)$/.test(ex.o[0])&&isNlList(ex.o)>0)):false;
 const fillQ=(ex,t)=>String(ex.q).replace(/\s*\([^)]*\)\s*$/,"").replace(/_{3,}/,t);
 const optSay=(ex,i)=>ex.blank||/___/.test(ex.q)?fillQ(ex,ex.o[i]):ex.o[i];
 const quoteNl=ex=>{const m=(String(ex.q).match(/“[^”]+”/g)||[]).map(x=>x.slice(1,-1).replace(/…$/,"")).filter(x=>x!=="Unreal City"&&!isEn(x));return m.sort((a,b)=>b.length-a.length)[0]||""};
@@ -5458,7 +5470,7 @@ render=function(){RENDER9();if(C&&C.top&&S&&S.view==="learn"&&S.bigSeen&&!S.topS
 /* ===== 50 sentences a unit: every lesson gets its own (Dec 2026) ===== */
 const clean=t=>t.replace(/[.!?;:,“”‘]/g,"").replace(/(^| )'(?=\w{2,})|(\w)'(?= |$)/g,"$1$2").replace(/\s+/g," ").trim(),tk=t=>clean(t).split(" ");
 /* order: first version of every pattern, then the second, then the third; any ten in a row are ten different patterns */
-const M_=u=>{const g=BG[u];if(!g.mo){const by={};g.m.forEach((x,i)=>(by[x[2]]=by[x[2]]||[]).push(i));const ks=Object.keys(by);g.by=by;g.mo=[];for(let r=0;r<6;r++)ks.forEach(k=>{if(by[k][r]!=null)g.mo.push(by[k][r])})}return g};
+const M_=u=>{const g=BG[u];if(!g.mo){const by={};g.m.forEach((x,i)=>(by[x[2]]=by[x[2]]||[]).push(i));const ks=Object.keys(by);g.by=by;g.mo=[];for(let r=0;r<6;r++)ks.forEach(k=>{if(by[k][r]!=null&&!g.m[by[k][r]][3])g.mo.push(by[k][r])});[3,12,23,32,43].forEach((p,j)=>{const i=g.m.findIndex((x,q)=>x[3]===j+1);if(i>=0)g.mo.splice(Math.min(p,g.mo.length),0,i)})}return g};
 const ms=(u,i)=>{const g=M_(u),x=g.m[i];return {u,i,nl:x[0],en:x[1],sib:g.by[x[2]].filter(j=>j!==i).map(j=>({nl:g.m[j][0],en:g.m[j][1]}))}};
 function mTake(u,l,a,n){const g=M_(u);if(!bDone(u,l))return g.mo.slice(a,a+n).map(i=>ms(u,i));const seen=new Set(),r=[];for(const i of shuffle(g.mo)){const k=g.m[i][2];if(seen.has(k))continue;seen.add(k);r.push(ms(u,i));if(r.length===n)break}return r}
 const others=(s,key)=>{const g=M_(s.u),r=[];const add=x=>{if(x!==s[key]&&!r.includes(x))r.push(x)};if(Math.random()<.65)shuffle(s.sib).forEach(x=>add(x[key]));shuffle(g.m).forEach(x=>{if(r.length<2)add(key==="nl"?x[0]:x[1])});return r.slice(0,2)};
@@ -6429,7 +6441,7 @@ function anPick(n,W,text,lv,skip){
   const A=anS();return anL().map(e=>{let s=0;e.k.forEach(k=>{const w=anW(k);if(W.has(w))s+=5;else if(w.length>3&&text.includes(" "+w+" "))s+=3;else if(w.length>4&&text.includes(" "+w.replace(/en$/,"")))s+=1});
     return {e,s:s*(e.l<=lv+1?1:.3)-Math.abs(e.l-lv)*1.4-Math.min(4,(A[anId(e)]||0))*1.1-(skip&&skip.has(e.o)?50:0)+Math.random()*1.2}}).sort((a,b)=>b.s-a.s).slice(0,n).map(x=>x.e);
 }
-const anAlts=e=>shuffle(e.a),anTip=(e,no)=>`${e.h} Also: ${e.a.filter(x=>x!==no).slice(0,3).join(" · ")}`;
+const anAlts=e=>shuffle(e.a),anTip=e=>e.h;
 function anSame(e){const a=anAlts(e)[0],o2=anL().filter(q=>q!==e&&q.l<=e.l+1).map(q=>({t:pick1([q.x,...q.a]),s:norm(q.o).split(" ").filter(w=>w.length>2&&norm(e.o).includes(w)).length+Math.random()})).sort((x,y)=>y.s-x.s)[0].t;return {k:"mc",q:"Which sentence means the same?",say:e.o,o:[a,e.x,o2],a:0,nlo:true,tip:anTip(e,a),tr:e.e,an:"same",ae:anId(e),gen:1}}
 function anBuild(e){const a=anAlts(e).filter(x=>{const n=x.split(" ").length;return n>2&&n<12})[0];if(!a)return null;const c=x=>x.replace(/[.!?]$/,""),have=new Set(norm(a).split(" ")),ex=shuffle([...new Set(c(e.x).split(" ").concat(c(e.o).split(" ")).map(w=>w.replace(/[,;:]/g,"").toLowerCase()))].filter(w=>w&&!have.has(norm(w)))).slice(0,2);return {k:"build",src:e.o,a:c(a),alts:e.a.map(c),extra:ex,tip:anTip(e,a),tr:e.e,an:"build",ae:anId(e),gen:1}}
 /* the start of one alternative that the original does not share */
@@ -6457,7 +6469,7 @@ function anOwn(W,P,es){
   let c=shuffle([...W.values()].filter(w=>w.nl.replace(/^(de|het) /,"").split(" ").length===1&&!bad.test(anW(w.nl))));
   const L=c.map(w=>({w,m:P.filter(p=>(" "+norm(p[0])+" ").includes(" "+anW(w.nl)))})).sort((a,b)=>(b.w.u?2:0)+(b.m.length>0)-(a.w.u?2:0)-(a.m.length>0));
   let w=L[0]&&L[0].w,m=L[0]?L[0].m:[];
-  if(!w){const e=es[0],k=e.k.find(k=>!k.includes(" ")&&!bad.test(k));if(!k)return null;w={nl:k,en:""};m=[[e.o,e.e]]}
+  if(!w){let hit=null;for(const e of es){for(const k of e.k){if(k.includes(" ")||bad.test(k))continue;const f=anForms(k),i=[e.o,...e.a].findIndex(t=>norm(t).split(" ").some(z=>f.some(y=>z===y||y.length>2&&z.startsWith(y))));if(i>=0){hit=[k,i?e.a[i-1]:e.o,i?e.ae[i-1]:e.e];break}}if(hit)break}if(!hit)return null;w={nl:hit[0],en:""};m=[[hit[1],hit[2]]]}
   m=shuffle(m).slice(0,2);const key=w.nl.replace(/^(de|het) /,"");
   return {k:"type",src:key,own:1,ow:anForms(w.nl),a:[m[0]?m[0][0]:key],md:m,sub2:w.en?`${w.nl}: ${w.en}`:"",an:"own",gen:1};
 }
@@ -6604,6 +6616,65 @@ const FINMD=finish;finish=function(){const lv=R&&R.md0||0;FINMD();mdSync();LKEY=
   if(lv>=2&&!mdLv())g.insertAdjacentHTML("afterend",`<div class="mdf"><i class="a">${moodSvg(mdNew(),lv)}</i><i class="b">${mdNew()}</i><span><b lang="nl">Ik bloei weer!</b><small>I am blooming again! He waited ${mdGap0(lv)} for you.</small></span></div>`);
   else if(!S.call&&!S.mdAsk&&(S.streak||0)>=1){S.mdAsk=1;save();g.insertAdjacentHTML("afterend",`<button class="mdb" data-md="sheet"><i>${moodSvg(mdNew(),2)}</i><span><b>May he call you if you forget?</b><small lang="nl">Mag hij je roepen als je het vergeet?</small></span></button>`)}};
 const mdGap0=lv=>["","","a day","two days","all those days","a whole winter"][lv];
+
+/* ---------- English beside every Dutch sentence, once the answer is checked ---------- */
+let EGI=null;const egU=t=>typeof t==="string"?t.replace(/[{}*]/g,""):"",egK=t=>norm(egU(t)).replace(/ ' | '$|^'(?![snt] )/g," ").replace(/[‘'"]+$/,"").trim();
+function egIx(){
+  if(EGI)return EGI;const M=EGI=new Map(),p=(n,e)=>{if(typeof n!=="string"||typeof e!=="string"||!e.trim())return;const k=egK(n);if(k&&!M.has(k))M.set(k,egU(e))};
+  BG.forEach(g=>{(g.m||[]).forEach(x=>p(x[0],x[1]));(g.d||[]).forEach(x=>p(x[0],x[1]));(g.s||[]).forEach((x,i)=>p(g.full&&g.full[i]||x[0]+x[1][0]+x[2],x[3]));(g.w||[]).forEach(x=>p(x[0],x[1]))});
+  anL().forEach(e=>{p(e.o,e.e);e.a.forEach((a,i)=>p(a,e.ae&&e.ae[i]));p(e.x,e.xe)});
+  const ex=x=>{if(!x)return;if(x.tro&&x.o)x.o.forEach((o,i)=>{if(x.tro[i]&&x.tro[i][0]!=="(")p(o,x.tro[i])});if(x.k==="speak"||x.k==="listen"||x.k==="dict")p(x.a,x.en);if(x.k==="build"&&x.src){p(x.a,x.src);(x.alts||[]).forEach(a=>p(a,x.src))}if(x.k==="type"&&x.src&&Array.isArray(x.a)&&!x.strict)x.a.forEach(a=>p(a,x.src));if(x.k==="match"&&!x.q)x.pairs.forEach(q=>p(q[0],q[1]));if(x.say&&x.tr)p(x.say,x.tr);if(x.blank&&x.tr)p(fillQ(x,x.o[x.a]),x.tr)};
+  PW.flat().forEach(w=>{p(w[1],w[2]);p(w[3],w[4])});
+  LES.forEach(l=>{(l.vocab||[]).forEach(v=>p(v[0],v[1]));(l.ex||[]).forEach(ex)});
+  Object.entries({"de boeken":"the books","de boeks":"(not a Dutch plural)","het boeken":"(not a Dutch plural)","half drie":"half past two","kwart over vijf":"quarter past five","tien voor half acht":"twenty past seven","gij":"you (Flemish, informal)","hun":"their","jullie":"you, all of you","uw":"your (formal)","Neem drie keer per dag een tablet.":"Take one tablet three times a day.","Geachte heer, mevrouw,":"Dear Sir or Madam,","Beste vriend,":"Dear friend,","Heeft u het bonnetje nog?":"Do you still have the receipt?","Daar staat tegenover":"On the other hand","koud water":"cold water","een aanzienlijke daling":"a considerable fall","Ja, gezellig! Hoe laat?":"Yes, lovely! What time?","Akkoord, conform afspraak.":"Agreed, as arranged.","Ja, dat is correct.":"Yes, that is correct.","Hooggeleerde opponent":"Highly learned opponent (to a professor)","Zeergeleerde opponent":"Very learned opponent (to a doctor)","Beste prof":"Dear prof","Hoi professor":"Hi professor","Beste dokter":"Dear doctor","procedé":"process, technique","Een kanttekening hierbij is dat":"One reservation here is that","forse":"substantial","Hoewel de stijl soms gekunsteld is, blijven de personages overtuigend.":"Although the style is sometimes contrived, the characters remain convincing.","Iedereen moet dit boek lezen!":"Everyone must read this book!","Dit boek is gewoon slecht.":"This book is simply bad.","in de pas gaan lopen":"to fall into step","een bewijslast":"a burden of proof","een vooronderstelling":"a presupposition","religieus":"religious","onweerlegbaar":"irrefutable","duurer":"(misspelt)","meer duur":"(not the Dutch form)","Ite missa est":"Latin: go, it is ended","Carpe diem":"Latin: seize the day"}).forEach(x=>p(x[0],x[1]));
+  /* stories, wishes, photo sentences: every [Dutch, English] pair and every spoken line */
+  const walk=(o,d)=>{if(!o||typeof o!=="object"||d>9)return;if(Array.isArray(o)){if(o.length===3&&o.every(x=>typeof x==="string")&&/^[A-ZÀ-Ý]/.test(o[0])&&!/ .* /.test(o[0]))p(o[1],o[2]);if(o.length>=2&&typeof o[0]==="string"&&typeof o[1]==="string"&&!isEn(o[0]))p(o[0],o[1]);o.forEach(x=>walk(x,d+1));return}if(o.k&&(o.a!=null||o.pairs))ex(o);if(o.nl&&o.en)p(o.nl,o.en);for(const k in o)walk(o[k],d+1)};
+  [C.journey,C.photoSents,C.ny,C.ax,C.uc&&C.uc.map(x=>x.t)].forEach(x=>walk(x,0));return M;
+}
+const egT=t=>egIx().get(egK(t))||"";
+const egRow=(nl,en,lab,c)=>`<p class="egr ${c||""}">${lab?`<i>${lab}</i>`:""}<b lang="nl" class="egn">${esc(egU(nl))}</b>${en?`<span class="egen">${esc(en)}</span>`:""}</p>`;
+/* what the whole right answer says in English */
+function egMain(ex,nl){
+  if(ex.an==="twist")return /\?$/.test(nl)&&ex.tr?ex.tr.replace(/[.!]$/,"")+"?":ex.tr||"";
+  const t=egT(nl);if(t)return t;if(ex.pic&&ex.w&&ex.w[2]&&nl===ex.w[1])return ex.w[2];
+  if(ex.k==="gender")return ex.en?"the "+ex.en:"";
+  if(ex.tro&&ex.tro[ex.a]&&optNl(ex))return ex.tro[ex.a];
+  if(ex.tr&&!(ex.pic==="pick"))return ex.tr;if(ex.en&&ex.k!=="mc")return ex.en;
+  if(ex.k==="mc"&&ex.say===nl&&typeof ex.o[ex.a]==="string"&&isEn(ex.o[ex.a]))return ex.o[ex.a];
+  if((ex.k==="build"||ex.k==="type")&&ex.src&&isEn(ex.src))return ex.sub||ex.src;
+  if(ex.k==="mc"&&ex.o&&!optNl(ex)&&typeof ex.o[ex.a]==="string"&&/mean|English/.test(ex.q||""))return ex.o[ex.a];
+  return ex.ens&&ex.ens[ex.a]||"";
+}
+let EGS=new Set();
+const egNote=t=>{const s=" "+norm(t)+" ";return (C.cul||[]).map((c,i)=>({c,i,h:c[0].filter(w=>s.includes(" "+w+" ")).map(w=>w.length)})).filter(x=>x.h.length&&!EGS.has(x.i)).sort((a,b)=>Math.max(...b.h)-Math.max(...a.h))[0]};
+const SFBE=showFeedback;
+showFeedback=function(res){
+  SFBE(res);try{egShow(res)}catch(e){console.error("english",e)}
+};
+function egShow(res){
+  const ex=R&&R.cur,f=$("foot").querySelector(".fmsg>div");if(!ex||!f||ex.own||ex.k==="match"||ex.pic==="pairs")return;
+  const rows=[],seen=new Set(),add=(nl,en,lab,c)=>{const k=egK(nl);if(!k||seen.has(k))return;seen.add(k);rows.push(egRow(nl,en,lab,c))};
+  const nl=ansNl(ex);
+  if(nl){const en=egMain(ex,nl);add(nl,en,res.ok?"":'Correct answer <span lang="nl">· Juiste antwoord</span>',"mn")}
+  if(ex.pic==="pick"&&ex.tip){add(ex.tip,ex.tr||egT(ex.tip));const p=[...f.querySelectorAll(".tip")].find(x=>x.textContent===ex.tip);if(p)p.remove()}
+  const sel=R.ans,A=ex.an&&ex.ae&&anL().find(e=>anId(e)===ex.ae);
+  if(!res.ok&&ex.k==="mc"&&optNl(ex)&&!ex.blank&&!/___/.test(ex.q)&&ex.o[sel]!=null){const t=egT(ex.o[sel])||ex.tro&&ex.tro[sel];if(t)add(ex.o[sel],t,'You chose <span lang="nl">· Jij koos</span>')}
+  if(ex.an==="twist")add(ex.src,ex.tr,'The sentence was <span lang="nl">· De zin was</span>');
+  if(A){add(A.o,A.e,'The sentence was <span lang="nl">· De zin was</span>');const me=ex.k==="mc"?"":egK(sel||"");if(me)A.a.forEach((a,i)=>{if(egK(a)===me)add(a,A.ae[i],'Yours <span lang="nl">· Van jou</span>')});A.a.forEach((a,i)=>add(a,A.ae[i],'Also <span lang="nl">· Ook goed</span>'))}
+  else if(ex.k==="build"&&ex.alts&&ex.an!=="twist"){const x=ex.alts.find(a=>egK(a)===egK(sel||""));if(x)add(x,egMain(ex,nl),'Yours <span lang="nl">· Van jou</span>')}
+  if(rows.length){
+    f.querySelectorAll(".tren").forEach(x=>x.remove());
+    if(nl)[...f.querySelectorAll(":scope>p")].filter(p=>/^Correct answer/.test(p.textContent)).forEach(p=>{const s=p.querySelector("[lang=nl]"),t=s?s.textContent:"";if(egK(t)===egK(nl)||ex.blank||egT(t)===""||ex.k==="mc")p.remove()});
+    const h=f.querySelector("h3");h.insertAdjacentHTML("afterend",`<div class="egb">${rows.join("")}</div>`);
+  }
+  /* the text you read, line by line or whole */
+  if(ex.k==="read"){const p=C.passages&&C.passages[ex.p],u=/^big(\d+)$/.exec(ex.p||""),d=u&&BG[+u[1]].d;
+    const b=d?d.map(x=>egRow(x[0],x[1])).join(""):p&&p.en?`<p>${esc(p.en)}</p>`:"";if(b)f.insertAdjacentHTML("beforeend",`<details class="egd"${d?" open":""}><summary>The text in English</summary>${d?`<div class="egb">${b}</div>`:b}</details>`)}
+  /* English under the Dutch options on the page itself */
+  if(ex.k==="mc"&&optNl(ex))document.querySelectorAll("#ex .opt").forEach(b=>{if(b.querySelector(".oen,img,svg.pc"))return;const i=+b.dataset.v,o=ex.o[i];if(typeof o!=="string")return;const t=egT(o)||ex.tro&&ex.tro[i]||ex.ens&&ex.ens[i]||(i===ex.a&&!ex.blank&&ex.tr)||"";if(t&&norm(t)!==norm(o))(b.querySelector(".ot")||b).insertAdjacentHTML("beforeend",`<small class="oen" lang="en">${esc(t)}</small>`)});
+  const n=egNote([nl,ex.say,ex.full].filter(Boolean).join(" "));
+  if(n){EGS.add(n.i);if(EGS.size>30)EGS=new Set([n.i]);f.insertAdjacentHTML("beforeend",`<p class="cun"><b lang="nl">${esc(n.c[1])}</b>${esc(n.c[2])}</p>`)}
+}
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
