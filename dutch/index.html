@@ -4568,7 +4568,7 @@ const PI={
 const PSUB={practice:1,review:1,talk:1,write:1,func:1,lit:1,ask:1};
 const PX=[0,46,70,46,0,-46,-70,-46];
 const LEARN0=learnView;
-let pView=null,pOpen=null,pScroll=true,pLast=null;
+let pTab="learn",pView=null,pOpen=null,pScroll=true,pLast=null;
 const shortT=t=>String(t).split(":")[0];
 renderNav=function(){
   const due=dueIds().length,rdy=quests().l.filter(x=>x.done&&!x.c).length+(S.gifts||[]).length;
@@ -4694,7 +4694,7 @@ render=function(){
     else if(S.view==="profile")shapeProfile(v);
     else if(PSUB[S.view]&&S.view!=="practice"&&!(S.view==="talk"&&typeof DX!=="undefined"&&DX))v.insertAdjacentHTML("afterbegin",pBack);
     const moved=S.view==="learn"&&pLast!=null&&S.progress===pLast+1;if(S.view==="learn")drawCanal(moved);
-    if(S.view==="learn"&&(pScroll||pLast!==S.progress)){pScroll=false;pLast=S.progress;toCur()}
+    if(S.view==="learn"&&(pScroll||pLast!==S.progress)){const first=pLast==null||pLast===S.progress;pScroll=false;pLast=S.progress;if(first&&C.voy&&!vDay().done)scrollTo(0,0);else toCur()}
     if(S.view==="learn")setTimeout(checkGrow,500);
   }catch(e){console.error("shell",e)}
 };
@@ -4704,7 +4704,7 @@ document.addEventListener("click",e=>{
   if(!b){
     if(pOpen!=null&&S&&S.view==="learn"&&!(t.closest&&t.closest(".pp"))){pOpen=null;if(!R&&$("modal").hidden)render()}
     else if(t.closest&&t.closest(".pp .btn"))pOpen=null;
-    const n=t.closest&&t.closest('[data-act="view"]');if(n){const away=pView!=null;pView=null;pScroll=true;if(S.view==="learn"){if(away&&!R)render();toCur()}}
+    const n=t.closest&&t.closest('[data-act="view"]');if(n){const away=pView!=null;pView=null;pScroll=true;const was=pTab;pTab=n.dataset.v;if(S.view==="learn"){if(away&&!R)render();if(was==="learn"||!C.voy||vDay().done)toCur()}}
     return}
   const p=b.dataset.p;
   if(p==="stop"){pOpen=pOpen===b.dataset.id?null:b.dataset.id;render();if(pOpen){const q=document.querySelector(".pp");if(q){const r=q.getBoundingClientRect(),lim=innerHeight-(innerWidth<900?90:20);if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:"smooth"});const g=q.querySelector(".btn");g&&g.focus({preventScroll:true})}}else{const g=document.querySelector(`[data-id="${b.dataset.id}"]`);g&&g.focus({preventScroll:true})}}
