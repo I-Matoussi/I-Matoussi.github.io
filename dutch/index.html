@@ -1427,6 +1427,14 @@ body:has(#exw .done) .toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,
 .wgp{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 12px;border-radius:24px}
 .wgl{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
 .acts a.btn{text-decoration:none;text-align:center}
+.kind .pvt{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:99px;font-weight:700;font-size:12.500px;letter-spacing:0;text-transform:none;background:light-dark(#ffe9d2,#4a2f18);color:light-dark(#8a3a06,#ffc793)}
+.kind .pvt.v{background:light-dark(#dcefe8,#14423a);color:light-dark(#0b5445,#9fe3d0)}
+.pvc{margin:0 0 10px;padding:10px 14px;border-left:4px solid light-dark(#1d8f77,#4fc3a8);background:light-dark(#eef7f4,#12302b);border-radius:0 12px 12px 0;font-size:17px}
+.pvc b{color:light-dark(#0b5445,#9fe3d0);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.pvr{margin:18px 0;text-align:left}.pvr h3{font-size:19px;margin:0 0 10px}
+.pvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.pvk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:92px;padding:10px 6px;border:0;border-radius:16px;background:light-dark(#fff,#1a2750);color:inherit;font:inherit;cursor:pointer;text-align:center;box-shadow:0 2px 0 light-dark(#d5def0,#0c1430)}
+.pvk svg{width:44px;height:44px}.pvk b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}.pvk small{opacity:.8;font-size:13px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -4980,7 +4988,7 @@ materialize=function(it){
   if(t==="art")return Object.assign({},it,{a:/^het /.test(w[1])?"het":"de",w:bare(w[1]),en:w[2],icon:w[0],tr:w[4]});
   if(t==="type")return Object.assign({},it,{h:"What is this in Dutch?",src:w[2],a:[w[1]],vocab:true,icon:w[0],tip:"Learn every noun with its article."});
   if(t==="pairs"){const ps=[w,...shuffle(it.pool.filter(x=>x!==w))].slice(0,4);return Object.assign({},it,{q:"Match the words to the pictures",pairs:ps.map(p=>[p[1],p[2]]),icons:ps.map(p=>p[0])})}
-  const low=(w[3]+" "+w[4]).toLowerCase(),okd=x=>x[1]!==w[1]&&x[2]!==w[2]&&!(t==="sent"&&low.includes(bare(x[1]).toLowerCase().slice(0,4)));
+  const low=(w[3]+" "+w[4]).toLowerCase(),okd=x=>x[1]!==w[1]&&!pvClash(x[1],w[1])&&x[2]!==w[2]&&!(t==="sent"&&low.includes(bare(x[1]).toLowerCase().slice(0,4)));
   let ds=shuffle(it.pool.filter(okd));if(ds.length<3)ds=ds.concat(shuffle(PW.slice(0,curStage()+1).flat().filter(x=>okd(x)&&!ds.includes(x))));
   const c=shuffle([w,...ds.slice(0,3)]),q={pick:`Which one is “${w[2]}”?`,hear:"Tap the picture you hear",name:"What do you see?",sent:"Which picture fits?"}[t];
   return Object.assign({},it,{q,o:c.map(x=>x[1]),a:c.indexOf(w),icons:c.map(x=>x[0]),icon:w[0],ens:c.map(x=>x[2]),fixed:true,say:t==="sent"?w[3]:undefined,tip:t==="pick"?w[3]:undefined,tr:t==="sent"||t==="pick"?w[4]:w[2]});
@@ -7272,6 +7280,163 @@ const RENWG=render;render=function(){
   RENWG();if(!C||!S||S.view!=="practice")return;const w=$("view");if(w.querySelector("[data-wg=open]"))return;
   const r=w.querySelector("[data-rc=open]");if(r)r.insertAdjacentHTML("afterend",pRow('data-wg="open"',"blue",picSvg("lion"),"Lion on your home screen","A widget for Android phones"));
 };
+/* ---------- After every sentence: a picture for a new word, then a verb (Jan 2027) ---------- */
+let VBS={},VFI={},VSQ=[],PXL=new Map();
+const INDEXP=index;index=function(){
+  if(C.pi&&!VSQ.length){
+    Object.assign(PIC,C.pi);C.px.forEach(([l,...w])=>{PXL.set(w[1],l);PW[Math.min(PW.length-1,[0,2,4,6][l]+(w[1].length%2&&l<3?1:0))].push(w)});
+    PW.flat().forEach(w=>{if(!BPIC[w[1]])BPIC[w[1]]=w});
+    for(const v of C.vx){VBS[v.i]=v;if(v.s){VSQ.push(v);[v.i,v.f[4]].forEach(f=>{(VFI[f]=VFI[f]||[]).push([v.i,f===v.i?5:4])})}
+      else if(v.i!=="houden van")[...v.f,v.i].forEach((f,k)=>{if(f&&!(VFI[f]=VFI[f]||[]).some(x=>x[0]===v.i))VFI[f].push([v.i,k])})}
+    VSQ.push(0);Object.entries({bent:"zijn",hebt:"hebben",kunt:"kunnen",zult:"zullen",wilt:"willen",wou:"willen"}).forEach(([f,i])=>VFI[f]=[[i,f==="wou"?2:0]]);
+  }
+  INDEXP();
+};
+/* ---- which verb is in this sentence? ---- */
+const vS=s=>new Set(s.split(" ")),PVAUX=vS("zijn hebben worden kunnen moeten mogen willen zullen laten gaan blijven hoeven"),PVPART=vS("op aan uit in mee terug weg voor over na af toe door deel plaats samen schoon klaar open dicht vast los neer om bij stil tegen tegemoet rond"),
+  PVSUB=vS("ik jij je u hij zij ze wij we jullie"),PVPL=vS("wij we zij ze jullie"),PVDET=vS("de het een mijn jouw uw zijn haar ons onze hun geen veel elke elk deze dit die dat twee drie vier tien alle beide goede mooie nieuwe oude eigen meer minder in op van met voor door naar"),
+  PVBAN=vS("kust bad baden was plant land sport wacht stal stalen won las lagen vragen vraag werken werk leven eten drinken spelen dansen dans reizen reis dromen droom wensen wens zetten planten delen deel branden brand vissen vis kussen kus sporten klappen klap schilder teken regen wegen fietsen fiets schaatsen schaats stappen stap stemmen stem bellen bel passen pas maten sloten rook roken voer voeren haat hoop dank druk val vallen trouw sprong vlieg bak geloof gebruik begin bezoek besluit bewijs bewijzen onderzoek onderzoeken schrik stop kiezen kies mis ontbijt open verhaal leiden bel antwoord antwoorden slaap lach schijn beschreven verdient slot kost kosten vier train trainen toon tonen duur loop koop verkoop ruim nodig stel stellen let druk lijken douche voetbal scheren kook sneeuw leer weet hang staat vroegen zagen noem reken kloppen landen land planten plant meet meten duren huren huur leen lenen");
+function vFind(t){
+  if(!t)return null;const main=t.split(/[;:–(]| \/ /)[0],T=(main.match(/[\wéëïöüèáó']+/g)||[]),L=T.map(x=>x.toLowerCase()),out=[];if(L.length<2)return null;
+  const cl=main.toLowerCase().split(/[,.!?]/).map(x=>(x.match(/[\wéëïöüèáó']+/g)||[])).filter(x=>x.length),pv=cl.map(c=>PVPART.has(c[c.length-1])?c[c.length-1]:"");let pos=0;
+  cl.forEach((c,ci)=>{const at=pos;pos+=c.length;c.forEach((w,j)=>{
+    const F=VFI[w];if(!F)return;const a=c[j-1]||"",b=c[j+1]||"",i=at+j;if(T[i]&&/^[A-Z]/.test(T[i])&&j>0)return;
+    for(const [inf,k] of F){
+      const v=VBS[inf],near=PVSUB.has(a)||PVSUB.has(b)&&!(b==="ze"||b==="je"||b==="u");let ok;
+      if(w==="zijn")ok=PVPL.has(a)||a==="er"||j>1&&["de","mijn","onze"].includes(c[j-2])&&/(en|s)$/.test(a)&&j<4||PVPL.has(b)&&b!=="ze"||b==="er";
+      else if(w==="vroeg")ok=j===1&&PVSUB.has(a)&&c.length>3&&b!=="op";
+      else if(w==="laat")ok=!/^(zo|te|heel|hoe|erg|nog|niet|iets|veel|even|vaak|altijd|weer|al)$/.test(a)&&(j===0||PVSUB.has(a)||PVSUB.has(b)||inf==="laten"&&c.length>j+2&&!/^(is|was|ben|bent)$/.test(a));else if(w==="was")ok=inf==="zijn"&&!PVDET.has(a);
+      else if(k===5)ok=PVBAN.has(w)?PVPL.has(a)||a==="te"||j===c.length-1&&c.some(x=>(VFI[x]||[]).some(y=>PVAUX.has(y[0])))&&!PVDET.has(a):!PVDET.has(a)||v.s;
+      else if(k===0&&v.f[1]!==w)ok=PVBAN.has(w)?a==="ik"||["ik","jij","je"].includes(b):a==="ik"||["ik","jij","je"].includes(b)||["ik"].includes(c[j-2])||j===0&&/!$/.test(t);
+      else if(PVBAN.has(w))ok=near&&!PVDET.has(a);
+      else if(k===4)ok=c.some(x=>x!==w&&(VFI[x]||[]).some(y=>["zijn","hebben","worden"].includes(y[0])))&&!PVDET.has(a);
+      else ok=!(PVDET.has(a)&&!["het","dit","dat","die","zijn"].includes(a)&&j<2)&&!["de","een","mijn"].includes(a);
+      if(!ok)continue;
+      let key=inf,half=0;
+      if(!v.s&&k<4&&pv[ci]&&j<c.length-1){const s=pv[ci]+inf;if(VBS[s])key=s;else if(!PVAUX.has(inf))half=1}
+      if(inf==="houden"){if(c.includes("van")&&!half)key="houden van";else if(c.includes("rekening"))half=1}
+      out.push({v:key,w:T[i],k,i,half,base:inf,aux:PVAUX.has(key)});break;
+    }})});
+  return out.length?out:null;
+}
+/* ---- what you have met: n climbs with every right answer ---- */
+const pvS=()=>{const s=S.pv||(S.pv={});s.p=s.p||{};s.v=s.v||{};return s},pvOn=()=>pvS().off!==1,pvLv=()=>Math.max(0,Math.min(3,curLv()));
+const pvN=(m,k)=>(m[k]||[0])[0],pvDue=(m,k)=>!!m[k]&&m[k][1]<=today();
+function pvMark(m,k,ok){const x=m[k]||[0,""];x[0]=ok?Math.min(6,x[0]+1):Math.max(0,x[0]-1);x[1]=addDays(ok?[1,1,3,7,14,30,60][x[0]]:0);m[k]=x}
+let VBK=null;
+function vBank(){if(VBK)return VBK;VBK={};for(const b of bank().all){const f=vFind(b.nl);if(!f)continue;for(const x of f)(VBK[x.v]=VBK[x.v]||[]).push([b,x])}return VBK}
+/* ---- picture tasks ---- */
+const pvTok=t=>new Set((t.toLowerCase().match(/[\wéëïöüèáó-]+/g)||[]));
+function pvInText(t){const K=pvTok(t);return PW.flat().filter(w=>{const b=bare(w[1]).toLowerCase();return K.has(b)||K.has(b+"en")||K.has(b+"s")})}
+const PVG=[["de hond","de wolf"],["de boot","de veerpont","het anker"],["de zon","de zonsopgang"],["de regen","de storm","de bliksem","de mist"],["de trein","de tram","het station"],["de bus","de bushalte"],["de bril","de zonnebril"],["de schoen","de laars","de schaats"],["het schaap","de geit"],["de eend","de zwaan","de vogel","de papegaai"],["het slot","de sleutel"],["de boeken","het boek"],["de bloem","de tulp","het boeket"],["de sneeuw","de sneeuwpop"],["het huis","de tuin","de bouwval","het kantoor"],["de tas","de mand","de koffer","de aktetas"],["de laptop","het beeldscherm","het toetsenbord"],["de patat","het bestek"],["de boom","de kerstboom"],["de berg","het eiland","de vulkaan"],["de pet","de hoed","de helm"],["rennen","lopen","wandelen","trainen"],["kijken","zoeken","zien"],["bouwen","timmeren","repareren"],["spelen","voetballen"],["lezen","studeren"],["leren","promoveren","studeren"],["kopen","betalen","sparen","verdienen"],["koken","bakken","eten","proeven"],["dromen","denken"],["regenen","sneeuwen","vriezen"],["vliegen","landen","vertrekken","reizen"],["praten","zingen","zeggen"],["omhelzen","kussen","houden van"],["douchen","wassen"],["openen","sluiten"],["opruimen","weggooien","vegen"],["schrijven","opschrijven","tekenen","schilderen","typen"],["werken","programmeren","typen"],["wachten","stoppen"],["varen","roeien"],["tellen","rekenen"]];
+const pvClash=(a,b)=>a===b||PVG.some(g=>g.includes(a)&&g.includes(b));
+function pvPool(w,src){const r=[w];for(const x of shuffle(src)){if(r.length>=6)break;if(r.every(y=>!pvClash(x[1],y[1])&&x[2]!==y[2]&&x[0]!==y[0]))r.push(x)}return r}
+function pvPic(w,ctx,sh){
+  const lv=pvLv(),n=pvN(pvS().p,w[1]),src=PW.slice(0,[3,5,7,7][lv]).flat(),h=canSpeak()?["hear"]:[];
+  const t=sh||(n===0?"pick":n===1?shuffle([...h,"name"])[0]:n===2?shuffle([...h,"name","sent","art"])[0]:shuffle(["type","sent","art","type"])[0]),x=pq(t==="art"&&!/^(de|het) /.test(w[1])||t==="art"&&/(en|s)$/.test(w[1])&&/s$/.test(w[2])?"name":t,w,pvPool(w,src));
+  x.fol="p";x.pk=w[1];if(ctx&&pvInText(ctx).includes(w))x.ctx=1;return x;
+}
+/* ---- verb tasks ---- */
+const VIMP=new Set("regenen sneeuwen vriezen waaien schijnen blaffen gebeuren duren kosten branden blijken ontbreken plaatsvinden betekenen smaken klinken dalen stijgen bestaan kloppen".split(" "));
+const vShort=v=>v.e.split(/,| \(/)[0],vTip=v=>VIMP.has(v.i)?`${v.i}: vandaag ${v.f[1]} het, gisteren ${v.f[2]} het, het ${v.x==="b"?"is":"heeft"} ${v.f[4]}.`:v.s?`${v.i}: ik ${v.f[0]}, hij ${v.f[1]}, gisteren: ${v.f[2]}, ${v.x==="b"?"is":"heeft"} ${v.f[4]}.`:`${v.i}: ik ${v.f[0]}, hij ${v.f[1]}, wij ${v.i==="houden van"?"houden":v.i}, gisteren: ${v.f[2]}${v.f[4]&&!PVAUX.has(v.i)?`, ${v.x==="b"?"is":"heeft"} ${v.f[4]}`:""}.`;
+const vBase=(v,x)=>Object.assign(x,{fol:"v",fn:1,vb:v.i,tip:vTip(v)});
+const vPeers=(v,n,key)=>{const r=[],g=x=>key==="e"?vShort(x):x.i;for(const x of shuffle(C.vx.filter(y=>y.l<=Math.max(1,v.l)&&y.l<9&&y.i!==v.i&&!PVAUX.has(y.i)))){if(!pvClash(x.i,v.i)&&!r.some(y=>g(y)===g(x))&&!x.e.split(", ").some(e=>v.e.includes(e)))r.push(x);if(r.length===n)break}return r};
+function vMean(v,f){
+  if(v.p&&Math.random()<.8){const src=C.vx.filter(y=>y.p&&y.l<=Math.max(1,v.l)&&y.l<9).map(vW),h=canSpeak()?["hear"]:[],x=pq(pvN(pvS().v,v.i)?shuffle([...h,"name"])[0]:"pick",vW(v),pvPool(vW(v),src));return vBase(v,x)}
+  return vBase(v,{k:"mc",q:"What does this verb mean?",say:v.i,o:[v.e,...vPeers(v,3,"e").map(x=>x.e)],a:0});
+}
+const vW=v=>{const b=(vBank()[v.i]||[]).map(x=>x[0]).filter(b=>b.nl.length<60),x=b.length?b[hk(v.i).length*7%b.length]:null;return [v.p,v.i,v.e,x?x.nl:"",x?x.en:""]};
+function vInf(v,f){ /* which verb does this form come from? */
+  const w=f.w.toLowerCase(),sep=v.s&&f.k<4;if(f.half||w===v.i)return null;
+  return vBase(v,{k:"mc",q:`“${sep?w+" … "+v.s:w}” is a form of which verb?`,o:[v.i,...vPeers(v,3,"i").map(x=>x.i)],tro:0,a:0,nlo:true,ctx:f.t&&{t:f.t,w:f.w},tr:v.e});
+}
+const VALT={kan:["kunt"],kunt:["kan"],wil:["wilt"],wilt:["wil"],zal:["zult"],zult:["zal"],heeft:["hebt"],hebt:["heeft"],is:["bent"],wou:["wilde"],wilde:["wou"],woonde:[],zou:["wou"]};
+function vGap(v,used,only){ /* the same verb in another sentence */
+  const lv=pvLv(),L=(vBank()[v.i]||[]).filter(([b,x])=>b.l<=Math.max(lv,v.l)&&!used.has(norm(b.nl))&&b.nl.length<85&&!/_/.test(b.nl));if(!L.length)return null;
+  const [b,f]=shuffle(L).sort((a,c)=>seenN(a[0].nl)-seenN(c[0].nl))[0],base=VBS[v.s&&f.k<4?f.base:v.i],own=f.w.toLowerCase(),alt=VALT[own]||[],cut=/\b(put|let|cut|read|set|hit|cost|hurt)\b/i.test(b.en);
+  const o=[...new Set([...base.f.filter((x,k)=>!(cut&&(k===2||k===3))),base.i==="houden van"?"houden":base.i])].filter(x=>x&&x!==own&&!alt.includes(x)&&!/ /.test(x));if(o.length<2)return null;
+  const re=new RegExp("(^|[^\\wéëïöü])"+f.w+"(?![\\wéëïöü])"),m=re.exec(b.nl);if(!m)return null;const at=m.index+m[1].length,cap=/^[A-Z]/.test(f.w)?s=>s[0].toUpperCase()+s.slice(1):s=>s;
+  used.add(norm(b.nl));const p=b.nl.slice(0,at),e=b.nl.slice(at+f.w.length);
+  return vBase(v,only==="type"?{k:"type",h:"Write the verb in the right form",src:`${p}____${e} (${v.i==="houden van"?"houden":base.i})`,sub:b.en,a:[f.w,...alt.filter(x=>/\b(u|jij|je)\b/i.test(b.nl)).map(cap)],strict:true,full:b.nl,tr:b.en}:{k:"mc",q:`${p}___${e} (${b.en})`,o:[f.w,...shuffle(o).slice(0,3).map(cap)],a:0,blank:true,tr:b.en,full:b.nl});
+}
+function vPast(v){ /* today and yesterday */
+  if(v.s||PVAUX.has(v.i)||v.i==="houden van"||!v.f[4])return null;const ik=v.f[0],fake=new Set();
+  if(v.w){const t=v.f[2].slice(ik.length,ik.length+1),o=t==="t"?"d":"t";if(!new RegExp("["+o+"]$").test(ik))fake.add(ik+o+"e");fake.add(v.f[4]);fake.add(v.f[1]===ik?v.f[3]:v.f[1])}else{fake.add(ik+(/[tkfsp]$|ch$/.test(ik)?"te":"de"));fake.add(v.f[4]);fake.add(v.f[3])}
+  const o=[...fake].filter(x=>x&&x!==v.f[2]).slice(0,3);if(o.length<2||VIMP.has(v.i))return null;
+  return vBase(v,{k:"mc",q:`Vandaag ${v.f[1]} hij. Gisteren ___ hij ook.`,o:[v.f[2],...o],a:0,blank:true,full:`Vandaag ${v.f[1]} hij. Gisteren ${v.f[2]} hij ook.`,tr:`The verb is ${v.e}. Today he does it; yesterday he did it too.`});
+}
+const vUq=vs=>{const r=[];for(let i=vs.length-1;i>=0&&r.length<4;i--)if(!r.some(y=>vShort(y)===vShort(vs[i])))r.push(vs[i]);return r};
+const vPairs=vs=>({k:"match",q:"Match each verb to its meaning",pairs:vs.map(v=>[v.i,vShort(v)]),fol:"v",fn:1,vbs:vs.map(v=>v.i)});
+function vTask(v,f,used){
+  const n=pvN(pvS().v,v.i),T=f&&!f.half?[()=>vInf(v,f)]:[],G=()=>vGap(v,used),Y=()=>vGap(v,used,"type"),P=()=>vPast(v),M=()=>vMean(v,f);
+  const L=PVAUX.has(v.i)?[n>2?Y:G,...T,G]:n===0?[M]:n===1?shuffle([...T,G]).concat(M):n===2?shuffle([P,G,...T]).concat(M):shuffle([Y,P,Y]).concat(G,M);
+  for(const g of L){const x=g();if(x)return x}return null;
+}
+/* ---- weave them in ---- */
+let PVH=0;
+const pvTxt=x=>{if(x.an)return x.src;const a=aim(x);if(a)return a.w?"":a.nl;const t=x.full||x.hearq||(["build","listen","dict","speak"].includes(x.k)&&x.a)||(x.k==="type"&&x.a&&x.a[0]&&/ /.test(x.a[0])?x.a[0]:"")||(x.say&&/ /.test(x.say)?x.say:"");return typeof t==="string"?t:""};
+const pvSent=x=>!x.pic&&!x.fol&&x.k!=="match"&&x.k!=="vocab"&&x.k!=="gender"&&x.k!=="real"&&x.k!=="write"&&(x.k==="read"||x.an||/_{2,}/.test(x.q||"")||pvTxt(x).split(" ").length>2);
+const pvEven=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.round(i*(a.length-1)/Math.max(1,n-1))]);
+function pvWeave(q,o){
+  const st=pvS(),voy=!!o.noan&&!o.fam,Z=q.filter(x=>!(x.pic&&!x.fam)),all=Z.filter(pvSent);if(!all.length)return null;
+  const cap=voy?4:6,F=all.filter(x=>x.fam).slice(0,2),A=all.filter(x=>x.an).slice(0,2),rest=all.filter(x=>!x.fam&&!x.an),keep=new Set([...F,...A,...pvEven(rest,Math.max(2,cap-F.length-A.length))]);
+  const W=Z.filter(x=>!all.includes(x)),kw=new Set(all.length>=4?W.filter(x=>x.k==="real"||x.k==="write").concat(pvEven(W.filter(x=>x.k!=="real"&&x.k!=="write"),o.li!=null?6:3)):W);
+  const L=Z.filter(x=>keep.has(x)||kw.has(x)),ns=L.filter(x=>keep.has(x)).length,out=[],used=new Set(L.map(pvTxt).filter(Boolean).map(norm)),uw=[],uv=[],lv=pvLv();let k=0,nu=0;
+  const base=PW.slice(0,[2,4,6,7][lv]).flat(),fresh=shuffle(base.filter(w=>!st.p[w[1]])).sort((a,b)=>(PXL.has(b[1])?1:0)-(PXL.has(a[1])?1:0)),due=shuffle(PW.flat().filter(w=>pvDue(st.p,w[1]))).sort((a,b)=>pvN(st.p,a[1])-pvN(st.p,b[1]));
+  const vf=shuffle(C.vx.filter(v=>v.l<=lv&&!PVAUX.has(v.i)&&!st.v[v.i])),vd=shuffle(C.vx.filter(v=>v.l<9&&pvDue(st.v,v.i)));
+  for(const x of L){
+    out.push(x);if(!keep.has(x))continue;k++;const t=pvTxt(x),last=k===ns;let p=null,v=null;
+    /* the picture: a word from the sentence, then one you have just met again, then a new one */
+    const inS=t?pvInText(t).filter(w=>!uw.includes(w)&&pvN(st.p,w[1])<4):[],back=uw.find((w,i)=>!w.again&&i<uw.length-1);
+    if(last&&uw.length>=3){const s=pvPool(uw[0],uw.slice(1).concat(due.slice(0,4),base.slice())).slice(0,4);const S4=[...new Set([...uw.slice(0,4)])];while(S4.length<4){const e=s.find(w=>!S4.includes(w))||shuffle(base).find(w=>!S4.includes(w));if(!e)break;S4.push(e)}p=pq("pairs",S4[0],S4);p.fol="p";p.pks=S4.map(w=>w[1])}
+    else if(k%3===0&&uw.length>1){const w=uw[(k/3-1)%uw.length];p=pvPic(w,"",pvN(st.p,w[1])>1?"type":canSpeak()&&Math.random()<.5?"hear":"name");p.nx=1}
+    else{const w=inS[0]||(nu%2===1&&due.find(w=>!uw.includes(w)))||fresh.find(w=>!uw.includes(w))||due.find(w=>!uw.includes(w))||shuffle(base)[0];nu++;uw.push(w);p=pvPic(w,t)}
+    /* the verb: the one in the sentence if there is one */
+    if(last&&vUq(uv).length===4)v=vPairs(vUq(uv));
+    else{
+      const f=(t&&vFind(t)||[]).map(y=>Object.assign(y,{t})).sort((a,b)=>(a.aux-b.aux)||(a.half-b.half)||pvN(st.v,a.v)-pvN(st.v,b.v)),c=f.find(y=>!y.half&&!uv.some(z=>z.i===y.v)&&(!y.aux||!uv.some(z=>PVAUX.has(z.i))&&pvN(st.v,y.v)<3));
+      if(c){v=vTask(VBS[c.v],c,used);if(v)uv.push(VBS[c.v])}
+      if(!v){const w=(k%2?vd:vf).find(y=>!uv.includes(y))||vf.find(y=>!uv.includes(y))||vd.find(y=>!uv.includes(y))||shuffle(C.vx.filter(y=>y.l<2&&!uv.includes(y)))[0];uv.push(w);v=vTask(w,null,used)||vMean(w)}
+    }
+    [p,v].forEach(y=>{y.of=x;out.push(y)});
+  }
+  return {q:out,w:uw,v:uv};
+}
+const RUNPV=startRun;startRun=function(mode,items,o){
+  o=o||{};const had=R;PVH=1;try{RUNPV(mode,items,o)}finally{PVH=0}if(!R||R===had)return;pvAdd(mode,o);renderEx();
+};
+function pvAdd(mode,o){
+  if(!C.vx||!pvOn())return;
+  if(!["lesson","practice","drill"].includes(mode)||o.scene||o.big&&o.big.l===9||/^Duel|^Three axes$|^Another way$|^Picture words$|^2 minutes$/.test(o.title||"")||SECAX.has(o.title))return;
+  try{const r=pvWeave(R.q.filter(Boolean),o);if(!r)return;R.q=r.q;R.total=R.q.length;R.pvw=r.w;R.pvv=r.v;if(R.anN!=null)R.anN=R.q.filter(x=>x.an).length;}catch(e){console.error("pictures and verbs",e)}
+}
+const SECAX=new Set();setTimeout(()=>{try{Object.values(AXI).forEach(a=>SECAX.add(a.t))}catch(e){}},0);
+/* keep each pair right behind its own sentence, also when a missed word is slipped in */
+function pvTidy(){
+  if(!R||!R.pvw)return;const T=R.q.slice(R.pos+1),cur=R.raw,lead=cur&&(cur.of||cur.was||cur),O=T.filter(x=>x.of===lead&&!x.again),rest=T.filter(x=>!O.includes(x)),out=[...O];
+  for(const x of rest){if(x.of&&!x.again&&rest.includes(x.of))continue;out.push(x);if(!x.of)out.push(...rest.filter(y=>y.of===x&&!y.again&&!out.includes(y)))}
+  if(out.length===T.length)R.q.splice(R.pos+1,T.length,...out);
+}
+const SFBPV=showFeedback;showFeedback=function(res){
+  const x=R&&R.raw,first=x&&x.fol&&!x.pvd&&!x.again&&!res.self;
+  if(first){x.pvd=1;R.pvn=(R.pvn||0)+1;const s=pvS(),ok=!!res.ok&&!(R.m&&x.k==="match"&&R.m.miss>1);if(x.pk)pvMark(s.p,x.pk,ok);if(x.vb)pvMark(s.v,x.vb,ok);if(ok){(x.pks||[]).forEach(k=>s.p[k]||pvMark(s.p,k,true));(x.vbs||[]).forEach(k=>s.v[k]||pvMark(s.v,k,true))}save()}
+  SFBPV(res);pvTidy();if(x&&x.of){x.was=x.of;x.of=null}
+  if(x&&x.vb&&x.pic&&VBS[x.vb]){const d=$("foot").querySelector(".fmsg>div");if(d)d.insertAdjacentHTML("beforeend",`<p class="tip" lang="nl">${esc(vTip(VBS[x.vb]))}</p>`)}
+};
+const REXPV=renderEx;renderEx=function(){
+  if(PVH)return;REXPV();const x=R&&R.raw,E=$("ex");if(!x||!x.fol||!E||$("lesson").hidden)return;const k=E.querySelector(".kind"),h=E.querySelector("h3");E.classList.add("fol"+x.fol);
+  if(k){const t=x.fol==="v"?"Verb · Werkwoord":"";if(t)k.firstChild&&k.firstChild.nodeType===3?k.firstChild.nodeValue=t:k.insertAdjacentText("afterbegin",t);k.insertAdjacentHTML("beforeend",` <b class="pvt ${x.fol}">${x.fol==="v"?"Verb after the sentence":x.ctx?"A word from the sentence":x.nx?"You have just met this word":"A word with a picture"}</b>`)}
+  if(x.fol==="v"&&x.ctx&&h){const i=x.ctx.t.indexOf(x.ctx.w),c=x.ctx;h.insertAdjacentHTML("beforebegin",`<p class="pvc" lang="nl">${esc(c.t.slice(0,i))}<b>${esc(c.w)}</b>${esc(c.t.slice(i+c.w.length))}</p>`)}
+};
+/* what you met, at the end */
+const FINPV=finish;finish=function(){
+  const w=R&&R.pvw,v=R&&R.pvv;FINPV();const d=$("exw")&&$("exw").querySelector(".done");if(!w||!d||d.querySelector(".pvr"))return;
+  const chip=(ic,nl,en)=>`<button class="pvk" data-act="say" data-t="${esc(nl)}">${ic?picSvg(ic):""}<b lang="nl">${esc(nl)}</b><small>${esc(en)}</small></button>`;
+  const H=`<div class="pvr"><h3>Words and verbs you met<span class="bi" lang="nl">Woorden en werkwoorden</span></h3><div class="pvg">${w.slice(0,6).map(x=>chip(x[0],x[1],x[2])).join("")}${v.slice(0,6).map(x=>chip(x.p,x.i,vShort(x))).join("")}</div></div>`,a=d.querySelector(".acts,.rows,button.btn");
+  const at=[...d.children].find(c=>c===a||a&&c.contains(a));at?at.insertAdjacentHTML("beforebegin",H):d.insertAdjacentHTML("beforeend",H);
+};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pvset]");if(!b)return;pvS().off=b.dataset.pvset==="1"?0:1;save();b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+const VBXPV=voiceBox;voiceBox=function(){return `<p style="margin-bottom:6px">Picture and verb after each sentence · Plaatje en werkwoord</p><div class="seg" style="margin-bottom:12px"><button class="${pvOn()?"on":""}" data-pvset="1">On</button><button class="${pvOn()?"":"on"}" data-pvset="0">Off</button></div>`+VBXPV()};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
