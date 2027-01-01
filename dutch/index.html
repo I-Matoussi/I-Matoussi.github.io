@@ -1424,6 +1424,16 @@ body:has(#exw .done) .toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,
 .vch .evb{grid-column:1/-1;background:#1d3687;color:#fff;border-color:#122560}.vch .evb b,.vch .evb span{color:#fff}.evn{margin:12px 0 0;color:var(--mute);font-size:15.500px}.vh3{font:800 19px "Gabarito",Figtree,sans-serif;margin:22px 0 8px}
 @media(prefers-reduced-motion:reduce){.synw,.tkm.on{animation:none}}
 #sty .h2l{margin:24px 0 10px}#sty .h2l span{color:var(--mute);font:500 16px Figtree,sans-serif;margin-left:6px}
+
+/* stories step by step */
+.stc{margin:0 0 14px;padding:18px 16px 12px;border-radius:24px;background:light-dark(#e7eefc,#18244d)}.stc h2{font:800 23px/1.15 "Gabarito",Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 4px}.stc h2 span{display:block;font:500 16px/1.4 Figtree,sans-serif;letter-spacing:0;color:var(--mute)}.stc p{margin:0 0 10px;font-size:15.500px;line-height:1.4;color:var(--mute)}.stc .stpt{margin:6px 0 12px}
+.stm{display:flex;gap:6px;margin:10px 0 6px}.stm i{flex:1;height:10px;border-radius:5px;background:light-dark(#c6d4f0,#33437c)}.stm i.on{background:var(--or)}.syz .stm i{background:#3a4b86}.syz .stm i.on{background:#ff8a3d}
+.strw{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;width:100%;text-align:left;font:500 15.500px/1.35 Figtree,sans-serif;color:var(--mute);background:var(--card);border:0;border-radius:18px;padding:10px 14px 10px 10px;margin:0 0 9px;cursor:pointer}.strw.nx{box-shadow:inset 0 0 0 2.500px var(--or)}.sti{width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:light-dark(#f4f8ff,#223063)}.sti svg{width:36px;height:36px}.strw b{display:block;color:var(--ink);font-size:17px;font-weight:700}.strw small{display:block;font-size:14px;margin-top:1px}.stk,.stnw{font-style:normal;font-weight:800}.stk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0f7c7a;color:#fff}.stnw{background:#c2410c;color:#fff;padding:7px 13px;border-radius:12px}
+.stc.q{padding:0 16px}.stc.q summary{cursor:pointer;padding:15px 0;font-weight:800;font-size:17px;min-height:48px}.stc.q summary span{display:block;font-weight:500;font-size:15px;color:var(--mute)}
+.stl{display:flex;gap:14px;align-items:center;padding:12px 16px;margin:0 0 4px;color:var(--mute);font-size:15px;line-height:1.35}.stl svg{width:24px;flex:none}.stl b{display:block;font-size:16.500px}#syl>.syc1{margin:10px 0 16px}
+.stw{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}.stw button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:16px 8px 13px;border:0;border-radius:20px;background:light-dark(#e7eefc,#18244d);color:var(--ink);font:500 15px/1.3 Figtree,sans-serif;cursor:pointer;text-align:center}.stw svg{width:68px;height:68px;margin-bottom:5px}.stw b{font-size:17px}.stw span{color:var(--mute)}
+.syo svg.pw{width:38px;height:38px;vertical-align:middle;margin-right:12px}
+.stcd .syt1{display:grid;place-items:center;background:#3b3180}.stcd .syt1 svg{width:62px;height:62px}
 .wgp{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 12px;border-radius:24px}
 .wgl{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
 .acts a.btn{text-decoration:none;text-align:center}
@@ -7097,7 +7107,7 @@ function syShell(html,foot,title,sc){
 }
 function syClose(){scStop();if(dictLive&&DI)DI.stop().catch(()=>{});speakSink=null;const d=$("sty");if(d)d.remove();SYV=null;document.body.style.overflow="";render()}
 const syLine=(w,t,o)=>{const me=w==="I",n=w&&SYW[w];return w?`<div class="syr ${me?"me":""}">${me?"":syFace(w)}<button type="button" class="syq" data-sy="ln" data-t="${esc(t[0])}">${me||o?"":`<small>${esc(n[0])}</small>`}<span lang="nl">${esc(t[0])}</span><em hidden>${esc(t[1])}</em></button></div>`:`<button type="button" class="syna" data-sy="ln" data-t="${esc(t[0])}"><span lang="nl">${esc(t[0])}</span><em hidden>${esc(t[1])}</em></button>`};
-function syAdd(h){const l=$("syl");if(!l)return;l.insertAdjacentHTML("beforeend",h);const e=l.lastElementChild;e.classList.add("synw");const b=$("syb");requestAnimationFrame(()=>b.scrollTo({top:b.scrollHeight,behavior:calm()?"auto":"smooth"}))}
+function syAdd(h){const l=$("syl");if(!l)return;if(SYV&&SYV.en)h=h.replace(/<em hidden>/g,"<em>");l.insertAdjacentHTML("beforeend",h);const e=l.lastElementChild;e.classList.add("synw");const b=$("syb");requestAnimationFrame(()=>b.scrollTo({top:b.scrollHeight,behavior:calm()?"auto":"smooth"}))}
 const syFoot=h=>{const f=$("syt");if(f)f.innerHTML=h;const b=$("syb");if(b)b.scrollTop=b.scrollHeight};
 /* the cover: where you are, and who you know */
 function syCover(){
@@ -7106,19 +7116,21 @@ function syCover(){
   ${o?`<button class="btn wide" data-sy="ep" data-i="${s.p}">${s.i?"Read on · Lees verder":s.p?`Episode ${s.p+1}: ${esc(e.e)}`:"Ring the bell · Bel aan"}</button>`:""}
   ${K.length?`<h2 class="h2l">Talk to them<span lang="nl"> Praat met ze</span></h2><div class="syk">${["W","J","L"].map(w=>{const t=C.tk.filter(x=>x.w===w),nx=t.find(x=>tkOpen(x)&&!tkDone(x))||t.filter(tkOpen).pop();return nx?`<button data-sy="talk" data-k="${w}${nx.n}">${syFace(w)}<span><b>${esc(SYW[w][0])}</b>${esc(nx.e)}${tkDone(nx)?"":` <i>new</i>`}</span></button>`:""}).join("")}</div>`:""}
   ${s.p?`<h2 class="h2l">Episodes<span lang="nl"> Afleveringen</span></h2><div class="ucl">${C.sy.slice(0,s.p).map((x,i)=>`<button data-sy="ep" data-i="${i}"><b lang="nl">${i+1}. ${esc(x.n)}</b><span>${esc(x.e)}</span></button>`).join("")}</div>`:""}`,"","The little door",syScene(done?"sea":e.s));
+  $("syl").insertAdjacentHTML("beforeend",`<button class="ulink" data-sy="steps">Easier stories, step by step</button>`);
 }
-function syEp(i){const e=C.sy[i];if(!e)return;const s=syS(),old=i<s.p;SYV={e:i,i:0,old,miss:0};
+function syEp(i){const e=C.sy[i];if(!e)return;const s=syS(),old=i<s.p;SYV={e:i,E:e,i:0,old,miss:0};
   syShell(`<h1>${i+1}. <span class="nl1" lang="nl">${esc(e.n)}</span><span>${esc(e.e)}</span></h1><p class="syp">Tap a line to hear it and see the English.</p>`,"",`Episode ${i+1}`,syScene(e.s));
   const B=e.b.filter(syKeep),to=old?0:Math.min(s.i||0,B.length-1);if(to){for(let j=0;j<to;j++)if(B[j].k==="l")$("syl").insertAdjacentHTML("beforeend",syLine(B[j].w,B[j].t));SYV.i=to}syStep()}
 function syStep(){
-  const e=C.sy[SYV.e],B=e.b.filter(syKeep),b=B[SYV.i];if(!SYV.old){syS().i=SYV.i;save()}if(!b)return syEnd();
-  if(b.k==="l"){syAdd(syLine(b.w,b.t));if(canSpeak()&&S.voice!==false&&!SYV.old&&b.w&&b.w!=="I"){scStop();setTimeout(()=>{if(SYV)say(b.t[0])},150)}return syFoot(`<button class="btn wide" data-sy="next" id="syx">Continue · Verder</button>`)}
+  const e=SYV.E,B=e.b.filter(syKeep),b=B[SYV.i];if(!SYV.old){syS().i=SYV.i;save()}if(!b)return SYV.st?stEnd():syEnd();
+  if(b.k==="l"){syAdd(syLine(b.w,b.t));if(canSpeak()&&S.voice!==false&&(SYV.st||!SYV.old&&b.w&&b.w!=="I")){scStop();setTimeout(()=>{if(SYV)say(b.t[0],!!SYV.slow)},150)}return syFoot(`<button class="btn wide" data-sy="next" id="syx">Continue · Verder</button>`)}
   if(b.k==="c"){return syFoot(`<p class="syh2">What do you do?<span lang="nl"> Wat doe je?</span></p>${b.o.map((o,i)=>`<button class="syo ch" data-sy="pick" data-i="${i}"><span lang="nl">${esc(o[0])}</span><em>${esc(o[1])}</em></button>`).join("")}`)}
+  if(SYV.st&&(b.k==="q"||b.k==="r"))return stAsk(b);
   if(b.k==="q")return syFoot(`<p class="syh2" lang="nl">${esc(b.t[0])}</p>${shuffle(b.o.map((o,i)=>[o,i])).map(([o,i])=>`<button class="syo" data-sy="ans" data-i="${i}"><span lang="nl">${esc(o)}</span></button>`).join("")}`);
   if(b.k==="g"){const g=/\{(.+?)\}/.exec(b.t[0])[1];return syFoot(`<p class="syh2" lang="nl">${esc(b.t[0]).replace(/\{.+?\}/,'<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')}</p><p class="syp">${esc(b.t[1])}</p><div class="syc">${shuffle([g,...b.o].map((o,i)=>[o,i])).map(([o,i])=>`<button class="syo" data-sy="ans" data-i="${i}"><span lang="nl">${esc(o)}</span></button>`).join("")}</div>`)}
   const w=b.t[0].replace(/[.?!,]/g,"").split(" ");SYV.b={w:shuffle([...w,...b.o]),f:[]};syBuild();
 }
-function syBuild(){const b=C.sy[SYV.e].b.filter(syKeep)[SYV.i],x=SYV.b;syFoot(`<p class="syh2">You say: <span>${esc(b.t[1])}</span></p><div class="ubl" lang="nl">${x.f.map((k,i)=>`<button class="chip" data-sy="unw" data-i="${i}">${esc(x.w[k])}</button>`).join("")||"&nbsp;"}</div><div class="syc" lang="nl">${x.w.map((w,k)=>`<button class="chip" data-sy="w" data-k="${k}" ${x.f.includes(k)?"disabled":""}>${esc(w)}</button>`).join("")}</div><div class="syfb" role="status"></div><button class="btn wide" data-sy="chk" ${x.f.length?"":"disabled"}>Say it · Zeg het</button>`)}
+function syBuild(){const b=SYV.E.b.filter(syKeep)[SYV.i],x=SYV.b;syFoot(`<p class="syh2">You say: <span>${esc(b.t[1])}</span></p><div class="ubl" lang="nl">${x.f.map((k,i)=>`<button class="chip" data-sy="unw" data-i="${i}">${esc(x.w[k])}</button>`).join("")||"&nbsp;"}</div><div class="syc" lang="nl">${x.w.map((w,k)=>`<button class="chip" data-sy="w" data-k="${k}" ${x.f.includes(k)?"disabled":""}>${esc(w)}</button>`).join("")}</div><div class="syfb" role="status"></div><button class="btn wide" data-sy="chk" ${x.f.length?"":"disabled"}>Say it · Zeg het</button>`)}
 function syEnd(){
   const s=syS(),i=SYV.e,e=C.sy[i],first=!SYV.old;scStop();
   if(first){s.p=i+1;s.d=today();s.i=0;S.xp+=15;S.coins+=10;bumpDay(15);questBump("story",1);save();beep(true)}
@@ -7126,13 +7138,48 @@ function syEnd(){
   syAdd(`<div class="syz"><p lang="nl">${esc(e.c[0])}</p><p class="ve">${esc(e.c[1])}</p>${first?`<p class="syp">+15 XP, +10 dubbeltjes</p>`:""}</div>`);
   syFoot(`${first&&t?`<button class="btn wide" data-sy="talk" data-k="${t.w}${t.n}">Talk to ${esc(SYW[t.w][1])} · Praat</button>`:""}<button class="btn ${first&&t?"ghost":""} wide" data-sy="close">${first&&!last?"Until tomorrow · Tot morgen":"Close · Sluiten"}</button>`);
 }
+/* ---------- stories step by step: very easy first, harder when the answers are good ---------- */
+const STN=5,stS=()=>S.st||(S.st={}),stPt=s=>C.st[s].i.reduce((a,_,i)=>a+(stS()[s+"."+i]||[0])[0],0),stOpen=s=>s===0||stOpen(s-1)&&stPt(s-1)>=STN,stDoor=()=>syS().p>0||stPt(C.st.length-1)>=STN&&stOpen(C.st.length-1);
+const stCur=()=>{let s=0;while(s<C.st.length-1&&stOpen(s+1))s++;return s},stLadder=()=>stOpen(C.st.length-1)&&stPt(C.st.length-1)>=STN;
+/* next one: not done yet first, then the one that went worst */
+function stNext(){const s=stCur(),I=C.st[s].i.map((_,i)=>[s+"."+i,(stS()[s+"."+i]||[-1])[0]]);return (I.find(x=>x[1]<0)||I.filter(x=>x[1]<2).sort((a,b)=>a[1]-b[1])[0]||I[0])[0]}
+const stIt=k=>{const [s,i]=k.split(".").map(Number);return C.st[s].i[i]};
+const stBar=s=>`<div class="stm" role="img" aria-label="${Math.min(STN,stPt(s))} of ${STN} points">${Array.from({length:STN},(_,i)=>`<i class="${i<stPt(s)?"on":""}"></i>`).join("")}</div>`;
+const stRow=(k,nx)=>{const x=stIt(k),d=stS()[k];return `<button class="strw ${nx?"nx":""}" data-sy="st" data-k="${k}"><span class="sti">${picSvg(x.p)}</span><span><b lang="nl">${esc(x.n)}</b>${esc(x.e)}<small>${d?d[0]===2?"All right, well done":d[0]===1?"Done, one more point to win":"Read it again":x.t==="t"?"Conversation":"Story"}</small></span>${d&&d[0]===2?'<em class="stk">✓</em>':nx?'<em class="stnw">Start</em>':""}</button>`};
+function stCover(){
+  SYV=null;const c=stCur(),n=C.st.length,nx=stNext(),all=stLadder(),L=C.st[c];
+  syShell(`<h1>Stories and conversations<span lang="nl">Verhalen en gesprekken, stap voor stap</span></h1><p class="syp">${all?"You have climbed all five steps. Everything stays open.":"You begin with very short ones. Answer well, and the next step opens."}</p>
+  <section class="stc"><h2>Step ${c+1}: ${esc(L.e)}<span lang="nl">${esc(L.n)}</span></h2><p>${esc(L.d)}</p>${stBar(c)}<p class="stpt">${stPt(c)>=STN?c<n-1?`Step ${c+2} is open.`:"The big story is open.":`${STN-stPt(c)} more ${STN-stPt(c)===1?"point opens":"points open"} ${c<n-1?`step ${c+2}`:"the big story"}. A perfect one gives 2, a good one 1.`}</p>${L.i.map((_,i)=>stRow(c+"."+i,c+"."+i===nx&&!all)).join("")}</section>
+  ${C.st.map((x,s)=>s>c?`<div class="stl">${LOCKI}<span><b>Step ${s+1}: ${esc(x.e)}</b>${esc(x.d)}</span></div>`:"").join("")}
+  ${stDoor()?`<button class="syc1" data-sy="door"><span class="syt1">${syScene(C.sy[Math.min(syS().p,C.sy.length-1)].s)}</span><span class="vtx"><small lang="nl">Het kleine deurtje</small><b>The big story</b><span>${syS().p?"Read on, or talk to the neighbours":"Seven episodes, one a day"}</span></span>${PI.chev}</button>`:`<div class="stl">${LOCKI}<span><b>The little door, the big story</b>Seven episodes and free conversations, after step ${n}</span></div>`}
+  ${C.st.slice(0,c).map((x,s)=>`<details class="stc q"><summary>Step ${s+1}: ${esc(x.e)}<span>Finished. Open it to read again.</span></summary>${x.i.map((_,i)=>stRow(s+"."+i)).join("")}</details>`).reverse().join("")}`,"","Stories","");
+}
+const LOCKI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4.500" y="10" width="15" height="11" rx="3" fill="currentColor"/></svg>';
+/* words first, then the story */
+function stGo(k,en){
+  const s=+k.split(".")[0],x=stIt(k);if(!stOpen(s))return;SYV={st:k,E:x,i:0,old:1,n:0,ok:0,en:en||s<2,slow:en||s<2};
+  syShell(`<h1><span class="nl1" lang="nl">${esc(x.n)}</span><span>${esc(x.e)}</span></h1><p class="syp">${SYV.en?"First, a few words. Tap to hear them.":"First, a few words. In the story, tap a line to see the English."}</p><div class="stw">${x.w.map(w=>`<button data-act="say" data-t="${esc(w[0])}">${picSvg(w[2])}<b lang="nl">${esc(w[0])}</b><span>${esc(w[1])}</span></button>`).join("")}</div>`,`<button class="btn wide" data-sy="stgo" id="syx">${x.t==="t"?"Start talking · Begin":"Read the story · Lees"}</button>`,`Step ${s+1}`,"");
+}
+function stAsk(b){
+  const me=b.k==="r",O=me?[b.t[0],...b.o]:b.o;
+  syFoot(`<p class="syh2" ${me?"":'lang="nl"'}>${me?'What do you say?<span lang="nl"> Wat zeg je?</span>':esc(b.t[0])}</p>${SYV.en?`<p class="syp">${me?`You want to say: “${esc(b.t[1])}”`:esc(b.t[1])}</p>`:""}${shuffle(O.map((o,i)=>[o,i])).map(([o,i])=>`<button class="syo" data-sy="ans" data-i="${i}"><span lang="nl">${esc(o)}</span></button>`).join("")}`);
+}
+const stMark=ok=>{SYV.n++;if(ok)SYV.ok++};
+function stEnd(){
+  const k=SYV.st,s=+k.split(".")[0],pc=SYV.n?SYV.ok/SYV.n:1,p=pc===1?2:pc>=.6?1:0,o=stS()[k],was=stOpen(s+1<C.st.length?s+1:s)&&s+1<C.st.length,wasD=stDoor(),first=!o;
+  stS()[k]=[Math.max(p,o?o[0]:0),today()];const xp=first?4+2*s+p*2:p>(o?o[0]:0)?3:1;S.xp+=xp;bumpDay(xp);if(first){S.coins+=3;questBump("story",1)}save();beep(true);scStop();
+  const up=s+1<C.st.length&&!was&&stOpen(s+1),dr=!wasD&&stDoor(),nx=stNext();
+  syAdd(`<div class="syz"><p>${up?`Step ${s+2} is open!`:dr?"The big story is open!":p===2?"All right the first time!":p?"Well done!":"That one was hard."}</p><p class="ve" lang="nl">${up?`Stap ${s+2} is open!`:dr?"Het grote verhaal is open!":p===2?"Alles goed!":p?"Goed gedaan!":"Dat was moeilijk."}</p><p class="syp">${SYV.ok} of ${SYV.n} right the first time, +${xp} XP.${p?"":" Read it again slowly, with the English beside it. It will feel easier."}</p>${up||dr||stPt(s)>=STN?"":stBar(s)}</div>`);
+  const again=p===0;
+  syFoot(`${again?`<button class="btn wide" data-sy="st" data-k="${k}" data-en="1">Read it again, slowly · Nog een keer</button>`:dr?`<button class="btn wide" data-sy="door">Open the big story · Open het verhaal</button>`:nx!==k?`<button class="btn wide" data-sy="st" data-k="${nx}">Next: ${esc(stIt(nx).e)} · Volgende</button>`:`<button class="btn wide" data-sy="steps">Back to the steps · Terug</button>`}<button class="btn ghost wide" data-sy="${nx===k||again||dr?"steps":"close"}">${nx===k||again||dr?"All stories · Alle verhalen":"Close · Sluiten"}</button>`);
+}
 /* ---------- conversations: say what you like, and they remember ---------- */
 const TKN={W:[1,4,7],J:[2,5,7],L:[3,6,7]},tkOpen=t=>syS().p>=TKN[t.w][t.n-1],tkS=()=>S.tk||(S.tk={d:{},m:{}}),tkDone=t=>!!tkS().d[t.w+t.n];
 const TKF={eat:["brood","bread"],job:["docent","a lecturer"],sib:["familie","family"],buy:["brood","bread"],bike:["zoek","looking"],res:["poëzie","poetry"],shop:["De Blauwe Deur","The Blue Door"],env:["dicht","sealed"]};
 const tkFill=t=>[0,1].map(i=>t[i].replace(/\{(\w+)\}/g,(m,k)=>(tkS().m[k]||TKF[k]||["",""])[i]).replace(/^([a-z])/,c=>c.toUpperCase()).replace(/([.!?] )([a-z])/g,(m,a,c)=>a+c.toUpperCase()));
 function tkStart(k){const t=C.tk.find(x=>x.w+x.n===k);if(!t||!tkOpen(t))return;SYV={t,i:0,said:[],miss:0};
   syShell(`<div class="tkh">${syFace(t.w)}<div><h1>${esc(SYW[t.w][0])}<span>${esc(SYW[t.w][2])}</span></h1></div></div><p class="syp">Answer in Dutch, in your own words. Type or speak. There is no single right answer.</p>`,"",t.e);tkAsk()}
-function tkAsk(){const t=SYV.t,r=t.r[SYV.i],q=tkFill(r.q);SYV.miss=0;syAdd(syLine(t.w,q,1));if(canSpeak()){scStop();setTimeout(()=>{if(SYV&&SYV.t)say(q[0])},150)}tkFoot()}
+function tkAsk(){const t=SYV.t,r=t.r[SYV.i],q=tkFill(r.q);SYV.miss=0;syAdd(syLine(t.w,q,1));if(canSpeak()){scStop();setTimeout(()=>{if(SYV&&SYV.t)say(q[0])},150)}tkFoot(t.n===1)}
 function tkFoot(ideas,msg,v){const r=SYV.t.r[SYV.i];
   syFoot(`${msg?`<p class="syfb on" role="status">${msg}</p>`:""}${ideas?`<div class="tki">${r.o.map((o,i)=>`<button class="syo" data-sy="idea" data-i="${i}"><span lang="nl">${esc(o[2][0])}</span><em>${esc(o[2][1])}</em></button>`).join("")}</div>`:""}<form class="tkf" data-tk="1"><input id="tkin" lang="nl" autocomplete="off" autocapitalize="sentences" spellcheck="false" maxlength="160" placeholder="Type in Dutch" aria-label="Your answer in Dutch" value="${esc(v||"")}">${DI?`<button type="button" class="tkm" data-sy="mic" aria-label="Speak your answer">${TKMIC}</button>`:""}<button class="tks" type="submit" aria-label="Send">${TKSND}</button></form>${ideas?"":`<button class="ulink" data-sy="ideas">Give me some ideas</button>`}`);
   const f=$("tkin");if(f&&matchMedia("(hover:hover)").matches)f.focus()}
@@ -7159,15 +7206,15 @@ function tkEnd(){
 }
 document.addEventListener("submit",e=>{if(e.target.matches&&e.target.matches(".tkf")){e.preventDefault();tkSay($("tkin").value)}});
 document.addEventListener("click",async e=>{
-  const b=e.target.closest&&e.target.closest("[data-sy]");if(!b||!S||!C.sy)return;const a=b.dataset.sy,bt=()=>C.sy[SYV.e].b.filter(syKeep)[SYV.i];
-  if(a==="open"||a==="cover")syCover();else if(a==="close")syClose();else if(a==="ep")syEp(+b.dataset.i);else if(a==="talk")tkStart(b.dataset.k);
-  else if(a==="ln"){const m=b.querySelector("em");m.hidden=!m.hidden;scStop();if(!m.hidden)say(b.dataset.t)}
+  const b=e.target.closest&&e.target.closest("[data-sy]");if(!b||!S||!C.sy)return;const a=b.dataset.sy,bt=()=>SYV.E.b.filter(syKeep)[SYV.i];
+  if(a==="open"||a==="steps")stCover();else if(a==="door"||a==="cover")syCover();else if(a==="st")stGo(b.dataset.k,b.dataset.en==="1");else if(a==="stgo")syStep();else if(a==="close")syClose();else if(a==="ep")syEp(+b.dataset.i);else if(a==="talk")tkStart(b.dataset.k);
+  else if(a==="ln"){const m=b.querySelector("em"),en=SYV&&SYV.en;if(!en)m.hidden=!m.hidden;scStop();if(!m.hidden)say(b.dataset.t,!!(SYV&&SYV.slow))}
   else if(!SYV)return;
   else if(a==="next"){SYV.i++;syStep()}
   else if(a==="pick"){const x=bt(),i=+b.dataset.i;if(!SYV.old){syS().f[x.f]=i;save()}syAdd(syLine("I",x.o[i],1));SYV.i++;syStep()}
-  else if(a==="ans"){const x=bt();if(+b.dataset.i===0){beep(true);if(!SYV.old&&!SYV.bad){S.xp+=1}SYV.bad=0;const t=x.t[0].replace(/[{}]/g,"");if(x.k==="g")syAdd(`<p class="syv"><span lang="nl">${esc(t)}</span></p>`);else syAdd(`<p class="syv"><span lang="nl">${esc(x.o[0])}</span><small>${esc(x.t[1])}</small></p>`);SYV.i++;syStep()}else{beep(false);SYV.bad=1;b.disabled=true;b.classList.add("no")}}
+  else if(a==="ans"){const x=bt();if(+b.dataset.i===0){beep(true);if(SYV.st)stMark(!SYV.bad);if(!SYV.old&&!SYV.bad){S.xp+=1}SYV.bad=0;const t=x.t[0].replace(/[{}]/g,"");if(x.k==="r"){syAdd(syLine("I",x.t,1));if(canSpeak())say(t,!!SYV.slow)}else if(x.k==="g")syAdd(`<p class="syv"><span lang="nl">${esc(t)}</span></p>`);else syAdd(`<p class="syv"><span lang="nl">${esc(x.o[0])}</span><small>${esc(x.t[1])}</small></p>`);SYV.i++;syStep()}else{beep(false);SYV.bad=1;b.disabled=true;b.classList.add("no")}}
   else if(a==="w"){SYV.b.f.push(+b.dataset.k);syBuild()}else if(a==="unw"){SYV.b.f.splice(+b.dataset.i,1);syBuild()}
-  else if(a==="chk"){const x=bt(),g=SYV.b.f.map(k=>SYV.b.w[k]).join(" ");if(norm(g)===norm(x.t[0])){beep(true);syAdd(syLine("I",x.t,1));if(canSpeak())say(x.t[0]);SYV.i++;syStep()}else{beep(false);SYV.b.n=(SYV.b.n||0)+1;const f=document.querySelector("#syt .syfb");f.className="syfb on";f.innerHTML=SYV.b.n>1?`It is: <b lang="nl">${esc(x.t[0])}</b>`:`Not yet. It starts with <b lang="nl">${esc(x.t[0].split(" ")[0])}</b>.`}}
+  else if(a==="chk"){const x=bt(),g=SYV.b.f.map(k=>SYV.b.w[k]).join(" ");if(norm(g)===norm(x.t[0])){beep(true);if(SYV.st)stMark(!SYV.b.n);syAdd(syLine("I",x.t,1));if(canSpeak())say(x.t[0]);SYV.i++;syStep()}else{beep(false);SYV.b.n=(SYV.b.n||0)+1;const f=document.querySelector("#syt .syfb");f.className="syfb on";f.innerHTML=SYV.b.n>1?`It is: <b lang="nl">${esc(x.t[0])}</b>`:`Not yet. It starts with <b lang="nl">${esc(x.t[0].split(" ")[0])}</b>.`}}
   else if(a==="ideas")tkFoot(1,"",$("tkin").value);else if(a==="idea")tkSay(SYV.t.r[SYV.i].o[+b.dataset.i][2][0]);
   else if(a==="tnext"){scStop();SYV.i<SYV.t.r.length?tkAsk():tkEnd()}
   else if(a==="mic"&&DI){if(dictLive){DI.stop().catch(()=>{});return}scStop();const f=$("tkin");speakSink={partial:t=>{const i=$("tkin");if(i)i.value=t},final:t=>{const i=$("tkin");if(i)i.value=t},state:s=>{const m=document.querySelector(".tkm");if(m)m.classList.toggle("on",s==="listening")}};f.placeholder="Listening";try{await DI.start()}catch(x){tkFoot(0,"The microphone is not available. You can type instead.")}}
@@ -7239,8 +7286,8 @@ const evGot=()=>C.voy.filter(c=>(S.vc||{})[c.k]).length;
 /* ---------- where it all lives ---------- */
 const RENSY=render;render=function(){
   RENSY();if(!C||!S||!C.sy)return;const w=$("view");
-  if(S.view==="learn"){const v=w.querySelector(".vyh");if(v&&!w.querySelector(".syc1")){const s=syS(),o=syOpen(),d=s.p>=C.sy.length,t=C.tk.find(x=>tkOpen(x)&&!tkDone(x));v.insertAdjacentHTML("afterend",`<button class="syc1 ${o?"":"q"}" data-sy="open"><span class="syt1">${syScene(d?"sea":C.sy[Math.min(s.p,C.sy.length-1)].s)}</span><span class="vtx"><small lang="nl">Het kleine deurtje</small><b>${o?s.p?`Episode ${s.p+1}: ${esc(C.sy[s.p].e)}`:"A story starts tonight":t?`${esc(SYW[t.w][1])} wants to talk`:d?"The little door":`Episode ${s.p+1} tomorrow`}</b><span>${o?s.p?esc(C.sy[s.p-1].c[1]):"A rented room, and a door that must stay shut":d?"Read it again, or talk to them":esc(C.sy[s.p-1].c[1])}</span></span>${PI.chev}</button>`)}}
-  if(S.view==="practice"&&!w.querySelector("[data-rc=open]")){const L=w.querySelector(".lst");if(L){const n=C.tk.filter(tkOpen).length,nw=C.tk.filter(t=>tkOpen(t)&&!tkDone(t)).length;L.insertAdjacentHTML("afterbegin",pRow('data-sy="open"',"blue",picSvg("speech-balloon"),"Talk with the neighbours",n?nw?`${nw} new ${nw===1?"conversation":"conversations"}`:"Talk to them again":"Opens after the first story episode")+pRow('data-rc="open"',"or",picSvg("microphone"),"Hear yourself improve",rcDue()?S.rc&&S.rc.d?"Time for this month's recording":"Record the same text every month":`Last recorded ${rcDay(S.rc.d)}`))}}
+  if(S.view==="learn"){const v=w.querySelector(".vyh");if(v&&!stLadder()&&!w.querySelector(".syc1")){const c=stCur(),k=stNext(),x=stIt(k),g=Object.keys(stS()).length;v.insertAdjacentHTML("afterend",`<button class="syc1 stcd" data-sy="open"><span class="syt1">${picSvg(x.p)}</span><span class="vtx"><small lang="nl">Verhalen, stap ${c+1} van ${C.st.length}</small><b>${esc(x.e)}</b><span>${g?`${esc(C.st[c].e)}. ${Math.max(0,STN-stPt(c))} more ${STN-stPt(c)===1?"point":"points"} to the next step`:"A very short story to begin with"}</span></span>${PI.chev}</button>`)}else if(v&&!w.querySelector(".syc1")){const s=syS(),o=syOpen(),d=s.p>=C.sy.length,t=C.tk.find(x=>tkOpen(x)&&!tkDone(x));v.insertAdjacentHTML("afterend",`<button class="syc1 ${o?"":"q"}" data-sy="open"><span class="syt1">${syScene(d?"sea":C.sy[Math.min(s.p,C.sy.length-1)].s)}</span><span class="vtx"><small lang="nl">Het kleine deurtje</small><b>${o?s.p?`Episode ${s.p+1}: ${esc(C.sy[s.p].e)}`:"A story starts tonight":t?`${esc(SYW[t.w][1])} wants to talk`:d?"The little door":`Episode ${s.p+1} tomorrow`}</b><span>${o?s.p?esc(C.sy[s.p-1].c[1]):"A rented room, and a door that must stay shut":d?"Read it again, or talk to them":esc(C.sy[s.p-1].c[1])}</span></span>${PI.chev}</button>`)}}
+  if(S.view==="practice"&&!w.querySelector("[data-rc=open]")){const L=w.querySelector(".lst");if(L){const n=C.tk.filter(tkOpen).length,nw=C.tk.filter(t=>tkOpen(t)&&!tkDone(t)).length;L.insertAdjacentHTML("afterbegin",pRow('data-sy="open"',"blue",picSvg("speech-balloon"),"Stories and conversations",stLadder()?n&&nw?`${nw} new ${nw===1?"conversation":"conversations"} with the neighbours`:"Read or talk again":`Step ${stCur()+1} of ${C.st.length}: ${C.st[stCur()].e.toLowerCase()}`)+pRow('data-rc="open"',"or",picSvg("microphone"),"Hear yourself improve",rcDue()?S.rc&&S.rc.d?"Time for this month's recording":"Record the same text every month":`Last recorded ${rcDay(S.rc.d)}`))}}
   if(S.view==="puzzles"&&!w.querySelector(".msn")){const h=w.querySelector("h1,.h1"),t=h&&(h.parentElement===w?h:[...w.children].find(x=>x.contains(h)));t?t.insertAdjacentHTML("afterend",miCard()):w.insertAdjacentHTML("afterbegin",miCard())};
 };
 /* ---------- the lion on the phone's home screen (Android widget "De leeuw") ---------- */
