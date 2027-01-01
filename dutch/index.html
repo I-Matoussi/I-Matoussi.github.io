@@ -1341,6 +1341,15 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 .egd{margin-top:8px;font-size:.92rem}.egd summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
 .egd p{margin:4px 0;line-height:1.45}
 .foot .fmsg{max-height:calc(100dvh - 180px);overflow-y:auto;overscroll-behavior:contain}
+/* Tricky words: missed words come back in new sentences */
+.kind .vfm{display:inline-block;margin-left:8px;padding:4px 11px;border-radius:10px;background:var(--or);color:#fff;font:700 14px/1.3 Figtree,sans-serif}
+:root{--fmc:light-dark(#b8440a,#ffb27a)}
+.fmn{margin:10px 0 0;font-size:.92rem;font-weight:500;line-height:1.4}.fmn b{font-weight:800}
+.fdots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}.fdots i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;opacity:.55}.fdots i.on{background:currentColor;opacity:1}
+.fams{text-align:left}.fams>h3{margin-bottom:4px}.fams .note{margin:0 0 14px;text-align:left}
+.fams ul{list-style:none;margin:0 0 16px;padding:0}.fams li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1.5px solid var(--edge)}
+.fams li>b{font-size:1.06rem}.fams li>span.fd{color:var(--fmc);align-self:center;justify-self:end}.fams li>span.fe{color:var(--mute);font-size:.95rem}.fams li>span.fw{color:var(--mute);font-size:.88rem;text-align:right}
+.fams li>p{grid-column:1/-1;margin:3px 0 0;font-size:.95rem}.fams li>p small{display:block;color:var(--mute);font-size:.88rem}
 </style>
 </head>
 <body>
@@ -5532,24 +5541,28 @@ let BNK=null;
 function bank(){
   if(BNK)return BNK;const all=[],ix={};
   BG.forEach((g,u)=>{(g.m||[]).forEach((x,i)=>all.push({nl:x[0],en:x[1],u,i,m:1}));g.s.forEach((x,i)=>all.push({nl:g.full[i],en:x[3],u,i}))});
+  const seen=new Set(all.map(b=>norm(b.nl)));(C.an||[]).forEach(e=>[[e.o,e.e],...e.a.map((a,i)=>[a,(e.ae||[])[i]])].forEach(([nl,en])=>{if(en&&!seen.has(norm(nl))){seen.add(norm(nl));all.push({nl,en,u:-1,i:0,l:e.l})}}));
+  all.forEach(b=>{if(b.l==null)b.l=Math.max(0,["A1","A2","B1","B2"].indexOf(BG[b.u].l))});
   all.forEach((b,n)=>new Set(norm(b.nl).split(" ")).forEach(w=>(ix[w]=ix[w]||[]).push(n)));return BNK={all,ix};
 }
 const VCAP=[[0,25],[0,55],[15,79],[40,100],[55,100],[55,100]];
 const VRULE={conj:[0,2,4],jijinv:[1,2,4],time:[10],v2:[9,29,56],sep:[14,52],perf:[25,26],kofschip:[25,27],part:[72,98],vl:[95],sub:[29,34,35,57],er:[12,46],dt:[2,25],formal:[45,94],pas:[59,81],idiom:[77],reg:[45,94],disc:[80,82],acad:[79,86,91],cite:[84],pres:[67,85],prom:[85,94],poss:[3],neg:[15,53],comp:[28],prep:[50,65],rel:[48,61],conn:[29,57,66],zou:[31,43,60],refl:[33,92],indir:[35,63],adj:[13],lit:[84]};
+/* may this learner meet the sentence? the big course by unit, the rest by level */
+const inCap=(b,V)=>b.u>=0&&b.u<NB?b.u>=V.cap[0]&&b.u<V.cap[1]:b.l<=Math.max(0,Math.min(3,V.lv)),capped=(b,V)=>b.u>=0&&b.u<NB?b.u<V.cap[1]:b.l<=Math.max(0,Math.min(3,V.lv));
 const freshest=(a,used)=>{const b=a.filter(x=>!used.has(norm(x.nl)));if(!b.length)return null;const lo=Math.min(...b.map(x=>seenN(x.nl))),c=b.filter(x=>seenN(x.nl)===lo);return c[Math.floor(Math.random()*Math.min(c.length,6))]};
 function fromBank(t,r,V){
   const {all,ix}=bank(),[a,z]=V.cap;
   if(V.unit!=null&&!t.w)return freshest(shuffle(all.filter(b=>b.u===V.unit&&b.m)),V.used);
   if(r&&VRULE[r]&&!t.w){const us=VRULE[r].filter(u=>u<z);if(us.length){const x=freshest(shuffle(all.filter(b=>b.m&&us.includes(b.u))),V.used);if(x)return x}}
-  const sc={};norm(t.nl).split(" ").forEach(w=>{const l=ix[w];if(w.length<4||!l||l.length>260)return;l.forEach(n=>{const b=all[n];if(b.u>=a&&b.u<z)sc[n]=(sc[n]||0)+1/Math.sqrt(l.length)})});
+  const sc={};norm(t.nl).split(" ").forEach(w=>{const l=ix[w];if(w.length<4||!l||l.length>260)return;l.forEach(n=>{const b=all[n];if(inCap(b,V))sc[n]=(sc[n]||0)+1/Math.sqrt(l.length)})});
   const top=Object.keys(sc).sort((p,q)=>sc[q]-sc[p]).slice(0,8).map(n=>all[n]);return freshest(top,V.used);
 }
 /* a sentence that contains exactly this word */
-function withWord(nl,V){const w=norm(nl.replace(/^(de|het) /i,""));if(/ /.test(w)||w.length<3)return null;const {all,ix}=bank(),l=ix[w];if(!l)return null;const a=l.map(n=>all[n]).filter(b=>(V.unit!=null?b.u===V.unit:b.u<V.cap[1]));return freshest(shuffle(a),V.used)}
+function withWord(nl,V){const w=norm(nl.replace(/^(de|het|zich) /i,""));if(/ /.test(w)||w.length<3)return null;const a=famBank(famKey(w)).filter(b=>capped(b,V)),own=V.unit!=null&&Math.random()<.5?a.filter(b=>b.u===V.unit):[];return freshest(shuffle(own),V.used)||freshest(shuffle(a),V.used)}
 /* ---- new shapes for a sentence ---- */
 function wrong(t,key,V){const r=[],ok=x=>x&&x[key]&&!same(x[key],t[key])&&!same(x.en,t.en)&&!same(x.nl,t.nl)&&!r.some(y=>same(y,x[key]));
   shuffle(V.pool.filter(x=>!!x.w===!!t.w)).forEach(x=>{if(r.length<2&&ok(x))r.push(x[key])});
-  for(let i=0;r.length<2&&i<200;i++){const b=bank().all,x=b[Math.floor(Math.random()*b.length)];if(!t.w&&x.u<V.cap[1]&&Math.abs(x.nl.length-t.nl.length)<16&&ok(x))r.push(x[key])}return r}
+  for(let i=0;r.length<2&&i<200;i++){const b=bank().all,x=b[Math.floor(Math.random()*b.length)];if(!t.w&&capped(x,V)&&Math.abs(x.nl.length-t.nl.length)<16&&ok(x))r.push(x[key])}return r}
 function gapWord(t){const a=t.nl.split(" "),c=a.map((x,i)=>[x.replace(/[.,!?;:“”"]/g,""),i]).filter(([x,i])=>i&&/^[a-zà-ÿ]{4,}$/.test(x)&&a.filter(y=>norm(y)===norm(x)).length===1);if(!c.length)return null;const [w,i]=c[Math.floor(Math.random()*c.length)];return {w,src:a.map((x,j)=>j===i?x.replace(w,"____"):x).join(" ")}}
 const dot=a=>a.map(x=>x.replace(/\.$/,""));
 const SHAPE={
@@ -5571,8 +5584,8 @@ function sentence(t,not,V,only){for(const k of shuffle(only||["mean","say","hear
 /* ---- new shapes for a word ---- */
 function word(t,not,V){
   const L=[],noun=/^(de|het) \S+$/.test(t.nl),easy=!/[\/…(]/.test(t.nl)&&t.nl.split(" ").length<=2;
-  const sb=Math.random()<(V.unit!=null?.6:.5)&&withWord(t.nl,V);
-  if(sb){const w=norm(t.nl.replace(/^(de|het) /i,"")),a=sb.nl.split(" "),i=a.findIndex(x=>norm(x)===w);if(i>0){V.used.add(norm(sb.nl));const hit=a[i].replace(/[.,!?;:“”"]/g,"");const x=Math.random()<.6?{k:"type",h:"Write the missing word",src:a.map((y,j)=>j===i?y.replace(hit,"____"):y).join(" "),sub:sb.en,a:[hit],strict:true,full:sb.nl,tr:sb.en}:sentence(sb,"",V,["mean","say","build","listen"]);if(x){x.nw=1;return x}}}
+  const sb=Math.random()<.72&&withWord(t.nl,V);
+  if(sb){const w=norm(t.nl.replace(/^(de|het) /i,"")),a=sb.nl.split(" "),i=famAt(a,famKey(w));if(i>0){V.used.add(norm(sb.nl));const hit=a[i].replace(/[.,!?;:“”"]/g,"");const x=Math.random()<.6?{k:"type",h:"Write the missing word",src:a.map((y,j)=>j===i?y.replace(hit,"____"):y).join(" "),sub:sb.en,a:[hit],strict:true,full:sb.nl,tr:sb.en}:sentence(sb,"",V,["mean","say","build","listen"]);if(x){x.nw=1;return x}}}
   const o=k=>{const r=wrong(t,k,V);if(r.length<2){shuffle(Object.values(VOC)).some(v=>{if(!same(v.en,t.en)&&!same(v.nl,t.nl)&&!r.includes(v[k])&&v.lesson.lv<=V.lv)r.push(v[k]);return r.length===2})}return r};
   const D=V.did[norm(t.nl)]=V.did[norm(t.nl)]||[],ls=lastSh(t.nl),put=(k,f)=>{if(k!==not&&k!==ls&&!D.includes(k))L.push(()=>{D.push(k);return f()})};
   put("mean",()=>({k:"mc",q:"What does this mean?",say:t.nl,o:[t.en,...o("en")],a:0}));
@@ -6675,6 +6688,123 @@ function egShow(res){
   const n=egNote([nl,ex.say,ex.full].filter(Boolean).join(" "));
   if(n){EGS.add(n.i);if(EGS.size>30)EGS=new Set([n.i]);f.insertAdjacentHTML("beforeend",`<p class="cun"><b lang="nl">${esc(n.c[1])}</b>${esc(n.c[2])}</p>`)}
 }
+
+/* ===== Tricky words (Jan 2027): a mistake is traced to its main word, and that word returns in other sentences until it holds =====
+   S.wk[key] = {n label, e English, f times missed, st 0..4 steps held, d next day, s sentences already met, x the sentence missed, y its English}
+   key: a dictionary word, or "~u:g" for a sentence pattern, or "~r:rule" for a grammar rule */
+let FMX=null;
+function famIx(){
+  if(FMX)return FMX;const f=new Map(),by={};Object.entries(C.fam||{}).forEach(([w,x])=>{f.set(w,w)});Object.entries(C.fam||{}).forEach(([w,x])=>(x[2]||"").split(" ").forEach(y=>{if(y&&!f.has(y))f.set(y,w)}));
+  return FMX={f,by,done:false,cnt:{}};
+}
+const FPART=new Set("aan af bij dicht door goed in kennis klaar langs lang los mee mis na om onder open op over samen schoon tegen tekort terug toe uit vast vol voor weg".split(" "));
+const FSTOP=new Set("langs ik jij je hij zij ze wij we jullie mij hem haar ons hun hen zich mijn jouw zijn onze deze dit die dat wie wat waar wanneer waarom welk welke het een maar want dus als dan toen omdat hoewel terwijl zodat toch hier daar niet geen ook nog heel erg zeer aan uit van voor met bij naar over onder door tot tegen zonder ben bent was waren geweest hebben heeft hebt had hadden worden wordt werd werden geworden zal zullen zult zou zouden moet moeten mogen kan kunnen kunt willen gaan gaat komen komt kwam kwamen ging gingen doen doet deed laten laat iets niets iemand niemand alles iedereen alle elke ieder meer meest veel weinig even eens hoor andere ander zelf twee drie vier vijf jaar gewoon daarna daarom eerst samen steeds zoals".split(" "));
+function famKey(w){const t=norm(w),x=famIx();return x.f.get(t)||t}
+/* the main words of a sentence, each with the place where it stands */
+function famOf(nl){
+  const a=String(nl).split(/\s+/).map(norm),x=famIx(),r=[];
+  a.forEach((w,i)=>{if(w.length<3||FSTOP.has(w)||/\d/.test(w))return;let k=x.f.get(w);if(!k){if(w.length<4||/^[A-ZÀ-Ý]/.test(String(nl).split(/\s+/)[i])&&i)return;k=w}
+    for(let j=i+1;j<a.length;j++)if(FPART.has(a[j])&&C.fam&&C.fam[a[j]+k]){k=a[j]+k;break}
+    if(!r.some(q=>q.k===k))r.push({k,i})});return r}
+const famAt=(a,k)=>{const h=famOf(a.join(" ")).find(q=>q.k===k);return h?h.i:a.findIndex(x=>famKey(x)===k)};
+/* every sentence in the app that holds this word, in any of its forms */
+function famBank(k){
+  const X=famIx();if(!X.done){X.done=true;bank().all.forEach(b=>famOf(b.nl).forEach(q=>(X.by[q.k]=X.by[q.k]||[]).push(b)))}
+  return X.by[k]||[];
+}
+const fmW=()=>S.wk||(S.wk={}),FGAP=[0,1,3,7,16],FNEED=4,fmLv=()=>R&&R.li!=null&&LES[R.li]?LES[R.li].lv:R&&R.big?["A1","A2","B1","B2"].indexOf(BG[R.big.u].l):Math.min(3,curLv());
+const fmName=k=>{if(k[0]!=="~"){const f=(C.fam||{})[k];return f?f[0]:k}const r=/^~r:(.*)$/.exec(k);if(r)return C.rules[r[1]]?C.rules[r[1]].t:"";const g=BG[+k.slice(1).split(":")[0]];return g?g.g:""};
+const fmLeft=()=>Object.entries(S.wk||{}).filter(([k])=>fmCand(k,1).length||k[0]!=="~"),fmDue=()=>Object.entries(S.wk||{}).filter(([k,w])=>w.d<=today()).sort((a,b)=>a[1].st-b[1].st||b[1].f-a[1].f||(a[1].d<b[1].d?-1:1));
+/* sentences that can carry a key. loose=1 also takes ones met before */
+function fmCand(k,loose){
+  let L;const r=/^~r:(.*)$/.exec(k);if(r)L=bank().all.filter(b=>b.m&&(VRULE[r[1]]||[]).includes(b.u)&&(r[1]!=="v2"||!/^(Ik|Jij|Je|Hij|Zij|Ze|Wij|We|Jullie|U|De|Het|Een|Mijn|Er|Dat|Dit) /.test(b.nl)));else if(k[0]==="~"){const [u,g]=k.slice(1).split(":").map(Number);L=bank().all.filter(b=>b.m&&b.u===u);const own=L.filter(b=>BG[u].m[b.i][2]===g);if(own.length>2&&!loose)L=own.concat(L)}else L=famBank(k);
+  const w=fmW()[k];return loose||!w?L:L.filter(b=>!w.s.includes(hk(b.nl)));
+}
+/* one fresh sentence: close to the missed one at first, further away as the word settles */
+function fmPick(k,used){
+  const w=fmW()[k]||{st:0,s:[],x:""},lv=Math.max(0,fmLv()),mine=new Set(famOf(w.x||"").map(q=>q.k)),ok=b=>!used.has(norm(b.nl))&&b.en;
+  let L=fmCand(k).filter(b=>ok(b)&&b.l<=lv);if(!L.length)L=fmCand(k).filter(b=>ok(b)&&b.l<=lv+1);if(!L.length)L=fmCand(k,1).filter(b=>ok(b)&&b.l<=lv+1&&!same(b.nl,w.x||""));if(!L.length)return null;
+  const sc=L.map(b=>{const o=famOf(b.nl).filter(q=>q.k!==k),near=o.filter(q=>mine.has(q.k)).length,hard=o.filter(q=>fmW()[q.k]).length;
+    return {b,v:seenN(b.nl)*3+Math.abs(b.nl.split(" ").length-(5+w.st*2))*.35+(w.st<2?-near:near)*1.2+(w.st<2?hard:-hard*.5)+Math.abs(b.l-lv)*(w.st<1?.2:.7)+Math.random()*2.2}}).sort((a,b)=>a.v-b.v);
+  return sc[0].b;
+}
+/* the blank falls on the word itself */
+function fmGap(b,k,ear){const a=b.nl.split(" "),i=k[0]==="~"?-1:famAt(a,k);if(i<0)return null;const hit=a[i].replace(/[.,!?;:“”"]/g,"");if(!hit||a.filter(x=>norm(x)===norm(hit)).length>1)return null;
+  return {k:"type",h:ear?"Listen and write the missing word":"Write the missing word",src:a.map((y,j)=>j===i?y.replace(hit,"____"):y).join(" "),...(ear?{hearq:b.nl}:{}),sub:b.en,a:[hit],strict:true,full:b.nl,tr:b.en}}
+/* help first, then less and less: understand, fill in, build, write */
+function fmAsk(k,V,used){
+  const b=fmPick(k,used);if(!b)return null;used.add(norm(b.nl));const st=(fmW()[k]||{}).st||0,pat=k[0]==="~",G=e=>fmGap(b,k,e);
+  const say=canSpeak(),P=pat?[["mean","build"],["build","listen"],["build","say"],["build","dict"]]:[["mean","gap","hear"],["gap","ear","build"],["build","listen","gap"],["dict","build","say"]];
+  for(const s of [...shuffle(P[Math.min(3,st)]),"build","say","mean"]){if(!say&&/hear|ear|listen|dict/.test(s))continue;const x=s==="gap"?G(0):s==="ear"?G(1):SHAPE[s](b,V);if(x){x.shape=s;x.fam=k;x.gen=1;return x}}
+  return null;
+}
+/* which word went wrong? */
+function fmBlame(ex,raw,res){
+  if(ex.k==="match"||ex.k==="write"||ex.k==="real"||ex.own)return null;
+  if(raw.pic)return raw.w&&raw.w[1]?{ks:[famKey(raw.w[1].replace(/^(de|het) /,""))],nl:raw.w[3],en:raw.w[4]}:null;
+  if(ex.k==="gender")return {ks:[famKey(ex.w)],nl:"",en:""};
+  const nl=ansNl(ex),en=egMain(ex,nl);if(!nl)return null;
+  const A=famOf(nl),L=A.map(q=>q.k),pick=ks=>ks.filter(k=>k&&(famBank(k).length>1)).sort((a,b)=>(fmW()[b]?1:0)-(fmW()[a]?1:0)||famBank(a).length-famBank(b).length).slice(0,2);
+  const rule=()=>{const r=raw.r||ex.r;if(r&&(VRULE[r]||[]).length)return ["~r:"+r];const b=bank().all.find(b=>b.m&&b.nl===nl);return b?[`~${b.u}:${BG[b.u].m[b.i][2]}`]:[]};
+  if(!/ /.test(nl.replace(/^(de|het|zich|een) /,"")))return {ks:pick([famKey(nl.replace(/^(de|het|zich|een) /,""))]),nl:"",en};
+  if(ex.k==="type"&&ex.strict&&ex.full){const k=famOf(nl).find(q=>norm(nl.split(/\s+/)[q.i])===norm(ex.a[0]));return {ks:k?pick([k.k]):rule(),nl,en}}
+  if(ex.k==="mc"&&ex.blank){const g=norm(String(ex.o[ex.a])).split(" "),h=A.filter(q=>g.includes(norm(nl.split(/\s+/)[q.i]))).map(q=>q.k),wr=famOf(optSay(ex,R.ans!=null&&ex.o[R.ans]!=null?R.ans:0)).map(q=>q.k),d=h.filter(k=>!wr.includes(k));return {ks:d.length?pick(d):rule(),nl,en}}
+  const given=ex.k==="mc"?(optNl(ex)?ex.o[R.ans]:""):typeof R.ans==="string"?R.ans:Array.isArray(R.ans)?R.ans.join(" "):"",gs=famOf(given||"").map(q=>q.k);
+  const miss=L.filter(k=>!gs.includes(k));
+  if(ex.k!=="mc"&&given&&!miss.length)return {ks:rule(),nl,en};
+  return {ks:pick(miss.length?miss:L),nl,en};
+}
+const fmDots=st=>`<span class="fdots" role="img" aria-label="${st} of ${FNEED}">${[0,1,2,3].map(i=>`<i class="${i<st?"on":""}"></i>`).join("")}</span>`,fmIn=d=>{const n=Math.round((new Date(d+"T12:00")-new Date(today()+"T12:00"))/864e5);return n<=0?"today":n===1?"tomorrow":`in ${n} days`};
+function fmNote(res){
+  const ex=R.cur,raw=R.raw,W=fmW(),nl=ansNl(ex),out=[],nm=k=>k[0]==="~"?`The rule “${esc(fmName(k))}”`:`<b lang="nl">${esc(fmName(k))}</b>`;if(R.mode==="placement")return "";
+  /* an appeal or a change of mind takes the mistake back */
+  if(R.fmU&&R.fmU.pos===R.pos){if(!res.ok)return "";R.fmU.keys.forEach(([k,o])=>{if(o)W[k]=JSON.parse(o);else delete W[k]});if(R.fmU.add){const i=R.q.indexOf(R.fmU.add);if(i>R.pos){R.q.splice(i,1);R.total--}}R.fmU=null;save();return ""}
+  if(res.ok){
+    if(res.self&&ex.k!=="speak"||!nl)return "";const h=hk(nl),ks=raw.fam?[raw.fam]:famOf(nl).map(q=>q.k).filter(k=>W[k]);
+    for(const k of ks){const w=W[k];if(!w||w.s.includes(h)&&same(nl,w.x||""))continue;if(!w.s.includes(h)){w.s.push(h);if(w.s.length>40)w.s.shift()}
+      if(w.d>today())continue;w.st++;if(w.st>=FNEED){S.wkd=(S.wkd||0)+1;delete W[k];out.push(`${nm(k)} holds now: right in ${FNEED} different sentences.`)}else{w.d=addDays(FGAP[w.st]);if(raw.fam)out.push(`${nm(k)} ${fmDots(w.st)}<br>Back in another sentence ${fmIn(w.d)}.`)}}
+  }else{
+    const B=fmBlame(ex,raw,res);if(!B||!B.ks.length)return "";const old=B.ks.map(k=>[k,W[k]?JSON.stringify(W[k]):null]);
+    const keys=raw.fam?[raw.fam]:B.ks;if(raw.fam&&!old.some(o=>o[0]===raw.fam))old.push([raw.fam,W[raw.fam]?JSON.stringify(W[raw.fam]):null]);
+    keys.forEach(k=>{const w=W[k]||(W[k]={n:fmName(k),e:k[0]==="~"?"":((C.fam||{})[k]||[])[1]||"",f:0,st:0,s:[]});w.f++;w.st=0;w.d=today();if(nl&&nl.split(" ").length>2){w.x=nl;w.y=B.en||"";const h=hk(nl);if(!w.s.includes(h))w.s.push(h)}});
+    const all=Object.keys(W);if(all.length>120)all.sort((a,b)=>W[a].f-W[b].f||(W[a].d<W[b].d?-1:1)).slice(0,all.length-120).forEach(k=>delete W[k]);
+    let add=null;const k=keys[0];
+    if(requeue()&&!R.fmOff){R.fmC=R.fmC||{};const n=Object.values(R.fmC).reduce((a,b)=>a+b,0);
+      if((R.fmC[k]||0)<2&&n<6){const V=vOpts(R.q.filter(x=>x&&x.k!=="write"),{li:R.li,big:R.big,quiet:1});R.fmUsed=R.fmUsed||new Set(R.q.map(x=>{try{const t=aim(x);return t?norm(t.nl):""}catch(e){return ""}}));add=fmAsk(k,V,R.fmUsed);
+        if(add){R.fmC[k]=(R.fmC[k]||0)+1;R.q.splice(Math.min(R.pos+3,Math.max(R.pos+1,R.q.length-1)),0,add);R.total++}}}
+    R.fmU={pos:R.pos,keys:old,add};
+    if(add)out.push(`${nm(k)} comes back soon, in a new sentence.`);else out.push(`${nm(k)} is on your tricky list. You will meet it in new sentences.`);
+  }
+  save();return out.slice(0,2).map(t=>`<p class="fmn">${t}</p>`).join("");
+}
+const SFBF=showFeedback;showFeedback=function(res){
+  SFBF(res);try{if(!R||!R.cur||!S)return;const h=fmNote(res),f=h&&$("foot").querySelector(".fmsg>div");if(f){const c=f.querySelector(".cun");c?c.insertAdjacentHTML("beforebegin",h):f.insertAdjacentHTML("beforeend",h)}setBar()}catch(e){console.error("tricky words",e)}
+};
+const REXF=renderEx;renderEx=function(){
+  REXF();const x=R&&R.raw,k=$("ex")&&$("ex").querySelector(".kind");if(!x||!x.fam||!k)return;k.querySelectorAll(".vnw").forEach(e=>e.remove());k.insertAdjacentHTML("beforeend",` <b class="vfm">${x.fam[0]==="~"?"Tricky pattern · Lastig patroon":"Tricky word · Lastig woord"}</b>`);
+};
+/* every session carries a few due words from earlier mistakes, spread through it */
+const RUNF=startRun;startRun=function(mode,items,o){
+  o=o||{};const had=R;RUNF(mode,items,o);if(!R||R===had)return;R.fmOff=!!o.noan&&!o.fam;
+  if(o.fam||o.noan||o.scene||!["lesson","practice","drill"].includes(mode)||o.big&&o.big.l===9||/^Duel/.test(o.title||"")||R.q.length<6)return;
+  try{const due=fmDue();if(!due.length)return;const V=vOpts(R.q.filter(x=>x&&x.k!=="write"),{li:o.li,big:o.big,quiet:1}),used=new Set(R.q.map(x=>{const t=aim(x);return t?norm(t.nl):""})),n=Math.min(due.length,R.q.length<9?2:3),L=[];
+    for(const [k] of due){if(L.length>=n)break;const x=fmAsk(k,V,used);if(x)L.push(x)}
+    L.forEach((x,i)=>R.q.splice(Math.min(R.q.length,Math.round((i+1)*R.q.length/(L.length+1.4))),0,x));R.fmUsed=used;R.total=R.q.length;setBar()}catch(e){console.error("tricky words",e)}
+};
+/* a whole session of them: two new sentences a word, the missed sentence last */
+function fmDrill(){
+  const W=fmW(),all=[...fmDue(),...Object.entries(W).filter(([k,w])=>w.d>today()).sort((a,b)=>a[1].d<b[1].d?-1:1)].slice(0,6);if(!all.length)return;
+  R=null;const V=vOpts([],{quiet:1}),used=new Set(all.map(([k,w])=>norm(w.x||""))),A=[],B=[],Z=[];
+  all.forEach(([k,w])=>{const a=fmAsk(k,V,used);if(a)A.push(a);const b=fmAsk(k,V,used);if(b)B.push(b);
+    if(w.x&&w.y&&/ /.test(w.x)){const tw=anTwist(w.x,w.y),z=tw&&Math.random()<.5?tw:sentence({nl:w.x,en:w.y},"",V,["build","say","dict"]);if(z){z.gen=1;Z.push(z)}}});
+  const q=[...A,...B,...shuffle(Z).slice(0,4)];if(!q.length)return;closeModal();startRun("drill",q,{title:"Tricky words",own:1,noan:1,fam:1});R.fmOff=false;
+}
+function fmSheet(){
+  const L=Object.entries(fmW()).sort((a,b)=>(a[1].d<b[1].d?-1:a[1].d>b[1].d?1:b[1].f-a[1].f)),n=fmDue().length;
+  modal(`<div class="fams"><h3>Your tricky words<span class="bi" lang="nl">Jouw lastige woorden</span></h3><p class="note">${L.length?`Each one comes back in new sentences. Four right, on different days, and it leaves the list.${S.wkd?` ${S.wkd} ${S.wkd===1?"has":"have"} left already.`:""}`:"Nothing here. When you miss a sentence, its main word is added and returns in new sentences."}</p>${L.length?`<button class="btn wide" data-fam="go">Practise ${Math.min(6,L.length)} now</button><ul>${L.slice(0,40).map(([k,w])=>`<li><b ${k[0]==="~"?"":'lang="nl"'}>${esc(fmName(k)||w.n)}</b><span class="fd">${fmDots(w.st)}</span><span class="fe">${esc(w.e||(k[0]==="~"?"Word order or grammar":""))}</span><span class="fw">${w.d<=today()?"ready now":"back "+fmIn(w.d)}</span>${w.x?`<p lang="nl">${esc(w.x)}<small lang="en">${esc(w.y||"")}</small></p>`:""}</li>`).join("")}</ul>`:""}</div>`);
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fam]");if(!b||!S)return;b.dataset.fam==="go"?fmDrill():fmSheet()});
+const RENF=render;render=function(){RENF();if(!C||!S||!C.fam||S.view!=="practice"||document.querySelector('[data-fam="list"]'))return;const L=document.querySelectorAll("#view .lst")[0];if(!L)return;const n=Object.keys(S.wk||{}).length,d=fmDue().length;L.insertAdjacentHTML("afterbegin",pRow('data-fam="list"',"or",picSvg("bullseye"),"Your tricky words",n?`${n} on the list, ${d} ready now`:"Words you miss return in new sentences"))};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
