@@ -1350,6 +1350,46 @@ section.land{--g:light-dark(color-mix(in srgb,var(--c) 7%,#edf3e4),color-mix(in 
 .fams ul{list-style:none;margin:0 0 16px;padding:0}.fams li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:11px 0;border-top:1.5px solid var(--edge)}
 .fams li>b{font-size:1.06rem}.fams li>span.fd{color:var(--fmc);align-self:center;justify-self:end}.fams li>span.fe{color:var(--mute);font-size:.95rem}.fams li>span.fw{color:var(--mute);font-size:.88rem;text-align:right}
 .fams li>p{grid-column:1/-1;margin:3px 0 0;font-size:.95rem}.fams li>p small{display:block;color:var(--mute);font-size:.88rem}
+/* ===== Today's voyage ===== */
+.vcs{display:block;width:100%;height:auto;border-radius:4%/5%}.vcn{font-family:"Gabarito",Figtree,sans-serif;font-weight:800;font-size:29px;letter-spacing:-.02em;fill:#fff}
+/* home card */
+.vyh{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px;width:100%;padding:0 0 16px;margin:2px 0 18px;text-align:left;font:inherit;color:#fff;background:#1d3687;border:0;border-radius:28px;overflow:hidden;cursor:pointer;box-shadow:0 5px 0 #122560,0 16px 30px -14px rgba(20,32,62,.5)}
+.vyh:active{transform:translateY(3px);box-shadow:0 2px 0 #122560}.vyh>.vmap{grid-column:1/-1;margin-bottom:14px}.vyh .vtx{padding-left:20px;min-width:0}.vyh .vtx small{display:block;font-size:14px;opacity:.85}.vyh .vtx b{display:block;font:800 25px/1.08 "Gabarito",Figtree,sans-serif;letter-spacing:-.025em;text-wrap:balance}.vyh .vtx>span{display:block;font-size:15.5px;margin-top:3px;opacity:.92}
+.vgob{margin-right:18px;background:var(--or);color:#fff;font:800 17px/1 "Gabarito",Figtree,sans-serif;padding:15px 20px;border-radius:16px;box-shadow:0 4px 0 #a33c06}
+.vyh.dn1{grid-template-columns:96px 1fr 22px;padding:10px 16px 10px 10px;background:var(--card);color:var(--ink);border:1.5px solid var(--edge);box-shadow:none;border-radius:22px}.vyh.dn1 .vtx{padding:0}.vyh.dn1 .vtx b{font-size:19px}.vyh.dn1 .vtx>span{color:var(--mute)}.vyh.dn1>svg{width:20px;height:20px;color:var(--mute)}
+/* the map */
+.vmap{display:block;width:100%;height:auto}.vld{fill:#9fd18b}.vst{fill:#86c275}.vq{fill:none;stroke:#fff3dc;stroke-width:31;stroke-linecap:round}.vw{fill:none;stroke:#4b9fc9;stroke-width:23;stroke-linecap:round}.vp{fill:#fff;stroke:#17203a;stroke-width:3.500}.vp.on{fill:#ffc93c}
+.vbb{animation:vbob 2.6s ease-in-out infinite}@keyframes vbob{50%{transform:translateY(-2.500px) rotate(1.500deg)}}
+[data-tod=dusk] .vld{fill:#b5bd6e}[data-tod=dusk] .vst{fill:#9dab5c}[data-tod=dusk] .vw{stroke:#6a62b5}[data-tod=dawn] .vld{fill:#e3cf95}[data-tod=dawn] .vst{fill:#d3ba79}
+[data-tod=night] .vld{fill:#2c4a78}[data-tod=night] .vst{fill:#264069}[data-tod=night] .vw{stroke:#15245c}[data-tod=night] .vq{stroke:#8d9cc4}
+/* real time of day above the houses */
+@media(prefers-color-scheme:light){:root:not([data-theme=dark])[data-tod=dusk] .pano .sky{fill:#ffb98f}:root:not([data-theme=dark])[data-tod=dawn] .pano .sky{fill:#ffdcb8}:root:not([data-theme=dark])[data-tod=night] .pano .sky{fill:#27397f}:root:not([data-theme=dark])[data-tod=night] .pano .haze{opacity:.12}:root:not([data-theme=dark])[data-tod=night] .pano .wat{fill:#1c2d6b}:root:not([data-theme=dark])[data-tod=night] .pano .hill{fill:#22336f}}
+/* full screen */
+#voy{position:fixed;inset:0;z-index:16;background:var(--bg);display:flex;flex-direction:column}
+.vtp{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}.vtp b{font:800 18px "Gabarito",Figtree,sans-serif}.vtp .x{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;color:var(--mute);cursor:pointer}.vtp .x svg{width:24px}
+.vsc{flex:1;overflow:auto;overscroll-behavior:contain}.vsc>.vmap{max-width:640px;margin:0 auto}.vin{max-width:520px;margin:0 auto;padding:22px 20px calc(28px + env(safe-area-inset-bottom,0px))}
+#voy h1{font:800 34px/1.02 "Gabarito",Figtree,sans-serif;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}#voy h1 span{display:block;font:500 17px/1.3 Figtree,sans-serif;letter-spacing:0;color:var(--mute);margin-top:6px}.vl{color:var(--mute);font-size:16.5px;margin:0 0 18px}.vt{text-align:center;margin:16px 0 0;font-size:15px}#voy .btn.wide{width:100%;margin-top:12px}
+.vch{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vch button{display:block;width:100%;padding:7px 7px 14px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--edge);border-bottom-width:5px;border-radius:20px;vertical-align:top;cursor:pointer;transition:transform .16s}.vch button:active{transform:translateY(3px)}.vch .vcs{border-radius:13px}.vch span{display:block;font-size:15.5px;line-height:1.4;color:var(--mute);padding:12px 8px 0}.vch span b{display:block;font:800 20px/1.2 "Gabarito",Figtree,sans-serif;color:var(--ink)}.vch em{display:block;font-style:normal;font-weight:600;font-size:15px;line-height:1.3;padding:10px 7px 0}.vch button{display:flex!important;flex-direction:column}
+.vls{list-style:none;margin:0 0 10px;padding:0}.vls li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:11px 0;position:relative}.vls li+li::before{content:"";position:absolute;left:18.500px;top:-13px;height:26px;border-left:3px dotted var(--edge)}.vls i{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;font:800 18px "Gabarito",Figtree,sans-serif;background:light-dark(#e6edfb,#1d2850);color:var(--mute);position:relative}.vls i svg{width:20px;height:20px}.vls .on i{background:#0f7c7a;color:#fff}.vls .now i{background:var(--or);color:#fff}.vls b{font-size:18px;display:block}.vls span{font-size:15px;color:var(--mute)}.vls li:not(.now):not(.on) b{color:var(--mute)}
+/* postcard */
+.vfl{margin:14px 0 16px;transform-origin:center}.vfl.ar{animation:varr .7s cubic-bezier(.2,1.2,.3,1)}@keyframes varr{from{transform:translateY(60px) rotate(-7deg) scale(.8);opacity:0}}
+.vf1{display:block;width:100%;padding:9px;background:#fff;border:0;border-radius:12px;box-shadow:0 14px 30px -10px rgba(20,32,62,.45);cursor:pointer}.vf1[hidden],.vf2[hidden]{display:none}
+.vf2{background:#fffaf0;color:#17203a;border-radius:12px;padding:20px;box-shadow:0 14px 30px -10px rgba(20,32,62,.45);min-height:220px}.vf2 p{margin:0 0 8px;font-size:19px;line-height:1.4;font-weight:700}.vf2 .ve{font-size:16px;font-weight:500;color:#4d5975}.vf2 .vfct{font-size:15px;font-weight:500;border-top:2px solid #e4d9c2;padding-top:12px;margin-top:14px}.vfb{display:flex;gap:10px;margin-top:14px}.vf2 .btn{color:#17203a;background:#fff;border-color:#d6cbb4}
+.vgn{list-style:none;margin:0 0 6px;padding:0}.vgn li{padding:10px 2px;border-top:1.5px solid var(--line);font-size:16.500px}.vgn b{font:800 20px "Gabarito",Figtree,sans-serif;color:light-dark(#0f7c7a,#6fd3c8)}
+/* album */
+.valc{display:grid;grid-template-columns:128px 1fr 22px;gap:16px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--edge);border-bottom-width:4px;border-radius:24px;padding:16px;margin:14px 0;cursor:pointer}.valc>svg{width:20px;height:20px;color:var(--mute)}.valc .vtx b{display:block;font:800 20px "Gabarito",Figtree,sans-serif}.valc .vtx span{color:var(--mute);font-size:15.500px}
+.vfan{position:relative;height:84px;display:block}.vfan>span{position:absolute;width:88px;left:20px;top:6px;padding:3px;background:#fff;border-radius:7px;box-shadow:0 3px 9px rgba(20,32,62,.28)}.vfan>span:nth-child(1){transform:rotate(-11deg) translateX(-15px)}.vfan>span:nth-child(3){transform:rotate(9deg) translateX(15px)}.vgh .vcs{opacity:.35;filter:grayscale(1)}
+.valb .vgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.valb .vgr button{padding:3px;background:#fff;border:0;border-radius:8px;box-shadow:0 3px 9px rgba(20,32,62,.22);cursor:pointer}.vno{display:grid;place-items:center;text-align:center;aspect-ratio:360/300;border:2px dashed var(--edge);border-radius:8px;color:var(--mute);font-size:13.500px;padding:4px;overflow-wrap:anywhere}.vno b{font-weight:600}
+@media(min-width:700px){.valb .vgr{grid-template-columns:repeat(4,1fr)}.vin:has(.vch){max-width:760px}}
+/* water above the questions */
+#vyb{flex:none;height:84px;overflow:hidden;max-width:1040px;width:100%;margin:0 auto 4px}#vyb svg{display:block;width:100%;height:100%}@media(min-width:900px){#vyb{border-radius:20px;height:112px;max-width:520px}}@media(max-height:690px){#vyb{height:56px}}
+.vsk{fill:light-dark(#dcebfa,#1b2650)}.vwa{fill:#4b9fc9}.vmv,.vlv{transition:transform .9s cubic-bezier(.35,0,.2,1)}.vsk+g{}#vyb .vgo{}
+/* the progress bar is a canal: a small boat rides at its head */
+#lesson .ltop .bar{overflow:visible;position:relative;background:light-dark(#cfe2f4,#22305e)}#pbar{position:relative;border-radius:9px;min-width:14px}#pbar::after{content:"";position:absolute;right:-15px;bottom:5px;width:32px;height:25px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 25'%3E%3Cpath d='M15 1v15H5z' fill='%23fff' stroke='%2317203a' stroke-width='1.500'/%3E%3Cpath d='M17.500 4v12h9z' fill='%23ffc93c' stroke='%2317203a' stroke-width='1.500'/%3E%3Cpath d='M1 17h30l-5 7H6z' fill='%231d3687' stroke='%23fff' stroke-width='1.500'/%3E%3C/svg%3E") center/contain no-repeat}
+/* finish */
+.vmr{width:100%;margin-top:12px}.vmr summary{cursor:pointer;font-weight:700;color:var(--link);min-height:44px;display:flex;align-items:center;justify-content:center;list-style:none}.vmr summary::-webkit-details-marker{display:none}.vmr summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2.500px 2.500px 0;transform:rotate(45deg) translate(-1px,-1px);margin-left:10px}.vmr[open] summary::after{transform:rotate(-135deg)}
+body:has(#exw .done) .toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+@media(prefers-reduced-motion:reduce){.vbb,.vfl.ar{animation:none}.vmv,.vlv{transition:none}}
 </style>
 </head>
 <body>
@@ -6805,6 +6845,175 @@ function fmSheet(){
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-fam]");if(!b||!S)return;b.dataset.fam==="go"?fmDrill():fmSheet()});
 const RENF=render;render=function(){RENF();if(!C||!S||!C.fam||S.view!=="practice"||document.querySelector('[data-fam="list"]'))return;const L=document.querySelectorAll("#view .lst")[0];if(!L)return;const n=Object.keys(S.wk||{}).length,d=fmDue().length;L.insertAdjacentHTML("afterbegin",pRow('data-fam="list"',"or",picSvg("bullseye"),"Your tricky words",n?`${n} on the list, ${d} ready now`:"Words you miss return in new sentences"))};
+
+/* ===== Today's voyage (Jan 2027): one short trip a day, in three legs, to a place you choose. It ends, and then the day is done. ===== */
+/* ---- postcards: one drawing kit, twenty-four places ---- */
+const VMO={
+  dom:(c,d)=>`<path d="M-20 0V-62H20V0z" fill="${c}"/><path d="M-15 -62V-112H15V-62z" fill="${c}"/><path d="M-11 -112V-136H11V-112z" fill="${d}"/><path d="M-12 -136L0 -170L12 -136z" fill="${d}"/><path d="M-20 -62h40M-15 -112h30" stroke="#fff" stroke-width="3" opacity=".8"/>${[-9,0,9].map(x=>`<path d="M${x-2.500} -70v-28a2.500 2.500 0 015 0v28z" fill="${Q.ink}" opacity=".55"/><path d="M${x-2.500} -10v-36a2.500 2.500 0 015 0v36z" fill="${Q.ink}" opacity=".45"/>`).join("")}<path d="M0 -170v-10" stroke="${Q.gold}" stroke-width="2.500"/>`,
+  cubes:()=>[0,1,2,3].map(i=>`<g transform="translate(${i*34-51} 0)"><path d="M-6 0v-28h12V0z" fill="#9aa7c4"/><path d="M0 -74L22 -58L0 -42L-22 -58z" fill="#ffe27a"/><path d="M-22 -58L0 -42V-16L-22 -34z" fill="${Q.gold}"/><path d="M22 -58L0 -42V-16L22 -34z" fill="#d79a13"/><path d="M-15 -47l9 7v9l-9 -7zM15 -47l-9 7v9l9 -7z" fill="${Q.ink}" opacity=".75"/></g>`).join(""),
+  cable:()=>`<path d="M-120 0H150" stroke="#fff" stroke-width="6"/><path d="M-8 6L10 -118L2 -60L14 6z" fill="#fff"/>${[20,40,60,80,100,120,140].map((x,i)=>`<path d="M9 ${-112+i*6}L${x} 0" stroke="#fff" stroke-width="1.600" opacity=".85"/>`).join("")}<path d="M9 -114L-60 0M8 -100L-60 0" stroke="#fff" stroke-width="2.600"/>`,
+  arches:(c,n)=>{let o=`<path d="M${-n*25-8} -30H${n*25+8}V-20H${-n*25-8}z" fill="${c}"/>`;for(let i=0;i<n;i++){const x=-n*25+i*50;o+=`<path d="M${x-4} -22h58V6h-10v-4a19 19 0 00-38 0v4h-10z" fill="${c}"/>`}return o+`<path d="M${-n*25-8} -31H${n*25+8}" stroke="#fff" stroke-width="3" opacity=".75"/>`},
+  hump:c=>`<path d="M-64 6Q0 -58 64 6H46Q0 -36 -46 6z" fill="${c}"/><path d="M-62 -10Q0 -74 62 -10" fill="none" stroke="#fff" stroke-width="3"/>${[-44,-22,0,22,44].map(x=>`<path d="M${x} ${-26+Math.abs(x)*.34}v-16" stroke="#fff" stroke-width="2.600"/>`).join("")}`,
+  punt:c=>`<path d="M-36 0h72l-9 11h-54z" fill="${c}"/><path d="M-36 0h72" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-10 0v-7h18v7" fill="${Q.cream}"/>`,
+  thatch:()=>`<path d="M-34 0v-28h68V0z" fill="${Q.cream}"/><path d="M-46 -24Q-34 -66 -14 -68H14Q34 -66 46 -24Q0 -34 -46 -24z" fill="#a9743a"/><path d="M-16 -68h32l-3 6h-26z" fill="#7d5226"/><path d="M-6 0v-19h12V0z" fill="${Q.teald}"/><rect x="-26" y="-20" width="12" height="11" fill="${Q.glass}" stroke="${Q.teald}" stroke-width="2"/><rect x="14" y="-20" width="12" height="11" fill="${Q.gold}" stroke="${Q.teald}" stroke-width="2"/>`,
+  pier:()=>`<path d="M-80 -16H90v6H-80z" fill="#fff"/>${[-70,-46,-22,2,26,50,74].map(x=>`<path d="M${x} -12V14" stroke="#fff" stroke-width="4"/>`).join("")}<path d="M50 -16v-16q16 -16 32 0v16z" fill="${Q.or}"/><g transform="translate(8 -56)"><circle r="36" fill="none" stroke="#fff" stroke-width="3.500"/>${[0,30,60,90,120,150].map(a=>`<path transform="rotate(${a})" d="M-36 0H36" stroke="#fff" stroke-width="1.600"/>`).join("")}${[0,45,90,135,180,225,270,315].map((a,i)=>`<circle cx="${(36*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(36*Math.sin(a*Math.PI/180)).toFixed(1)}" r="5" fill="${[Q.tul,Q.gold,Q.teal,Q.orl][i%4]}"/>`).join("")}<path d="M0 0L-16 40M0 0L16 40" stroke="#fff" stroke-width="3.500"/></g>`,
+  cheese:()=>`<path d="M-56 0h112l-8 -8h-96z" fill="${Q.ord}"/>${[[-32,-18],[-4,-18],[24,-18],[-18,-36],[10,-36]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="10" fill="${Q.gold}"/><ellipse cx="${x}" cy="${y-3}" rx="15" ry="8" fill="#ffe27a"/>`).join("")}`,
+  poem:()=>`<path d="M-46 0V-84L0 -112L46 -84V0z" fill="#b45a3c"/><rect x="-32" y="-78" width="64" height="66" rx="2" fill="${Q.cream}"/>${[46,34,50,40,28].map((w,i)=>`<path d="M-25 ${-67+i*11}h${w}" stroke="${Q.ink}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`).join("")}`,
+  belf:c=>`<path d="M-58 0V-34H58V0z" fill="${Q.ord}"/><path d="M-58 -34L-50 -46H50L58 -34z" fill="${Q.blued}"/><path d="M-17 0V-92H17V0z" fill="${c}"/><path d="M-13 -92V-122H13V-92z" fill="${c}"/><path d="M-17 -92h34M-13 -122h26" stroke="#fff" stroke-width="3" opacity=".85"/><path d="M-10 -122l3 -14h14l3 14z" fill="${Q.blued}"/><circle cy="-76" r="8" fill="#fff" stroke="${Q.ink}" stroke-width="2"/><path d="M0 -76v-5M0 -76h4" stroke="${Q.ink}" stroke-width="1.800"/>`,
+  town:()=>`<path d="M-34 0V-70H34V0z" fill="#b9c3d8"/><path d="M-34 -70h6v-9h7v-9h7v-10h7v-9h14v9h7v10h7v9h7v9h6z" fill="#b9c3d8"/><path d="M-34 -70H34" stroke="#fff" stroke-width="2.500"/>${[-24,-8,8,24].map(x=>`<rect x="${x-5}" y="-60" width="10" height="17" rx="1" fill="${Q.gold}" stroke="#fff" stroke-width="2"/><rect x="${x-5}" y="-32" width="10" height="13" rx="1" fill="${Q.gold}" stroke="#fff" stroke-width="2"/>`).join("")}<path d="M-7 0v-14h14V0z" fill="${Q.ink}"/><path d="M0 -107v-16" stroke="${Q.ink}" stroke-width="2"/><path d="M-36 -70v-22l-5 0l7 -14l7 14h-5v22M36 -70v-22h5l-7 -14l-7 14h5v22" fill="${Q.tul}"/>`,
+  wood:c=>`<path d="M-24 0V-40H24V0z" fill="${c}"/><path d="M-24 -40L0 -72L24 -40z" fill="${c}"/><path d="M-24 -30H24M-24 -20H24M-24 -10H24M-16 -50H16" stroke="#fff" stroke-width="1" opacity=".35"/><path d="M-28 -38L0 -76L28 -38" fill="none" stroke="#fff" stroke-width="4"/><path d="M-24 0V-40M24 0V-40" stroke="#fff" stroke-width="3"/><rect x="-15" y="-32" width="11" height="14" fill="${Q.gold}" stroke="#fff" stroke-width="2.500"/><rect x="4" y="-32" width="11" height="14" fill="${Q.glass}" stroke="#fff" stroke-width="2.500"/>`,
+  bunt:()=>{let o=`<path d="M-10 62Q90 96 185 66T370 62" fill="none" stroke="${Q.ink}" stroke-width="2"/>`;for(let i=0;i<15;i++){const x=i*25,y=64+Math.abs(Math.sin(i/7.200*Math.PI))*16;o+=`<path d="M${x} ${y.toFixed(1)}h17l-8.500 18z" fill="${[Q.tul,Q.gold,Q.teal,Q.or,Q.vio][i%5]}"/>`}return o},
+  swan:()=>`<path d="M-15 0q-4 -12 10 -12q12 0 14 5q3 -3 1 -12q-2 -9 5 -10q6 0 7 5l-6 1q1 16 -4 23z" fill="#fff"/><path d="M18 -25l7 1l-6 3z" fill="${Q.or}"/>`,
+  birch:()=>`<path d="M-3 0V-56h6V0z" fill="#fff"/><path d="M-3 -14h4M0 -30h3M-3 -42h4" stroke="${Q.ink}" stroke-width="2"/><ellipse cy="-62" rx="20" ry="26" fill="${Q.orl}"/><ellipse cx="6" cy="-70" rx="9" ry="12" fill="#fff" opacity=".2"/>`,
+  sail:c=>`<path d="M-24 0h48l-7 10h-34z" fill="${c}"/><path d="M0 0V-50" stroke="${Q.ink}" stroke-width="2.500"/><path d="M3 -48Q26 -26 24 -5H3z" fill="#fff"/><path d="M-3 -40Q-17 -20 -17 -5H-3z" fill="${Q.cream}"/>`
+};
+const VSKYS={day:["#8fc9ee","#e4f3fb"],dawn:["#f6a77c","#ffe3bd"],dusk:["#5b3f9e","#ff8a5c"],night:["#101b46","#31458f"],snow:["#a9bfdb","#eef4fb"],grey:["#8aa3b8","#dfe8ee"],warm:["#ffb648","#ffe9b5"],pink:["#e2679a","#ffd0c2"],mint:["#4fb0a5","#d8f2e4"]};
+/* sky, ground, then [motif, x, y, scale] */
+const vPt=(f,x,y,s)=>at(x,y,s||1,typeof f==="function"?f():f),VCA={
+ zaan:["day","water",()=>vPt(mill,62,152,1.05)+vPt(mill,148,152,.82)+vPt(mill,216,152,.66)+vPt(()=>VMO.wood(Q.teald),292,152,.95)+vPt(()=>VMO.wood(Q.teal),338,152,.8)+vPt(tourB,120,186,.9)],
+ keuk:["day","field",()=>vPt(mill,300,150,.8)+vPt(()=>tree(Q.teal,90),40,150,.5)+[[Q.tul,166],[Q.gold,186],[Q.vio,208],[Q.or,232]].map(([c,y],r)=>{let o=`<path d="M0 ${y}H360" stroke="${Q.teal}" stroke-width="${9+r*2}"/>`;for(let i=0;i<22;i++){const z=.75+r*.28,x=i*(16+r*3)+r*5;if(x<366)o+=`<path transform="translate(${x} ${y-3}) scale(${z})" d="M-5 -13q0 12 5 12t5 -12l-3 3.500l-2 -5l-2 5z" fill="${c}"/>`}return o}).join("")],
+ giet:["mint","water",()=>vPt(()=>tree(Q.teal,110),22,152,.8)+vPt(VMO.thatch,86,152,1)+vPt(VMO.thatch,286,152,1)+vPt(()=>tree(Q.teall,110),342,152,.8)+vPt(()=>VMO.hump(Q.ord),186,160,1)+vPt(()=>VMO.punt(Q.tul),196,196,1.15)],
+ kind:["dusk","water",()=>[[40,.62],[98,.74],[172,.9],[270,1.12]].map(([x,s])=>vPt(mill,x,152,s)).join("")],
+ rott:["grey","water",()=>vPt(()=>`<path d="M-20 0V-96H20V0z" fill="#56709a"/><path d="M24 0V-72H52V0z" fill="#6f88ae"/><path d="M-52 0V-60H-24V0z" fill="#48608a"/>`,322,152,1)+vPt(VMO.cable,120,152,1)+vPt(VMO.cubes,250,152,.7)+vPt(tourB,60,188,1)],
+ sche:["warm","beach",()=>vPt(VMO.pier,238,160,1)+pcs("beach-with-umbrella",34,164,62)+pcs("fish",128,186,40)],
+ texe:["day","grass",()=>vPt(lighth,286,154,1.1)+[[40,196,1.5],[104,180,1.1],[158,206,1.6],[220,188,1.1]].map(([x,y,s])=>vPt(sheep,x,y,s)).join("")],
+ alkm:["day","street",()=>vPt(()=>row([Q.or,Q.blue,Q.teal,Q.orl,Q.tul],2),96,156,1)+vPt(()=>VMO.belf(Q.orl),270,156,.86)+vPt(VMO.cheese,116,210,1.15)+vPt(VMO.cheese,262,218,1)],
+ leid:["dawn","water",()=>vPt(mill,52,152,1)+vPt(VMO.poem,166,152,1)+vPt(()=>row([Q.blue,Q.or,Q.teal],1),286,152,.95)+vPt(()=>VMO.punt(Q.vio),110,190,1)],
+ utre:["day","water",()=>vPt(()=>row([Q.tul,Q.orl,Q.blue],0),62,152,.85)+vPt(()=>VMO.dom("#c9a27a","#a67c55"),180,152,.84)+vPt(()=>row([Q.teal,Q.or,Q.vio],2),296,152,.85)+vPt(()=>VMO.arches("#b45a3c",2),180,166,.8)],
+ delf:["blue","water",()=>vPt(mill,58,152,.9)+vPt(()=>row([Q.blue,Q.blued,Q.bluel],1),160,152,.95)+vPt(()=>VMO.dom(Q.blue,Q.blued),256,152,.72)+vPt(()=>VMO.sail(Q.blued),316,182,1)+vPt(tourB,90,188,.9)],
+ maas:["warm","water",()=>vPt(()=>row([Q.ord,Q.orl,Q.tul],1),58,140,.72)+vPt(()=>VMO.dom("#d9b38a","#b07d4f"),268,142,.5)+vPt(()=>VMO.dom("#d9b38a","#b07d4f"),300,142,.5)+vPt(()=>VMO.arches("#9a6a48",7),180,176,1)],
+ denh:["day","water",()=>vPt(museum,112,152,1.05)+vPt(()=>VMO.dom("#b45a3c",Q.blued),248,152,.62)+vPt(()=>`<path d="M-50 0V-44H60V0z" fill="#b45a3c"/><path d="M-54 -44L-44 -62H54L64 -44z" fill="${Q.blued}"/>${[-36,-16,4,24,44].map(x=>`<rect x="${x-5}" y="-34" width="10" height="18" rx="5" fill="${Q.glass}"/>`).join("")}`,300,152,.95)+vPt(flagN,180,152,1)+vPt(VMO.swan,70,190,1)],
+ gron:["day","street",()=>vPt(()=>row([Q.teal,Q.orl,Q.blue],3),64,156,.9)+vPt(()=>VMO.dom("#b8bfcc","#7b879f"),190,156,.82)+vPt(()=>row([Q.vio,Q.or,Q.teall],1),304,156,.9)+pcs("bicycle",34,172,54)+pcs("bicycle",118,184,54)+pcs("bicycle",262,176,54)],
+ goud:["night","street",()=>vPt(VMO.town,180,160,1)+vPt(()=>row([Q.tul,Q.blue,Q.teal],1),60,156,.85)+vPt(()=>row([Q.orl,Q.vio,Q.or],2),304,156,.85)+pcs("waffle",42,178,50)+[132,164,200,232].map(x=>pcs("candle",x-14,186,30)).join("")],
+ amst:["night","water",()=>vPt(()=>row([Q.tul,Q.orl,Q.teal,Q.blue],0),78,152,.98)+vPt(()=>row([Q.vio,Q.or,Q.sea,Q.ord],2),286,152,.98)+vPt(()=>VMO.hump("#7a4a38"),182,160,1)+[-44,-22,0,22,44].map(x=>`<circle cx="${182+x}" cy="${118+Math.abs(x)*.34}" r="2.600" fill="${Q.gold}"/>`).join("")+vPt(tourB,110,190,1)],
+ afsl:["grey","sea",()=>`<path d="M0 156L360 138V150L0 182z" fill="${Q.teal}"/><path d="M0 166L360 142V145L0 174z" fill="#5d6b84"/><path d="M0 170L360 143.500" stroke="#fff" stroke-width="1.400" stroke-dasharray="9 8"/>`+vPt(()=>turb(118),296,142,.7)+vPt(()=>turb(118),244,146,.84)+vPt(()=>turb(118),170,150,1)+pcs("bicycle",52,126,46)+vPt(()=>VMO.sail(Q.tul),290,206,1)],
+ hind:["snow","ice",()=>vPt(()=>row([Q.teal,Q.or,Q.blue],2),64,152,.85)+vPt(()=>VMO.dom("#b45a3c",Q.blued),152,152,.52)+vPt(()=>VMO.wood(Q.vio),300,152,1)+vPt(flagN,236,152,1.1)+pcs("ice-skate",150,172,56)+pcs("hot-beverage",288,178,40)],
+ nijm:["dawn","water",()=>`<path d="M40 150Q180 20 320 150" fill="none" stroke="#fff" stroke-width="9"/><path d="M40 150Q180 20 320 150" fill="none" stroke="${Q.sea}" stroke-width="3"/>${[80,110,140,170,200,230,260,290].map(x=>`<path d="M${x} 148V${(150-130*(1-Math.pow((x-180)/140,2))*.5).toFixed(0)}" stroke="#fff" stroke-width="2.200"/>`).join("")}<path d="M0 146H360v9H0z" fill="${Q.sea}"/>`+pcs("running-shoe",40,172,46)+vPt(tourB,210,194,1)],
+ bosc:["pink","street",()=>vPt(()=>row([Q.or,Q.teal,Q.orl,Q.blue],1),84,156,1)+vPt(()=>VMO.dom("#e8dcc8","#b9a88c"),214,156,.7)+vPt(()=>row([Q.vio,Q.gold,Q.tul],2),304,156,.95)+VMO.bunt()+pcs("performing-arts",64,176,50)+pcs("balloon",160,170,48)+pcs("crown",258,180,44)],
+ velu:["dawn","heath",()=>vPt(VMO.birch,40,160,1.2)+vPt(VMO.birch,86,154,.85)+vPt(()=>tree(Q.teald,110),318,156,1)+vPt(()=>tree(Q.teal,100),270,152,.75)+pcs("bicycle",152,168,66)],
+ gent:["dusk","water",()=>vPt(()=>VMO.dom("#8d6f9c","#5e4674"),78,152,.66)+vPt(()=>VMO.belf("#a97a5c"),180,152,.84)+vPt(()=>VMO.dom("#8d6f9c","#5e4674"),286,152,.72)+vPt(()=>VMO.arches("#6b4a5c",3),180,172,.8)+pcs("french-fries",40,178,42)],
+ brug:["warm","water",()=>vPt(()=>row([Q.ord,Q.tul,Q.orl],1),60,152,.95)+vPt(()=>VMO.belf("#c98b4e"),196,152,1)+vPt(()=>tree(Q.teal,110),320,152,.95)+vPt(VMO.swan,92,194,1.25)+vPt(VMO.swan,150,204,1)+vPt(()=>VMO.punt(Q.ink),266,192,1)],
+ mark:["day","water",()=>[[44,Q.teald,1],[102,"#1d3b34",.86],[156,Q.teal,1.05],[222,Q.ink,.86],[280,Q.teald,1]].map(([x,c,s])=>vPt(()=>VMO.wood(c),x,152,s)).join("")+vPt(lighth,332,152,.7)+vPt(()=>VMO.sail(Q.or),196,192,1.1)]
+};
+let VID=0;
+function vCard(k,o){
+  o=o||{};const c=VCA[k],id="vc"+(++VID),s=VSKYS[c[0]]||["#c9d8f5","#f4f8ff"],dark=c[0]==="night"||c[0]==="dusk",G=c[1],nm=(C.voy.find(x=>x.k===k)||{n:""}).n;
+  const wat={day:"#4b9fc9",dawn:"#6aa7c0",dusk:"#45408f",night:"#1a2a66",grey:"#5f87a3",warm:"#3f9db0",mint:"#3a9a92",blue:"#9db8f0"}[c[0]]||"#4b9fc9";
+  const gr={water:`<rect y="152" width="360" height="6" fill="${dark?"#c9b79a":Q.cream}"/><rect y="157" width="360" height="83" fill="${wat}"/><path d="M20 176h42M96 200h60M210 182h40M268 212h58M60 224h36M170 222h48M300 172h34" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity="${dark?.28:.55}"/>`,sea:`<rect y="150" width="360" height="90" fill="${wat}"/><path d="M10 196h50M120 214h70M240 190h40M40 228h60M210 230h70" stroke="#fff" stroke-width="2.600" stroke-linecap="round" opacity=".5"/>`,
+    beach:`<rect y="146" width="360" height="26" fill="#3f9db0"/><path d="M0 168q40 -8 90 0t90 0t90 0t90 0V240H0z" fill="#ffe0a3"/><path d="M0 168q40 -8 90 0t90 0t90 0t90 0" fill="none" stroke="#fff" stroke-width="4"/>`,street:`<rect y="155" width="360" height="85" fill="${dark?"#3a3566":"#e9d5b8"}"/><path d="M0 172H360M0 194H360M0 220H360" stroke="#fff" stroke-width="1.500" opacity=".35"/>`,
+    field:`<rect y="150" width="360" height="90" fill="${Q.teall}"/>`,grass:`<path d="M0 156Q90 140 180 152T360 148V240H0z" fill="#7cc06a"/><path d="M0 184Q110 170 220 186T360 180V240H0z" fill="#5fae58"/>`,ice:`<rect y="152" width="360" height="88" fill="#dcebf9"/><path d="M0 152h360v7H0z" fill="#fff"/><path d="M20 190q60 -16 130 4M180 224q70 -18 150 -4M90 212q40 12 90 -4" fill="none" stroke="#9dbfe0" stroke-width="2.500" stroke-linecap="round"/>`,heath:`<path d="M0 156Q90 138 180 150T360 146V240H0z" fill="#b47cc7"/><path d="M0 186Q110 168 220 184T360 178V240H0z" fill="#8f55ab"/>`}[G];
+  const pic=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s[0]}"/><stop offset="1" stop-color="${s[1]}"/></linearGradient>${c[0]==="blue"?`<filter id="${id}b" color-interpolation-filters="sRGB"><feColorMatrix values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR tableValues=".09 1"  type="table"/><feFuncG tableValues=".2 1" type="table"/><feFuncB tableValues=".56 1" type="table"/></feComponentTransfer></filter>`:""}<clipPath id="${id}c"><rect width="360" height="240" rx="6"/></clipPath></defs>
+  <g clip-path="url(#${id}c)"><g ${c[0]==="blue"?`filter="url(#${id}b)"`:""}><rect width="360" height="158" fill="url(#${id})"/>${c[0]==="night"?[[40,70],[90,92],[150,78],[222,90],[300,70],[330,104],[18,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.700" fill="#fff"/>`).join("")+`<circle cx="318" cy="88" r="13" fill="#fff3c9"/>`:c[0]==="grey"||c[0]==="snow"?vPt(cloud,90,104,.9)+vPt(cloud,290,92,.7):`<circle cx="${G==="grass"?70:308}" cy="96" r="${dark?24:18}" fill="${Q.gold}"/>${c[0]==="day"||c[0]==="mint"?vPt(cloud,110,100,.62):""}`}${gr}${c[2]()}</g></g>`;
+  const e=(S&&S.vc||{})[k],ac=[Q.or,Q.blued,Q.teal,Q.tuld,Q.vio,Q.sea][C.voy.findIndex(x=>x.k===k)%6];
+  return `<svg class="vcs" viewBox="0 0 360 290" role="img" aria-label="${esc(nm)}">${pic}<rect y="240" width="360" height="50" fill="${ac}"/><path d="M0 241.500H360" stroke="#fff" stroke-width="3"/><text x="16" y="276" class="vcn">${esc(nm)}</text>${e&&e.g?`<g transform="translate(330 265)"><circle r="17" fill="${Q.gold}"/><path d="M0 -11l3.200 7.200l7.800 .8l-5.900 5.200l1.700 7.800L0 6l-6.800 4l1.700 -7.800l-5.900 -5.200l7.800 -.8z" fill="#fff"/></g>`:""}</svg>`;
+}
+/* ---- the day's trip ---- */
+const vCd=k=>C.voy.find(x=>x.k===k),VLEG=[["Cast off","Vertrek","Words you missed before"],["Under way","Onderweg","Sentences on themes from this place"],["The lock","De sluis","Harder on purpose: each right answer lifts the boat"]];
+function vSeed(s,a){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;const r=a.slice();for(let i=r.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[r[i],r[j]]=[r[j],r[i]]}return r}
+function vDay(){
+  let v=S.vy;if(v&&(v.d===today()||v.k&&!v.done))return v;
+  const have=S.vc||{},L=C.voy.map(x=>x.k),fresh=L.filter(k=>!have[k]),p=vSeed(today(),fresh.length>1?fresh:[...fresh,...vSeed(today()+"b",L.filter(k=>have[k]))]);
+  const m=new Date().getMonth(),sea={11:"hind",0:"hind",1:"bosc",3:"keuk",6:"nijm",8:"denh"}[m];if(sea&&fresh.includes(sea)&&!p.slice(0,2).includes(sea))p.splice(1,0,sea);
+  const f=Object.entries(S.wk||{});return S.vy={d:today(),a:p.slice(0,2),k:null,w:0,leg:0,done:0,ok:0,n:0,wkd:S.wkd||0,wk:f.reduce((a,[k,w])=>a+w.st,0)};
+}
+function vBuild(leg){
+  const v=vDay(),c=vCd(v.k),V=vOpts([],{quiet:leg<2||!canSpeak()}),used=new Set(),lv=Math.max(0,Math.min(3,curLv())),q=[],wind=v.w;
+  if(leg===0){for(const [k] of fmDue()){if(q.length>=4)break;const x=fmAsk(k,V,used);if(x)q.push(x)}}
+  const all=bank().all,near=all.filter(b=>c.u.includes(b.u)&&b.l<=lv),cul=all.filter(b=>b.m&&b.l<=lv&&BG[b.u].m[b.i][3]),pool=near.length>20?near:near.concat(cul);
+  const n=[4,6,6][leg],sh=leg===0?["mean","hear","build","gap"]:leg===1?(wind?["build","gap","listen","ear"]:["mean","hear","build","say","gap"]):wind?["dict","gap","build","ear","say"]:["build","gap","listen","say"];
+  const g=leg<2?pool:near.length>12?near:pool;let i=0;
+  while(q.length<n&&i++<60){const b=freshest(shuffle(i%4===3&&cul.length?cul:g),used);if(!b)break;used.add(norm(b.nl));const last=leg===2&&q.length>=n-2&&shuffle(anL().filter(e=>e.l<=lv&&!anRecent.has(e.o))).find(Boolean);
+    if(last){anRecent.add(last.o);q.push(wind?anType(last):anBuild(last)||anSame(last));continue}
+    const x=sentence(b,"",V,canSpeak()?sh:sh.filter(s=>!/hear|listen|ear|dict/.test(s)).concat("build"));if(x){x.gen=1;q.push(x)}}
+  return q.slice(0,n);
+}
+function vGo(leg){const q=vBuild(leg);if(!q.length)return;vClose();startRun("drill",q,{title:VLEG[leg][0],own:1,noan:1});R.vy=leg;R.fmOff=false;R.v0=q.length;vStrip(1)}
+function vLand(){
+  const v=vDay(),leg=R.vy,n=R.total+R.mist,perfect=!R.mist;v.ok+=R.total;v.n+=n;v.leg=Math.max(v.leg,leg+1);
+  const xp=leg===2?15:10;S.xp+=xp;S.coins+=leg===2?15:5;bumpDay(xp);
+  let neu=0;if(v.leg>=3&&!v.done){v.done=1;v.d=today();S.vc=S.vc||{};const was=S.vc[v.k];neu=!was;S.vc[v.k]={d:was?was.d:today(),g:(was&&was.g)||(v.w&&perfect)?1:0,n:(was?was.n||1:0)+1};questBump("lesson",1)}
+  save();R=null;speakSink=null;$("lesson").hidden=true;document.body.style.overflow="";render();vOpen(leg+1,neu);beep(true);if(v.done){fx("puzzle",.2);confetti(50)}
+}
+/* ---- the water above the questions ---- */
+const vLion=s=>`<svg x="-17" y="-43" width="34" height="38" viewBox="${(/viewBox="([^"]+)"/.exec(ME)||[])[1]||"0 0 200 240"}">${ME.replace(/^[\s\S]*?<svg[^>]*>/,"").replace(/<\/svg>[\s\S]*$/,"")}</svg>`;
+const vBoat=(x,y,s)=>`<g class="vbt" style="transform:translate(${x}px,${y}px) scale(${s||1})"><g class="vbb">${vLion()}<path d="M-34 -9h68l-10 17h-46z" fill="${Q.or}"/><path d="M-34 -9h68" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></g>`;
+function vStrip(fresh){
+  let e=$("vyb");if(!R||R.vy==null){if(e)e.remove();return}
+  if(!e){document.querySelector("#lesson .ltop").insertAdjacentHTML("afterend",'<div id="vyb" aria-hidden="true"></div>');e=$("vyb");fresh=1}
+  const p=Math.min(1,R.solved/Math.max(1,R.total)),lock=R.vy===2;
+  if(fresh){const H=row([Q.teal,Q.orl,Q.blue,Q.tul],1),H2=row([Q.vio,Q.or,Q.sea],2);
+    e.innerHTML=lock?`<svg viewBox="0 0 390 84" preserveAspectRatio="xMidYMax slice"><rect width="390" height="84" class="vsk"/><rect x="0" y="60" width="96" height="24" class="vwa"/><rect x="294" y="30" width="96" height="54" class="vwa"/><path d="M86 84V22h18v62zM286 84V22h18v62z" fill="#b45a3c"/><path d="M84 22h22M284 22h22" stroke="#fff" stroke-width="4"/><g class="vlv"><rect x="104" y="60" width="182" height="60" class="vwa"/><path d="M118 70h28M180 74h40M240 68h26" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".55"/>${vBoat(195,60,.92)}</g><path class="vg" d="M104 26v58M286 26v58" stroke="${Q.ink}" stroke-width="7"/></svg>`
+      :`<svg viewBox="0 0 390 84" preserveAspectRatio="xMidYMax slice"><rect width="390" height="84" class="vsk"/><g opacity=".9">${at(60,60,.44,H)}${at(300,60,.44,H2)}${at(186,60,.36,mill())}${at(128,60,.3,tree(Q.teal,110))}${at(228,60,.3,tree(Q.teall,110))}</g><rect y="60" width="390" height="24" class="vwa"/><path d="M20 72h28M90 76h40M180 70h26M250 76h40M330 71h30" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".55"/><g class="vmv">${vBoat(0,64,.86)}</g></svg>`}
+  const s=e.firstChild;if(lock)s.querySelector(".vlv").style.transform=`translateY(${-30*p}px)`;else s.querySelector(".vmv").style.transform=`translateX(${36+312*p}px)`;
+}
+const SBV=setBar;setBar=function(){SBV();vStrip()};
+const CLV=closeLesson;closeLesson=function(){CLV();vStrip()};
+const FINV=finish;finish=function(){if(R&&R.vy!=null)return vLand();FINV();vFold()};
+/* ---- the trip itself: map, choice, arrival ---- */
+const vClose=()=>{const e=$("voy");if(e)e.remove();document.body.style.overflow=""};
+function vMap(from){
+  const v=vDay(),P=[[40,118],[142,96],[248,112],[344,84]],d="M-20 124C10 124 10 118 40 118S100 92 142 96S204 118 248 112S300 80 344 84S380 80 410 78",i=Math.min(3,v.leg);
+  return `<svg class="vmap" viewBox="0 0 390 168" aria-hidden="true"><rect width="390" height="168" class="vld"/><path d="M0 40L390 12V64L0 92z" class="vst"/><path d="M0 140L390 112V168H0z" class="vst"/><g>${at(96,66,.42,row([Q.teal,Q.orl,Q.blue],1))}${at(196,70,.5,mill())}${at(292,62,.34,tree(Q.teal,110))}${at(20,70,.36,tree(Q.teall,110))}${at(90,158,.9,sheep)}${at(122,164,.7,sheep)}${at(300,160,.5,bed([Q.tul,Q.orl]))}${at(200,160,.6,bed([Q.gold,Q.vio]))}</g>
+  <path d="${d}" class="vq"/><path d="${d}" class="vw"/>${P.map(([x,y],n)=>`<circle cx="${x}" cy="${y}" r="${n===3?11:8}" class="vp ${n<=i&&n?"on":""}"/>${n===3?`<path d="M${x} ${y-9}v-34" stroke="${Q.ink}" stroke-width="3"/><path d="M${x+1} ${y-43}h24l-7 8l7 8h-24z" fill="${Q.or}"/>`:""}`).join("")}
+  <g class="vgo" data-from="${from==null?i:from}" data-to="${i}">${vBoat(P[i][0],P[i][1],.9)}</g></svg>`}
+function vGain(v){
+  const now=Object.values(S.wk||{}).reduce((a,w)=>a+w.st,0),left=(S.wkd||0)-v.wkd,up=Math.max(0,now-v.wk+left*3),b=[];
+  if(left>0)b.push(`<b>${left}</b> ${left===1?"word has":"words have"} left your tricky list`);if(up>0)b.push(`<b>${up}</b> ${up===1?"step":"steps"} forward on words you used to miss`);b.push(`<b>${v.ok} of ${v.n}</b> right on the way`);return b.slice(0,2).map(x=>`<li>${x}</li>`).join("");
+}
+function vFace(k,open){const c=vCd(k);return `<div class="vfl ${open?"ar":""}"><button class="vf1" data-vy="flip" aria-label="Turn the card over">${vCard(k)}</button><div class="vf2" hidden><p lang="nl">${esc(c.nl)}</p><p class="ve">${esc(c.en)}</p><p class="vfct">${esc(c.f)}</p><div class="vfb">${canSpeak()?`<button class="btn ghost sm" data-act="say" data-t="${esc(c.nl)}">Listen</button>`:""}<button class="btn ghost sm" data-vy="flip">Picture</button></div></div></div>`}
+function vOpen(from,neu){
+  vClose();const v=vDay(),c=v.k&&vCd(v.k),n=Object.keys(S.vc||{}).length;let b="";
+  if(!v.k)b=`<h1>Where to today?<span lang="nl">Waar gaan we heen?</span></h1><p class="vl">Three short legs, about six minutes. Pick a place.</p><div class="vch">${v.a.map((k,i)=>{const x=vCd(k);return `<button data-vy="pick" data-k="${k}" data-w="${i}">${vCard(k)}<em>${esc(x.t)}</em><span><b>${i?"Fresh wind":"Calm water"}</b>${i?"More typing. No mistakes in the lock earns a gold star.":"More choices to tap, and time to think."}</span></button>`}).join("")}</div>`;
+  else if(v.done)b=`<h1>${neu?`You reached ${esc(c.n)}`:esc(c.n)}<span lang="nl">${neu?"Aangekomen!":esc(c.t)}</span></h1>${vFace(v.k,neu)}<ul class="vgn">${vGain(v)}</ul><button class="btn wide" data-vy="close">Done for today · Klaar voor vandaag</button><button class="btn ghost wide" data-vy="album">Your album, ${n} of 24 · Je album</button><p class="vl vt">The boat leaves again tomorrow, with two new places.</p>`;
+  else{const i=v.leg;b=`<h1>${i?"Next: "+VLEG[i][0]:"Ready to leave"}<span lang="nl">${VLEG[i][1]}</span></h1><p class="vl">On the way to ${esc(c.n)}${v.w?", with a fresh wind":""}</p><ol class="vls">${VLEG.map(([a,z,t],j)=>`<li class="${j<i?"on":j===i?"now":""}"><i>${j<i?PI.check||"✓":j+1}</i><div><b>${a}</b><span>${t}</span></div></li>`).join("")}</ol><button class="btn wide" data-vy="leg">${i===0?"Cast off · Vertrek":i===1?"Sail on · Vaar verder":"Into the lock · De sluis in"}</button>${i?`<p class="vl vt">You can stop here. The boat waits for you.</p>`:""}`}
+  document.body.insertAdjacentHTML("beforeend",`<div id="voy" role="dialog" aria-modal="true" aria-label="Today's voyage"><div class="vtp"><button class="x" data-vy="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Today's voyage</b></div><div class="vsc">${v.k?vMap(from!=null?from-1:null):""}<div class="vin">${b}</div></div></div>`);
+  document.body.style.overflow="hidden";const g=document.querySelector("#voy .vgo");
+  if(g&&from!=null&&g.animate&&!calm()){const P=[[40,118],[142,96],[248,112],[344,84]],a=P[Math.max(0,+g.dataset.from)],z=P[+g.dataset.to];g.animate([{transform:`translate(${a[0]-z[0]}px,${a[1]-z[1]}px)`},{transform:"none"}],{duration:1500,easing:"cubic-bezier(.45,0,.2,1)"})}
+  const h=document.querySelector("#voy .btn.wide,#voy .vch button");if(h)h.focus({preventScroll:true});
+}
+function vAlbum(){
+  const H=S.vc||{},n=Object.keys(H).length;
+  modal(`<div class="valb"><h3>Your album<span class="bi" lang="nl">Jouw album</span></h3><p class="note">${n?`${n} of 24 places. Tap a card to read the back.`:"Empty for now. Each voyage brings one postcard home."}</p><div class="vgr">${C.voy.map(c=>H[c.k]?`<button data-vy="card" data-k="${c.k}">${vCard(c.k)}</button>`:`<span class="vno"><b>${esc(c.n)}</b></span>`).join("")}</div></div>`);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-vy]");if(!b||!S||!C||!C.voy)return;const a=b.dataset.vy;
+  if(a==="open")vOpen();else if(a==="close"){vClose();render()}else if(a==="pick"){const v=vDay();v.k=b.dataset.k;v.w=+b.dataset.w;save();vOpen()}
+  else if(a==="leg")vGo(Math.min(2,vDay().leg));else if(a==="album"){vClose();vAlbum()}
+  else if(a==="card")modal(`<div class="valb">${vFace(b.dataset.k)}<button class="btn ghost wide" data-vy="album" style="margin-top:14px">Back to the album · Terug</button></div>`);
+  else if(a==="flip"){const f=b.closest(".vfl"),p=f.querySelector(".vf1"),q=f.querySelector(".vf2"),show=q.hidden;const sw=()=>{p.hidden=show;q.hidden=!show};if(calm()||!f.animate)return sw();f.animate([{transform:"perspective(900px) rotateY(0)"},{transform:"perspective(900px) rotateY(88deg)"}],{duration:150,easing:"ease-in"}).onfinish=()=>{sw();f.animate([{transform:"perspective(900px) rotateY(-88deg)"},{transform:"perspective(900px) rotateY(0)"}],{duration:190,easing:"ease-out"})}}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("voy")&&$("modal").hidden){vClose();render()}});
+/* ---- the first thing on the home screen ---- */
+function vHome(){
+  const v=vDay(),c=v.k&&vCd(v.k);
+  if(v.done)return `<button class="vyh dn1" data-vy="open"><span class="vth">${vCard(v.k)}</span><span class="vtx"><b>You sailed to ${esc(c.n)}</b><span>Two new places tomorrow</span></span>${PI.chev}</button>`;
+  return `<button class="vyh" data-vy="open">${vMap()}<span class="vtx"><small lang="nl">De vaart van vandaag</small><b>${v.k?(v.leg?"Sail on to ":"Set sail for ")+esc(c.n):"Today's voyage"}</b><span>${v.k?`${v.leg} of 3 legs done`:`${esc(vCd(v.a[0]).n)} or ${esc(vCd(v.a[1]).n)}?`}</span></span><span class="vgob">${v.leg?"Sail on":"Start"}</span></button>`;
+}
+const RENV=render;render=function(){
+  RENV();if(!C||!S||!C.voy)return;document.documentElement.dataset.tod=(h=>h<7||h>20?"night":h<9?"dawn":h>16?"dusk":"day")(new Date().getHours());
+  const w=$("view");if(S.view==="learn"&&!w.querySelector(".vyh"))w.insertAdjacentHTML("afterbegin",vHome());
+  if(S.view==="puzzles"&&!w.querySelector("[data-vy=album]")){const n=Object.keys(S.vc||{}),h=w.querySelector(".h2l")||w.lastElementChild,l=n.slice(-3);h.insertAdjacentHTML("beforebegin",`<button class="valc" data-vy="album"><span class="vfan">${(l.length?l:["utre","zaan","amst"]).map(k=>`<span class="${l.length?"":"vgh"}">${vCard(k)}</span>`).join("")}</span><span class="vtx"><b>Postcard album</b><span>${n.length} of 24 places</span></span>${PI.chev}</button>`)}
+};
+/* ---- a calmer finish: the result, one next thing, the rest folded ---- */
+function vFold(){
+  const d=document.querySelector("#exw .done"),g=d&&d.querySelector(".grid2");if(!g)return;let r=[],x=g.nextElementSibling;while(x){r.push(x);x=x.nextElementSibling}
+  r=r.filter(e=>getComputedStyle(e).display!=="none");if(r.length<3)return;const one=r.find(e=>e.querySelector("[data-t=share]")||e.matches("[data-t=share]"))||r.find(e=>e.matches(".bfin"))||r.find(e=>e.matches(".ngo"))||r[0],o=r.filter(e=>e!==one);
+  const t=document.createElement("details");t.className="vmr";t.innerHTML="<summary>More from this lesson</summary>";g.after(one);one.after(t);o.forEach(e=>t.appendChild(e));
+}
+/* ---- steady challenge: about six right in seven. Too easy, and the next question asks more; too hard, and it gives more ---- */
+const NEXTF=next;next=function(){
+  try{const r=R&&R.raw,i=R?R.pos+1:0,x=R&&R.q[i];
+    if(R&&R.checked&&R.res!==null&&["lesson","practice","drill"].includes(R.mode)){
+      const L=S.fl=S.fl||[];if(R.hx&&R.hx.length&&R.flp!==R.pos){R.flp=R.pos;L.push(R.lok?1:0);while(L.length>14)L.shift()}
+      const a=L.length>=8?L.reduce((p,q)=>p+q,0)/L.length:null;
+      if(a!=null&&x&&!x.an&&!x.fam&&!x.adapt&&!x.again&&(!R.shown||!R.shown.has(x))&&R.pos-(R.flq==null?-9:R.flq)>1&&!(R.big&&R.big.l===9)){
+        const t=aim(x);if(t&&!t.w&&t.en){const s=shapeOf(x),up=a>.93&&/^(mean|hear|say|true)$/.test(s),dn=a<.7&&/^(dict|write|build|listen|gap|ear)$/.test(s);
+          if(up||dn){const V=vOpts(R.q.filter(q=>q&&q.k!=="write"),{li:R.li,big:R.big,quiet:1}),y=sentence(t,s,V,up?["gap","build","listen"]:["mean","hear","say"]);
+            if(y){if(x.id){y.id=x.id;if(x.gen)y.gen=x.gen}else y.gen=1;if(x.r)y.r=x.r;y.adapt=up?"hard":"easy";R.q[i]=y;R.flq=R.pos}}}}}
+  }catch(e){console.error("flow",e)}
+  NEXTF();
+};
+const SFBL=showFeedback;showFeedback=function(res){if(R)R.lok=!!res.ok;SFBL(res)};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
