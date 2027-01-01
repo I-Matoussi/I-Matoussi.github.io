@@ -5561,7 +5561,7 @@ const REX7=renderEx;
 renderEx=function(){REX7();const ex=R&&R.cur,E=$("ex");if(!ex||!E||ex.k!=="read"||!/^big/.test(ex.p))return;const p=E.querySelector('.passage > div[lang="nl"]'),d=BG[+ex.p.slice(3)].d;if(p)p.innerHTML=d.map(x=>`<span class="snt dl">${esc(x[0])}</span>`).join("")};
 /* one welcome to the new course */
 const RENDER7=render;
-render=function(){RENDER7();if(C&&BG.length&&S&&S.view==="learn"&&!S.bigSeen)setTimeout(()=>{if(S.bigSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.bigSeen=1;save();
+render=function(){RENDER7();if(C&&BG.length&&S&&S.view==="learn"&&!S.bigSeen&&S.progress>3)setTimeout(()=>{if(S.bigSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.bigSeen=1;save();
   modal(`<div class="epi"><div class="ept" style="height:170px"><div class="wpan" style="--c:var(--teal);position:absolute;inset:0;margin:0;height:auto">${pano(6)}</div><div class="epl" style="width:104px">${ME}</div></div><h3>1,000 new lessons<span class="bi" lang="nl">1000 nieuwe lessen</span></h3><p class="etx" style="text-align:left">The Big course takes you from A1 to B2 in 100 units. Your life journey stays as it is, and you can switch at the top of Learn.</p><div class="acts"><button class="btn ghost" data-act="mclose">Later · Straks</button><button class="btn" data-b="track" data-v="big">Open it · Openen</button></div></div>`)},1500)};
 
 const REX8=renderEx;
@@ -5569,12 +5569,12 @@ const addPoints=()=>{if(!R||!R.big||!R.cur||$("lesson").hidden)return;const h=po
 renderEx=function(){REX8();addPoints()};
 /* one welcome to the topics */
 const RENDER9=render;
-render=function(){RENDER9();if(C&&C.top&&S&&S.view==="learn"&&S.bigSeen&&!S.topSeen)setTimeout(()=>{if(S.topSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.topSeen=1;save();
+render=function(){RENDER9();if(C&&C.top&&S&&S.view==="learn"&&S.bigSeen&&!S.topSeen&&S.progress>5)setTimeout(()=>{if(S.topSeen||R||S.view!=="learn"||!$("modal").hidden||!$("lesson").hidden||$("cer")||$("town"))return;S.topSeen=1;save();
   modal(`<div class="epi"><div class="topw">${SEC.map(t=>`<span style="--c:var(--${t.c})">${picSvg(t.p)}</span>`).join("")}</div><h3>1,000 lessons by topic<span class="bi" lang="nl">1000 lessen per onderwerp</span></h3><p class="etx" style="text-align:left">Dutch life, sports, relationships, literature, politics and academic life. Choose what interests you today. Grammar and syntax stand under every question.</p><div class="acts"><button class="btn ghost" data-act="mclose">Later · Straks</button><button class="btn" data-b="track" data-v="top">Choose a topic · Kiezen</button></div></div>`)},1500)};
 /* ===== 50 sentences a unit: every lesson gets its own (Dec 2026) ===== */
 const clean=t=>t.replace(/[.!?;:,“”‘]/g,"").replace(/(^| )'(?=\w{2,})|(\w)'(?= |$)/g,"$1$2").replace(/\s+/g," ").trim(),tk=t=>clean(t).split(" ");
 /* order: first version of every pattern, then the second, then the third; any ten in a row are ten different patterns */
-const M_=u=>{const g=BG[u];if(!g.mo){const by={};g.m.forEach((x,i)=>(by[x[2]]=by[x[2]]||[]).push(i));const ks=Object.keys(by);g.by=by;g.mo=[];for(let r=0;r<6;r++)ks.forEach(k=>{if(by[k][r]!=null&&!g.m[by[k][r]][3])g.mo.push(by[k][r])});[3,12,23,32,43].forEach((p,j)=>{const i=g.m.findIndex((x,q)=>x[3]===j+1);if(i>=0)g.mo.splice(Math.min(p,g.mo.length),0,i)})}return g};
+const M_=u=>{const g=BG[u];if(!g.mo){const by={};g.m.forEach((x,i)=>(by[x[2]]=by[x[2]]||[]).push(i));const ks=Object.keys(by);g.by=by;g.mo=[];for(let r=0;r<6;r++)ks.forEach(k=>{if(by[k][r]!=null&&!g.m[by[k][r]][3])g.mo.push(by[k][r])});[3,12,23,32,43].forEach((p,j)=>{const i=g.m.findIndex((x,q)=>x[3]===j+1);if(i>=0)g.mo.splice(Math.min(p,g.mo.length),0,i)});g.mo=rpUnitOrder(u,g,g.mo)}return g};
 const ms=(u,i)=>{const g=M_(u),x=g.m[i];return {u,i,nl:x[0],en:x[1],sib:g.by[x[2]].filter(j=>j!==i).map(j=>({nl:g.m[j][0],en:g.m[j][1]}))}};
 function mTake(u,l,a,n){const g=M_(u);if(!bDone(u,l))return g.mo.slice(a,a+n).map(i=>ms(u,i));const seen=new Set(),r=[];for(const i of shuffle(g.mo)){const k=g.m[i][2];if(seen.has(k))continue;seen.add(k);r.push(ms(u,i));if(r.length===n)break}return r}
 const others=(s,key)=>{const g=M_(s.u),r=[];const add=x=>{if(x!==s[key]&&!r.includes(x))r.push(x)};if(Math.random()<.65)shuffle(s.sib).forEach(x=>add(x[key]));shuffle(g.m).forEach(x=>{if(r.length<2)add(key==="nl"?x[0]:x[1])});return r.slice(0,2)};
@@ -5599,7 +5599,7 @@ bLesson=function(u,l){
   const all=[0,1,2,3,4,5,6,7,8,9],rw=()=>bw(u,shuffle(all)[0]),S1=()=>bs(u,shuffle(all)[0]);if(!BG[u].m)return oldLesson(u,l);
   if(l===2){const m=mTake(u,l,0,10);return [mSent(m[0]),mSent(m[1]),mGap(m[2]),mSent(m[3]),mBuild(m[4],0),mSent(m[5]),mGap(m[6]),xType(rw()),mSay(m[7]),mBuild(m[8],1),mSent(m[9]),xPairs(shuffle(all).slice(0,5).map(i=>bw(u,i)))]}
   if(l===4){const m=mTake(u,l,10,10);return [mBuild(m[0],0),mWord(m[1]),mBuild(m[2],1),mBuild(m[3],1),mGap(m[4]),mBuild(m[5],2),mWord(m[6]),mBuild(m[7],2),xGapT(S1()),mBuild(m[8],2),mWord(m[9],2),xType(rw())]}
-  if(l===5){const m=mTake(u,l,20,10);return [mHear(m[0]),mListen(m[1]),mHear(m[2]),mListen(m[3]),mDict(m[4]),mHear(m[5]),mListen(m[6]),xDict(bw2(u,1)),mDict(m[7]),mListen(m[8]),mHear(m[9]),xDict(bw2(u,2))]}
+  if(l===5){const m=mTake(u,l,20,10);return [mHear(m[0]),mListen(m[1]),mHear(m[2]),mListen(m[3]),mListen(m[4]),mHear(m[5]),mListen(m[6]),xDict(bw2(u,1)),mDict(m[7]),mListen(m[8]),mHear(m[9]),xDict(bw2(u,2))]}
   if(l===6){const m=mTake(u,l,30,8),d=BG[u].d.map(x=>({nl:x[0],en:x[1]}));return [...m.slice(0,3).map(mSpeak),mSay(m[3]),mSpeak(m[3]),mSpeak(m[4]),mGap(m[5]),mSpeak(m[5]),mSpeak(m[6]),mSpeak(m[7]),mSpeak(d[0]),mSpeak(d[1])]}
   if(l===7){const m=mTake(u,l,38,3),L=oldLesson(u,l);return [...L.slice(0,8),mSay(m[0]),xSpeak({nl:BG[u].d[2][0],en:BG[u].d[2][1]}),mBuild(m[1],1),mListen(m[2])]}
   if(l===8){let us=older(u);if(!us.length)us=[u];const mix=[];us.forEach(x=>{const p=shuffle(M_(x).mo).slice(0,5).map(i=>ms(x,i));mix.push(mGap(p[0]),mBuild(p[1],1),mListen(p[2]),mSent(p[3]),mWord(p[4]),xType(bw(x,shuffle(all)[0])),xGap(bs(x,shuffle(all)[0])))});const own=shuffle(M_(u).mo).slice(0,5).map(i=>ms(u,i)),need=us.length>1?9:7;return shuffle([...pickN(mix,need),mBuild(own[0],1),mWord(own[1]),mHear(own[2]),...(us.length>1?[]:[mDict(own[3]),mGap(own[4])])])}
@@ -5643,7 +5643,7 @@ function bank(){
 const VCAP=[[0,25],[0,55],[15,79],[40,100],[55,100],[55,100]];
 const VRULE={conj:[0,2,4],jijinv:[1,2,4],time:[10],v2:[9,29,56],sep:[14,52],perf:[25,26],kofschip:[25,27],part:[72,98],vl:[95],sub:[29,34,35,57],er:[12,46],dt:[2,25],formal:[45,94],pas:[59,81],idiom:[77],reg:[45,94],disc:[80,82],acad:[79,86,91],cite:[84],pres:[67,85],prom:[85,94],poss:[3],neg:[15,53],comp:[28],prep:[50,65],rel:[48,61],conn:[29,57,66],zou:[31,43,60],refl:[33,92],indir:[35,63],adj:[13],lit:[84]};
 /* may this learner meet the sentence? the big course by unit, the rest by level */
-const inCap=(b,V)=>b.u>=0&&b.u<NB?b.u>=V.cap[0]&&b.u<V.cap[1]:b.l<=Math.max(0,Math.min(3,V.lv)),capped=(b,V)=>b.u>=0&&b.u<NB?b.u<V.cap[1]:b.l<=Math.max(0,Math.min(3,V.lv));
+const inCap=(b,V)=>b.u>=0&&b.u<NB?b.u>=V.cap[0]&&b.u<V.cap[1]:b.l<=Math.max(0,Math.min(3,V.lv))&&rpOK(b),capped=(b,V)=>b.u>=0&&b.u<NB?b.u<V.cap[1]&&rpOK(b):b.l<=Math.max(0,Math.min(3,V.lv))&&rpOK(b);
 const freshest=(a,used)=>{const b=a.filter(x=>!used.has(norm(x.nl)));if(!b.length)return null;const lo=Math.min(...b.map(x=>seenN(x.nl))),c=b.filter(x=>seenN(x.nl)===lo);return c[Math.floor(Math.random()*Math.min(c.length,6))]};
 function fromBank(t,r,V){
   const {all,ix}=bank(),[a,z]=V.cap;
@@ -6818,7 +6818,7 @@ function fmCand(k,loose){
 /* one fresh sentence: close to the missed one at first, further away as the word settles */
 function fmPick(k,used){
   const w=fmW()[k]||{st:0,s:[],x:""},lv=Math.max(0,fmLv()),mine=new Set(famOf(w.x||"").map(q=>q.k)),ok=b=>!used.has(norm(b.nl))&&b.en;
-  let L=fmCand(k).filter(b=>ok(b)&&b.l<=lv);if(!L.length)L=fmCand(k).filter(b=>ok(b)&&b.l<=lv+1);if(!L.length)L=fmCand(k,1).filter(b=>ok(b)&&b.l<=lv+1&&!same(b.nl,w.x||""));if(!L.length)return null;
+  let L=fmCand(k).filter(b=>ok(b)&&b.l<=lv&&rpOK(b));if(!L.length)L=fmCand(k).filter(b=>ok(b)&&b.l<=lv);if(!L.length)L=fmCand(k).filter(b=>ok(b)&&b.l<=lv+1);if(!L.length)L=fmCand(k,1).filter(b=>ok(b)&&b.l<=lv+1&&!same(b.nl,w.x||""));if(!L.length)return null;
   const sc=L.map(b=>{const o=famOf(b.nl).filter(q=>q.k!==k),near=o.filter(q=>mine.has(q.k)).length,hard=o.filter(q=>fmW()[q.k]).length;
     return {b,v:seenN(b.nl)*3+Math.abs(b.nl.split(" ").length-(5+w.st*2))*.35+(w.st<2?-near:near)*1.2+(w.st<2?hard:-hard*.5)+Math.abs(b.l-lv)*(w.st<1?.2:.7)+Math.random()*2.2}}).sort((a,b)=>a.v-b.v);
   return sc[0].b;
@@ -6974,7 +6974,7 @@ function vDay(){
 function vBuild(leg){
   const v=vDay(),c=vCd(v.k),V=vOpts([],{quiet:leg<2||!canSpeak()}),used=new Set(),lv=Math.max(0,Math.min(3,curLv())),q=[],wind=v.w;
   if(leg===0){for(const [k] of fmDue()){if(q.length>=4)break;const x=fmAsk(k,V,used);if(x)q.push(x)}}
-  const all=bank().all,near=all.filter(b=>c.u.includes(b.u)&&b.l<=lv),cul=all.filter(b=>b.m&&b.l<=lv&&BG[b.u].m[b.i][3]),pool=near.length>20?near:near.concat(cul);
+  const all=bank().all,near=all.filter(b=>c.u.includes(b.u)&&b.l<=lv&&rpOK(b)),cul=all.filter(b=>b.m&&b.l<=lv&&rpOK(b)&&BG[b.u].m[b.i][3]),pool=near.length>20?near:near.concat(cul);
   const n=[4,6,6][leg],sh=leg===0?["mean","hear","build","gap"]:leg===1?(wind?["build","gap","listen","ear"]:["mean","hear","build","say","gap"]):wind?["dict","gap","build","ear","say"]:["build","gap","listen","say"];
   const g=leg<2?pool:near.length>12?near:pool;let i=0;
   while(q.length<n&&i++<60){const b=freshest(shuffle(i%4===3&&cul.length?cul:g),used);if(!b)break;used.add(norm(b.nl));const last=leg===2&&q.length>=n-2&&shuffle(anL().filter(e=>e.l<=lv&&!anRecent.has(e.o))).find(Boolean);
@@ -7118,8 +7118,8 @@ function syCover(){
   ${s.p?`<h2 class="h2l">Episodes<span lang="nl"> Afleveringen</span></h2><div class="ucl">${C.sy.slice(0,s.p).map((x,i)=>`<button data-sy="ep" data-i="${i}"><b lang="nl">${i+1}. ${esc(x.n)}</b><span>${esc(x.e)}</span></button>`).join("")}</div>`:""}`,"","The little door",syScene(done?"sea":e.s));
   $("syl").insertAdjacentHTML("beforeend",`<button class="ulink" data-sy="steps">Easier stories, step by step</button>`);
 }
-function syEp(i){const e=C.sy[i];if(!e)return;const s=syS(),old=i<s.p;SYV={e:i,E:e,i:0,old,miss:0};
-  syShell(`<h1>${i+1}. <span class="nl1" lang="nl">${esc(e.n)}</span><span>${esc(e.e)}</span></h1><p class="syp">Tap a line to hear it and see the English.</p>`,"",`Episode ${i+1}`,syScene(e.s));
+function syEp(i){const e=C.sy[i];if(!e)return;const s=syS(),old=i<s.p;SYV={e:i,E:e,i:0,old,miss:0,en:i<3};
+  syShell(`<h1>${i+1}. <span class="nl1" lang="nl">${esc(e.n)}</span><span>${esc(e.e)}</span></h1><p class="syp">${i<3?"Tap a line to hear it. The English stays beside it for these first episodes.":"Tap a line to hear it and see the English."}</p>`,"",`Episode ${i+1}`,syScene(e.s));
   const B=e.b.filter(syKeep),to=old?0:Math.min(s.i||0,B.length-1);if(to){for(let j=0;j<to;j++)if(B[j].k==="l")$("syl").insertAdjacentHTML("beforeend",syLine(B[j].w,B[j].t));SYV.i=to}syStep()}
 function syStep(){
   const e=SYV.E,B=e.b.filter(syKeep),b=B[SYV.i];if(!SYV.old){syS().i=SYV.i;save()}if(!b)return SYV.st?stEnd():syEnd();
@@ -7379,7 +7379,7 @@ const PVG=[["de hond","de wolf"],["de boot","de veerpont","het anker"],["de zon"
 const pvClash=(a,b)=>a===b||PVG.some(g=>g.includes(a)&&g.includes(b));
 function pvPool(w,src){const r=[w];for(const x of shuffle(src)){if(r.length>=6)break;if(r.every(y=>!pvClash(x[1],y[1])&&x[2]!==y[2]&&x[0]!==y[0]))r.push(x)}return r}
 function pvPic(w,ctx,sh){
-  const lv=pvLv(),n=pvN(pvS().p,w[1]),src=PW.slice(0,[3,5,7,7][lv]).flat(),h=canSpeak()?["hear"]:[];
+  const lv=pvLv(),n=Math.min(pvN(pvS().p,w[1]),PVE?1:9),src=PW.slice(0,[3,5,7,7][lv]).flat(),h=canSpeak()?["hear"]:[];
   const t=sh||(n===0?"pick":n===1?shuffle([...h,"name"])[0]:n===2?shuffle([...h,"name","sent","art"])[0]:shuffle(["type","sent","art","type"])[0]),x=pq(t==="art"&&!/^(de|het) /.test(w[1])||t==="art"&&/(en|s)$/.test(w[1])&&/s$/.test(w[2])?"name":t,w,pvPool(w,src));
   x.fol="p";x.pk=w[1];if(ctx&&pvInText(ctx).includes(w))x.ctx=1;return x;
 }
@@ -7399,7 +7399,7 @@ function vInf(v,f){ /* which verb does this form come from? */
 }
 const VALT={kan:["kunt"],kunt:["kan"],wil:["wilt"],wilt:["wil"],zal:["zult"],zult:["zal"],heeft:["hebt"],hebt:["heeft"],is:["bent"],wou:["wilde"],wilde:["wou"],woonde:[],zou:["wou"]};
 function vGap(v,used,only){ /* the same verb in another sentence */
-  const lv=pvLv(),L=(vBank()[v.i]||[]).filter(([b,x])=>b.l<=Math.max(lv,v.l)&&!used.has(norm(b.nl))&&b.nl.length<85&&!/_/.test(b.nl));if(!L.length)return null;
+  const lv=pvLv(),L=(vBank()[v.i]||[]).filter(([b,x])=>b.l<=Math.max(lv,v.l)&&!used.has(norm(b.nl))&&b.nl.length<85&&!/_/.test(b.nl)&&rpOK(b));if(!L.length)return null;
   const [b,f]=shuffle(L).sort((a,c)=>seenN(a[0].nl)-seenN(c[0].nl))[0],base=VBS[v.s&&f.k<4?f.base:v.i],own=f.w.toLowerCase(),alt=VALT[own]||[],cut=/\b(put|let|cut|read|set|hit|cost|hurt)\b/i.test(b.en);
   const o=[...new Set([...base.f.filter((x,k)=>!(cut&&(k===2||k===3))),base.i==="houden van"?"houden":base.i])].filter(x=>x&&x!==own&&!alt.includes(x)&&!/ /.test(x));if(o.length<2)return null;
   const re=new RegExp("(^|[^\\wéëïöü])"+f.w+"(?![\\wéëïöü])"),m=re.exec(b.nl);if(!m)return null;const at=m.index+m[1].length,cap=/^[A-Z]/.test(f.w)?s=>s[0].toUpperCase()+s.slice(1):s=>s;
@@ -7415,12 +7415,12 @@ function vPast(v){ /* today and yesterday */
 const vUq=vs=>{const r=[];for(let i=vs.length-1;i>=0&&r.length<4;i--)if(!r.some(y=>vShort(y)===vShort(vs[i])))r.push(vs[i]);return r};
 const vPairs=vs=>({k:"match",q:"Match each verb to its meaning",pairs:vs.map(v=>[v.i,vShort(v)]),fol:"v",fn:1,vbs:vs.map(v=>v.i)});
 function vTask(v,f,used){
-  const n=pvN(pvS().v,v.i),T=f&&!f.half?[()=>vInf(v,f)]:[],G=()=>vGap(v,used),Y=()=>vGap(v,used,"type"),P=()=>vPast(v),M=()=>vMean(v,f);
+  const n=Math.min(pvN(pvS().v,v.i),PVE?1:9),T=f&&!f.half?[()=>vInf(v,f)]:[],G=()=>vGap(v,used),Y=()=>vGap(v,used,"type"),P=()=>vPast(v),M=()=>vMean(v,f);
   const L=PVAUX.has(v.i)?[n>2?Y:G,...T,G]:n===0?[M]:n===1?shuffle([...T,G]).concat(M):n===2?shuffle([P,G,...T]).concat(M):shuffle([Y,P,Y]).concat(G,M);
   for(const g of L){const x=g();if(x)return x}return null;
 }
 /* ---- weave them in ---- */
-let PVH=0;
+let PVH=0,PVE=0;
 const pvTxt=x=>{if(x.an)return x.src;const a=aim(x);if(a)return a.w?"":a.nl;const t=x.full||x.hearq||(["build","listen","dict","speak"].includes(x.k)&&x.a)||(x.k==="type"&&x.a&&x.a[0]&&/ /.test(x.a[0])?x.a[0]:"")||(x.say&&/ /.test(x.say)?x.say:"");return typeof t==="string"?t:""};
 const pvSent=x=>!x.pic&&!x.fol&&x.k!=="match"&&x.k!=="vocab"&&x.k!=="gender"&&x.k!=="real"&&x.k!=="write"&&(x.k==="read"||x.an||/_{2,}/.test(x.q||"")||pvTxt(x).split(" ").length>2);
 const pvEven=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.round(i*(a.length-1)/Math.max(1,n-1))]);
@@ -7432,7 +7432,7 @@ function pvWeave(q,o){
   const base=PW.slice(0,[2,4,6,7][lv]).flat(),fresh=shuffle(base.filter(w=>!st.p[w[1]])).sort((a,b)=>(PXL.has(b[1])?1:0)-(PXL.has(a[1])?1:0)),due=shuffle(PW.flat().filter(w=>pvDue(st.p,w[1]))).sort((a,b)=>pvN(st.p,a[1])-pvN(st.p,b[1]));
   const vf=shuffle(C.vx.filter(v=>v.l<=lv&&!PVAUX.has(v.i)&&!st.v[v.i])),vd=shuffle(C.vx.filter(v=>v.l<9&&pvDue(st.v,v.i)));
   for(const x of L){
-    out.push(x);if(!keep.has(x))continue;k++;const t=pvTxt(x),last=k===ns;let p=null,v=null;
+    out.push(x);if(!keep.has(x))continue;k++;PVE=k<=ns/3?1:0;const t=pvTxt(x),last=k===ns;let p=null,v=null;
     /* the picture: a word from the sentence, then one you have just met again, then a new one */
     const inS=t?pvInText(t).filter(w=>!uw.includes(w)&&pvN(st.p,w[1])<4):[],back=uw.find((w,i)=>!w.again&&i<uw.length-1);
     if(last&&uw.length>=3){const s=pvPool(uw[0],uw.slice(1).concat(due.slice(0,4),base.slice())).slice(0,4);const S4=[...new Set([...uw.slice(0,4)])];while(S4.length<4){const e=s.find(w=>!S4.includes(w))||shuffle(base).find(w=>!S4.includes(w));if(!e)break;S4.push(e)}p=pq("pairs",S4[0],S4);p.fol="p";p.pks=S4.map(w=>w[1])}
@@ -7447,10 +7447,10 @@ function pvWeave(q,o){
     }
     [p,v].forEach(y=>{y.of=x;out.push(y)});
   }
-  return {q:out,w:uw,v:uv};
+  PVE=0;return {q:out,w:uw,v:uv};
 }
 const RUNPV=startRun;startRun=function(mode,items,o){
-  o=o||{};const had=R;PVH=1;try{RUNPV(mode,items,o)}finally{PVH=0}if(!R||R===had)return;pvAdd(mode,o);renderEx();
+  o=o||{};const had=R;PVH=1;RPS=rpStage(o);try{RUNPV(mode,items,o)}finally{PVH=0}if(!R||R===had)return;RPS=rpStage(o);rpRamp(mode,o);pvAdd(mode,o);renderEx();
 };
 function pvAdd(mode,o){
   if(!C.vx||!pvOn())return;
@@ -7484,6 +7484,83 @@ const FINPV=finish;finish=function(){
 };
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pvset]");if(!b)return;pvS().off=b.dataset.pvset==="1"?0:1;save();b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
 const VBXPV=voiceBox;voiceBox=function(){return `<p style="margin-bottom:6px">Picture and verb after each sentence · Plaatje en werkwoord</p><div class="seg" style="margin-bottom:12px"><button class="${pvOn()?"on":""}" data-pvset="1">On</button><button class="${pvOn()?"":"on"}" data-pvset="0">Off</button></div>`+VBXPV()};
+/* ===== From easy to hard, everywhere (Jan 2027): every sentence and every kind of task has a weight, and sessions climb ===== */
+let RPF=null,RPC=new Map();
+function rpFreq(){if(RPF)return RPF;RPF=new Map();for(const b of bank().all)for(const w of norm(b.nl).split(" ")){const k=famKey(w);RPF.set(k,(RPF.get(k)||0)+1)}return RPF}
+const rpWord=w=>{const c=rpFreq().get(famKey(w))||0;return Math.max(0,Math.min(1,1-Math.log2(1+c)/8))};
+const RPCL=/\b(omdat|doordat|terwijl|hoewel|zodat|voordat|nadat|totdat|tenzij|mits|waarin|waarop|waarmee|waarvan|waardoor|waarover|aangezien|ofschoon|indien|alsof|naarmate|opdat)\b/gi,RPC2=/\b(als|toen|dat|die|wie|of|te|zou|zouden|werd|werden|wordt|worden|er)\b/gi;
+/* how hard is this sentence? 0 easy .. 1 hard: length, rare words, clauses, long words */
+function rpText(nl){
+  const t=String(nl||"").trim();if(!t)return 0;if(RPC.has(t))return RPC.get(t);const W=norm(t).split(" ").filter(Boolean),n=W.length;
+  const r=W.map(rpWord).sort((a,b)=>b-a).slice(0,3),rare=r.length?r.reduce((a,b)=>a+b,0)/Math.max(r.length,Math.min(3,n)):0,cl=(t.match(RPCL)||[]).length+.4*(t.match(RPC2)||[]).length+.4*(t.match(/,/g)||[]).length,lw=W.filter(w=>w.length>10).length;
+  const d=Math.max(0,Math.min(1,.48*Math.max(0,Math.min(1,(n-2)/13))+.34*rare+.12*Math.min(1,cl/2)+.06*Math.min(1,lw/2)));RPC.set(t,d);return d;
+}
+/* how much does the task itself ask? recognise < choose < put together < hear < write */
+const RPT={mean:.08,true:.1,pick:.05,pairs:.15,match:.2,hword:.15,name:.15,sent:.2,gender:.25,art:.25,hear:.3,blank:.35,say:.3,same:.45,build:.45,listen:.55,speak:.5,gap:.6,ear:.72,write:.62,read:.45,dict:.85,real:.9};
+function rpTask(x){
+  if(x.pic)return x.pic==="type"?.6:x.pic==="hear"?.12:RPT[x.pic]||.2;
+  if(x.an)return {same:.45,build:.6,type:.85,twist:.85,free:1,own:.95}[x.an]||.8;
+  if(x.k==="vocab")return .1;if(x.k==="type"&&!x.sub&&!x.vocab&&x.a&&/ .* /.test(x.a[0]))return .95;
+  const s=shapeOf(x);return (RPT[s]!=null?RPT[s]:.5)+(x.k==="build"&&x.extra?Math.min(.1,.04*x.extra.length):0);
+}
+const rpNl=x=>{const t=pvTxt(x);if(t)return t;const a=aim(x);return a?a.nl:x.say||x.w&&x.w[1]||(Array.isArray(x.a)?x.a[0]:"")||""};
+const rpD=x=>.55*rpTask(x)+.45*rpText(rpNl(x));
+/* where the learner stands, 0 = first day .. 4 = end of B2 */
+const RPB=[[0,25],[25,55],[55,79],[79,100]];
+function rpUnit(u){const g=BG[u],lv=Math.max(0,["A1","A2","B1","B2"].indexOf(g.l));if(u<NB){const [a,z]=RPB[lv]||RPB[3];return lv+Math.max(0,Math.min(1,(u-a)/(z-a)))}const T=secU(u),L=[];for(let x=T.a;x<T.z;x++)if(BG[x].l===g.l)L.push(x);return lv+L.indexOf(u)/Math.max(1,L.length)}
+function rpLes(i){const lv=LES[i].lv;let a=i,z=i;while(a>0&&LES[a-1].lv===lv)a--;while(z<LES.length-1&&LES[z+1].lv===lv)z++;return Math.min(4,lv+(i-a)/(z-a+1))}
+const rpMe=()=>{const n=Math.min(LES.length-1,S.progress||0);return Math.min(4,Math.max(curLv(),rpLes(n)))};
+const rpStage=o=>o&&o.big?rpUnit(o.big.u):o&&o.li!=null?rpLes(o.li):rpMe();
+/* the hardest sentence, and the hardest kind of task, that fits this stage */
+const rpLine=(s,P)=>{for(let i=1;i<P.length;i++)if(s<=P[i][0]){const [a,x]=P[i-1],[b,y]=P[i];return x+(y-x)*(s-a)/(b-a)}return P[P.length-1][1]};
+const rpMaxT=s=>rpLine(s,[[0,.3],[1,.4],[2,.5],[3,.64],[4,1]]),rpMaxK=s=>rpLine(s,[[0,.62],[.6,.64],[1,.76],[1.6,.88],[2,1]]);
+let RPS=null;const rpOK=b=>rpText(b.nl)<=rpMaxT(RPS!=null?RPS:rpMe());
+/* the 50 sentences of a unit climb too: the easy ones go to the first lessons. Ten in a row still show ten patterns where possible */
+function rpUnitOrder(u,g,mo){
+  const s=rpUnit(u),max=rpMaxT(s)+.04,A=mo.map(i=>({i,d:rpText(g.m[i][0]),k:g.m[i][2]})).sort((a,b)=>a.d-b.d),keep=Math.min(A.length,44),L=A.filter((x,n)=>n<keep||x.d<=max),r=[];
+  while(L.length){const w=new Set(r.slice(-(r.length%10)||r.length).map(x=>x.k)),open=r.length%10?w:new Set();let j=L.slice(0,14).findIndex(x=>!open.has(x.k));r.push(L.splice(Math.max(0,j),1)[0])}
+  for(let n=0;n<r.length;n+=10)r.splice(n,10,...r.slice(n,n+10).sort((a,b)=>a.d-b.d));return r.map(x=>x.i);
+}
+/* a task that asks too much for this stage becomes a gentler one with the same sentence */
+function rpSoft(x,s,V){
+  const k=rpTask(x),max=rpMaxK(s);if(k<=max||x.k==="real"||x.k==="write"||x.k==="read"||x.pic)return x;
+  if(x.an){if(x.an==="own"||x.an==="twist")return null;const e=anL().find(e=>anId(e)===x.ae);return e?(max>=.6&&anBuild(e))||anSame(e):null}
+  const t=aim(x);if(!t||t.w)return x;const y=sentence(t,"",V,canSpeak()?["listen","build","hear","mean"]:["build","mean","say"]);return y?tagged(y,x,true):x;
+}
+function rpEasy(o,used,V){const ok=b=>!used.has(norm(b.nl))&&rpOK(b);let L=o.big?bank().all.filter(b=>b.m&&b.u===o.big.u&&ok(b)):[];if(!L.length)L=bank().all.filter(b=>b.m&&capped(b,V)&&ok(b));return L.length?freshest(shuffle(L),used):null}
+const RPK=x=>x.k==="mc"?"mc"+shapeOf(x):x.k;
+function rpSort(q){
+  const r=q.map((x,i)=>({x,d:rpD(x)+Math.random()*.025+(x.k==="real"||x.k==="write"?1:0),i})).sort((a,b)=>a.d-b.d).map(o=>o.x);
+  for(let i=2;i<r.length;i++)if(RPK(r[i])===RPK(r[i-1])&&RPK(r[i])===RPK(r[i-2])){const j=r.findIndex((y,n)=>n>i&&n<i+4&&RPK(y)!==RPK(r[i]));if(j>0)r.splice(i,0,r.splice(j,1)[0])}
+  return r;
+}
+function rpRamp(mode,o){
+  if(!R||!R.q||/^Duel/.test(o.title||"")||o.scene||mode==="placement")return;
+  try{
+    const s=rpStage(o),l=o.big&&o.big.l,V=vOpts(R.q.filter(Boolean),{big:o.big,li:o.li,quiet:true});let q=R.q.filter(Boolean);
+    if(["lesson","practice","drill","test"].includes(mode)){
+      const used=new Set(q.map(rpNl).map(norm)),lim=rpMaxT(s)+.1;
+      if(o.li==null)q=q.map(x=>{if(x.an||x.pic||x.k==="read")return x;const t=aim(x);if(!t||t.w||rpText(t.nl)<=lim)return x;const b=rpEasy(o,used,V);if(!b)return x;used.add(norm(b.nl));const y=sentence(b,"",V,canSpeak()?["mean","listen","build","hear"]:["mean","build","say"]);return y?tagged(y,x):x});
+      q=q.map(x=>rpSoft(x,s,V)).filter(Boolean);
+      /* the two word lessons of a unit stay about words */
+      if(o.big&&l<2){let n=0;q=q.filter(x=>!x.an||x.an!=="type"&&x.an!=="free"&&n++<l+1)}}
+    if(!(o.big&&(l<2||l===7)))q=rpSort(q);else{const A=q.filter(x=>!x.an&&!x.fam),Z=rpSort(q.filter(x=>x.an||x.fam));q=A.concat(Z)}
+    if(!q.length)return;R.q=q;if(R.total)R.total=q.length;if(R.anN!=null)R.anN=q.filter(x=>x.an).length;
+  }catch(e){console.error("ramp",e)}
+}
+/* a missed question never comes back harder than it was */
+const TURNR=turn;turn=function(it,V,fresh){
+  if(fresh||!R||!R.shown||!R.shown.has(it))return TURNR(it,V,fresh);
+  let b=null;const k=rpTask(it);for(let i=0;i<7;i++){const y=TURNR(it,V,false),d=rpTask(y);if(!b||d<rpTask(b))b=y;if(d<=k-.05)break}return b;
+};
+/* two misses in a row: the easiest question that is left comes first */
+const SFBR=showFeedback;showFeedback=function(res){
+  SFBR(res);if(!R||res.self||!R.q||/blitz|placement|wager/.test(R.mode||""))return;R.rpm=res.ok?0:(R.rpm||0)+1;if(R.rpm<2)return;R.rpm=0;
+  const T=R.q.slice(R.pos+1),G=[];for(const x of T){const g=G.find(g=>x.of&&g[0]===x.of);if(g)g.push(x);else G.push([x])}
+  const c=G.map((g,i)=>[i,rpD(g[0])]).filter(([i])=>!G[i][0].of&&!R.shown.has(G[i][0]));if(c.length<2)return;const m=c.reduce((a,b)=>b[1]<a[1]?b:a)[0];const own=G.findIndex(g=>!g[0].of);if(m<=own)return;
+  const [e]=G.splice(m,1);e[0].easy=1;G.splice(Math.max(0,own),0,e);R.q.splice(R.pos+1,T.length,...G.flat());
+};
+const REXR=renderEx;renderEx=function(){REXR();const x=R&&R.raw,k=x&&x.easy&&$("ex")&&$("ex").querySelector(".kind");if(k&&!$("lesson").hidden)k.insertAdjacentHTML("beforeend",' <b class="pvt v">An easier one first</b>')};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
