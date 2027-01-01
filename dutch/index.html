@@ -1424,6 +1424,9 @@ body:has(#exw .done) .toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,
 .vch .evb{grid-column:1/-1;background:#1d3687;color:#fff;border-color:#122560}.vch .evb b,.vch .evb span{color:#fff}.evn{margin:12px 0 0;color:var(--mute);font-size:15.500px}.vh3{font:800 19px "Gabarito",Figtree,sans-serif;margin:22px 0 8px}
 @media(prefers-reduced-motion:reduce){.synw,.tkm.on{animation:none}}
 #sty .h2l{margin:24px 0 10px}#sty .h2l span{color:var(--mute);font:500 16px Figtree,sans-serif;margin-left:6px}
+.wgp{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 12px;border-radius:24px}
+.wgl{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}
+.acts a.btn{text-decoration:none;text-align:center}
 </style>
 </head>
 <body>
@@ -7231,6 +7234,43 @@ const RENSY=render;render=function(){
   if(S.view==="learn"){const v=w.querySelector(".vyh");if(v&&!w.querySelector(".syc1")){const s=syS(),o=syOpen(),d=s.p>=C.sy.length,t=C.tk.find(x=>tkOpen(x)&&!tkDone(x));v.insertAdjacentHTML("afterend",`<button class="syc1 ${o?"":"q"}" data-sy="open"><span class="syt1">${syScene(d?"sea":C.sy[Math.min(s.p,C.sy.length-1)].s)}</span><span class="vtx"><small lang="nl">Het kleine deurtje</small><b>${o?s.p?`Episode ${s.p+1}: ${esc(C.sy[s.p].e)}`:"A story starts tonight":t?`${esc(SYW[t.w][1])} wants to talk`:d?"The little door":`Episode ${s.p+1} tomorrow`}</b><span>${o?s.p?esc(C.sy[s.p-1].c[1]):"A rented room, and a door that must stay shut":d?"Read it again, or talk to them":esc(C.sy[s.p-1].c[1])}</span></span>${PI.chev}</button>`)}}
   if(S.view==="practice"&&!w.querySelector("[data-rc=open]")){const L=w.querySelector(".lst");if(L){const n=C.tk.filter(tkOpen).length,nw=C.tk.filter(t=>tkOpen(t)&&!tkDone(t)).length;L.insertAdjacentHTML("afterbegin",pRow('data-sy="open"',"blue",picSvg("speech-balloon"),"Talk with the neighbours",n?nw?`${nw} new ${nw===1?"conversation":"conversations"}`:"Talk to them again":"Opens after the first story episode")+pRow('data-rc="open"',"or",picSvg("microphone"),"Hear yourself improve",rcDue()?S.rc&&S.rc.d?"Time for this month's recording":"Record the same text every month":`Last recorded ${rcDay(S.rc.d)}`))}}
   if(S.view==="puzzles"&&!w.querySelector(".msn")){const h=w.querySelector("h1,.h1"),t=h&&(h.parentElement===w?h:[...w.children].find(x=>x.contains(h)));t?t.insertAdjacentHTML("afterend",miCard()):w.insertAdjacentHTML("afterbegin",miCard())};
+};
+/* ---------- the lion on the phone's home screen (Android widget "De leeuw") ---------- */
+const WGK="vdm-w",wgOn=()=>{try{return localStorage.getItem(WGK)!==null}catch(e){return false}},wgAnd=()=>/Android/i.test(navigator.userAgent),WGSITE="https://i-matoussi.github.io/dutch/";
+function wgHash(){
+  const m=/^#w=([01])$/.exec(location.hash);if(!m)return;
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  try{if(m[1]==="1"){if(!wgOn())localStorage.setItem(WGK,"")}else localStorage.removeItem(WGK)}catch(e){}
+}
+wgHash();addEventListener("hashchange",wgHash);
+/* tomorrow's harbours, picked the same way vDay picks them */
+function wgNext(){
+  const v=S.vy,t=addDays(1);if(v&&v.k&&!v.done){const c=vCd(v.k);return c?[c.n]:[]}
+  const have=S.vc||{},L=C.voy.map(x=>x.k),f=L.filter(k=>!have[k]),p=vSeed(t,f.length>1?f:[...f,...vSeed(t+"b",L.filter(k=>have[k]))]);
+  const sea={11:"hind",0:"hind",1:"bosc",3:"keuk",6:"nijm",8:"denh"}[+t.slice(5,7)-1];if(sea&&f.includes(sea)&&!p.slice(0,2).includes(sea))p.splice(1,0,sea);
+  return p.slice(0,2).map(k=>vCd(k).n);
+}
+function wgUrl(){
+  const now=today(),done=S.vy&&S.vy.d===now&&S.vy.done,a=S.last===now?[wgNext(),addDays(1)]:[vDay().k?[vCd(vDay().k).n]:vDay().a.map(k=>vCd(k).n),now];
+  return `intent://state?l=${S.last||now}&s=${S.last?streakNow():0}&t=${encodeURIComponent(a[0].join(" or "))}&f=${a[1]}&v=${done?1:0}#Intent;scheme=vdmlion;package=io.github.imatoussi.dutchlion;S.browser_fallback_url=${encodeURIComponent(WGSITE+"#w=0")};end`;
+}
+/* after a lesson, the next tap outside a lesson tells the lion; at most a few times a day */
+document.addEventListener("click",()=>{
+  if(!S||!C||!S.last||!wgOn()||!wgAnd()||R)return;
+  setTimeout(()=>{if(R)return;const u=wgUrl();try{if(localStorage.getItem(WGK)===u)return;localStorage.setItem(WGK,u)}catch(e){return}(window.__wgGo||(x=>{location.href=x}))(u)},350);
+});
+function wgSheet(){
+  modal(`<h3>The lion on your home screen<span class="bi" lang="nl">De leeuw op je scherm</span></h3><img class="wgp" src="widget.png" alt="The widget: the lion, a short message and tomorrow's trip" width="330" height="120">
+  <p>A small Android app. His face shows how long ago you practised, and one tap opens your Dutch.</p>
+  <ol class="wgl"><li>Tap Download, then open the file.</li><li>Your phone asks if it may install from this source. Allow it, then tap Install.</li><li>Open De leeuw and tap "Put him on my home screen".</li></ol>
+  <p class="note">It isn't from the Play Store, so your phone may show a warning. It asks for no permissions, and your progress stays in this app.</p>
+  ${wgAnd()?"":'<p class="note"><b>Open this page on your Android phone to install it.</b></p>'}
+  <div class="acts"><a class="btn" href="${location.protocol==="file:"?WGSITE:""}de-leeuw.apk" download="de-leeuw.apk">Download · Downloaden</a></div>`);
+}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-wg=open]"))wgSheet()});
+const RENWG=render;render=function(){
+  RENWG();if(!C||!S||S.view!=="practice")return;const w=$("view");if(w.querySelector("[data-wg=open]"))return;
+  const r=w.querySelector("[data-rc=open]");if(r)r.insertAdjacentHTML("afterend",pRow('data-wg="open"',"blue",picSvg("lion"),"Lion on your home screen","A widget for Android phones"));
 };
 
 if(S&&S.view==="stages")S.view="learn";
