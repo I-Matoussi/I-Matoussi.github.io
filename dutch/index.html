@@ -1445,6 +1445,10 @@ body:has(#exw .done) .toast{bottom:auto;top:calc(76px + env(safe-area-inset-top,
 .pvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .pvk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-height:92px;padding:10px 6px;border:0;border-radius:16px;background:light-dark(#fff,#1a2750);color:inherit;font:inherit;cursor:pointer;text-align:center;box-shadow:0 2px 0 light-dark(#d5def0,#0c1430)}
 .pvk svg{width:44px;height:44px}.pvk b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}.pvk small{opacity:.8;font-size:13px;line-height:1.2}
+.lnc{margin:0 0 18px;padding:18px;border-radius:24px;background:var(--card)}.lnc h2{margin:0 0 12px;font-size:21px}
+.lnr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(60px,1fr) 34px;gap:12px;align-items:center;margin:0 0 11px}.lnr b{display:block;font-size:15.500px;line-height:1.25}.lnr span span{color:var(--mute);font-size:14px}.lnr em{font-style:normal;font-weight:700;text-align:right}
+.lnb{display:block;height:12px;border-radius:6px;background:light-dark(#dfe7f7,#2a3866);overflow:hidden}.lnb i{display:block;height:100%;border-radius:6px}.lnc .note{margin:4px 0 12px}
+.lnw{border-left:3px solid currentColor;padding-left:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -7426,7 +7430,7 @@ const pvSent=x=>!x.pic&&!x.fol&&x.k!=="match"&&x.k!=="vocab"&&x.k!=="gender"&&x.
 const pvEven=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.round(i*(a.length-1)/Math.max(1,n-1))]);
 function pvWeave(q,o){
   const st=pvS(),voy=!!o.noan&&!o.fam,Z=q.filter(x=>!(x.pic&&!x.fam)),all=Z.filter(pvSent);if(!all.length)return null;
-  const cap=voy?4:6,F=all.filter(x=>x.fam).slice(0,2),A=all.filter(x=>x.an).slice(0,2),rest=all.filter(x=>!x.fam&&!x.an),keep=new Set([...F,...A,...pvEven(rest,Math.max(2,cap-F.length-A.length))]);
+  const cap=(voy?4:6)-(RVN>3?2:RVN>1?1:0),F=all.filter(x=>x.fam).slice(0,2),A=all.filter(x=>x.an).slice(0,2),rest=all.filter(x=>!x.fam&&!x.an),keep=new Set([...F,...A,...pvEven(rest,Math.max(2,cap-F.length-A.length))]);
   const W=Z.filter(x=>!all.includes(x)),kw=new Set(all.length>=4?W.filter(x=>x.k==="real"||x.k==="write").concat(pvEven(W.filter(x=>x.k!=="real"&&x.k!=="write"),o.li!=null?6:3)):W);
   const L=Z.filter(x=>keep.has(x)||kw.has(x)),ns=L.filter(x=>keep.has(x)).length,out=[],used=new Set(L.map(pvTxt).filter(Boolean).map(norm)),uw=[],uv=[],lv=pvLv();let k=0,nu=0;
   const base=PW.slice(0,[2,4,6,7][lv]).flat(),fresh=shuffle(base.filter(w=>!st.p[w[1]])).sort((a,b)=>(PXL.has(b[1])?1:0)-(PXL.has(a[1])?1:0)),due=shuffle(PW.flat().filter(w=>pvDue(st.p,w[1]))).sort((a,b)=>pvN(st.p,a[1])-pvN(st.p,b[1]));
@@ -7450,7 +7454,7 @@ function pvWeave(q,o){
   PVE=0;return {q:out,w:uw,v:uv};
 }
 const RUNPV=startRun;startRun=function(mode,items,o){
-  o=o||{};const had=R;PVH=1;RPS=rpStage(o);try{RUNPV(mode,items,o)}finally{PVH=0}if(!R||R===had)return;RPS=rpStage(o);rpRamp(mode,o);pvAdd(mode,o);renderEx();
+  o=o||{};const had=R;PVH=1;RPS=rpStage(o);try{RUNPV(mode,items,o)}finally{PVH=0}if(!R||R===had)return;RPS=rpStage(o);rpRamp(mode,o);lnFit(mode,o);lnPlan(mode,o);pvAdd(mode,o);lnRev(mode,o);renderEx();
 };
 function pvAdd(mode,o){
   if(!C.vx||!pvOn())return;
@@ -7561,6 +7565,114 @@ const SFBR=showFeedback;showFeedback=function(res){
   const [e]=G.splice(m,1);e[0].easy=1;G.splice(Math.max(0,own),0,e);R.q.splice(R.pos+1,T.length,...G.flat());
 };
 const REXR=renderEx;renderEx=function(){REXR();const x=R&&R.raw,k=x&&x.easy&&$("ex")&&$("ex").querySelector(".kind");if(k&&!$("lesson").hidden)k.insertAdjacentHTML("beforeend",' <b class="pvt v">An easier one first</b>')};
+/* ===== The learning engine (Jan 2027). What it follows:
+   spaced retrieval (Kim & Webb 2022): every word has a memory of its own, FSRS-6, and comes back inside ordinary lessons;
+   shorter gaps for a learner who forgets more (Serfaty & Serrano 2022): the gaps are fitted to your own results;
+   a demanding but successful retrieval (Suzuki, Nakata & DeKeyser 2019): tasks are chosen so that you get about 85% right, easier at the start;
+   mixed grammar (Nakata & Suzuki 2019; Xiong & Wu 2026): older rules return between the new ones;
+   familiar contexts first, varied ones once a word is firm (Oikawa & Uchihara 2026);
+   recognise, then recall, then produce; an explanation with every mistake; four strands in balance (Nation 2007). ===== */
+const FS=[.212,1.2931,2.3065,8.2956,6.4133,.8334,3.0194,.001,1.8722,.1666,.796,1.4835,.0614,.2629,1.6483,.6014,1.8729,.5425,.0912,.0658,.1542],FSF=Math.pow(.9,-1/FS[20])-1,FSR=.9;
+const fsR=(el,s)=>Math.pow(1+FSF*Math.max(0,el)/Math.max(.05,s),-FS[20]),fsD0=g=>Math.max(1,Math.min(10,FS[4]-Math.exp(FS[5]*(g-1))+1));
+/* your own pace: if you forget more than the model expects, the gaps shrink; if less, they grow */
+const lnCal=()=>S.cal||(S.cal={n:0,e:0,o:0}),lnPace=()=>{const c=lnCal();if(c.n<20)return 1;const d=c.o/c.n-c.e/c.n,w=Math.min(1,c.n/80);return Math.max(.5,Math.min(1.6,1+d*3.2*w))};
+const fsGap=s=>Math.max(1,Math.min(365,Math.round(s/FSF*(Math.pow(FSR,-1/FS[20])-1)*lnPace()*(.94+Math.random()*.12))));
+/* r: s days until recall falls to 90%, d 1..10, last. g: 1 missed, 2 with effort or only recognised, 3 good, 4 quick */
+function fsNext(r,g,t){
+  t=t||today();
+  if(!r.s||!r.last){r.s=FS[g-1];r.d=fsD0(g);r.last=t;r.due=addDays(g>1?fsGap(r.s):0);return r}
+  const el=Math.max(0,dnum(t)-dnum(r.last)),R0=fsR(el,r.s),s=r.s,d=r.d||5;
+  if(el>0){const c=lnCal();c.n++;c.e+=R0;c.o+=g>1?1:0;if(c.n>240){c.n/=2;c.e/=2;c.o/=2}}
+  if(el<1){let k=Math.exp(FS[17]*(g-3+FS[18]))*Math.pow(s,-FS[19]);if(g>=3)k=Math.max(1,k);r.s=Math.max(.1,s*k)}
+  else if(g>1)r.s=Math.min(730,s*(1+Math.exp(FS[8])*(11-d)*Math.pow(s,-FS[9])*(Math.exp(FS[10]*(1-R0))-1)*(g===2?FS[15]:g===4?FS[16]:1)));
+  else r.s=Math.max(.1,Math.min(s,FS[11]*Math.pow(d,-FS[12])*(Math.pow(s+1,FS[13])-1)*Math.exp(FS[14]*(1-R0))));
+  const nd=d-FS[6]*(g-3)*(10-d)/9;r.d=Math.max(1,Math.min(10,FS[7]*fsD0(4)+(1-FS[7])*nd));r.last=t;r.due=addDays(g>1?fsGap(r.s):0);return r;
+}
+/* how much does this answer prove? a right guess among three says less than a word you wrote yourself */
+function lnGrade(ok,ms,x,s){if(!ok)return 1;const k=x?rpTask(x):.4;if(ms>30000)return 2;if(k<.28)return s>6?2:3;return k>=.55&&ms&&ms<7000?4:3}
+const MEMN=memOf;memOf=function(id){const r=S.srs[id],nw=r&&r.s==null&&(r.b||1)===1,x=MEMN(id);if(nw&&id.startsWith("v:"))x.s=FS[2];return x};
+recall=function(r,t){return !r||!r.last?0:fsR(dnum(t||today())-dnum(r.last),r.s)};
+srsMark=function(id,ok,ms){
+  const t=today(),r=memOf(id)||{reps:0,lapses:0,h:""},g=lnGrade(ok,ms,R&&R.raw,r.s||0),again=r.last===t&&r.reps>0;
+  if(!ok&&!again)r.lapses=(r.lapses||0)+1;fsNext(r,g,t);if(again&&ok&&r.due<=t)r.due=addDays(1);
+  r.reps=(r.reps||0)+1;r.h=((r.h||"")+(ok?"1":"0")).slice(-10);r.b=Math.max(1,Math.min(8,Math.round(Math.log2(r.s+1))+1));S.srs[id]=r;
+};
+/* picture words and verbs follow the same memory model */
+pvMark=function(m,k,ok){const x=m[k]||[0,""],r={s:x[2],d:x[3],last:x[4]};if(!r.s&&x[0]){r.s=[.5,1,3,7,14,30,60][x[0]];r.d=5;r.last=today()}fsNext(r,lnGrade(ok,0,R&&R.raw,r.s||0));m[k]=[ok?Math.min(6,x[0]+1):Math.max(0,x[0]-1),r.due,+r.s.toFixed(2),+r.d.toFixed(2),r.last]};
+/* ---- how able are you now? one number, moved a little by every first answer ---- */
+const lnA=()=>S.ab||(S.ab={t:1.9,n:0}),lnB=d=>6.2*(d-.35),lnP=(x,t)=>1/(1+Math.exp(lnB(rpD(x))-(t!=null?t:lnA().t)));
+function lnSeen(x,ok){const a=lnA(),p=lnP(x),k=Math.max(.09,.34/Math.sqrt(1+a.n/12));a.t=Math.max(-.6,Math.min(4.6,a.t+k*((ok?1:0)-p)));a.n++}
+/* the climb: about 95% sure at the start, about 75% at the end */
+const LNSH={2:["mean","say","hear","build","true"],4:["build","gap","say","listen"],5:["hear","listen","dict","ear"],6:["speak"]};
+function lnFit(mode,o){
+  if(!R||!["lesson","practice","drill"].includes(mode)||o.scene||/^Duel/.test(o.title||""))return;const l=o.big?o.big.l:null;if(l===0||l===1||l===7)return;
+  try{
+    const V=vOpts(R.q,{big:o.big,li:o.li,quiet:true}),s=rpStage(o),max=rpMaxK(s)+(lnA().n>40&&lnA().t>2.6?.1:0),ok=x=>!x.an&&!x.pic&&!x.fam&&!x.ax&&!["real","write","read","match","vocab","gender","speak"].includes(x.k);
+    const idx=R.q.map((x,i)=>i),n=R.q.length;
+    R.q=R.q.map((x,i)=>{
+      if(!ok(x))return x;const t=aim(x);if(!t||t.w)return x;const want=.95-.2*(i/Math.max(1,n-1)),p=lnP(x);if(Math.abs(p-want)<.07)return x;
+      let b=x,e=Math.abs(p-want);const L=(LNSH[l]||["mean","say","hear","build","listen","gap","ear","dict"]).filter(k=>canSpeak()||!/hear|listen|ear|dict/.test(k));
+      for(const k of shuffle(L)){if(RPT[k]>max)continue;const y=SHAPE[k]&&SHAPE[k](t,V);if(!y)continue;y.shape=k;const q=Math.abs(lnP(y)-want);if(q<e-.02){b=y;e=q}}
+      return b===x?x:tagged(b,x,true)||x;
+    });
+    R.q=rpSort(R.q);
+  }catch(e){console.error("fit",e)}
+}
+/* ---- what is due comes back inside the lesson ---- */
+const lnDue=()=>{const t=today();return Object.keys(S.srs).filter(id=>id.startsWith("v:")&&VOC[id]&&S.srs[id].due<=t).sort((a,b)=>{const p=recall(memOf(a)),q=recall(memOf(b));return (p<.5?1:0)-(q<.5?1:0)||p-q})};
+/* recognise, then recall, then produce. A young word returns in its own sentence, a firm one in a new one */
+function lnWord(id,V){
+  const v=VOC[id],r=memOf(id),s=r.s,t={nl:v.nl,en:v.en,w:1},easy=!/[\/…(]/.test(v.nl)&&v.nl.split(" ").length<=2,bare=norm(v.nl.replace(/^(de|het|zich) /i,""));let x=null;
+  const sent=()=>{if(/ /.test(bare)||bare.length<3)return null;const a=famBank(famKey(bare)).filter(b=>rpOK(b)&&capped(b,V)&&!V.used.has(norm(b.nl)));if(!a.length)return null;const met=a.filter(b=>seenN(b.nl));const b=s<8&&met.length?met.sort((p,q)=>seenN(q.nl)-seenN(p.nl))[0]:freshest(shuffle(a),V.used);V.used.add(norm(b.nl));return b};
+  const gap=(ear)=>{const b=sent();if(!b)return null;const a=b.nl.split(" "),i=famAt(a,famKey(bare));if(i<0)return null;const hit=a[i].replace(/[.,!?;:“”"']/g,"");if(hit.length<3)return null;return {k:"type",h:ear?"Listen and write the missing word":"Write the missing word",...(ear?{hearq:b.nl}:{}),src:a.map((y,j)=>j===i?y.replace(hit,"____"):y).join(" "),sub:b.en,a:[hit],strict:true,full:b.nl,tr:b.en}};
+  const o=k=>{const q=wrong(t,k,V);if(q.length<2)shuffle(Object.values(VOC)).some(w=>{if(!same(w.en,t.en)&&!same(w.nl,t.nl)&&!q.includes(w[k])&&w.lesson.lv<=V.lv)q.push(w[k]);return q.length===2});return q};
+  const mean=()=>({k:"mc",q:"What does this mean?",say:t.nl,o:[t.en,...o("en")],a:0}),say=()=>({k:"mc",q:`How do you say “${t.en}”?`,o:[t.nl,...o("nl")],a:0,nlo:true}),hw=()=>canSpeak()?{k:"mc",q:"Which word do you hear?",hearq:t.nl,o:[t.nl,...o("nl")],a:0,nlo:true,tr:t.en}:null,wr=()=>easy?{k:"type",h:"Write it in Dutch",src:t.en,a:[t.nl],vocab:true}:null;
+  const weak=isLeech(r)||lnA().t<.8,F=(r.reps||0)<2&&s<9||s<1||weak?[mean,hw,say]:s<9?shuffle([say,hw,gap]):s<24?[gap,wr,say]:shuffle([gap,wr,()=>gap(canSpeak())]).concat(say);
+  for(const f of F){x=f();if(x)break}if(!x||x.k==="mc"&&new Set(x.o.map(norm)).size<3)return null;x.id=id;x.gen=1;x.rv=1;return x;
+}
+/* ---- grammar: every rule you have practised has a memory too, and returns among others ---- */
+const lnGm=()=>S.gm||(S.gm={});
+function lnRules(u){const t=today(),G=lnGm(),L=[];BG.forEach((g,i)=>{if(i===u||g.lock||!g.s||!g.s.length)return;if(G[i])L.push([i,G[i].due<=t?fsR(dnum(t)-dnum(G[i].last),G[i].s):2]);else if(bDone(i,3))L.push([i,.7])});return L.sort((a,b)=>a[1]-b[1])}
+function lnRule(i){const s=bs(i,Math.floor(Math.random()*10)),x=s&&xGap(s);if(!x||rpText(rpNl(x))>rpMaxT(RPS!=null?RPS:rpMe())+.15)return null;x.gu=i;x.rv=2;x.gen=1;return x}
+let RVN=0;const lnMost=()=>{const n=lnDue().length;return n>25?5:n>10?4:3};const lnCan=(mode,o)=>["lesson","practice","drill"].includes(mode)&&!o.scene&&!o.fam&&!(o.big&&o.big.l===9)&&!/^Duel|^Another way$|^Picture words$|^2 minutes$|^Smart review|^Fix my/.test(o.title||"")&&!SECAX.has(o.title);
+function lnPlan(mode,o){RVN=0;if(!lnCan(mode,o))return;const w=Math.min(lnMost(),lnDue().length),u=o.big?o.big.u:-1,g=Math.min(o.big&&o.big.l===3?2:1,lnRules(u).filter(x=>x[1]<2||o.big&&o.big.l===3).length);RVN=w+g}
+function lnRev(mode,o){
+  if(!R||!RVN)return;try{
+    const V=vOpts(R.q.filter(x=>x&&!x.fol),{big:o.big,li:o.li,quiet:true}),L=[],u=o.big?o.big.u:-1,g3=o.big&&o.big.l===3;R.q.forEach(x=>{const t=aim(x);if(t)V.used.add(norm(t.nl))});
+    const own=new Set(R.q.map(x=>{const t=aim(x);return t&&t.w?norm(t.nl):""}));
+    for(const id of lnDue()){if(L.length>=lnMost())break;if(own.has(norm(VOC[id].nl)))continue;const x=lnWord(id,V);if(x)L.push(x)}
+    let n=0;for(const [i,p] of lnRules(u)){if(n>=(g3?2:1)||p>=2&&!g3)break;const x=lnRule(i);if(x){L.push(x);n++}}
+    if(!L.length)return;L.sort((a,b)=>rpD(a)-rpD(b));
+    /* spread them over the gaps between two sentences, never at the very start */
+    const cut=[];R.q.forEach((x,i)=>{if(i>0&&!x.fol)cut.push(i)});cut.push(R.q.length);const at=L.map((_,i)=>cut[Math.min(cut.length-1,Math.round((i+1)*cut.length/(L.length+1)))]);
+    for(let i=L.length-1;i>=0;i--)R.q.splice(at[i],0,L[i]);R.total=R.q.length;
+  }catch(e){console.error("reviews",e)}
+}
+/* ---- answers teach the engine ---- */
+const LNST={i:"read hear listen ear",o:"speak write own free twist real dict"},lnStr=x=>{if(R&&R.mode==="blitz"||/^2 minutes/.test(R&&R.title||""))return "f";const s=x.an||shapeOf(x);if(x.fol)return "l";return s==="read"||(s==="hear"||s==="listen")&&!x.pw?"i":["speak","real","own","free","type","twist"].includes(s)&&(x.an||x.k==="speak"||x.k==="real")||x.k==="write"?"o":"l"};
+const lnWeek=()=>{const w=weekId();if(!S.sd||S.sd.w!==w)S.sd={w,i:0,o:0,l:0,f:0};return S.sd},lnAdd=(k,n)=>{lnWeek()[k]+=n||1};
+const APRLN=applyResult;applyResult=function(res){
+  const x=R&&R.raw;if(x&&!x.lnd&&!x.again){x.lnd=1;lnAdd(lnStr(x));
+    if(!res.self&&R.mode!=="placement"&&x.k!=="match"){if(!x.fol)lnSeen(x,!!res.ok);if(x.gu!=null){const G=lnGm();G[x.gu]=fsNext(G[x.gu]||{},res.ok?3:1)}else if(R.big&&R.big.l===3&&!x.fol&&!x.rv){R.g3=R.g3||[0,0];R.g3[0]++;if(res.ok)R.g3[1]++}}}
+  APRLN(res);
+};
+const FINLN=finish;finish=function(){const q=R&&R.g3,b=R&&R.big;if(q&&b&&q[0]>3){const G=lnGm(),p=q[1]/q[0];G[b.u]=fsNext(G[b.u]||{},p<.6?1:p<.8?2:3);if(G[b.u].due<=today())G[b.u].due=addDays(1);save()}FINLN()};
+/* ---- a mistake is explained at once: the rule behind it ---- */
+function lnWhy(x,ex){
+  const r=[];const u=x.gu!=null?x.gu:R.big&&R.big.l===3&&!x.rv&&!x.fol&&!x.fam&&!x.an&&(x.blank||x.k==="type"&&x.sub)?R.big.u:null;
+  if(u!=null&&BG[u]&&BG[u].x&&!ex.tip&&!x.tip)r.push(`${BG[u].g}: ${BG[u].x}`);return r;
+}
+const SFBLN=showFeedback;showFeedback=function(res){const x=R&&R.raw,ex=R&&R.cur,w=x&&!res.ok&&!res.self?lnWhy(x,ex):[];SFBLN(res);if(w.length){const d=$("foot").querySelector(".fmsg>div");if(d)d.insertAdjacentHTML("beforeend",w.map(t=>`<p class="tip lnw">${esc(t)}</p>`).join(""))}};
+const REXLN=renderEx;renderEx=function(){REXLN();const x=R&&R.raw,k=x&&x.rv&&$("ex")&&$("ex").querySelector(".kind");if(k&&!$("lesson").hidden){k.querySelectorAll(".vnw").forEach(e=>e.remove());k.insertAdjacentHTML("beforeend",` <b class="pvt">${x.rv===2?"A rule from before":"A word from before"}</b>`)}};
+/* ---- four strands: the week in balance ---- */
+const LNK={i:["Reading and listening","Lezen en luisteren","blue"],o:["Speaking and writing","Spreken en schrijven","or"],l:["Words and grammar","Woorden en grammatica","teal"],f:["Speed","Vlot worden","tulip"]};
+function lnCard(){
+  const d=lnWeek(),n=d.i+d.o+d.l+d.f;if(n<15)return "";const K=Object.keys(LNK),low=K.slice().sort((a,b)=>d[a]-d[b])[0],max=Math.max(...K.map(k=>d[k]),1);
+  const go={i:["Read a short story","open"],o:["Have a short conversation","talk"],l:["Do a lesson","learn"],f:["Practise quickly what you know","fast"]}[low];
+  return `<section class="lnc" aria-labelledby="lnh"><h2 id="lnh">Your balance this week<span class="bi" lang="nl">Je balans deze week</span></h2>${K.map(k=>`<div class="lnr"><span><b>${LNK[k][0]}</b><span lang="nl">${LNK[k][1]}</span></span><i class="lnb"><i style="width:${Math.max(3,d[k]/max*100)}%;background:var(--${LNK[k][2]})"></i></i><em>${d[k]}</em></div>`).join("")}<p class="note">A language grows best when all four get their share. ${LNK[low][0]} could use some time.</p><button class="btn wide" data-ln="${go[1]}">${go[0]}</button></section>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ln]");if(!b)return;const a=b.dataset.ln;if(a==="open"||a==="talk"){if(stLadder()&&a==="talk")return syCover();if(a==="talk"){const s=stCur(),I=C.st[s].i,i=I.findIndex((x,j)=>x.t==="t"&&(stS()[s+"."+j]||[0])[0]<2);if(i>=0)return stGo(s+"."+i)}stCover()}else if(a==="learn"){S.view="learn";save();render();scrollTo(0,0)}else if(a==="fast")startRun("blitz",learnedPool().slice(0,40),{title:"Blitz"})});
+const RENLN=render;render=function(){RENLN();if(!C||!S||S.view!=="practice")return;const w=$("view");if(w.querySelector(".lnc"))return;const h=lnCard();if(!h)return;const r=w.querySelector("[data-rc=open]"),p=r&&r.closest(".lst,section,div")||w.lastElementChild;p.insertAdjacentHTML("beforebegin",h)};
 
 if(S&&S.view==="stages")S.view="learn";
 if(typeof C!=="undefined"&&C&&S)render();
